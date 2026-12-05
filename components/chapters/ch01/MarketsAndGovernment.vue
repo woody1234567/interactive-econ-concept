@@ -1,0 +1,343 @@
+<script setup lang="ts">
+import {
+  Handshake,
+  Store,
+  Landmark,
+  CheckCircle2,
+  XCircle,
+  Sparkles,
+  RotateCcw
+} from 'lucide-vue-next'
+
+const emit = defineEmits<{
+  (e: 'complete'): void
+}>()
+
+// Principle 6: Free Market vs Price Control SVG toggle
+const marketRegime = ref<'free' | 'controlled'>('free')
+
+function setRegime(mode: 'free' | 'controlled') {
+  marketRegime.value = mode
+  emit('complete')
+}
+
+// Principle 7: Interactive Policy Classification Game (based on Problem #8, p. 18)
+type PolicyCategory = 'externality' | 'market_power' | 'equality'
+
+interface PolicyScenario {
+  id: string
+  label: string
+  correct: PolicyCategory
+  explanation: string
+}
+
+const scenarios: PolicyScenario[] = [
+  {
+    id: 'cable',
+    label: '管制有線電視收費價格',
+    correct: 'market_power',
+    explanation: '效率（市場力量 Market Power）：有線電視常具地區獨占性，業者可能透過限縮供給來收取過高價格。'
+  },
+  {
+    id: 'food',
+    label: '提供低收入戶食物券（Food Vouchers）',
+    correct: 'equality',
+    explanation: '公平（Equality）：即使市場有效率，也不保證人人溫飽；食物券旨在改善所得與基本生活的分配。'
+  },
+  {
+    id: 'smoking',
+    label: '禁止在公共場所吸菸',
+    correct: 'externality',
+    explanation: '效率（外部性 Externality）：二手菸會對旁人造成健康危害（負外部性），市場本身無法將此外部成本計入價格。'
+  },
+  {
+    id: 'oil',
+    label: '將曾掌控 90% 煉油廠的標準石油公司（Standard Oil）拆分為數家公司',
+    correct: 'market_power',
+    explanation: '效率（市場力量 Market Power）：反托拉斯法拆分獨占巨頭，恢復市場競爭，讓看不見的手重新發揮約束力。'
+  },
+  {
+    id: 'tax',
+    label: '對高所得者課徵較高的個人所得稅率',
+    correct: 'equality',
+    explanation: '公平（Equality）：累進所得稅要求經濟較成功者多負擔稅賦，以縮小貧富差距並支應社會安全網。'
+  },
+  {
+    id: 'dui',
+    label: '立法嚴懲酒後駕車',
+    correct: 'externality',
+    explanation: '效率（外部性 Externality）：酒駕大幅提高無辜用路人傷亡風險，對旁觀者造成極嚴重的負外部性。'
+  }
+]
+
+const categoryLabels: Record<PolicyCategory, string> = {
+  externality: '效率：外部性',
+  market_power: '效率：市場力量',
+  equality: '公平：所得分配'
+}
+
+const answers = ref<Record<string, PolicyCategory>>({})
+
+const score = computed(() =>
+  scenarios.reduce((acc, s) => acc + (answers.value[s.id] === s.correct ? 1 : 0), 0)
+)
+
+const answeredCount = computed(() => Object.keys(answers.value).length)
+
+function pickCategory(id: string, cat: PolicyCategory) {
+  answers.value = { ...answers.value, [id]: cat }
+  emit('complete')
+}
+
+function resetGame() {
+  answers.value = {}
+}
+</script>
+
+<template>
+  <section id="sec-markets" class="scroll-mt-24 space-y-6">
+    <!-- Principles 5 & 6 -->
+    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+      <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600">
+        <Store class="h-4 w-4" />
+        <span>1-2a &amp; 1-2b 原理 5–6 · Trade &amp; The Invisible Hand (pp. 9–11)</span>
+      </div>
+      <h2 class="mt-1 text-2xl font-bold text-slate-900">
+        貿易、市場經濟與亞當斯密的「看不見的手」
+      </h2>
+
+      <!-- Principle 5 compact callout -->
+      <div class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
+        <div class="flex items-center gap-2 text-xs font-bold text-emerald-900">
+          <Handshake class="h-4 w-4 text-emerald-600" />
+          <span>原理 5：貿易能使每個人變得更好（Trade Can Make Everyone Better Off）</span>
+        </div>
+        <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-700">
+          國與國的貿易不是「你贏我輸」的體育競賽。就像家庭不會孤立自己去種田、縫衣又蓋房，貿易讓個人與國家專精於自己最擅長的領域，彼此既是競爭者，更是讓大家以更低成本享受多元商品的<strong>合作夥伴</strong>（我們將在第 3 章深入量化比較利益！）。
+        </p>
+      </div>
+
+      <!-- Principle 6: Price Signal SVG Diagram -->
+      <div class="mt-5 rounded-xl border border-stone-200 bg-stone-50/60 p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-slate-800">原理 6：價格如何作為「看不見的手（Invisible Hand）」的工具？</div>
+            <p class="text-[11px] text-slate-500">切換比較「自由市場（Market Economy）」與「價格管制／中央計畫」的協調結果</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button
+              type="button"
+              class="rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors"
+              :class="marketRegime === 'free' ? 'bg-indigo-600 text-white' : 'bg-white border border-stone-200 text-slate-600'"
+              @click="setRegime('free')"
+            >
+              自由市場價格調節
+            </button>
+            <button
+              type="button"
+              class="rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors"
+              :class="marketRegime === 'controlled' ? 'bg-rose-600 text-white' : 'bg-white border border-stone-200 text-slate-600'"
+              @click="setRegime('controlled')"
+            >
+              政府干預價格（如租金管制）
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 grid gap-4 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+          <svg viewBox="0 0 420 170" class="w-full h-auto select-none rounded-xl bg-white border border-stone-200 p-2">
+            <!-- Households box -->
+            <rect x="16" y="45" width="110" height="72" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5" />
+            <text x="71" y="75" text-anchor="middle" class="fill-indigo-950 text-[12px] font-bold">數百萬家庭</text>
+            <text x="71" y="94" text-anchor="middle" class="fill-indigo-700 text-[10px]">決定買什麼、在哪工作</text>
+
+            <!-- Price signal hub -->
+            <rect
+              x="158"
+              y="35"
+              width="104"
+              height="92"
+              rx="14"
+              :fill="marketRegime === 'free' ? '#ecfdf5' : '#fff1f2'"
+              :stroke="marketRegime === 'free' ? '#10b981' : '#e11d48'"
+              stroke-width="2"
+            />
+            <text
+              x="210"
+              y="66"
+              text-anchor="middle"
+              class="text-[12px] font-bold"
+              :class="marketRegime === 'free' ? 'fill-emerald-900' : 'fill-rose-900'"
+            >
+              {{ marketRegime === 'free' ? '市場價格訊號' : '價格遭到扭曲' }}
+            </text>
+            <text
+              x="210"
+              y="86"
+              text-anchor="middle"
+              class="text-[10px]"
+              :class="marketRegime === 'free' ? 'fill-emerald-700' : 'fill-rose-700'"
+            >
+              {{ marketRegime === 'free' ? '反映社會價值與成本' : '無法隨供需自由調整' }}
+            </text>
+            <text
+              x="210"
+              y="108"
+              text-anchor="middle"
+              class="text-[10px] font-semibold"
+              :class="marketRegime === 'free' ? 'fill-emerald-800' : 'fill-rose-800'"
+            >
+              {{ marketRegime === 'free' ? '✓ 看不見的手運作' : '✕ 看不見的手受阻' }}
+            </text>
+
+            <!-- Firms box -->
+            <rect x="294" y="45" width="110" height="72" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
+            <text x="349" y="75" text-anchor="middle" class="fill-amber-950 text-[12px] font-bold">數百萬企業</text>
+            <text x="349" y="94" text-anchor="middle" class="fill-amber-700 text-[10px]">決定生產什麼、僱用誰</text>
+
+            <!-- Connecting arrows -->
+            <line
+              x1="126"
+              y1="72"
+              x2="156"
+              y2="72"
+              :stroke="marketRegime === 'free' ? '#10b981' : '#e11d48'"
+              stroke-width="2"
+              :stroke-dasharray="marketRegime === 'free' ? 'none' : '4 3'"
+            />
+            <line
+              x1="156"
+              y1="92"
+              x2="126"
+              y2="92"
+              :stroke="marketRegime === 'free' ? '#10b981' : '#e11d48'"
+              stroke-width="2"
+              :stroke-dasharray="marketRegime === 'free' ? 'none' : '4 3'"
+            />
+            <line
+              x1="262"
+              y1="72"
+              x2="292"
+              y2="72"
+              :stroke="marketRegime === 'free' ? '#10b981' : '#e11d48'"
+              stroke-width="2"
+              :stroke-dasharray="marketRegime === 'free' ? 'none' : '4 3'"
+            />
+            <line
+              x1="292"
+              y1="92"
+              x2="262"
+              y2="92"
+              :stroke="marketRegime === 'free' ? '#10b981' : '#e11d48'"
+              stroke-width="2"
+              :stroke-dasharray="marketRegime === 'free' ? 'none' : '4 3'"
+            />
+
+            <text x="210" y="152" text-anchor="middle" class="fill-slate-500 text-[10px]">
+              {{
+                marketRegime === 'free'
+                  ? '分散決策 + 追求自利 → 自動協調出高效率的資源配置'
+                  : '租稅扭曲、租金管制或中央計畫缺乏價格資訊 → 資源錯置與短缺'
+              }}
+            </text>
+          </svg>
+
+          <!-- FYI Adam Smith box -->
+          <div class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-4">
+            <div class="flex items-center gap-1.5 text-xs font-bold text-indigo-800">
+              <Sparkles class="h-3.5 w-3.5" />
+              <span>FYI：亞當斯密與《國富論》(1776)</span>
+            </div>
+            <blockquote class="mt-2 border-l-2 border-indigo-400 pl-3 text-xs italic leading-relaxed text-slate-700">
+              「我們期望得到晚餐，並非出自屠夫、釀酒商或麵包師的仁慈，而是出自他們對自身利益的關切。」
+            </blockquote>
+            <p class="mt-2 text-xs leading-relaxed text-slate-600">
+              在<strong class="text-slate-900">市場經濟（Market Economy）</strong>中，沒有人刻意替全社會規劃，但透過價格調整，個人追求自利的行為往往比刻意行善更能有效促進社會福祉。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Principle 7: Government Role & Classification Game -->
+    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
+          <Landmark class="h-4 w-4" />
+          <span>1-2c 原理 7 · Governments Can Sometimes Improve Market Outcomes (pp. 11–12)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700">
+            分類得分：{{ score }} / {{ scenarios.length }}
+          </span>
+          <button
+            v-if="answeredCount > 0"
+            type="button"
+            class="inline-flex items-center gap-1 rounded-lg border border-stone-200 px-2 py-1 text-xs text-slate-600 hover:bg-stone-50"
+            @click="resetGame"
+          >
+            <RotateCcw class="h-3 w-3" />
+            重來
+          </button>
+        </div>
+      </div>
+
+      <h2 class="mt-1 text-2xl font-bold text-slate-900">
+        政府何時該出手？財產權、市場失靈與政策分類挑戰
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">
+        「看不見的手」雖強大卻非萬能。首先，市場需要政府透過警察與法院保障<strong class="text-slate-900">財產權（Property Rights）</strong>；其次，政府干預市場主要有兩大理由：① 修補<strong class="text-indigo-700">市場失靈（Market Failure）</strong>以提升效率（成因包括<strong class="text-slate-900">外部性 Externality</strong>與<strong class="text-slate-900">市場力量 Market Power</strong>）；② 促進更平均的<strong class="text-emerald-700">公平（Equality）</strong>。請試著將以下 6 項真實政策分類：
+      </p>
+
+      <div class="mt-5 grid gap-3 sm:grid-cols-2">
+        <div
+          v-for="item in scenarios"
+          :key="item.id"
+          class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 flex flex-col justify-between gap-3"
+        >
+          <div class="text-sm font-bold text-slate-900 leading-snug">
+            {{ item.label }}
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button
+              v-for="(catLabel, catKey) in categoryLabels"
+              :key="catKey"
+              type="button"
+              class="rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-all"
+              :class="
+                answers[item.id] === catKey
+                  ? catKey === item.correct
+                    ? 'border-emerald-500 bg-emerald-600 text-white'
+                    : 'border-rose-500 bg-rose-600 text-white'
+                  : answers[item.id] && catKey === item.correct
+                    ? 'border-emerald-400 bg-emerald-50 text-emerald-800'
+                    : 'border-stone-200 bg-white text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/50'
+              "
+              @click="pickCategory(item.id, catKey as PolicyCategory)"
+            >
+              {{ catLabel }}
+            </button>
+          </div>
+
+          <div
+            v-if="answers[item.id]"
+            class="rounded-lg border bg-white p-2.5 text-xs leading-relaxed"
+            :class="answers[item.id] === item.correct ? 'border-emerald-200 text-slate-700' : 'border-rose-200 text-slate-700'"
+          >
+            <span class="inline-flex items-center gap-1 font-bold mr-1" :class="answers[item.id] === item.correct ? 'text-emerald-700' : 'text-rose-700'">
+              <CheckCircle2 v-if="answers[item.id] === item.correct" class="h-3.5 w-3.5" />
+              <XCircle v-else class="h-3.5 w-3.5" />
+              {{ answers[item.id] === item.correct ? '正確！' : '提示：' }}
+            </span>
+            {{ item.explanation }}
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-4 text-xs text-slate-500">
+        ※ 課本提醒（p. 12）：政府「有時能夠」改善市場結果，不代表政府「總是會」改善結果。公共政策不是由天使制定的，而是透過不完美的政治過程產生。
+      </p>
+    </div>
+  </section>
+</template>

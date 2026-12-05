@@ -1,0 +1,110 @@
+---
+name: interactive-econ-chapter-builder
+description: >-
+  Converts a chapter PDF from "Mankiw by chapters/" into an interactive Nuxt 3 +
+  Nuxt UI teaching module (with Traditional Chinese UI + English economics terms,
+  SVG simulations, flashcards, quizzes, unit tests, and localStorage progress).
+  Pauses after textbook analysis for user approval of the interactive design
+  before writing code. Use when the user asks to convert, build, or add a new
+  Mankiw textbook chapter to this interactive economics site.
+---
+
+# Interactive Econ Chapter Builder
+
+## Overview
+
+End-to-end workflow for transforming any chapter PDF in `Mankiw by chapters/` into a complete, tested, static-prerendered interactive **Nuxt 3 + Nuxt UI v3 + Tailwind CSS v4** learning module in this repository.
+
+See [Chapter Architecture & Conventions](./references/chapter-architecture.md) for exact file paths, Nuxt UI component mapping, semantic color tokens, `<ChapterPageShell>` usage, `useLearningProgress` integration, and canonical reference patterns.
+
+## Dependencies
+
+- No external skills or APIs required.
+- Uses built-in file reading/editing tools (`read_file`, `write_file`, `edit_file`) and `run_command` with **`pnpm`** (never `npm` or `npx`).
+- If you need to check exact Nuxt UI v3 component props/slots, consult the installed `@nuxt/ui` v3 API (or the `nuxt-ui` MCP server if available; note this repo uses `@nuxt/ui@^3` on Nuxt 3).
+
+## Quick Start
+
+When the user asks, for example: *"幫我把 Chapter 5 轉成互動式教學"* or *"Convert Chapter 5 into an interactive chapter"*:
+
+1. Read `Mankiw by chapters/chapter <N>.pdf`.
+2. Present the structured interactive design proposal and **wait for user confirmation**.
+3. Implement math/logic + Vitest tests, Nuxt UI + SVG interactive components, chapter page using `<ChapterPageShell>`, and route registration.
+4. Verify with `pnpm test`, `pnpm typecheck`, and `pnpm generate`.
+
+## Workflow
+
+### 1. Inspect Textbook PDF
+
+- Locate `Mankiw by chapters/chapter <N>.pdf` (if not found, list `Mankiw by chapters/` to confirm the exact filename and report if missing).
+- Read the PDF thoroughly and extract:
+  - Chapter number, Part, English title, and Traditional Chinese title.
+  - Opening narrative / real-world hook.
+  - All major sections (`N-1`, `N-2`, ...) and key Figures / Tables.
+  - Quantitative formulas, numerical examples, and edge cases.
+  - In-chapter **Quick Quizzes**, **FYI**, **Case Study**, and **In the News** boxes.
+  - End-of-chapter **Key Concepts**, **Quick Check Multiple Choice**, and **Problems and Applications**.
+
+### 2. Propose Interactive Design & PAUSE (Mandatory Gate)
+
+> [!IMPORTANT]
+> **NEVER write code or modify project files before the user confirms the interactive design proposal.**
+
+Present a concise, structured proposal in Traditional Chinese covering:
+- Proposed sections and how each textbook Figure/Table/concept becomes an interactive widget (sliders, SVG graphs, shiftable curves, calculators, sandboxes, Nuxt UI tabs/accordions/alerts).
+- For **concept-heavy chapters** with few mathematical formulas (e.g., Chapter 1), proactively propose alternative interactive formats such as scenario decision cards, trade-off comparators, or click classification games.
+- For **large chapters** (25+ pages), propose sensible grouping into 5–7 digestible sections.
+- List the planned utility module (`utils/ch<NN>*.ts`), unit test file (`tests/ch<NN>*.test.ts`), and components (`components/chapters/ch<NN>/*.vue`).
+
+Wait for explicit user approval or adjustments before proceeding to Step 3.
+
+### 3. Core Model Logic & Unit Tests
+
+- Extract deterministic economic calculations (curves, equilibria, elasticities, opportunity costs, surplus, comparative statics) into pure TypeScript functions under `utils/ch<NN>Economy.ts` (zero-padded 2-digit chapter number, e.g., `ch05Economy.ts`).
+- Write Vitest unit tests in `tests/ch<NN>Economy.test.ts` verifying every key textbook numerical example and boundary condition.
+- Run `pnpm test` and confirm all tests pass before building UI components.
+
+### 4. Build Interactive Components & Chapter Page
+
+Follow [references/chapter-architecture.md](./references/chapter-architecture.md) strictly:
+- **Language**: Traditional Chinese (繁體中文) UI and explanations, pairing key economic terms with original English in parentheses, e.g., `需求價格彈性（Price Elasticity of Demand）`.
+- **Nuxt UI + Tailwind CSS v4 + SVG Diagrams**:
+  - Prefer Nuxt UI components (`UButton`, `UBadge`, `USlider`, `UTabs`, `UAccordion`, `UAlert`, `UTooltip`, `UProgress`, `UIcon`) for controls, callouts, navigation, and assessment widgets.
+  - Use `i-lucide-*` icon names via `<UIcon>` or Nuxt UI component `icon` props (resolved locally via `@iconify-json/lucide`).
+  - Keep custom interactive SVG diagrams (`viewBox`, crisp labels, dynamic markers, reset-to-textbook-defaults `UButton`) for economic graphs and simulations.
+- **Components**: Place section components under `components/chapters/ch<NN>/`, each emitting `@complete` when the learner interacts with it.
+- **Assessment Module**: Always include:
+  1. **Key Concepts Flashcards** (click-to-flip cards with textbook page numbers).
+  2. **Quick Check Multiple Choice** (all textbook questions with instant feedback, explanations, and `saveQuizAnswer` persistence).
+  3. **Problems and Applications** (selected representative problems with step-by-step expandable solutions, e.g. using `<UAccordion>`).
+- **Chapter Page**: Create `pages/chapters/<N>.vue` wrapped in the shared `<ChapterPageShell>` component (which automatically provides the banner, `UProgress` bar, desktop sticky sidebar, mobile `USlideover` drawer, reset `UToast`, and `useLearningProgress('ch<NN>')`).
+
+### 5. Register Chapter & Prerender Route
+
+- Update `data/chapters.ts`: set Chapter `<N>` to `status: 'available'` (adding the entry if not yet listed) with `estimatedMinutes` and `interactiveCount`.
+- Update `nuxt.config.ts`: add `'/chapters/<N>'` to `nitro.prerender.routes`.
+
+### 6. Automated Verification (Strict Gate)
+
+Run all three verification commands using `pnpm`:
+
+```powershell
+pnpm test
+pnpm typecheck
+pnpm generate
+```
+
+- All existing and new Vitest tests must pass.
+- `pnpm typecheck` must exit with code 0.
+- `pnpm generate` must prerender `/` and `/chapters/<N>` cleanly.
+  - **Windows Sandbox Note**: If `pnpm generate` fails with a transient `EPERM: operation not permitted, mkdir ...`, retry the exact command up to twice before treating it as a real error.
+- Only declare the chapter complete after all three checks succeed.
+
+## Common Mistakes
+
+1. **Skipping the Step 2 confirmation gate**: Always pause after analyzing the PDF so the user can steer which interactive labs are built.
+2. **Using `npm` or `npx` instead of `pnpm`**: Always use `pnpm` for all commands in this repository.
+3. **Duplicating chapter page chrome instead of using `<ChapterPageShell>`**: Always wrap `pages/chapters/<N>.vue` in `<ChapterPageShell>` so desktop/mobile navigation, progress bars, and toast notifications stay uniform across all chapters.
+4. **Forgetting `nuxt.config.ts` prerender routes or `data/chapters.ts`**: Leaving either out means the home page still shows the chapter as locked or static SSG misses the new route.
+5. **Hardcoding numbers in Vue templates instead of tested utilities**: Always keep textbook math in `utils/ch<NN>Economy.ts` with Vitest coverage so SVG charts and summary tables never drift out of sync.
+6. **Using Nuxt UI v4-only components on Nuxt 3**: This repo runs `@nuxt/ui@^3` on Nuxt 3 (Tailwind CSS v4). Stick to standard Nuxt UI v3 components (`UButton`, `UBadge`, `UCard`, `USlider`, `UTabs`, `UAccordion`, `UAlert`, `UTooltip`, `UModal`, `USlideover`, `UDropdownMenu`, `UProgress`, `UIcon`, `UInput`, `USelect`, `UTable`).

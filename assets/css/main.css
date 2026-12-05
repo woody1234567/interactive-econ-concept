@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    @apply bg-stone-50 text-slate-900 antialiased;
+  }
+}
+
+/* Custom range slider styling (retained for backward compatibility with Ch01-04 labs; new labs may also use <USlider>) */
+input[type='range'].econ-slider {
+  @apply h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-indigo-600;
+}
+
+input[type='range'].econ-slider-amber {
+  @apply h-2 w-full cursor-pointer appearance-none rounded-lg bg-amber-100 accent-amber-600;
+}
+
+input[type='range'].econ-slider-emerald {
+  @apply h-2 w-full cursor-pointer appearance-none rounded-lg bg-emerald-100 accent-emerald-600;
+}

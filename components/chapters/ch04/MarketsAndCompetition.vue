@@ -1,0 +1,283 @@
+<script setup lang="ts">
+import { CheckCircle2, HelpCircle, Scale, Store, TrendingDown, TrendingUp } from 'lucide-vue-next'
+
+const emit = defineEmits<{
+  (e: 'complete'): void
+}>()
+
+interface OpeningEvent {
+  id: string
+  headline: string
+  market: string
+  question: string
+  answer: 'up' | 'down'
+  explanation: string
+}
+
+const openingEvents: OpeningEvent[] = [
+  {
+    id: 'florida',
+    headline: '佛羅里達州遭遇嚴重寒流',
+    market: '全美超市的柳橙汁市場',
+    question: '柳橙汁的價格會怎麼變化？',
+    answer: 'up',
+    explanation: '寒流凍傷柳橙作物，原料減少使柳橙汁的「供給曲線左移」，市場價格上升。'
+  },
+  {
+    id: 'caribbean',
+    headline: '新英格蘭地區進入溫暖夏季',
+    market: '加勒比海度假村飯店市場',
+    question: '加勒比海飯店房價會怎麼變化？',
+    answer: 'down',
+    explanation: '夏天氣溫轉暖，前往熱帶避寒的旅客減少，飯店房間的「需求曲線左移」，房價大幅下跌。'
+  },
+  {
+    id: 'mideast',
+    headline: '中東地區爆發戰爭',
+    market: '美國汽油與二手耗油凱迪拉克（Cadillac）市場',
+    question: '汽油價格上升時，二手耗油凱迪拉克車價會怎麼變化？',
+    answer: 'down',
+    explanation: '中東戰事減少原油供給使汽油漲價；汽油與大型耗油汽車為互補品（Complements），汽油變貴導致二手凱迪拉克需求左移、車價下跌。'
+  }
+]
+
+const guesses = ref<Record<string, 'up' | 'down'>>({})
+
+function makeGuess(id: string, dir: 'up' | 'down') {
+  guesses.value[id] = dir
+  if (Object.keys(guesses.value).length >= 2) {
+    emit('complete')
+  }
+}
+
+interface MarketType {
+  id: string
+  nameZh: string
+  nameEn: string
+  example: string
+  sellers: string
+  product: string
+  pricePower: string
+  badgeClass: string
+}
+
+const marketTypes: MarketType[] = [
+  {
+    id: 'perfect',
+    nameZh: '完全競爭市場',
+    nameEn: 'Perfectly Competitive Market',
+    example: '小麥市場（Wheat Market）',
+    sellers: '數以千計的農夫與數百萬消費者',
+    product: '商品完全相同（同質商品）',
+    pricePower: '價格接受者（Price Takers）：單一買賣家對市價毫無影響力',
+    badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200'
+  },
+  {
+    id: 'competitive',
+    nameZh: '高度競爭市場',
+    nameEn: 'Competitive Market',
+    example: '小鎮的冰淇淋市場（Ice Cream）',
+    sellers: '多家店面分散各地、許多顧客自由挑選',
+    product: '商品高度相似但略有差異',
+    pricePower: '各賣家對價格的控制極為有限，若漲價顧客就會轉向別家',
+    badgeClass: 'bg-indigo-100 text-indigo-800 border-indigo-200'
+  },
+  {
+    id: 'monopoly',
+    nameZh: '獨占市場',
+    nameEn: 'Monopoly',
+    example: '地方唯一的有線電視公司（Cable TV）',
+    sellers: '市場上只有唯一一家賣家',
+    product: '無相近替代品',
+    pricePower: '價格制定者（Price Maker）：單一賣家可自行決定價格',
+    badgeClass: 'bg-amber-100 text-amber-800 border-amber-200'
+  }
+]
+
+const selectedMarketId = ref<string>('perfect')
+const selectedMarket = computed(
+  () => marketTypes.find((m) => m.id === selectedMarketId.value) ?? marketTypes[0]
+)
+
+const showQuickQuizAnswer = ref(false)
+function selectMarket(id: string) {
+  selectedMarketId.value = id
+  emit('complete')
+}
+</script>
+
+<template>
+  <section id="sec-markets" class="scroll-mt-24 space-y-6">
+    <!-- Card 1: Opening Hook -->
+    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+      <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
+        <Store class="h-4 w-4" />
+        <span>Chapter 4 Intro · 4-1 市場與競爭 (pp. 65–67)</span>
+      </div>
+      <h2 class="mt-1 text-2xl font-bold text-slate-900">
+        為什麼這些商品的價格會劇烈波動？
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">
+        「供給（Supply）」與「需求（Demand）」是經濟學家最常使用的兩個詞，因為它們是讓市場經濟運作的核心力量。先點選下方三個課本開場的真實事件，憑直覺預測價格走勢：
+      </p>
+
+      <div class="mt-5 grid gap-4 md:grid-cols-3">
+        <div
+          v-for="ev in openingEvents"
+          :key="ev.id"
+          class="flex flex-col justify-between rounded-xl border border-stone-200 bg-stone-50/60 p-4"
+        >
+          <div>
+            <div class="text-xs font-semibold text-indigo-600">{{ ev.market }}</div>
+            <h3 class="mt-1 text-base font-bold text-slate-900">{{ ev.headline }}</h3>
+            <p class="mt-2 text-xs text-slate-600">{{ ev.question }}</p>
+          </div>
+
+          <div class="mt-4">
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                class="flex items-center justify-center gap-1 rounded-lg border px-2.5 py-2 text-xs font-semibold transition-all"
+                :class="
+                  guesses[ev.id] === 'up'
+                    ? ev.answer === 'up'
+                      ? 'border-emerald-400 bg-emerald-50 text-emerald-800'
+                      : 'border-rose-400 bg-rose-50 text-rose-800'
+                    : 'border-stone-200 bg-white text-slate-700 hover:border-indigo-300'
+                "
+                @click="makeGuess(ev.id, 'up')"
+              >
+                <TrendingUp class="h-3.5 w-3.5" />
+                價格上升
+              </button>
+              <button
+                type="button"
+                class="flex items-center justify-center gap-1 rounded-lg border px-2.5 py-2 text-xs font-semibold transition-all"
+                :class="
+                  guesses[ev.id] === 'down'
+                    ? ev.answer === 'down'
+                      ? 'border-emerald-400 bg-emerald-50 text-emerald-800'
+                      : 'border-rose-400 bg-rose-50 text-rose-800'
+                    : 'border-stone-200 bg-white text-slate-700 hover:border-indigo-300'
+                "
+                @click="makeGuess(ev.id, 'down')"
+              >
+                <TrendingDown class="h-3.5 w-3.5" />
+                價格下跌
+              </button>
+            </div>
+
+            <div
+              v-if="guesses[ev.id]"
+              class="mt-3 rounded-lg border border-stone-200 bg-white p-2.5 text-xs leading-relaxed text-slate-700"
+            >
+              <span
+                class="font-bold"
+                :class="guesses[ev.id] === ev.answer ? 'text-emerald-700' : 'text-rose-700'"
+              >
+                {{ guesses[ev.id] === ev.answer ? '預測正確！' : '方向相反喔：' }}
+              </span>
+              {{ ev.explanation }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: Market & Competition Spectrum -->
+    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+      <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
+        <Scale class="h-4 w-4" />
+        <span>4-1a & 4-1b · 什麼是市場與競爭？</span>
+      </div>
+      <h3 class="mt-1 text-xl font-bold text-slate-900">
+        市場結構光譜探索器
+      </h3>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">
+        <strong>市場（Market）</strong>是特定商品或服務的一群買家與賣家。買家群體決定需求，賣家群體決定供給。本章以最純粹的<strong>完全競爭市場（Perfectly Competitive Market）</strong>作為起點，點擊下方不同市場結構比較差異：
+      </p>
+
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button
+          v-for="m in marketTypes"
+          :key="m.id"
+          type="button"
+          class="rounded-xl border px-4 py-2 text-xs sm:text-sm font-semibold transition-all"
+          :class="
+            selectedMarketId === m.id
+              ? 'border-indigo-500 bg-indigo-600 text-white shadow-sm'
+              : 'border-stone-200 bg-stone-50 text-slate-700 hover:border-indigo-300 hover:bg-white'
+          "
+          @click="selectMarket(m.id)"
+        >
+          {{ m.nameZh }}
+        </button>
+      </div>
+
+      <div class="mt-4 rounded-xl border border-stone-200 bg-stone-50/70 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h4 class="text-lg font-bold text-slate-900">
+              {{ selectedMarket.nameZh }}
+              <span class="text-sm font-medium text-indigo-600">({{ selectedMarket.nameEn }})</span>
+            </h4>
+          </div>
+          <span
+            class="rounded-full border px-3 py-1 text-xs font-semibold"
+            :class="selectedMarket.badgeClass"
+          >
+            課本例子：{{ selectedMarket.example }}
+          </span>
+        </div>
+
+        <div class="mt-4 grid gap-3 sm:grid-cols-3 text-xs sm:text-sm">
+          <div class="rounded-lg bg-white p-3.5 border border-stone-200">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">買賣家規模</div>
+            <p class="mt-1 font-medium text-slate-800">{{ selectedMarket.sellers }}</p>
+          </div>
+          <div class="rounded-lg bg-white p-3.5 border border-stone-200">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">商品特徵</div>
+            <p class="mt-1 font-medium text-slate-800">{{ selectedMarket.product }}</p>
+          </div>
+          <div class="rounded-lg bg-white p-3.5 border border-stone-200">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">價格影響力</div>
+            <p class="mt-1 font-medium text-slate-800">{{ selectedMarket.pricePower }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Quiz Box (p. 67) -->
+      <div class="mt-5 rounded-xl border border-amber-200 bg-amber-50/60 p-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-start gap-2.5">
+            <HelpCircle class="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+            <div class="text-xs sm:text-sm text-slate-800">
+              <span class="font-bold text-amber-800">課本 Quick Quiz (p. 67)：</span>
+              什麼是市場？完全競爭市場必須具備哪兩項核心特徵？
+            </div>
+          </div>
+          <button
+            type="button"
+            class="shrink-0 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100"
+            @click="showQuickQuizAnswer = !showQuickQuizAnswer"
+          >
+            {{ showQuickQuizAnswer ? '隱藏解答' : '查看解答' }}
+          </button>
+        </div>
+        <div
+          v-if="showQuickQuizAnswer"
+          class="mt-3 rounded-lg bg-white p-3 text-xs leading-relaxed text-slate-700 border border-amber-200 space-y-1"
+        >
+          <p class="flex items-center gap-1.5">
+            <CheckCircle2 class="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+            <span><strong>市場（Market）</strong>：特定商品或服務的一群買家與賣家。</span>
+          </p>
+          <p class="flex items-center gap-1.5">
+            <CheckCircle2 class="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+            <span><strong>完全競爭兩大特徵</strong>：(1) 市場上提供的商品完全相同；(2) 買家與賣家數量極多，單一參與者都無法影響市價，皆為價格接受者（Price Takers）。</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>

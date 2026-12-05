@@ -1,0 +1,141 @@
+# Chapter Architecture & Conventions Reference
+
+Use **`components/ChapterPageShell.vue`** for every chapter page, and reference **Chapter 3 / Chapter 4** for economic model structure and SVG lab patterns.
+
+## Directory & Naming Conventions
+
+Replace `<N>` with the unpadded chapter number (e.g., `5`) and `<NN>` with the zero-padded 2-digit number (e.g., `05`):
+
+```text
+utils/
+  └── ch<NN>Economy.ts                 # Pure TypeScript economic models & formatters
+tests/
+  └── ch<NN>Economy.test.ts            # Vitest tests verifying textbook figures/tables
+components/
+  ├── ChapterPageShell.vue             # Shared Nuxt UI chapter shell (banner, progress, sidebar, mobile USlideover)
+  └── chapters/
+      └── ch<NN>/
+          ├── <Topic1>.vue             # Intro / hook section
+          ├── <Topic2>.vue             # Core interactive diagram / lab
+          ├── ...
+          └── Chapter<N>Assessment.vue # Flashcards + Quick Check MC + Problems
+pages/
+  └── chapters/
+      └── <N>.vue                      # Uses <ChapterPageShell> + section components
+```
+
+### Canonical Reference Files
+- Shared chapter shell: `components/ChapterPageShell.vue`
+- Theme tokens: `app.config.ts` & `assets/css/main.css`
+- Math & logic: `utils/ch04Economy.ts` (and `utils/ch03Economy.ts`)
+- Unit tests: `tests/ch04Economy.test.ts`
+- Page shell usage: `pages/chapters/4.vue`
+- Interactive labs: `components/chapters/ch04/*.vue`
+
+---
+
+## Chapter Page Shell (`<ChapterPageShell>`)
+
+Every `pages/chapters/<N>.vue` should use `<ChapterPageShell>` instead of duplicating header/sidebar markup:
+
+```vue
+<script setup lang="ts">
+import Topic1Lab from '~/components/chapters/ch05/Topic1Lab.vue'
+import Chapter5Assessment from '~/components/chapters/ch05/Chapter5Assessment.vue'
+
+useHead({
+  title: 'Chapter 5：彈性與其應用 | 互動式經濟學原理'
+})
+
+const { markSectionComplete } = useLearningProgress('ch05')
+
+const sections = [
+  { id: 'sec-topic1', label: '5-1 需求彈性' },
+  { id: 'sec-assessment', label: '字卡、隨堂測驗與習題' }
+]
+</script>
+
+<template>
+  <ChapterPageShell
+    chapter-key="ch05"
+    part-label="Part II · How Markets Work · Chapter 5"
+    title-zh="彈性與其應用"
+    subtitle-en="Elasticity and Its Application (Mankiw pp. 89–110)"
+    :sections="sections"
+  >
+    <Topic1Lab @complete="markSectionComplete('sec-topic1')" />
+    <Chapter5Assessment @complete="markSectionComplete('sec-assessment')" />
+  </ChapterPageShell>
+</template>
+```
+
+---
+
+## Learning Progress Integration (`useLearningProgress`)
+
+Every chapter uses `composables/useLearningProgress.ts` with its zero-padded chapter key (`'ch05'`, `'ch06'`, ...):
+
+- Each section component emits `defineEmits<{ (e: 'complete'): void }>()` when the learner interacts with sliders/cards/quizzes.
+- The chapter page binds `@complete="markSectionComplete('sec-<id>')"`.
+- The assessment component calls `saveQuizAnswer(qId, optionId, nextCorrect)` to persist quiz answers in `localStorage`.
+- **Do not write directly to `window.localStorage` in components** — keep all persistence inside `useLearningProgress` so a future Nitro `/api/progress` backend can swap in cleanly.
+
+---
+
+## Nuxt UI v3, Styling & SVG Guidelines
+
+### Semantic Color Palette (`app.config.ts`)
+This repo runs **Nuxt UI v3 (`@nuxt/ui@^3`)** + **Tailwind CSS v4** with light mode pinned as default (`colorMode.preference: 'light'`):
+
+| Nuxt UI Color | Tailwind Token | Economic Meaning |
+| :--- | :--- | :--- |
+| `primary` | `indigo` | Primary accent, demand curve / main learner action |
+| `secondary` / `warning` | `amber` | Secondary producer / supply curve / highlight |
+| `success` | `emerald` | Equilibrium, positive gain, correct quiz answer |
+| `error` | `rose` | Disequilibrium, deadweight loss, shortage/surplus alert, wrong answer |
+| `neutral` | `stone` | Page canvas (`bg-stone-50`), cards (`bg-white border border-stone-200 rounded-2xl shadow-sm`) |
+
+### Recommended Nuxt UI Component Mapping (for Ch05+ & new features)
+- **Buttons & Presets**: `<UButton>` (`color="primary" | "secondary" | "success" | "error" | "neutral"`, `variant="solid" | "soft" | "outline" | "ghost"`). Always include a **"重設課本數值"** `<UButton icon="i-lucide-rotate-ccw" variant="soft" color="neutral" size="xs">` in customizable labs.
+- **Status Pills & Section Tags**: `<UBadge>` (`variant="subtle" | "soft" | "solid"`).
+- **Sliders / Parameter Controls**: `<USlider v-model="val" :min="..." :max="..." :step="..." color="primary" />` (or legacy `.econ-slider` / `.econ-slider-amber` / `.econ-slider-emerald` classes from `assets/css/main.css` if custom native range styling is preferred).
+- **View / Scenario Switchers**: `<UTabs>` for switching between textbook figures, cases, or policy scenarios.
+- **Expandable Solutions & FYI Boxes**: `<UAccordion>` for Problems & Applications step-by-step solutions; `<UAlert>` for economic intuition callouts, Case Study takeaways, and disequilibrium diagnoses.
+- **Term Definitions & Feedback**: `<UTooltip>` / `<UPopover>` for inline economics glossary hints; `useToast()` for reset/completion notifications.
+- **Icons**: Prefer `<UIcon name="i-lucide-..." />` and Nuxt UI `icon="i-lucide-..."` props (bundled locally via `@iconify-json/lucide` for offline/SSG builds). Legacy `lucide-vue-next` imports in Ch01–04 remain supported.
+
+### Interactive SVGs
+- Always keep economic charts as custom responsive SVGs inside a clean card container (`rounded-xl border border-stone-200 bg-stone-50/40 p-4`).
+- Use explicit `viewBox` (e.g., `0 0 320 220` or `0 0 400 260`) with `w-full h-auto select-none`.
+- Always label axes with units, mark key intercepts/equilibria with dashed guide lines, and keep all curve coordinates driven by tested pure functions in `utils/ch<NN>Economy.ts`.
+
+---
+
+## Registration Checklist
+
+### 1. `data/chapters.ts`
+Add or update the chapter entry in `CHAPTERS`:
+
+```ts
+{
+  number: 5,
+  part: 'Part II: 市場如何運作 (How Markets Work)',
+  titleZh: '彈性與其應用',
+  titleEn: 'Elasticity and Its Application',
+  description: '...',
+  status: 'available',
+  estimatedMinutes: 40,
+  interactiveCount: 6
+}
+```
+
+### 2. `nuxt.config.ts`
+Add the new route to `nitro.prerender.routes`:
+
+```ts
+nitro: {
+  prerender: {
+    routes: ['/', '/chapters/1', '/chapters/2', '/chapters/3', '/chapters/4', '/chapters/5']
+  }
+}
+```
