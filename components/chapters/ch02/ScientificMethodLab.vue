@@ -104,10 +104,17 @@ const currentCase = computed(() => cases.find((c) => c.id === activeCase.value) 
     <h2 class="mt-1 text-2xl font-bold text-slate-900">
       經濟學家作為科學家：科學方法、假設藝術與經濟模型
     </h2>
-    <p class="mt-2 text-sm leading-relaxed text-slate-600">
-      經濟學家雖然不用試管或望遠鏡，但同樣運用<strong>科學方法（Scientific Method）</strong>：
-      「觀察 → 建立理論 → 蒐集數據再觀察」（例如觀察物價飆漲後提出「印鈔過多導致通膨」理論，再用跨國數據檢驗）。
-      如同生物老師用塑膠人體模型省略微血管來展示主要器官，經濟學家則透過<strong>假設（Assumptions）</strong>與<strong>模型（Models）</strong>簡化複雜現實。
+
+    <!-- Self-contained Chapter Opening Story -->
+    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+        背景故事 · 為什麼每個領域都有自己的「思考方式」？
+      </div>
+      數學家談論公理與積分，心理學家談論自我與認知失調，而經濟學家則會用供給、需求、彈性與機會成本來看世界。乍聽之下這套語言很陌生，但它的核心其實和牛頓看到蘋果落地並提出萬有引力一樣——<strong>先觀察現象、建立理論，再蒐集真實數據檢驗</strong>。差別只在於：物理學家可以在實驗室重複丟球，經濟學家卻不能為了做實驗而隨便把一個國家的貨幣印多一倍！
+    </div>
+
+    <p class="mt-3 text-sm leading-relaxed text-slate-600">
+      因此，經濟學家仰賴兩大工具來理解龐大複雜的真實世界：一是<strong>假設（Assumptions）</strong>，刻意省略次要細節、聚焦核心機制（就像生物課的塑膠人體模型省略了微血管，卻能讓人一眼看清主要器官）；二是<strong>經濟模型（Models）</strong>，透過簡化圖表推演因果關係。先試試下面兩個「做假設」的小實驗：
     </p>
 
     <!-- Interactive Lab 1: The Art of Assumptions -->
@@ -123,6 +130,10 @@ const currentCase = computed(() => cases.find((c) => c.id === activeCase.value) 
             p. 21
           </span>
         </div>
+
+        <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+          想像你站在十層樓高的屋頂，要預測物體掉落到地面的時間。物理學家常假設「在真空中墜落（忽略空氣阻力）」，但這個假設對所有物體都適用嗎？切換物體與假設試試看：
+        </p>
 
         <div class="mt-4 flex flex-wrap gap-2">
           <button

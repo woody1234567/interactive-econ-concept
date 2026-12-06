@@ -83,13 +83,20 @@ function resetDefaults() {
           @click="resetDefaults"
         >
           <RotateCcw class="h-3.5 w-3.5" />
-          重設課本數值
+          重設預設值
         </button>
       </div>
     </div>
 
+    <div class="mt-4 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+        背景故事 · 草原上的兩位鄰居：農夫 Frank 與牧場主人 Rose
+      </div>
+      想像一片廣闊的草原上只有兩戶人家，世界裡也只有兩種食物：<strong>牛肉（Meat）</strong>與<strong>馬鈴薯（Potatoes）</strong>。農夫 <strong>Frank</strong> 每天辛勤種馬鈴薯，牧場主人 <strong>Rose</strong> 每天忙著放牧養牛。時間久了，Frank 吃膩了天天只有馬鈴薯，Rose 也吃膩了餐餐只有牛排——兩人都想同時吃到「牛排配馬鈴薯」！他們可以選擇各做各的（自給自足），也可以選擇互相交換。
+    </div>
+
     <p class="mt-3 text-sm leading-relaxed text-slate-600">
-      想像世界只有兩種商品（<strong>肉類 Meat</strong> 與 <strong>馬鈴薯 Potatoes</strong>）和兩位生產者：農夫 <strong>Frank</strong> 與牧場主人 <strong>Rose</strong>。兩個人每天都工作 <strong>8 小時</strong>。即便 Rose 在兩樣產品上的生產速度都比 Frank 快，他們之間還有貿易的理由嗎？
+      不過這裡有個有趣的難題：假設兩人每天都工作 <strong>8 小時</strong>，而且<strong>牧場主人 Rose 無論養牛還是種馬鈴薯，速度都比農夫 Frank 更快</strong>！如果 Rose 樣樣都比 Frank 厲害，他們之間還有交易的理由嗎？先看看兩人的生產能力，並拖曳下方工時滑桿觀察各自的<strong>生產可能邊界（PPF，代表 8 小時內能生產的各種最大組合）</strong>：
     </p>
 
     <!-- Optional Custom Productivity Panel -->

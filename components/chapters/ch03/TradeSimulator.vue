@@ -86,12 +86,19 @@ function mapY(val: number, maxVal: number) {
         @click="applyTextbookDeal"
       >
         <RotateCcw class="h-3.5 w-3.5" />
-        套用課本 Rose 的提案
+        套用 Rose 的經典提案
       </button>
     </div>
 
+    <div class="mt-4 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+        故事轉折 · Rose 敲響了 Frank 的門
+      </div>
+      原本兩人互不往來，各自每天花 4 小時養牛、4 小時種馬鈴薯：Frank 每天吃到 <strong>4 oz 肉 + 16 oz 馬鈴薯（點 A）</strong>，Rose 吃到 <strong>12 oz 肉 + 24 oz 馬鈴薯（點 B）</strong>。某天早上，Rose 主動敲門向 Frank 提議：「你別再辛苦養牛了！把全部 8 小時專心拿去種馬鈴薯（種出 32 oz）；我改花 6 小時養牛、2 小時種馬鈴薯（產出 18 oz 肉與 12 oz 馬鈴薯）。晚上你拿 <strong>15 oz 馬鈴薯</strong>跟我換 <strong>5 oz 肉</strong>！」Frank 半信半疑——Rose 什麼都比自己快，這筆交易真的不會讓自己吃虧嗎？
+    </div>
+
     <p class="mt-3 text-sm leading-relaxed text-slate-600">
-      Rose 向 Frank 提議：「你把全部 8 小時拿來種馬鈴薯（生產 32 oz），我花 6 小時產肉、2 小時種馬鈴薯（生產 18 oz 肉與 12 oz 馬鈴薯），然後你用 <strong>15 oz 馬鈴薯</strong>跟我換 <strong>5 oz 肉</strong>。」試著調整下方拉桿，觀察消費點 <strong>A*</strong> 與 <strong>B*</strong> 如何跳出原本的 PPF！
+      試著動手調整下方工時與交換數量拉桿，親自驗算這個提案，看看兩人的最終消費點 <strong>A*</strong> 與 <strong>B*</strong> 如何奇蹟般地跳出原本的 PPF！
     </p>
 
     <!-- Status Banner -->

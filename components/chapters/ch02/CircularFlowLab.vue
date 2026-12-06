@@ -119,10 +119,16 @@ const correctActivityCount = computed(() =>
     <h2 class="mt-1 text-2xl font-bold text-slate-900">
       第一個經濟模型：循環流程圖（Circular-Flow Diagram）
     </h2>
-    <p class="mt-2 text-sm leading-relaxed text-slate-600">
-      循環流程圖將龐大的經濟體簡化為兩類決策者——<strong>家戶（Households）</strong>與<strong>廠商（Firms）</strong>，
-      以及兩大市場——<strong>商品與服務市場</strong>與<strong>生產要素市場（勞動、土地、資本）</strong>。
-      外圈代表<strong>貨幣流向（Flow of Dollars）</strong>，內圈代表<strong>投入與產出實物流向（Flow of Inputs and Outputs）</strong>。
+
+    <div class="mt-3 rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+        情境故事 · 你花在星巴克的 1 美元，最後跑去哪裡了？
+      </div>
+      每天早上你走進咖啡店買一杯咖啡，手上的鈔票交給店員後並沒有從世界上消失——它成為咖啡店的營收，接著變成店員的薪水、房東的租金與老闆的利潤，最後又回到某個家庭的錢包裡，準備去買下一杯咖啡或一頓晚餐。為了看清整個社會的金錢與商品怎麼流動，經濟學家刻意省略政府與國際貿易，建立了一個只有「家戶」與「廠商」的精簡模型。
+    </div>
+
+    <p class="mt-3 text-sm leading-relaxed text-slate-600">
+      <strong>循環流程圖（Circular-Flow Diagram）</strong>將經濟體分為兩類決策者——<strong>家戶（Households）</strong>與<strong>廠商（Firms）</strong>，以及兩大市場——<strong>商品與服務市場</strong>（買賣咖啡、食物、理髮等成品）與<strong>生產要素市場</strong>（買賣用來生產商品的三大投入：<strong>勞動 Labor、土地 Land、資本 Capital</strong>，例如廠房與機器）。外圈代表<strong>貨幣流向</strong>，內圈代表<strong>實物與要素流向</strong>。點擊下方「追蹤 1 美元的旅程」跟著鈔票走一圈！
     </p>
 
     <!-- Controls -->
@@ -378,7 +384,7 @@ const correctActivityCount = computed(() =>
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 class="text-sm font-bold text-slate-900">
-            即時演練：判斷交易發生在哪個市場？（課本 Problem 1, p. 35）
+            即時演練：判斷日常交易發生在哪個市場？
           </h3>
           <p class="text-xs text-slate-500 mt-0.5">
             點擊判斷以下 4 個日常活動屬於「商品與服務市場」還是「生產要素市場」。

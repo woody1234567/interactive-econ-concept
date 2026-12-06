@@ -81,9 +81,16 @@ onUnmounted(() => {
         </button>
       </div>
 
-      <p class="mt-2 text-sm leading-relaxed text-slate-600">
+      <div class="mt-3 rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+        <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+          情境故事 · 當買家與賣家在小鎮廣場相遇
+        </div>
+        現在我們把剛才的買家群體（Catherine &amp; Nicholas）和賣家群體（Ben &amp; Jerry）放到同一張圖上！想像一開始店家把冰淇淋定價為 <strong>$2.50</strong>，結果冷凍庫堆滿賣不出去的存貨，老闆只好開始打折出清；反過來如果定價只有 <strong>$1.50</strong>，店門口立刻大排長龍、供不應求，老闆發現就算漲價也賣得完。這種一來一往的自動拉扯，最終會把價格推向一個神奇的平衡點。
+      </div>
+
+      <p class="mt-3 text-sm leading-relaxed text-slate-600">
         供給曲線與需求曲線的交點稱為<strong>市場均衡（Equilibrium）</strong>，此處的價格為<strong>市場結清價格（Market-Clearing Price）</strong>。
-        試著將現行市價拖離 $2.00，觀察市場如何透過<strong>供需法則（Law of Supply and Demand）</strong>自動修正剩餘或短缺：
+        試著將現行市價拖離 $2.00，或按下「模擬市場自動調整」，觀察市場如何透過<strong>供需法則（Law of Supply and Demand）</strong>自動修正剩餘或短缺：
       </p>
 
       <!-- Preset Buttons + Slider -->

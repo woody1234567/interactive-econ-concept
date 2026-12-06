@@ -174,13 +174,19 @@ function resetDemandLab() {
           @click="resetDemandLab"
         >
           <RotateCcw class="h-3.5 w-3.5" />
-          重設課本數值
+          重設預設值
         </button>
       </div>
 
-      <p class="mt-2 text-sm leading-relaxed text-slate-600">
-        <strong>需求法則（Law of Demand）</strong>：其他條件不變下，商品價格上升時，需求量（Quantity Demanded）下降，因此需求曲線負斜率向下。
-        市場需求則是將所有個別買家的需求曲線進行<strong>水平加總（Horizontal Summation）</strong>。
+      <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+          情境故事 · 炎炎夏日的小鎮冰淇淋店：Catherine 與 Nicholas
+        </div>
+        想像一個炎熱的夏天，我們走進小鎮的冰淇淋市場。為了看清「個人選擇」如何匯聚成「整個市場的購買力」，先假設全鎮只有兩位愛吃冰淇淋的顧客——<strong>Catherine</strong> 與 <strong>Nicholas</strong>。如果冰淇淋免費（$0），Catherine 一個月能吃 12 支、Nicholas 吃 7 支；但如果每支漲到 $2.00，兩人都會少買一些。把他們在同一個價格下想買的數量加起來，就是整個小鎮的市場需求！
+      </div>
+
+      <p class="mt-3 text-sm leading-relaxed text-slate-600">
+        這體現了<strong>需求法則（Law of Demand）</strong>：其他條件不變下，商品價格上升時，<strong>需求量（Quantity Demanded）</strong>下降，因此需求曲線負斜率向下。市場需求則是將所有個別買家的需求曲線進行<strong>水平加總（Horizontal Summation）</strong>。拖曳下方價格滑桿，並試著加入第三位新居民 Peter 看看變化：
       </p>
 
       <!-- Controls -->
@@ -379,7 +385,7 @@ function resetDemandLab() {
         哪些因素會讓需求曲線「整條移動」？
       </h3>
       <p class="mt-1 text-sm text-slate-600">
-        點選下方 Table 1 的不同變數，觀察圖形上發生的是「沿線移動（需求量變動）」還是「整條線左／右移（需求變動）」：
+        如果冰淇淋價格沒變，但你突然加薪、或者隔壁的霜凍優格大特價，你在每個價格下想買的冰淇淋數量都會跟著改變——這時整條需求曲線會左右平移。點選下方不同變數，觀察圖形上發生的是「沿線移動（需求量變動）」還是「整條線左／右移（需求變動）」：
       </p>
 
       <div class="mt-5 grid gap-6 lg:grid-cols-[1fr_320px] lg:items-start">
@@ -481,6 +487,9 @@ function resetDemandLab() {
       <h3 class="mt-1 text-xl font-bold text-slate-900">
         反菸宣導 vs. 課徵菸稅：圖形上有何不同？
       </h3>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">
+        <strong>政策背景：</strong>各國公衛機構都想降低吸菸率，最常見的做法有兩種——一種是在菸盒印上警示圖、播放反菸廣告來改變人們對吸菸的看法；另一種是直接對香菸課徵高額菸稅、拉高零售價格。這兩種手段都能減少吸菸支數，但在需求圖上運作的機制截然不同！切換下方按鈕觀察差異：
+      </p>
 
       <div class="mt-4 flex flex-wrap gap-2">
         <button

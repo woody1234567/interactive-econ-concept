@@ -146,19 +146,24 @@ function markInteracted() {
       </p>
 
       <!-- Lab A: Cell Phone -->
-      <div v-if="activeLab === 'phone'" class="mt-5 grid gap-5 lg:grid-cols-2">
-        <div class="space-y-4 rounded-xl border border-stone-200 bg-stone-50/60 p-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-800">課本設定：月租固定費 $40，平常每月講 100 分鐘</span>
-            <button
-              type="button"
-              class="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:underline"
-              @click="resetPhone"
-            >
-              <RotateCcw class="h-3 w-3" />
-              重設課本數值
-            </button>
-          </div>
+      <div v-if="activeLab === 'phone'" class="mt-5 space-y-4">
+        <div class="rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-3.5 text-xs sm:text-sm leading-relaxed text-slate-700">
+          <strong class="text-indigo-900">情境故事（手機通話）：</strong>
+          假設你的手機方案每月固定月租費 <strong>$40</strong>，每講 1 分鐘另收 <strong>$0.10</strong>。你平常一個月講 100 分鐘，總帳單 $50（平均每分鐘 $0.50）。今天你想再多打一通 10 分鐘的電話給朋友，你覺得這通電話對自己值 $3——有人說「平均每分鐘 $0.50，講 10 分鐘要 $5，不划算！」，這是對的嗎？
+        </div>
+        <div class="grid gap-5 lg:grid-cols-2">
+          <div class="space-y-4 rounded-xl border border-stone-200 bg-stone-50/60 p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800">方案參數：月租固定費 $40，平常每月講 100 分鐘</span>
+              <button
+                type="button"
+                class="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:underline"
+                @click="resetPhone"
+              >
+                <RotateCcw class="h-3 w-3" />
+                重設預設值
+              </button>
+            </div>
 
           <div>
             <div class="flex justify-between text-xs font-semibold text-slate-700">
@@ -224,22 +229,28 @@ function markInteracted() {
             </p>
           </div>
         </div>
+        </div>
       </div>
 
       <!-- Lab B: Airline Standby -->
-      <div v-else class="mt-5 grid gap-5 lg:grid-cols-2">
-        <div class="space-y-4 rounded-xl border border-stone-200 bg-stone-50/60 p-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-800">課本設定：200 座客機飛一趟成本 $100,000（平均 $500/座）</span>
-            <button
-              type="button"
-              class="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:underline"
-              @click="resetAirline"
-            >
-              <RotateCcw class="h-3 w-3" />
-              重設課本數值
-            </button>
-          </div>
+      <div v-else class="mt-5 space-y-4">
+        <div class="rounded-xl border-l-4 border-amber-400 bg-amber-50/50 p-3.5 text-xs sm:text-sm leading-relaxed text-slate-700">
+          <strong class="text-amber-900">情境故事（航空候補機票）：</strong>
+          一架 200 人座客機即將從東岸飛往西岸，整趟飛行的燃油、機組與折舊總成本高達 <strong>$100,000</strong>（平均每個座位成本 <strong>$500</strong>）。就在關艙門前，機上還剩 10 個空位，此時一位沒有預約的候補旅客衝到登機口，願意掏出 <strong>$300</strong> 買票上機——這個價格遠低於平均成本 $500，航空公司該不該賣給他？
+        </div>
+        <div class="grid gap-5 lg:grid-cols-2">
+          <div class="space-y-4 rounded-xl border border-stone-200 bg-stone-50/60 p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800">班機參數：200 座客機飛一趟成本 $100,000（平均 $500/座）</span>
+              <button
+                type="button"
+                class="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 hover:underline"
+                @click="resetAirline"
+              >
+                <RotateCcw class="h-3 w-3" />
+                重設預設值
+              </button>
+            </div>
 
           <div>
             <div class="flex justify-between text-xs font-semibold text-slate-700">
@@ -312,6 +323,7 @@ function markInteracted() {
             </p>
           </div>
         </div>
+        </div>
       </div>
 
       <!-- Water-Diamond Paradox Mini Widget -->
@@ -350,8 +362,16 @@ function markInteracted() {
       <h2 class="mt-1 text-2xl font-bold text-slate-900">
         人們對誘因做出反應：政策的直接效果與非預期後果
       </h2>
-      <p class="mt-2 text-sm leading-relaxed text-slate-600">
-        <strong class="text-slate-900">誘因（Incentive）</strong>是促使人們採取行動的獎賞或懲罰。經濟學家 Sam Peltzman (1975) 對美國強制安全帶法規的經典研究提醒我們：分析任何政策時，不能只看「直接效果」，更必須看政策如何改變誘因並引發「間接行為改變」。
+
+      <div class="mt-3 rounded-xl border-l-4 border-rose-400 bg-rose-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+        <div class="text-xs font-bold uppercase tracking-wider text-rose-800 mb-1">
+          背景故事 · 強制繫安全帶，為什麼沒讓死亡人數大幅下降？
+        </div>
+        1960 年代，消費者倡議者 Ralph Nader 出版《任何速度都不安全》（<em>Unsafe at Any Speed</em>），引爆社會對汽車安全的高度關注。美國國會隨即立法強制所有新車加裝安全帶，幾乎所有人都深信這會大幅減少車禍死亡人數。然而 1975 年，芝加哥大學經濟學家 Sam Peltzman 檢視實證數據後，卻發現了一個顛覆直覺的現象——安全帶竟然改變了駕駛人的開車習慣！
+      </div>
+
+      <p class="mt-3 text-sm leading-relaxed text-slate-600">
+        <strong class="text-slate-900">誘因（Incentive）</strong>是促使人們採取行動的獎賞或懲罰。這個經典案例提醒我們：分析任何政策時，不能只看「直接效果」，更必須思考政策如何改變誘因並引發「間接行為改變」。切換下方按鈕比較立法前後的差異：
       </p>
 
       <!-- Peltzman Interactive Toggle -->

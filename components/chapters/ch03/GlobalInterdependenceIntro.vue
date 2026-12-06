@@ -127,8 +127,8 @@ function selectItem(id: string) {
       </p>
     </div>
 
-    <div class="mt-5 rounded-xl bg-amber-50/80 border border-amber-200/80 p-4 text-sm text-amber-950">
-      <strong>核心問題：</strong>這些素未謀面的人既不是出於無私的慷慨，也不是受政府機關強制指派才為你生產這些商品——他們之所以這麼做，是因為<strong>透過貿易可以得到回報</strong>。本章將深入探討第一章的十大原理之一：<strong>貿易能使每個人變得更好（Trade can make everyone better off）</strong>。
+    <div class="mt-5 rounded-xl bg-amber-50/80 border border-amber-200/80 p-4 text-sm text-amber-950 leading-relaxed">
+      <strong>核心問題：</strong>這些素未謀面的人既不是出於無私的慷慨，也不是受政府機關強制指派才為你生產這些商品——他們之所以願意為你種咖啡、縫衣服、組裝汽車，是因為<strong>透過交換與貿易，雙方都能得到回報</strong>。為什麼「分工並與他人交易」會比「什麼都自己做」更好？本章將用一個簡單卻顛覆直覺的小故事，帶你親眼見證：<strong>貿易能使每個人變得更好（Trade can make everyone better off）</strong>。
     </div>
   </section>
 </template>

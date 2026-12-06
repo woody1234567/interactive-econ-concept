@@ -111,7 +111,7 @@ function toggleRevealAll() {
           所得稅 vs. 消費稅：儲蓄對稅制有多敏感？
         </h3>
         <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
-          拖曳滑桿設定你對「家戶儲蓄對免稅誘因反應程度」的實證判斷，看看你的政策建議會如何改變：
+          <strong>背景故事：</strong>許多經濟學家爭論政府該課「所得稅（賺多少錢就課稅）」還是改課「消費稅（只對花掉的錢課稅、存起來的錢免稅）」。這場辯論的核心不在於誰比較聰明，而在於對「免稅到底能讓民眾多存多少錢」的實證估計不同。拖曳滑桿設定你的實證判斷，看看政策建議如何改變：
         </p>
 
         <div class="mt-4">
@@ -155,7 +155,7 @@ function toggleRevealAll() {
           Peter 與 Paula 的水井稅：怎樣才算「公平」？
         </h3>
         <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
-          兩人從鎮上水井取用<strong>相同水量</strong>，全鎮需籌措 $14,000 維護費。切換不同公平原則觀察兩人的稅額與有效稅率：
+          <strong>背景故事：</strong>想像一個小鎮全靠一口公用水井供水，每年需要 <strong>$14,000</strong> 維護費。鎮上只有兩位居民——年薪 $100,000 的 <strong>Peter</strong> 與年薪 $20,000 的 <strong>Paula</strong>，兩人每天取用的<strong>水量完全相同</strong>。鎮長目前向 Peter 收 $10,000（佔所得 10%）、向 Paula 收 $4,000（佔所得 20%）。切換不同公平原則，觀察兩人的稅額與稅率：
         </p>
 
         <div class="mt-3 flex flex-wrap gap-1.5">
@@ -164,7 +164,7 @@ function toggleRevealAll() {
             class="rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:border-indigo-400"
             @click="applyTaxPreset('textbook')"
           >
-            課本原情境 (10% vs 20%)
+            現行方案 (10% vs 20%)
           </button>
           <button
             type="button"

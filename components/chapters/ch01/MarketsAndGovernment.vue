@@ -106,6 +106,13 @@ function resetGame() {
         貿易、市場經濟與亞當斯密的「看不見的手」
       </h2>
 
+      <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+          歷史對照 · 沒有「總指揮官」，為什麼超市裡依然應有盡有？
+        </div>
+        20 世紀後半葉，蘇聯與東歐各國長期實行「中央計畫經濟」：由政府官員坐在辦公室裡，統一決定全國工廠要生產多少雙鞋子、多少條麵包，以及分配給誰。然而在 1980 年代末期，這套體制因為官員不可能掌握數百萬人的即時偏好與成本而全面瓦解。反觀市場經濟，沒有任何中央官員下令，每個人只管顧好自己的利益，卻反而能透過價格訊號奇蹟般地協調出豐富的物資。
+      </div>
+
       <!-- Principle 5 compact callout -->
       <div class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
         <div class="flex items-center gap-2 text-xs font-bold text-emerald-900">
@@ -285,8 +292,16 @@ function resetGame() {
       <h2 class="mt-1 text-2xl font-bold text-slate-900">
         政府何時該出手？財產權、市場失靈與政策分類挑戰
       </h2>
-      <p class="mt-2 text-sm leading-relaxed text-slate-600">
-        「看不見的手」雖強大卻非萬能。首先，市場需要政府透過警察與法院保障<strong class="text-slate-900">財產權（Property Rights）</strong>；其次，政府干預市場主要有兩大理由：① 修補<strong class="text-indigo-700">市場失靈（Market Failure）</strong>以提升效率（成因包括<strong class="text-slate-900">外部性 Externality</strong>與<strong class="text-slate-900">市場力量 Market Power</strong>）；② 促進更平均的<strong class="text-emerald-700">公平（Equality）</strong>。請試著將以下 6 項真實政策分類：
+
+      <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+          情境思考 · 如果沒有警察與法院，市場還能運作嗎？
+        </div>
+        想像一個沒有法律保障的世界：農夫辛苦種的稻米隨時可能被搶走、餐廳煮好餐點卻有客人吃霸王餐、唱片公司花錢錄製的專輯被隨意盜版。在這種環境下，根本不會有人願意投入生產！因此，「看不見的手」運作的第一個前提，就是政府必須保護<strong>財產權（Property Rights）</strong>。
+      </div>
+
+      <p class="mt-3 text-sm leading-relaxed text-slate-600">
+        除了保護財產權，政府干預市場主要有兩大理由：① 修補<strong class="text-indigo-700">市場失靈（Market Failure）</strong>以提升效率（成因包括<strong class="text-slate-900">外部性 Externality</strong>——例如工廠排污影響旁人健康，以及<strong class="text-slate-900">市場力量 Market Power</strong>——例如全鎮只有一口水井的獨占者亂漲價）；② 促進更平均的<strong class="text-emerald-700">公平（Equality）</strong>。請試著將以下 6 項真實政策分類：
       </p>
 
       <div class="mt-5 grid gap-3 sm:grid-cols-2">
@@ -336,7 +351,7 @@ function resetGame() {
       </div>
 
       <p class="mt-4 text-xs text-slate-500">
-        ※ 課本提醒（p. 12）：政府「有時能夠」改善市場結果，不代表政府「總是會」改善結果。公共政策不是由天使制定的，而是透過不完美的政治過程產生。
+        ※ 重要提醒：政府「有時能夠」改善市場結果，不代表政府「總是會」改善結果。公共政策不是由天使制定的，而是透過不完美的政治過程產生。
       </p>
     </div>
   </section>

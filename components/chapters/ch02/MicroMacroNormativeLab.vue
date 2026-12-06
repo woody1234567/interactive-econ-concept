@@ -179,8 +179,16 @@ const activeAdviser = computed(() => advisers.find((a) => a.id === selectedAdvis
     <h2 class="mt-1 text-2xl font-bold text-slate-900">
       個體 vs. 總體、實證 vs. 規範，以及白宮裡的經濟學家
     </h2>
-    <p class="mt-2 text-sm leading-relaxed text-slate-600">
-      當經濟學家試圖<strong>解釋世界</strong>時，他們是科學家（使用<strong>實證陳述</strong>）；當他們試圖<strong>改善世界</strong>時，他們是政策顧問（使用<strong>規範陳述</strong>）。透過下方三個分頁完成分類挑戰並探索現實政策如何形成。
+
+    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+        情境故事 · 一場關於「最低工資」的對話：Polly 與 Norm 的差別
+      </div>
+      想像你在咖啡廳聽見兩位經濟學家討論最低工資。<strong>Polly</strong> 說：「最低工資法會導致失業。」她像一位<strong>科學家</strong>，只描述客觀因果，原則上可以靠歷史數據驗證真假——這叫<strong>實證陳述（Positive Statement）</strong>。接著 <strong>Norm</strong> 說：「政府應該調高最低工資。」他像一位<strong>政策顧問</strong>，加上了「應該」的價值判斷，無法單靠數據決定對錯——這叫<strong>規範陳述（Normative Statement）</strong>。
+    </div>
+
+    <p class="mt-3 text-sm leading-relaxed text-slate-600">
+      此外，經濟學也像攝影鏡頭一樣分為兩種視角：<strong>個體經濟學（Microeconomics）</strong>用放大鏡觀察個別家庭、廠商與單一市場；<strong>總體經濟學（Macroeconomics）</strong>則拉高到衛星視角，研究全國的通膨、失業與經濟成長。透過下方三個分頁完成分類挑戰並看看經濟學家在白宮裡扮演什麼角色：
     </p>
 
     <!-- Mode Switcher Tabs -->
@@ -341,9 +349,9 @@ const activeAdviser = computed(() => advisers.find((a) => a.id === selectedAdvis
       <div class="rounded-xl border border-indigo-100 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-indigo-950">
         <div class="flex items-center gap-2 font-bold text-indigo-800 mb-1">
           <Building2 class="h-4 w-4" />
-          <span>為什麼總統不總是採納經濟學家的建議？</span>
+          <span>為什麼總統不總是採納經濟學家的建議？（杜魯門的「獨臂經濟學家」笑話）</span>
         </div>
-        教科書常假設政策是由一位「仁慈國王（Benevolent King）」拍板決定，但在代議民主制度中，找出經濟上最優的政策往往只是最簡單的一步。總統還必須同時聽取以下 5 類顧問的意見：
+        美國前總統杜魯門曾開玩笑說：「快幫我找一位獨臂經濟學家！」因為他的經濟顧問每次提建議，總是先說「一方面……」，接著又說「另一方面……」。現實政治不是由一位「仁慈國王（Benevolent King）」單獨拍板，在代議民主制度中，找出經濟上最優的政策往往只是最簡單的一步。總統還必須同時聽取以下 5 類顧問的意見：
       </div>
 
       <div class="flex flex-wrap gap-2">

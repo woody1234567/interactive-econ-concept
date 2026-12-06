@@ -45,9 +45,13 @@ function nameOf(id: string | 'tie') {
     <h2 class="mt-1 text-2xl font-bold text-slate-900">
       比較利益：專業化分工的真正驅動力
     </h2>
-    <p class="mt-2 text-sm leading-relaxed text-slate-600">
-      Frank 提出了一個關鍵困惑：「既然 Rose 無論養牛還是種馬鈴薯都比我快，為什麼她還要跟我貿易？」答案在於區分<strong>絕對利益（Absolute Advantage）</strong>與<strong>比較利益（Comparative Advantage）</strong>。
-    </p>
+
+    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+        解開謎團 · 為什麼「樣樣都比較慢」的 Frank 依然有價值？
+      </div>
+      看到上面的雙贏結果後，Frank 還是忍不住納悶：「Rose 無論養牛還是種馬鈴薯都比我快，為什麼她竟然願意找我合作？」關鍵就在於<strong>機會成本（Opportunity Cost）</strong>——也就是「為了多生產 1 單位某樣商品，必須放棄多少另一樣商品」。比速度看的是<strong>絕對利益</strong>，但決定誰該專攻什麼的，其實是「誰放棄的代價比較小」，也就是<strong>比較利益</strong>！
+    </div>
 
     <!-- Two Definitions Side-by-Side -->
     <div class="mt-5 grid gap-4 md:grid-cols-2">
@@ -193,7 +197,7 @@ function nameOf(id: string | 'tie') {
         <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1">
           <span>0.5</span>
           <span class="font-bold text-amber-700">Rose 成本: 2.0</span>
-          <span class="font-bold text-emerald-700">課本價格: 3.0</span>
+          <span class="font-bold text-emerald-700">Rose 提案價: 3.0</span>
           <span class="font-bold text-indigo-700">Frank 成本: 4.0</span>
           <span>5.5</span>
         </div>

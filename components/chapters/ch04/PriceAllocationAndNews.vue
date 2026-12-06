@@ -116,7 +116,7 @@ function selectMechanism(id: string) {
         颶風桑迪（Hurricane Sandy）後的物資配置模擬器
       </h3>
       <p class="mt-2 text-sm leading-relaxed text-slate-600">
-        颶風來襲時，可樂一罐 $4、布魯克林飯店一晚 $500、一對 D 號電池 $6.99。許多州立法嚴懲「災後哄抬價格（Price Gouging）」，但經濟專欄作家 John Carney 指出：當需求暴增出現短缺時，社會仍必須決定由誰獲得物資。點選以下四種配置機制，比較它們的真實後果：
+        2012 年颶風桑迪重創美國東岸，停電與搶購潮讓市區出現驚人標價：可樂一罐 $4、布魯克林飯店一晚 $500、一對 D 號電池 $6.99。許多州因此立法嚴懲「災後哄抬價格（Price Gouging）」，並稱之為「反向搶劫」。但經濟專欄作家 John Carney 提出一個尖銳的問題：<strong>當災後需求暴增、物資明顯不夠所有人分時，如果不靠價格分配，社會改用其他方式分配真的比較好嗎？</strong>點選以下四種配置機制，比較它們的真實後果：
       </p>
 
       <div class="mt-4 flex flex-wrap gap-2">

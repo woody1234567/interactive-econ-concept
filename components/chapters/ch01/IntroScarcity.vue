@@ -128,8 +128,17 @@ function setGroup(group: 'all' | 'decisions' | 'interact' | 'economy') {
     <h2 class="mt-1 text-2xl font-bold text-slate-900">
       從「家庭管理」出發：為什麼我們需要經濟學？
     </h2>
-    <p class="mt-2 text-sm leading-relaxed text-slate-600">
-      英文的 <strong class="text-slate-900">Economy</strong> 源自希臘文 <em class="font-serif text-indigo-700">oikonomos</em>，意為「管理家庭的人」。無論是一個家庭或整個社會，都面臨相同的基本難題——<strong class="text-slate-900">稀少性（Scarcity）</strong>：資源有限，無法滿足人們所有的慾望。因此，<strong class="text-slate-900">經濟學（Economics）</strong>就是研究社會如何管理其稀少資源的學問。
+
+    <!-- Self-contained Opening Story -->
+    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-sm leading-relaxed text-slate-700">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+        背景故事 · 每天晚上都在上演的分配難題
+      </div>
+      想像星期五晚上，全家人剛結束忙碌的一週回到家：冰箱裡只剩最後一塊蛋糕，客廳只有一台電視，家裡也只有一輛車，但每個人都想要不同的東西；同時，晚餐得有人煮、碗盤得有人洗。即使沒有任何人上過經濟學課，每個家庭每天其實都在解決同一個問題——<strong>如何在有限的時間、金錢與資源下，安排誰做什麼、誰得到什麼</strong>。整個國家與社會，只不過是把這個家庭難題放大了幾百萬倍。
+    </div>
+
+    <p class="mt-3 text-sm leading-relaxed text-slate-600">
+      這正是為什麼英文的 <strong class="text-slate-900">Economy</strong> 源自希臘文 <em class="font-serif text-indigo-700">oikonomos</em>，意為「管理家庭的人」。無論是一個家庭或整個社會，都面臨相同的基本限制——<strong class="text-slate-900">稀少性（Scarcity）</strong>：資源有限，無法滿足人們所有的慾望。因此，<strong class="text-slate-900">經濟學（Economics）</strong>就是研究社會如何管理其稀少資源的學問，而本章將用十個核心原理，帶你一次掌握經濟學家看世界的基本框架。
     </p>
 
     <!-- Household vs Society analogy -->

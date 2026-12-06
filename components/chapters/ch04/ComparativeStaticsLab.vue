@@ -133,6 +133,13 @@ const directions: Array<{ key: ShiftDirection; label: string }> = [
         </button>
       </div>
 
+      <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+          情境故事 · 當熱浪與颶風同時襲擊冰淇淋市場
+        </div>
+        原本小鎮的冰淇淋市場平靜地停在均衡點 <strong>E₁（每支 $2.00、成交 7 支）</strong>。突然之間，今年夏天碰上破紀錄的酷熱天氣（大家超想吃冰），或者遠方颶風摧毀甘蔗田導致糖價飆漲（做冰成本暴增），甚至兩件事在同一個月一起發生！面對突發事件，經濟學家都用下面這套「三步驟分析法」來預測新價格與新銷量：
+      </div>
+
       <!-- Table 3: Three Steps Banner -->
       <div class="mt-4 grid gap-3 sm:grid-cols-3">
         <div class="rounded-xl border border-indigo-100 bg-indigo-50/50 p-3.5 text-xs">

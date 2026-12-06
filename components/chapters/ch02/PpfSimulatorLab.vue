@@ -134,13 +134,19 @@ function resetDefaults() {
         @click="resetDefaults"
       >
         <RotateCcw class="h-3.5 w-3.5" />
-        重設課本數值
+        重設預設值
       </button>
     </div>
 
-    <p class="mt-2 text-sm leading-relaxed text-slate-600">
-      <strong>生產可能邊界（Production Possibilities Frontier, PPF）</strong>顯示在既定的生產要素與技術下，經濟體能生產的各種產出組合（汽車與電腦）。
-      因為資源具專業化特性，PPF 通常呈<strong>向外凸出（Bowed Outward）</strong>，代表<strong>機會成本遞增</strong>：從 A(600, 2,200) 移至 B(700, 2,000) 時，平均每多造 1 輛車須放棄 {{ abAvgOc.toFixed(1) }} 台電腦。
+    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+        情境故事 · 假設全國只有「汽車」與「電腦」兩個產業
+      </div>
+      真實經濟體生產成千上萬種商品，很難直接畫成圖。讓我們做一個簡化假設：想像一個國家把所有的工人、工廠與機器，全部只投入生產<strong>汽車</strong>與<strong>電腦</strong>。如果全國全力造車，最多能造 1,000 輛（但電腦為 0）；如果全力造電腦，最多能造 3,000 台（但汽車為 0）。有趣的是，當我們想在兩者間重新分配資源時，把原本最擅長組裝汽車的技師調去寫程式，或把電腦工程師硬拉去裝輪胎，轉換效率會越來越差——這就是為什麼邊界會是一條<strong>向外彎曲的弧線</strong>，而不是直線！
+    </div>
+
+    <p class="mt-3 text-sm leading-relaxed text-slate-600">
+      這條弧線稱為<strong>生產可能邊界（Production Possibilities Frontier, PPF）</strong>，代表經濟體在現有資源與技術下的產出極限。線上的點代表「有效率」、線內代表「無效率（有資源閒置）」、線外則是「目前做不到」。因為資源具專業化特性，PPF 向外凸出代表<strong>機會成本遞增</strong>：從 A(600, 2,200) 移至 B(700, 2,000) 時，平均每多造 1 輛車須放棄 {{ abAvgOc.toFixed(1) }} 台電腦。
     </p>
 
     <div class="mt-6 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-start">
@@ -364,7 +370,7 @@ function resetDefaults() {
 
         <!-- Textbook Points A-F Inspector -->
         <div class="rounded-xl border border-stone-200 bg-white p-4">
-          <div class="text-xs font-bold text-slate-800 mb-2">點擊檢視課本 Figure 2 關鍵點位：</div>
+          <div class="text-xs font-bold text-slate-800 mb-2">點擊檢視圖上各關鍵點位（有效率／無效率／不可行）：</div>
           <div class="flex flex-wrap gap-1.5">
             <button
               v-for="pt in TEXTBOOK_PPF_POINTS"

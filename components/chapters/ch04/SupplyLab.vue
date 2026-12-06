@@ -139,13 +139,19 @@ function resetSupplyLab() {
           @click="resetSupplyLab"
         >
           <RotateCcw class="h-3.5 w-3.5" />
-          重設課本數值
+          重設預設值
         </button>
       </div>
 
-      <p class="mt-2 text-sm leading-relaxed text-slate-600">
-        <strong>供給法則（Law of Supply）</strong>：其他條件不變下，商品價格上升時，供給量（Quantity Supplied）隨之上升，故供給曲線正斜率向上。
-        注意 Jerry 在價格低於 $1.00 時不願生產，因此水平加總後的市場供給曲線在 $1.00 處出現轉折！
+      <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+          情境故事 · 換個角度看櫃檯後方：冰淇淋店老闆 Ben 與 Jerry
+        </div>
+        看完了買家 Catherine 與 Nicholas，現在我們走到櫃檯後方，認識小鎮上兩家冰淇淋店的老闆——<strong>Ben</strong> 與 <strong>Jerry</strong>。如果每支冰淇淋只能賣 $0.50，連鮮奶油和電費都賺不回來，兩人乾脆關店休息；當市價漲到 $1.00 以上，生意越來越划算，兩人就願意加開冰櫃、多挖更多支冰淇淋來賣！
+      </div>
+
+      <p class="mt-3 text-sm leading-relaxed text-slate-600">
+        這就是<strong>供給法則（Law of Supply）</strong>：其他條件不變下，商品價格上升時，<strong>供給量（Quantity Supplied）</strong>隨之上升，故供給曲線正斜率向上。注意 Jerry 因為成本較高，在價格 $1.00 以下不願生產，因此將兩人水平加總後的市場供給曲線在 $1.00 處會出現一個有趣的轉折！
       </p>
 
       <!-- Price Slider -->

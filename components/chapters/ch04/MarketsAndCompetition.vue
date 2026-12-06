@@ -117,8 +117,16 @@ function selectMarket(id: string) {
       <h2 class="mt-1 text-2xl font-bold text-slate-900">
         為什麼這些商品的價格會劇烈波動？
       </h2>
-      <p class="mt-2 text-sm leading-relaxed text-slate-600">
-        「供給（Supply）」與「需求（Demand）」是經濟學家最常使用的兩個詞，因為它們是讓市場經濟運作的核心力量。先點選下方三個課本開場的真實事件，憑直覺預測價格走勢：
+
+      <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+          開場情境 · 翻開早報，三則看似無關的價格新聞
+        </div>
+        某年冬天佛羅里達州突然降下罕見寒霜、新英格蘭地區迎來陽光普照的夏季、遠在中東的產油區突然爆發戰火——這三件事距離遙遠、性質截然不同，卻都在幾天內讓超市柳橙汁、加勒比海度假村和二手大型轎車的標價劇烈變動。它們背後其實都遵循同一組核心力量：<strong>供給（Supply）</strong>與<strong>需求（Demand）</strong>。
+      </div>
+
+      <p class="mt-3 text-sm leading-relaxed text-slate-600">
+        在正式學習模型之前，先憑日常直覺點選下方三個真實事件，預測它們的價格走勢：
       </p>
 
       <div class="mt-5 grid gap-4 md:grid-cols-3">
@@ -194,7 +202,7 @@ function selectMarket(id: string) {
         市場結構光譜探索器
       </h3>
       <p class="mt-2 text-sm leading-relaxed text-slate-600">
-        <strong>市場（Market）</strong>是特定商品或服務的一群買家與賣家。買家群體決定需求，賣家群體決定供給。本章以最純粹的<strong>完全競爭市場（Perfectly Competitive Market）</strong>作為起點，點擊下方不同市場結構比較差異：
+        說到「市場」，你可能會想到菜市場或股票交易所，但在經濟學中，<strong>市場（Market）</strong>不一定有實體聚會地點——只要是一群買賣特定商品或服務的買家與賣家，就構成一個市場！例如散落在小鎮各個街角的冰淇淋店與顧客，雖然沒有約在同一時間地點見面，仍共同構成了小鎮的冰淇淋市場。買家群體決定需求，賣家群體決定供給。本章以最純粹的<strong>完全競爭市場（Perfectly Competitive Market）</strong>作為起點，點擊下方不同市場結構比較差異：
       </p>
 
       <div class="mt-4 flex flex-wrap gap-2">
@@ -226,7 +234,7 @@ function selectMarket(id: string) {
             class="rounded-full border px-3 py-1 text-xs font-semibold"
             :class="selectedMarket.badgeClass"
           >
-            課本例子：{{ selectedMarket.example }}
+            代表案例：{{ selectedMarket.example }}
           </span>
         </div>
 
@@ -252,7 +260,7 @@ function selectMarket(id: string) {
           <div class="flex items-start gap-2.5">
             <HelpCircle class="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
             <div class="text-xs sm:text-sm text-slate-800">
-              <span class="font-bold text-amber-800">課本 Quick Quiz (p. 67)：</span>
+              <span class="font-bold text-amber-800">隨堂小思考 (Quick Quiz, p. 67)：</span>
               什麼是市場？完全競爭市場必須具備哪兩項核心特徵？
             </div>
           </div>

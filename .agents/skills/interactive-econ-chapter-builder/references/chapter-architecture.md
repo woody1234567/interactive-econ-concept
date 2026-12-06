@@ -96,7 +96,7 @@ This repo runs **Nuxt UI v3 (`@nuxt/ui@^3`)** + **Tailwind CSS v4** with light m
 | `neutral` | `stone` | Page canvas (`bg-stone-50`), cards (`bg-white border border-stone-200 rounded-2xl shadow-sm`) |
 
 ### Recommended Nuxt UI Component Mapping (for Ch05+ & new features)
-- **Buttons & Presets**: `<UButton>` (`color="primary" | "secondary" | "success" | "error" | "neutral"`, `variant="solid" | "soft" | "outline" | "ghost"`). Always include a **"重設課本數值"** `<UButton icon="i-lucide-rotate-ccw" variant="soft" color="neutral" size="xs">` in customizable labs.
+- **Buttons & Presets**: `<UButton>` (`color="primary" | "secondary" | "success" | "error" | "neutral"`, `variant="solid" | "soft" | "outline" | "ghost"`). Always include a **"重設預設值"** `<UButton icon="i-lucide-rotate-ccw" variant="soft" color="neutral" size="xs">` in customizable labs.
 - **Status Pills & Section Tags**: `<UBadge>` (`variant="subtle" | "soft" | "solid"`).
 - **Sliders / Parameter Controls**: `<USlider v-model="val" :min="..." :max="..." :step="..." color="primary" />` (or legacy `.econ-slider` / `.econ-slider-amber` / `.econ-slider-emerald` classes from `assets/css/main.css` if custom native range styling is preferred).
 - **View / Scenario Switchers**: `<UTabs>` for switching between textbook figures, cases, or policy scenarios.
@@ -108,6 +108,21 @@ This repo runs **Nuxt UI v3 (`@nuxt/ui@^3`)** + **Tailwind CSS v4** with light m
 - Always keep economic charts as custom responsive SVGs inside a clean card container (`rounded-xl border border-stone-200 bg-stone-50/40 p-4`).
 - Use explicit `viewBox` (e.g., `0 0 320 220` or `0 0 400 260`) with `w-full h-auto select-none`.
 - Always label axes with units, mark key intercepts/equilibria with dashed guide lines, and keep all curve coordinates driven by tested pure functions in `utils/ch<NN>Economy.ts`.
+
+### Self-Contained Narrative Story Box Pattern
+Every major teaching section or interactive lab should open with a concise **背景故事 / 情境故事** block before the controls so learners who have never read Mankiw's textbook still have complete context:
+
+```html
+<div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+  <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+    背景故事 · 具體情境標題
+  </div>
+  用 2–4 句白話交代真實生活情境、登場人物與核心矛盾，再引出下方的經濟學模型與互動實驗。
+</div>
+```
+
+- Use `border-amber-400 bg-amber-50/60` (or `border-indigo-400 bg-indigo-50/50` / `border-emerald-400 bg-emerald-50/50` / `border-rose-400 bg-rose-50/50`) to match the section's semantic tone.
+- Keep textbook page/figure numbers strictly as unobtrusive eyebrow metadata rather than phrasing the body copy as if the reader already read the chapter.
 
 ---
 

@@ -32,6 +32,9 @@ const showQuiz3 = ref(false)
     <h2 class="mt-1 text-2xl font-bold text-slate-900">
       比較利益的真實應用：從修剪草坪到國際貿易
     </h2>
+    <p class="mt-2 text-sm leading-relaxed text-slate-600">
+      剛剛草原上的農夫與牧場主人只是一個寓言，但比較利益的原理在現實生活無所不在——無論是一位超級巨星要不要自己剪草坪，還是美國與日本該如何互通有無，背後的經濟邏輯完全相同（畢竟「國家」本質上就是由數百萬個像 Frank 與 Rose 一樣的公民所組成）。
+    </p>
 
     <!-- 3-3a Tom Brady Lawn Mowing Interactive -->
     <div class="mt-6 rounded-xl border border-stone-200 bg-stone-50/70 p-5">

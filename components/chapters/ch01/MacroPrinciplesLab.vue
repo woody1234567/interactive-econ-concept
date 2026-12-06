@@ -109,14 +109,22 @@ function markInteracted() {
       <h2 class="mt-1 text-2xl font-bold text-slate-900">
         生產力（Productivity）決定國家生活水準與百年複利奇蹟
       </h2>
-      <p class="mt-2 text-sm leading-relaxed text-slate-600">
+
+      <div class="mt-3 rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+        <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+          背景故事 · 為什麼各國的生活水準會相差數十倍？
+        </div>
+        環顧全球，高所得國家的一般家庭擁有汽車、空調、智慧型手機與完善醫療，但低所得國家的居民卻常連基本溫飽都難以維持；同樣地，現代人的物質生活也遠勝一百年前的曾祖父母。造成這一切巨大差距的核心答案出奇地單純——不是誰比較幸運，而是每小時勞動能創造多少產出的<strong>「生產力」</strong>差異。
+      </div>
+
+      <p class="mt-3 text-sm leading-relaxed text-slate-600">
         各國生活水準的巨大差距，幾乎全由<strong class="text-slate-900">生產力（每單位勞動投入生產的財貨與勞務量）</strong>決定。提升教育、工具設備與科技水準，才能長期拉高生活水準。
       </p>
 
       <div class="mt-5 grid gap-6 lg:grid-cols-2">
         <!-- 2011 Four-country comparison -->
         <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4">
-          <div class="text-xs font-bold text-slate-800 mb-3">課本 2011 年各國平均年所得對照（p. 13）</div>
+          <div class="text-xs font-bold text-slate-800 mb-3">2011 年各國平均年所得對照</div>
           <div class="space-y-3">
             <div v-for="c in COUNTRY_INCOMES_2011" :key="c.id">
               <div class="flex justify-between text-xs font-semibold">
@@ -216,13 +224,13 @@ function markInteracted() {
         當政府印製過多貨幣時，物價上漲（Inflation）
       </h2>
       <p class="mt-2 text-sm leading-relaxed text-slate-600">
-        <strong class="text-slate-900">通貨膨脹（Inflation）</strong>是經濟體整體物價水準的持續上升。幾乎所有嚴重且持久的通膨，元兇都是貨幣供給量成長過快——印鈔越多，每一單位貨幣的購買力就越低。
+        <strong class="text-slate-900">通貨膨脹（Inflation）</strong>是經濟體整體物價水準的持續上升。1920 年代初期，剛經歷一次大戰戰敗的德國政府為了支付龐大賠款與財政赤字，開始日以繼夜地大量印製紙鈔，結果短短不到兩年，買一份報紙竟然需要推著一整車鈔票！幾乎所有嚴重且持久的通膨，元兇都是貨幣供給量成長過快——印鈔越多，每一單位貨幣的購買力就越低。
       </p>
 
       <div v-if="!showWeimar" class="mt-5 grid gap-4 sm:grid-cols-2">
         <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4">
           <div class="flex justify-between text-xs font-bold text-slate-800">
-            <span>年通貨膨脹率（課本 2000 年代美國約 2.5%）</span>
+            <span>年通貨膨脹率（2000 年代美國約 2.5%）</span>
             <span class="font-mono text-rose-700">{{ inflationRate.toFixed(1) }}% / 年</span>
           </div>
           <input
@@ -330,8 +338,16 @@ function markInteracted() {
       <h2 class="mt-1 text-2xl font-bold text-slate-900">
         短期權衡：通貨膨脹與失業率的翹翹板（景氣循環 Business Cycle）
       </h2>
-      <p class="mt-2 text-sm leading-relaxed text-slate-600">
-        雖然長期而言印鈔主要只會推升物價，但在 1–2 年的短期內，政府調整支出、稅賦或貨幣供給（如 2008–2009 金融海嘯時的財政刺激與聯準會寬鬆）會將通膨與失業推向相反方向。
+
+      <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+          歷史情境 · 2008–2009 金融海嘯下的兩難抉擇
+        </div>
+        當房地產泡沫破裂、金融海嘯席捲全球時，工廠訂單驟減、失業率節節攀升。當時各國政府與中央銀行面臨一個棘手難題：如果大舉降息印鈔並擴大政府支出來救失業，短期內確實能讓景氣回溫、工作機會增加，但同時也可能埋下物價上漲（通膨）的火種；反之若為了壓抑通膨而緊縮資金，失業率又可能短期飆升。
+      </div>
+
+      <p class="mt-3 text-sm leading-relaxed text-slate-600">
+        雖然長期而言印鈔主要只會推升物價，但在 1–2 年的短期內，由於許多商品售價調整緩慢，政府調整支出、稅賦或貨幣供給會將通膨與失業推向相反方向，這也是理解<strong>景氣循環（Business Cycle）</strong>波動的關鍵。
       </p>
 
       <div class="mt-5 grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:items-center">

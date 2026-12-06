@@ -114,15 +114,23 @@ function onCostChange() {
           @click="resetPie"
         >
           <RotateCcw class="h-3 w-3" />
-          重設課本預設
+          重設預設值
         </button>
       </div>
 
       <h2 class="mt-1 text-2xl font-bold text-slate-900">
         天下沒有白吃的午餐：效率（Efficiency）與公平（Equality）的權衡
       </h2>
-      <p class="mt-2 text-sm leading-relaxed text-slate-600">
-        個人面對時間分配（讀經濟學 vs. 心理學 vs. 打工），社會面對「大砲與奶油（Guns and Butter）」以及「乾淨環境 vs. 高所得」。其中最核心的政策取捨是：<strong class="text-indigo-700">效率（Efficiency）</strong>決定經濟大餅有多大，而<strong class="text-emerald-700">公平（Equality）</strong>決定大餅切得多均勻。當政府透過所得稅與福利制度重分配所得時，往往會降低努力工作的誘因——<strong>切得越平均，整塊大餅可能會變小</strong>。
+
+      <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+          背景故事 · 為什麼得到一樣東西，總得放棄另一樣？
+        </div>
+        想想一個大學生的週末：多花 1 小時讀經濟學，就少 1 小時讀心理學、打工或睡覺。放大到國家層級也是如此：政府常面臨經典的<strong>「大砲與奶油（Guns and Butter）」</strong>取捨——花越多預算買國防武器（大砲），能用來改善民生消費（奶油）的資源就越少；同樣地，嚴格的環保法規能換來乾淨空氣，卻也可能提高企業成本、壓低薪資與利潤。
+      </div>
+
+      <p class="mt-3 text-sm leading-relaxed text-slate-600">
+        在所有社會取捨中，最常引發政策辯論的是<strong class="text-indigo-700">效率（Efficiency）</strong>與<strong class="text-emerald-700">公平（Equality）</strong>：把整個經濟想像成一塊大餅，<strong>效率</strong>決定大餅能烤得多大，而<strong>公平</strong>決定大餅切得多均勻。當政府課徵高額累進所得稅、再發放福利補貼給低收入者時，雖然能把餅切得更平均，卻可能降低人們加班與投資的意願——<strong>切得越平均，整塊大餅往往會跟著縮水</strong>。試著拖曳下方滑桿感受這個權衡：
       </p>
 
       <div class="mt-6 grid gap-6 lg:grid-cols-[240px_1fr] lg:items-center">
@@ -255,7 +263,7 @@ function onCostChange() {
             @click="applyCollegePreset('athlete')"
           >
             <Trophy class="h-3 w-3" />
-            課本案例：職業運動員新秀
+            真實案例：職業運動員新秀
           </button>
         </div>
       </div>
@@ -263,8 +271,16 @@ function onCostChange() {
       <h2 class="mt-1 text-2xl font-bold text-slate-900">
         讀一年大學的真實代價：機會成本（Opportunity Cost）計算機
       </h2>
-      <p class="mt-2 text-sm leading-relaxed text-slate-600">
-        <strong class="text-slate-900">機會成本（Opportunity Cost）</strong>是為了得到某樣東西而必須放棄的一切。計算讀大學一年的成本時，常見兩大盲點：① 即使不讀大學也得吃飯睡覺，因此食宿只有在「比校外更貴」的差額部分才算成本；② 忽略了最大的隱藏成本——<strong class="text-amber-700">放棄全職工作的薪資（時間成本）</strong>。
+
+      <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+          背景故事 · 為什麼頂尖籃球新秀常常直接棄學進 NBA？
+        </div>
+        當一位高中畢業生思考「要不要花四年讀大學」時，直覺上會先算學費、書本費與宿舍食宿費。但如果只看帳單，你可能完全算錯了！一方面，就算不去讀大學，你一樣得吃飯睡覺，所以基本生活費本來就要花；另一方面，坐在教室裡聽課意味著你放棄了一整年全職工作的薪水。對像 LeBron James 或 Kobe Bryant 這樣的頂尖運動員而言，不讀大學就能立刻簽下數百萬美元合約——這讓他們讀大學的真實代價高得驚人。
+      </div>
+
+      <p class="mt-3 text-sm leading-relaxed text-slate-600">
+        經濟學將這種「為了得到某樣東西而必須放棄的一切」稱為<strong class="text-slate-900">機會成本（Opportunity Cost）</strong>。試著調整下方各項金額，或切換「職業運動員新秀」情境，比較一般人常算錯的帳面支出與真實機會成本：
       </p>
 
       <div class="mt-6 grid gap-6 lg:grid-cols-2">
@@ -364,7 +380,7 @@ function onCostChange() {
             </div>
 
             <div v-if="isAthletePreset" class="mt-3 rounded-lg bg-amber-50 p-2.5 text-xs text-amber-900 border border-amber-200">
-              <strong>課本洞見（p. 6）：</strong>像 NBA / MLB 頂尖大學運動員若休學可年賺數百萬美元，讀大學的機會成本極高，因此他們選擇提前投入職業聯盟完全符合經濟理性！
+              <strong>關鍵洞見：</strong>像 NBA / MLB 頂尖運動員若棄學可年賺數百萬美元，讀大學的機會成本極高，因此他們選擇提前投入職業聯盟完全符合經濟理性！
             </div>
           </div>
         </div>

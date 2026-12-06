@@ -15,7 +15,11 @@ description: >-
 
 End-to-end workflow for transforming any chapter PDF in `Mankiw by chapters/` into a complete, tested, static-prerendered interactive **Nuxt 3 + Nuxt UI v3 + Tailwind CSS v4** learning module in this repository.
 
-See [Chapter Architecture & Conventions](./references/chapter-architecture.md) for exact file paths, Nuxt UI component mapping, semantic color tokens, `<ChapterPageShell>` usage, `useLearningProgress` integration, and canonical reference patterns.
+> [!IMPORTANT]
+> **Self-Contained Pedagogical Principle (Zero-Textbook-Prerequisite)**:
+> Always design every chapter under the explicit assumption that **the learner has NEVER read Mankiw's textbook**. The site is a standalone interactive learning experience, NOT a companion workbook. Every section and interactive lab must introduce its own background story, characters, real-world dilemma, and core definitions directly on the page before asking the learner to manipulate sliders, charts, or quizzes.
+
+See [Chapter Architecture & Conventions](./references/chapter-architecture.md) for exact file paths, narrative callout patterns, Nuxt UI component mapping, semantic color tokens, `<ChapterPageShell>` usage, `useLearningProgress` integration, and canonical reference patterns.
 
 ## Dependencies
 
@@ -51,7 +55,8 @@ When the user asks, for example: *"幫我把 Chapter 5 轉成互動式教學"* o
 > **NEVER write code or modify project files before the user confirms the interactive design proposal.**
 
 Present a concise, structured proposal in Traditional Chinese covering:
-- Proposed sections and how each textbook Figure/Table/concept becomes an interactive widget (sliders, SVG graphs, shiftable curves, calculators, sandboxes, Nuxt UI tabs/accordions/alerts).
+- Proposed sections, including the **self-contained background story / real-world hook（背景故事／情境導引）** that will open each section so a reader who has never opened the textbook can immediately grasp the motivation and characters.
+- How each textbook Figure/Table/concept becomes an interactive widget (sliders, SVG graphs, shiftable curves, calculators, sandboxes, Nuxt UI tabs/accordions/alerts).
 - For **concept-heavy chapters** with few mathematical formulas (e.g., Chapter 1), proactively propose alternative interactive formats such as scenario decision cards, trade-off comparators, or click classification games.
 - For **large chapters** (25+ pages), propose sensible grouping into 5–7 digestible sections.
 - List the planned utility module (`utils/ch<NN>*.ts`), unit test file (`tests/ch<NN>*.test.ts`), and components (`components/chapters/ch<NN>/*.vue`).
@@ -67,6 +72,10 @@ Wait for explicit user approval or adjustments before proceeding to Step 3.
 ### 4. Build Interactive Components & Chapter Page
 
 Follow [references/chapter-architecture.md](./references/chapter-architecture.md) strictly:
+- **Self-Contained Storytelling (No Textbook Prerequisite)**:
+  - Open each major section or lab with a concise **背景故事／情境故事** narrative box (3–5 sentences) that sets the scene, introduces any recurring characters or historical context (e.g., why a policy was passed, who the buyers/sellers are), and poses the core question *before* showing controls or graphs.
+  - Explain or briefly recap prerequisite concepts inline when first used; never assume the learner read earlier chapters or the printed book.
+  - Avoid copy that sounds like a homework supplement (e.g., avoid 「課本設定：…」「課本原情境」「先點選下方三個課本開場事件」). Keep page/figure references strictly as subtle metadata in eyebrow headers (e.g., `5-1a · Figure 1 (pp. 90–93)`).
 - **Language**: Traditional Chinese (繁體中文) UI and explanations, pairing key economic terms with original English in parentheses, e.g., `需求價格彈性（Price Elasticity of Demand）`.
 - **Nuxt UI + Tailwind CSS v4 + SVG Diagrams**:
   - Prefer Nuxt UI components (`UButton`, `UBadge`, `USlider`, `UTabs`, `UAccordion`, `UAlert`, `UTooltip`, `UProgress`, `UIcon`) for controls, callouts, navigation, and assessment widgets.
@@ -108,3 +117,4 @@ pnpm generate
 4. **Forgetting `nuxt.config.ts` prerender routes or `data/chapters.ts`**: Leaving either out means the home page still shows the chapter as locked or static SSG misses the new route.
 5. **Hardcoding numbers in Vue templates instead of tested utilities**: Always keep textbook math in `utils/ch<NN>Economy.ts` with Vitest coverage so SVG charts and summary tables never drift out of sync.
 6. **Using Nuxt UI v4-only components on Nuxt 3**: This repo runs `@nuxt/ui@^3` on Nuxt 3 (Tailwind CSS v4). Stick to standard Nuxt UI v3 components (`UButton`, `UBadge`, `UCard`, `USlider`, `UTabs`, `UAccordion`, `UAlert`, `UTooltip`, `UModal`, `USlideover`, `UDropdownMenu`, `UProgress`, `UIcon`, `UInput`, `USelect`, `UTable`).
+7. **Assuming the learner has already read Mankiw's textbook**: Never jump straight into sliders, character names, or "課本設定" without first telling the self-contained background story and real-world motivation on the page.

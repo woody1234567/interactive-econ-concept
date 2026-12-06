@@ -121,13 +121,19 @@ const currentTrap = computed(() => traps.find((t) => t.id === activeTrap.value) 
         @click="resetDemandDefaults"
       >
         <RotateCcw class="h-3.5 w-3.5" />
-        重設課本數值
+        重設預設值
       </button>
     </div>
 
-    <p class="mt-2 text-sm leading-relaxed text-slate-600">
-      經濟學常以二維座標呈現三個變數的關係（Table A-1：Emma 的小說購買量取決於<strong>價格</strong>與<strong>年所得</strong>）。
-      關鍵法則：<strong>座標軸上的變數改變 → 沿線移動（Movement along）；不在座標軸上的變數（如所得）改變 → 整條曲線移動（Shift）</strong>。
+    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+        情境故事 · 愛讀小說的 Emma：平面圖怎麼同時畫出三個變數？
+      </div>
+      認識一下愛看小說的讀者 <strong>Emma</strong>：她一年會買幾本小說，同時取決於兩件事——<strong>小說一本賣多少錢</strong>，以及<strong>她今年的年薪是多少</strong>。但一張平面座標圖只有橫軸（購買量）和縱軸（價格），那第三個變數「年薪」要放哪裡？經濟學家的解法是：先固定年薪（例如 $30,000）畫出一條曲線 D1；如果 Emma 加薪到 $40,000，她在每個價格下都買得起更多書，整條曲線就會向右平移到 D2！
+    </div>
+
+    <p class="mt-3 text-sm leading-relaxed text-slate-600">
+      這背後藏著讀懂所有經濟學圖表的黃金法則：<strong>座標軸上的變數（價格）改變 → 沿線移動（Movement along）；不在座標軸上的變數（年所得）改變 → 整條曲線移動（Shift）</strong>。試著操作下方滑桿與按鈕：
     </p>
 
     <!-- Part 1: Emma's Demand Curve & Slope Calculator -->
