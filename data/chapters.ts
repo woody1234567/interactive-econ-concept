@@ -55,8 +55,10 @@ export const CHAPTERS: ChapterMeta[] = [
     part: 'Part II: 市場如何運作 (How Markets Work)',
     titleZh: '彈性與其應用',
     titleEn: 'Elasticity and Its Application',
-    description: '需求價格彈性、供給彈性與總收益變化。',
-    status: 'coming-soon'
+    description: '透過中點法計算機、五種需求與供給曲線光譜、總收益面積拔河、線性需求倒 U 收益曲線、所得與交叉彈性、產能瓶頸及小麥／OPEC／反毒三大經典應用，全面掌握彈性分析。',
+    status: 'available',
+    estimatedMinutes: 40,
+    interactiveCount: 6
   },
   {
     number: 6,
