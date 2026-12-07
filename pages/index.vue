@@ -1,28 +1,37 @@
 <script setup lang="ts">
-import { CHAPTERS } from '~/data/chapters'
+import { CHAPTERS } from "~/data/chapters";
 
-const availableChapters = computed(() => CHAPTERS.filter(ch => ch.status === 'available'))
+const availableChapters = computed(() =>
+  CHAPTERS.filter((ch) => ch.status === "available"),
+);
 
 // Track local progress for each available chapter
-const progressMap: Record<number, ReturnType<typeof useLearningProgress>> = {}
+const progressMap: Record<number, ReturnType<typeof useLearningProgress>> = {};
 for (const ch of CHAPTERS) {
-  if (ch.status === 'available') {
-    const key = `ch${String(ch.number).padStart(2, '0')}`
-    progressMap[ch.number] = useLearningProgress(key)
+  if (ch.status === "available") {
+    const key = `ch${String(ch.number).padStart(2, "0")}`;
+    progressMap[ch.number] = useLearningProgress(key);
   }
 }
 
 function getCompletionRate(chNumber: number, totalSections = 6) {
-  const entry = progressMap[chNumber]
-  if (!entry) return 0
-  return Math.min(100, Math.round((entry.progress.value.completedSections.length / totalSections) * 100))
+  const entry = progressMap[chNumber];
+  if (!entry) return 0;
+  return Math.min(
+    100,
+    Math.round(
+      (entry.progress.value.completedSections.length / totalSections) * 100,
+    ),
+  );
 }
 </script>
 
 <template>
   <div>
     <!-- Hero Section -->
-    <section class="relative overflow-hidden border-b border-stone-200 bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white">
+    <section
+      class="relative overflow-hidden border-b border-stone-200 bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white"
+    >
       <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div class="max-w-3xl">
           <UBadge
@@ -32,13 +41,15 @@ function getCompletionRate(chNumber: number, totalSections = 6) {
             icon="i-lucide-sparkles"
             class="rounded-full bg-indigo-500/20 text-indigo-200 ring-1 ring-indigo-400/30"
           >
-            Mankiw《經濟學原理》互動式學習平台
+            經濟學原理互動式學習平台
           </UBadge>
           <h1 class="mt-5 text-3xl font-extrabold tracking-tight sm:text-5xl">
             把靜態經濟學課本，<br class="hidden sm:inline" />
             變成可親手操縱的動態實驗室
           </h1>
-          <p class="mt-4 text-base leading-relaxed text-indigo-100/90 sm:text-lg">
+          <p
+            class="mt-4 text-base leading-relaxed text-indigo-100/90 sm:text-lg"
+          >
             不再只是背誦定義與死記圖表。透過可拖曳的生產可能邊界（PPF）、即時供需均衡與貿易模擬器，親眼看見經濟學模型如何運作。
           </p>
           <div class="mt-8 flex flex-wrap items-center gap-4">
@@ -66,10 +77,15 @@ function getCompletionRate(chNumber: number, totalSections = 6) {
     </section>
 
     <!-- Chapter Roadmap -->
-    <section id="chapter-roadmap" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <section
+      id="chapter-roadmap"
+      class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8"
+    >
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <h2 class="text-2xl font-bold tracking-tight text-slate-900">章節互動地圖</h2>
+          <h2 class="text-2xl font-bold tracking-tight text-slate-900">
+            章節互動地圖
+          </h2>
           <p class="mt-1 text-sm text-slate-600">
             依循 Mankiw 教材架構逐步建置，目標擴充至全書 36 章互動教學。
           </p>
@@ -122,9 +138,15 @@ function getCompletionRate(chNumber: number, totalSections = 6) {
               </UBadge>
             </div>
 
-            <div class="mt-3 text-xs font-medium text-slate-500">{{ ch.part }}</div>
-            <h3 class="mt-1 text-lg font-bold text-slate-900">{{ ch.titleZh }}</h3>
-            <div class="text-xs font-medium text-slate-500">{{ ch.titleEn }}</div>
+            <div class="mt-3 text-xs font-medium text-slate-500">
+              {{ ch.part }}
+            </div>
+            <h3 class="mt-1 text-lg font-bold text-slate-900">
+              {{ ch.titleZh }}
+            </h3>
+            <div class="text-xs font-medium text-slate-500">
+              {{ ch.titleEn }}
+            </div>
             <p class="mt-3 text-sm leading-relaxed text-slate-600">
               {{ ch.description }}
             </p>
@@ -132,23 +154,41 @@ function getCompletionRate(chNumber: number, totalSections = 6) {
 
           <div class="mt-6 pt-4 border-t border-stone-100">
             <template v-if="ch.status === 'available'">
-              <div class="mb-3 flex items-center justify-between text-xs text-slate-500">
+              <div
+                class="mb-3 flex items-center justify-between text-xs text-slate-500"
+              >
                 <span class="inline-flex items-center gap-1">
-                  <UIcon name="i-lucide-clock" class="h-3.5 w-3.5" /> 約 {{ ch.estimatedMinutes }} 分鐘
+                  <UIcon name="i-lucide-clock" class="h-3.5 w-3.5" /> 約
+                  {{ ch.estimatedMinutes }} 分鐘
                 </span>
                 <span class="inline-flex items-center gap-1">
-                  <UIcon name="i-lucide-sliders-horizontal" class="h-3.5 w-3.5" /> {{ ch.interactiveCount }} 個互動模組
+                  <UIcon
+                    name="i-lucide-sliders-horizontal"
+                    class="h-3.5 w-3.5"
+                  />
+                  {{ ch.interactiveCount }} 個互動模組
                 </span>
               </div>
 
               <!-- Local progress bar -->
-              <div v-if="getCompletionRate(ch.number, ch.interactiveCount) > 0" class="mb-4">
-                <div class="flex justify-between text-xs font-medium text-indigo-700 mb-1">
+              <div
+                v-if="getCompletionRate(ch.number, ch.interactiveCount) > 0"
+                class="mb-4"
+              >
+                <div
+                  class="flex justify-between text-xs font-medium text-indigo-700 mb-1"
+                >
                   <span>本機學習進度</span>
-                  <span>{{ getCompletionRate(ch.number, ch.interactiveCount) }}%</span>
+                  <span
+                    >{{
+                      getCompletionRate(ch.number, ch.interactiveCount)
+                    }}%</span
+                  >
                 </div>
                 <UProgress
-                  :model-value="getCompletionRate(ch.number, ch.interactiveCount)"
+                  :model-value="
+                    getCompletionRate(ch.number, ch.interactiveCount)
+                  "
                   color="primary"
                   size="sm"
                 />
@@ -163,7 +203,11 @@ function getCompletionRate(chNumber: number, totalSections = 6) {
                 trailing-icon="i-lucide-arrow-right"
                 class="rounded-xl font-semibold"
               >
-                {{ getCompletionRate(ch.number, ch.interactiveCount) > 0 ? '繼續學習' : '進入互動章節' }}
+                {{
+                  getCompletionRate(ch.number, ch.interactiveCount) > 0
+                    ? "繼續學習"
+                    : "進入互動章節"
+                }}
               </UButton>
             </template>
             <template v-else>
