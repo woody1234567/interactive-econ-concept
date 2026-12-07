@@ -69,5 +69,15 @@ export const CHAPTERS: ChapterMeta[] = [
     status: 'available',
     estimatedMinutes: 40,
     interactiveCount: 6
+  },
+  {
+    number: 7,
+    part: 'Part III: 市場與福利 (Markets and Welfare)',
+    titleZh: '消費者、生產者與市場效率',
+    titleEn: 'Consumers, Producers, and the Efficiency of Markets',
+    description: '透過貓王黑膠拍賣、降價與漲價剩餘面積拆解、油漆工逆向競標、仁慈社會規劃者總剩餘模擬，以及智慧停車、器官市場與市場失靈分析，深入掌握福利經濟學。',
+    status: 'available',
+    estimatedMinutes: 40,
+    interactiveCount: 6
   }
 ]
