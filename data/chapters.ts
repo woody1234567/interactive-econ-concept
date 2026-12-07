@@ -79,5 +79,15 @@ export const CHAPTERS: ChapterMeta[] = [
     status: 'available',
     estimatedMinutes: 40,
     interactiveCount: 6
+  },
+  {
+    number: 8,
+    part: 'Part III: 市場與福利 (Markets and Welfare)',
+    titleZh: '應用：課稅的代價',
+    titleEn: 'Application: The Costs of Taxation',
+    description: '透過租稅楔子與 A–F 福利面積拆解、Joe 與 Jane 清潔交易沙盒、雙彈性無謂損失與勞動稅之辯、平方法則與拉弗曲線三圖連動，以及富人稅與成長論戰，全面掌握課稅的效率代價。',
+    status: 'available',
+    estimatedMinutes: 35,
+    interactiveCount: 6
   }
 ]
