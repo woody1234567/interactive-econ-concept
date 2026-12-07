@@ -31,7 +31,21 @@ export default defineNuxtConfig({
   },
   nitro: {
     prerender: {
-      routes: ['/', '/chapters/1', '/chapters/2', '/chapters/3', '/chapters/4', '/chapters/5']
+      routes: ['/', '/chapters/1', '/chapters/2', '/chapters/3', '/chapters/4', '/chapters/5', '/chapters/6']
+    },
+    rollupConfig: {
+      plugins: [
+        {
+          name: 'fix-nitro-windows-import-meta-url',
+          generateBundle(_options: unknown, bundle: Record<string, { type: string; code?: string }>) {
+            for (const chunk of Object.values(bundle)) {
+              if (chunk.type === 'chunk' && typeof chunk.code === 'string' && chunk.code.includes('url:"file:///_entry.js"')) {
+                chunk.code = chunk.code.replaceAll('url:"file:///_entry.js"', 'url:import.meta.url')
+              }
+            }
+          }
+        }
+      ]
     }
   }
 })

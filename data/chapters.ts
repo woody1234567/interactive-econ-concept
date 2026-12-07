@@ -65,7 +65,9 @@ export const CHAPTERS: ChapterMeta[] = [
     part: 'Part II: 市場如何運作 (How Markets Work)',
     titleZh: '供給、需求與政府政策',
     titleEn: 'Supply, Demand, and Government Policies',
-    description: '價格上限、價格下限與租稅歸宿。',
-    status: 'coming-soon'
+    description: '透過價格上限與加油站排隊危機、租金管制短期與長期對比、最低工資勞動市場模擬、補貼替代方案、租稅等價性楔子與雙彈性租稅歸宿實驗室，全面剖析政府政策對市場的影響。',
+    status: 'available',
+    estimatedMinutes: 40,
+    interactiveCount: 6
   }
 ]
