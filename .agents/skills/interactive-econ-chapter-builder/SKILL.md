@@ -1,19 +1,20 @@
 ---
 name: interactive-econ-chapter-builder
 description: >-
-  Converts a chapter PDF from "Mankiw by chapters/" into an interactive Nuxt 3 +
-  Nuxt UI teaching module (with Traditional Chinese UI + English economics terms,
-  SVG simulations, flashcards, quizzes, unit tests, and localStorage progress).
-  Pauses after textbook analysis for user approval of the interactive design
-  before writing code. Use when the user asks to convert, build, or add a new
-  Mankiw textbook chapter to this interactive economics site.
+  Converts a chapter PDF from "Mankiw by chapters/" into an interactive,
+  responsive (mobile-first) Nuxt 3 + Nuxt UI teaching module (with Traditional
+  Chinese UI + English economics terms, SVG simulations, flashcards, quizzes,
+  unit tests, and localStorage progress). Pauses after textbook analysis for
+  user approval of the interactive design before writing code. Use when the user
+  asks to convert, build, or add a new Mankiw textbook chapter to this
+  interactive economics site.
 ---
 
 # Interactive Econ Chapter Builder
 
 ## Overview
 
-End-to-end workflow for transforming any chapter PDF in `Mankiw by chapters/` into a complete, tested, static-prerendered interactive **Nuxt 3 + Nuxt UI v3 + Tailwind CSS v4** learning module in this repository.
+End-to-end workflow for transforming any chapter PDF in `Mankiw by chapters/` into a complete, tested, responsive (mobile-first), static-prerendered interactive **Nuxt 3 + Nuxt UI v3 + Tailwind CSS v4** learning module in this repository.
 
 > [!IMPORTANT]
 > **Self-Contained Pedagogical Principle (Zero-Textbook-Prerequisite)**:
@@ -81,6 +82,11 @@ Follow [references/chapter-architecture.md](./references/chapter-architecture.md
   - Prefer Nuxt UI components (`UButton`, `UBadge`, `USlider`, `UTabs`, `UAccordion`, `UAlert`, `UTooltip`, `UProgress`, `UIcon`) for controls, callouts, navigation, and assessment widgets.
   - Use `i-lucide-*` icon names via `<UIcon>` or Nuxt UI component `icon` props (resolved locally via `@iconify-json/lucide`).
   - Keep custom interactive SVG diagrams (`viewBox`, crisp labels, dynamic markers, reset-to-textbook-defaults `UButton`) for economic graphs and simulations.
+- **Responsive Design (響應式設計 · Mobile-First)**:
+  - Every generated page, interactive lab, SVG chart, table, flashcard grid, and quiz must be **mobile-first responsive** across phones (`375px`), tablets (`768px`), and desktops (`1280px+`) with **zero unintended horizontal page overflow**.
+  - Stack multi-column lab layouts vertically on small screens (`grid-cols-1 lg:grid-cols-2` or `lg:grid-cols-12`) and use responsive card grids (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`) and responsive spacing (`p-4 sm:p-6`).
+  - Add `min-w-0` on flex/grid children that hold charts or tables, wrap every data table in `overflow-x-auto`, and use `flex-wrap gap-2` for preset/scenario button groups so controls stay touch-friendly and never clip on mobile.
+  - Ensure SVG `viewBox` aspect ratios and label font sizes remain legible on `375px` viewports (`w-full h-auto max-w-full`), and avoid hardcoded pixel widths on containers.
 - **Components**: Place section components under `components/chapters/ch<NN>/`, each emitting `@complete` when the learner interacts with it.
 - **Assessment Module**: Always include:
   1. **Key Concepts Flashcards** (click-to-flip cards with textbook page numbers).
@@ -118,3 +124,4 @@ pnpm generate
 5. **Hardcoding numbers in Vue templates instead of tested utilities**: Always keep textbook math in `utils/ch<NN>Economy.ts` with Vitest coverage so SVG charts and summary tables never drift out of sync.
 6. **Using Nuxt UI v4-only components on Nuxt 3**: This repo runs `@nuxt/ui@^3` on Nuxt 3 (Tailwind CSS v4). Stick to standard Nuxt UI v3 components (`UButton`, `UBadge`, `UCard`, `USlider`, `UTabs`, `UAccordion`, `UAlert`, `UTooltip`, `UModal`, `USlideover`, `UDropdownMenu`, `UProgress`, `UIcon`, `UInput`, `USelect`, `UTable`).
 7. **Assuming the learner has already read Mankiw's textbook**: Never jump straight into sliders, character names, or "課本設定" without first telling the self-contained background story and real-world motivation on the page.
+8. **Desktop-only layouts that break on mobile**: Never use unprefixed multi-column grids (`grid-cols-2`/`grid-cols-3` without `grid-cols-1` mobile base), fixed pixel widths (e.g., `w-[500px]`), or unwrapped wide tables/button bars that cause horizontal overflow on `375px` mobile screens.

@@ -105,9 +105,26 @@ This repo runs **Nuxt UI v3 (`@nuxt/ui@^3`)** + **Tailwind CSS v4** with light m
 - **Icons**: Prefer `<UIcon name="i-lucide-..." />` and Nuxt UI `icon="i-lucide-..."` props (bundled locally via `@iconify-json/lucide` for offline/SSG builds). Legacy `lucide-vue-next` imports in Ch01–04 remain supported.
 
 ### Interactive SVGs
-- Always keep economic charts as custom responsive SVGs inside a clean card container (`rounded-xl border border-stone-200 bg-stone-50/40 p-4`).
-- Use explicit `viewBox` (e.g., `0 0 320 220` or `0 0 400 260`) with `w-full h-auto select-none`.
-- Always label axes with units, mark key intercepts/equilibria with dashed guide lines, and keep all curve coordinates driven by tested pure functions in `utils/ch<NN>Economy.ts`.
+- Always keep economic charts as custom responsive SVGs inside a clean card container (`rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4`).
+- Use explicit `viewBox` (e.g., `0 0 320 220` or `0 0 400 260`) with `w-full h-auto max-w-full select-none`.
+- Always label axes with units, mark key intercepts/equilibria with dashed guide lines, keep SVG text legible on mobile (`>= 11px` in a `320`–`480` wide `viewBox`), and keep all curve coordinates driven by tested pure functions in `utils/ch<NN>Economy.ts`.
+
+### Responsive Design Standards (響應式設計規範)
+All chapter components must be designed **mobile-first** so learners get a smooth, overflow-free experience on phones (`375px`), tablets (`768px`), and desktops (`1280px+`):
+
+- **Section Cards & Headers**:
+  - Use responsive container padding (`p-4 sm:p-6`) and responsive headings (`text-lg sm:text-xl`).
+  - Stack section headers with action buttons (e.g., title + "重設預設值" `UButton`) on mobile: `flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3`.
+- **Adaptive Grids & Split Labs**:
+  - Control panel + SVG chart splits: `grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6` (or `grid-cols-1 lg:grid-cols-2`).
+  - KPI / summary metric cards and flashcards: `grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4`.
+  - Always include `min-w-0` on grid/flex children containing SVGs, tables, or long text so they shrink properly instead of forcing horizontal page scroll.
+- **Tables & Overflow Prevention**:
+  - Wrap every schedule, payoff matrix, or comparison table (`<table>` / `<UTable>`) inside `<div class="w-full overflow-x-auto">`.
+  - Never apply hardcoded pixel widths (e.g., `w-[520px]`) to outer cards or chart wrappers.
+- **Touch-Friendly Controls & Navigation**:
+  - Wrap scenario/preset `<UButton>` groups with `flex flex-wrap gap-2`.
+  - Keep `<USlider>` / range inputs full-width (`w-full`) with clear numeric labels above or beside them, and ensure `<UTabs>` labels remain concise so they do not clip on narrow viewports.
 
 ### Self-Contained Narrative Story Box Pattern
 Every major teaching section or interactive lab should open with a concise **背景故事 / 情境故事** block before the controls so learners who have never read Mankiw's textbook still have complete context:
