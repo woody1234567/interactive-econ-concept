@@ -2,6 +2,13 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
   devtools: { enabled: true },
+  $development: {
+    experimental: {
+      // Avoid the #app-manifest pre-transform error during Vite dev startup.
+      // Keep the production manifest enabled for prerendered pages.
+      appManifest: false
+    }
+  },
   modules: ['@nuxt/ui'],
   css: ['~/assets/css/main.css'],
   colorMode: {
