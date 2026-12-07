@@ -17,8 +17,8 @@ description: >-
 End-to-end workflow for transforming any chapter PDF in `Mankiw by chapters/` into a complete, tested, responsive (mobile-first), static-prerendered interactive **Nuxt 3 + Nuxt UI v3 + Tailwind CSS v4** learning module in this repository.
 
 > [!IMPORTANT]
-> **Self-Contained Pedagogical Principle (Zero-Textbook-Prerequisite)**:
-> Always design every chapter under the explicit assumption that **the learner has NEVER read Mankiw's textbook**. The site is a standalone interactive learning experience, NOT a companion workbook. Every section and interactive lab must introduce its own background story, characters, real-world dilemma, and core definitions directly on the page before asking the learner to manipulate sliders, charts, or quizzes.
+> **Self-Contained Beginner-First Principle (Zero-Textbook-Prerequisite & No Textbook References in UI)**:
+> Always design every chapter for a **complete beginner who has NEVER heard of or read Mankiw's textbook**. The site is a standalone interactive economics course, NOT a companion workbook. Every section and interactive lab must introduce its own background story, characters, real-world dilemma, and core definitions directly on the page before asking the learner to manipulate sliders, charts, or quizzes. **Do NOT expose textbook section codes, figure/table numbers, page numbers, or Mankiw citations in the rendered UI**—present everything naturally as self-contained economics topics.
 
 See [Chapter Architecture & Conventions](./references/chapter-architecture.md) for exact file paths, narrative callout patterns, Nuxt UI component mapping, semantic color tokens, `<ChapterPageShell>` usage, `useLearningProgress` integration, and canonical reference patterns.
 
@@ -73,15 +73,15 @@ Wait for explicit user approval or adjustments before proceeding to Step 3.
 ### 4. Build Interactive Components & Chapter Page
 
 Follow [references/chapter-architecture.md](./references/chapter-architecture.md) strictly:
-- **Self-Contained Storytelling (No Textbook Prerequisite)**:
-  - Open each major section or lab with a concise **背景故事／情境故事** narrative box (3–5 sentences) that sets the scene, introduces any recurring characters or historical context (e.g., why a policy was passed, who the buyers/sellers are), and poses the core question *before* showing controls or graphs.
-  - Explain or briefly recap prerequisite concepts inline when first used; never assume the learner read earlier chapters or the printed book.
-  - Avoid copy that sounds like a homework supplement (e.g., avoid 「課本設定：…」「課本原情境」「先點選下方三個課本開場事件」). Keep page/figure references strictly as subtle metadata in eyebrow headers (e.g., `5-1a · Figure 1 (pp. 90–93)`).
+- **Self-Contained Storytelling (Beginner-First, No Textbook References in UI)**:
+  - Open each major section or lab with a concise **背景故事／情境故事** narrative box (3–5 sentences) that sets the scene, introduces any recurring characters or real-world context (e.g., why a policy was passed, who the buyers/sellers are), and poses the core question *before* showing controls or graphs.
+  - Explain or briefly recap prerequisite concepts inline in plain language when first used; never assume the learner read earlier chapters or any printed textbook.
+  - **No textbook mappings in user-facing UI**: Never display textbook page numbers (`pp. 90–93`, `Mankiw pp. ...`), figure/table numbers (`Figure 1`, `Table 2`), textbook sub-section codes (`5-1a`), or companion-workbook copy (e.g., 「課本設定：…」「課本原情境」「課本開場事件」「對應課本圖 X」) anywhere on the page, including headers, eyebrow tags, buttons, charts, and flashcards. Use clean, beginner-friendly topic labels instead (e.g., `核心概念 · 需求彈性` or `互動實驗 · 價格與總收益`).
 - **Language**: Traditional Chinese (繁體中文) UI and explanations, pairing key economic terms with original English in parentheses, e.g., `需求價格彈性（Price Elasticity of Demand）`.
 - **Nuxt UI + Tailwind CSS v4 + SVG Diagrams**:
   - Prefer Nuxt UI components (`UButton`, `UBadge`, `USlider`, `UTabs`, `UAccordion`, `UAlert`, `UTooltip`, `UProgress`, `UIcon`) for controls, callouts, navigation, and assessment widgets.
   - Use `i-lucide-*` icon names via `<UIcon>` or Nuxt UI component `icon` props (resolved locally via `@iconify-json/lucide`).
-  - Keep custom interactive SVG diagrams (`viewBox`, crisp labels, dynamic markers, reset-to-textbook-defaults `UButton`) for economic graphs and simulations.
+  - Keep custom interactive SVG diagrams (`viewBox`, crisp labels, dynamic markers, reset-to-defaults `UButton`) for economic graphs and simulations.
 - **Responsive Design (響應式設計 · Mobile-First)**:
   - Every generated page, interactive lab, SVG chart, table, flashcard grid, and quiz must be **mobile-first responsive** across phones (`375px`), tablets (`768px`), and desktops (`1280px+`) with **zero unintended horizontal page overflow**.
   - Stack multi-column lab layouts vertically on small screens (`grid-cols-1 lg:grid-cols-2` or `lg:grid-cols-12`) and use responsive card grids (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`) and responsive spacing (`p-4 sm:p-6`).
@@ -89,9 +89,9 @@ Follow [references/chapter-architecture.md](./references/chapter-architecture.md
   - Ensure SVG `viewBox` aspect ratios and label font sizes remain legible on `375px` viewports (`w-full h-auto max-w-full`), and avoid hardcoded pixel widths on containers.
 - **Components**: Place section components under `components/chapters/ch<NN>/`, each emitting `@complete` when the learner interacts with it.
 - **Assessment Module**: Always include:
-  1. **Key Concepts Flashcards** (click-to-flip cards with textbook page numbers).
-  2. **Quick Check Multiple Choice** (all textbook questions with instant feedback, explanations, and `saveQuizAnswer` persistence).
-  3. **Problems and Applications** (selected representative problems with step-by-step expandable solutions, e.g. using `<UAccordion>`).
+  1. **Key Concepts Flashcards** (click-to-flip cards with clear beginner-friendly definitions and everyday examples — do not show textbook page numbers).
+  2. **Quick Check Multiple Choice** (self-contained review questions with instant feedback, plain-language explanations, and `saveQuizAnswer` persistence — never reference "the textbook" or "Figure X").
+  3. **Problems and Applications** (selected representative real-world problems with all necessary data stated inline and step-by-step expandable solutions, e.g. using `<UAccordion>`).
 - **Chapter Page**: Create `pages/chapters/<N>.vue` wrapped in the shared `<ChapterPageShell>` component (which automatically provides the banner, `UProgress` bar, desktop sticky sidebar, mobile `USlideover` drawer, reset `UToast`, and `useLearningProgress('ch<NN>')`).
 
 ### 5. Register Chapter & Prerender Route
@@ -123,5 +123,5 @@ pnpm generate
 4. **Forgetting `nuxt.config.ts` prerender routes or `data/chapters.ts`**: Leaving either out means the home page still shows the chapter as locked or static SSG misses the new route.
 5. **Hardcoding numbers in Vue templates instead of tested utilities**: Always keep textbook math in `utils/ch<NN>Economy.ts` with Vitest coverage so SVG charts and summary tables never drift out of sync.
 6. **Using Nuxt UI v4-only components on Nuxt 3**: This repo runs `@nuxt/ui@^3` on Nuxt 3 (Tailwind CSS v4). Stick to standard Nuxt UI v3 components (`UButton`, `UBadge`, `UCard`, `USlider`, `UTabs`, `UAccordion`, `UAlert`, `UTooltip`, `UModal`, `USlideover`, `UDropdownMenu`, `UProgress`, `UIcon`, `UInput`, `USelect`, `UTable`).
-7. **Assuming the learner has already read Mankiw's textbook**: Never jump straight into sliders, character names, or "課本設定" without first telling the self-contained background story and real-world motivation on the page.
+7. **Assuming the learner has read Mankiw's textbook or exposing textbook mappings**: Never jump straight into sliders, character names, or 「課本設定」 without a self-contained background story, and never display textbook page numbers (`pp. 89–110`), figure/table numbers (`Figure 1`, `Table 2`), section codes (`5-1a`), or `Mankiw` citations in the rendered UI.
 8. **Desktop-only layouts that break on mobile**: Never use unprefixed multi-column grids (`grid-cols-2`/`grid-cols-3` without `grid-cols-1` mobile base), fixed pixel widths (e.g., `w-[500px]`), or unwrapped wide tables/button bars that cause horizontal overflow on `375px` mobile screens.

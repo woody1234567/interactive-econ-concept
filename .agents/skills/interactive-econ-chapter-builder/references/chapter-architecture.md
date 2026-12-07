@@ -50,7 +50,7 @@ useHead({
 const { markSectionComplete } = useLearningProgress('ch05')
 
 const sections = [
-  { id: 'sec-topic1', label: '5-1 需求彈性' },
+  { id: 'sec-topic1', label: '需求彈性與直覺' },
   { id: 'sec-assessment', label: '字卡、隨堂測驗與習題' }
 ]
 </script>
@@ -60,7 +60,7 @@ const sections = [
     chapter-key="ch05"
     part-label="Part II · How Markets Work · Chapter 5"
     title-zh="彈性與其應用"
-    subtitle-en="Elasticity and Its Application (Mankiw pp. 89–110)"
+    subtitle-en="Elasticity and Its Application"
     :sections="sections"
   >
     <Topic1Lab @complete="markSectionComplete('sec-topic1')" />
@@ -99,7 +99,7 @@ This repo runs **Nuxt UI v3 (`@nuxt/ui@^3`)** + **Tailwind CSS v4** with light m
 - **Buttons & Presets**: `<UButton>` (`color="primary" | "secondary" | "success" | "error" | "neutral"`, `variant="solid" | "soft" | "outline" | "ghost"`). Always include a **"重設預設值"** `<UButton icon="i-lucide-rotate-ccw" variant="soft" color="neutral" size="xs">` in customizable labs.
 - **Status Pills & Section Tags**: `<UBadge>` (`variant="subtle" | "soft" | "solid"`).
 - **Sliders / Parameter Controls**: `<USlider v-model="val" :min="..." :max="..." :step="..." color="primary" />` (or legacy `.econ-slider` / `.econ-slider-amber` / `.econ-slider-emerald` classes from `assets/css/main.css` if custom native range styling is preferred).
-- **View / Scenario Switchers**: `<UTabs>` for switching between textbook figures, cases, or policy scenarios.
+- **View / Scenario Switchers**: `<UTabs>` for switching between economic models, real-world cases, or policy scenarios.
 - **Expandable Solutions & FYI Boxes**: `<UAccordion>` for Problems & Applications step-by-step solutions; `<UAlert>` for economic intuition callouts, Case Study takeaways, and disequilibrium diagnoses.
 - **Term Definitions & Feedback**: `<UTooltip>` / `<UPopover>` for inline economics glossary hints; `useToast()` for reset/completion notifications.
 - **Icons**: Prefer `<UIcon name="i-lucide-..." />` and Nuxt UI `icon="i-lucide-..."` props (bundled locally via `@iconify-json/lucide` for offline/SSG builds). Legacy `lucide-vue-next` imports in Ch01–04 remain supported.
@@ -139,7 +139,7 @@ Every major teaching section or interactive lab should open with a concise **背
 ```
 
 - Use `border-amber-400 bg-amber-50/60` (or `border-indigo-400 bg-indigo-50/50` / `border-emerald-400 bg-emerald-50/50` / `border-rose-400 bg-rose-50/50`) to match the section's semantic tone.
-- Keep textbook page/figure numbers strictly as unobtrusive eyebrow metadata rather than phrasing the body copy as if the reader already read the chapter.
+- **No Textbook Mapping in UI**: Never include textbook page numbers (`pp. 89–110`), figure/table numbers (`Figure 1`, `Table 2`), textbook sub-section codes (`5-1a`), or `Mankiw` citations in eyebrow headers, subtitles, flashcards, or body copy. Write all titles and explanations so a beginner who has never touched a textbook can understand them directly.
 
 ---
 
