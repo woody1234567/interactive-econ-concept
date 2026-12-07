@@ -7,13 +7,12 @@ const emit = defineEmits<{
 
 const { progress, saveQuizAnswer } = useLearningProgress('ch03')
 
-// 1. Key Concepts Flashcards (p. 59)
+// 1. Key Concepts Flashcards
 interface Flashcard {
   id: string
   termEn: string
   termZh: string
   definition: string
-  page: string
 }
 
 const flashcards: Flashcard[] = [
@@ -21,36 +20,31 @@ const flashcards: Flashcard[] = [
     id: 'abs',
     termEn: 'Absolute Advantage',
     termZh: '絕對利益',
-    definition: '使用比其他生產者「更少的投入（如時間、人力）」來生產某項商品的能力。',
-    page: 'p. 52'
+    definition: '使用比其他生產者「更少的投入（如時間、人力）」來生產某項商品的能力。'
   },
   {
     id: 'oc',
     termEn: 'Opportunity Cost',
     termZh: '機會成本',
-    definition: '為了獲得某項東西所必須放棄的其他東西（貿易分析中用來衡量兩商品間的取捨）。',
-    page: 'p. 52'
+    definition: '為了獲得某項東西所必須放棄的其他東西（貿易分析中用來衡量兩商品間的取捨）。'
   },
   {
     id: 'comp',
     termEn: 'Comparative Advantage',
     termZh: '比較利益',
-    definition: '以比其他生產者「更低的機會成本」來生產某項商品的能力；是專業分工與貿易利得的真正基礎。',
-    page: 'p. 53'
+    definition: '以比其他生產者「更低的機會成本」來生產某項商品的能力；是專業分工與貿易利得的真正基礎。'
   },
   {
     id: 'imp',
     termEn: 'Imports',
     termZh: '進口',
-    definition: '在國外生產、並在國內銷售的商品與服務。',
-    page: 'p. 57'
+    definition: '在國外生產、並在國內銷售的商品與服務。'
   },
   {
     id: 'exp',
     termEn: 'Exports',
     termZh: '出口',
-    definition: '在國內生產、並在國外銷售的商品與服務。',
-    page: 'p. 57'
+    definition: '在國內生產、並在國外銷售的商品與服務。'
   }
 ]
 
@@ -103,7 +97,7 @@ const quizQuestions: QuizQuestion[] = [
       { id: 'd', text: 'd. 每個人都剛好消費在自己的 PPF 線上。' }
     ],
     correctId: 'a',
-    explanation: '如同 Figure 2 中的 A* 與 B*，互利貿易讓雙方的消費組合都突破了原本自給自足的 PPF 限制。'
+    explanation: '如同前面貿易模擬中的 A* 與 B*，互利貿易讓雙方的消費組合都突破了原本自給自足的 PPF 限制。'
   },
   {
     id: 'q4',
@@ -185,7 +179,7 @@ const problems: ProblemItem[] = [
   },
   {
     id: 'p3',
-    number: 3,
+    number: 2,
     title: '室友 Pat 與 Kris（披薩 vs 根汁汽水）',
     prompt: 'Pat 釀 1 加侖汽水需 4 小時、做 1 個披薩需 2 小時；Kris 釀 1 加侖汽水需 6 小時、做 1 個披薩需 4 小時。誰該賣披薩換汽水？披薩的雙贏價格區間（以加侖汽水計）為何？',
     solution: [
@@ -196,7 +190,7 @@ const problems: ProblemItem[] = [
   },
   {
     id: 'p7',
-    number: 7,
+    number: 3,
     title: '德國與法國的參數挑戰題（汽車 vs 紅酒）',
     prompt: '德國工人造 1 輛車需 400 小時、產 1 箱酒需 2 小時；法國工人造 1 輛車需 600 小時、產 1 箱酒需 X 小時。(a) X 為何值時有貿易利得？(b) X 為何值時德國會出口汽車並進口紅酒？',
     solution: [
@@ -207,7 +201,7 @@ const problems: ProblemItem[] = [
   },
   {
     id: 'p9',
-    number: 9,
+    number: 4,
     title: '是非題觀念辨析（True or False）',
     prompt: '判斷下列五句陳述對錯：(a) 一國在所有商品都有絕對利益仍能從貿易獲利 (b) 極具天賦的人在所有事上都有比較利益 (c) 對一方有利的貿易必定對另一方不利 (d) 對一方有利的貿易必定對另一方有利 (e) 對國家整體有利的貿易必定對國內每個人都有利。',
     solution: [
@@ -252,7 +246,7 @@ function toggleProblem(id: string) {
           @click="toggleCard(card.id)"
         >
           <div class="flex w-full items-center justify-between text-[11px] font-mono text-slate-400">
-            <span>{{ card.page }}</span>
+            <span class="font-sans">核心名詞</span>
             <span class="text-indigo-600 font-sans font-semibold">
               {{ flippedCards[card.id] ? '點擊看名詞' : '點擊看定義' }}
             </span>
@@ -277,7 +271,7 @@ function toggleProblem(id: string) {
         <div>
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
             <Award class="h-4 w-4" />
-            <span>Quick Check Multiple Choice (pp. 59–60)</span>
+            <span>隨堂測驗 · 觀念選擇題</span>
           </div>
           <h2 class="mt-1 text-2xl font-bold text-slate-900">
             即時隨堂測驗（共 6 題）
@@ -344,7 +338,7 @@ function toggleProblem(id: string) {
     <!-- Part C: Problems and Applications -->
     <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
       <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">
-        Problems and Applications (pp. 60–61)
+        進階練習 · 計算與應用題
       </div>
       <h2 class="mt-1 text-2xl font-bold text-slate-900">
         精選習題與應用解析
@@ -366,7 +360,7 @@ function toggleProblem(id: string) {
           >
             <div class="flex items-center gap-2.5">
               <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-indigo-100 text-xs font-bold text-indigo-700">
-                P{{ prob.number }}
+                Q{{ prob.number }}
               </span>
               <span class="text-sm font-bold text-slate-900">{{ prob.title }}</span>
             </div>

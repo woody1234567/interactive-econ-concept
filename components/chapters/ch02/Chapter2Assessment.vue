@@ -13,7 +13,6 @@ interface Flashcard {
   termEn: string
   termZh: string
   definition: string
-  page: string
 }
 
 const flashcards: Flashcard[] = [
@@ -21,43 +20,37 @@ const flashcards: Flashcard[] = [
     id: 'cfd',
     termEn: 'Circular-Flow Diagram',
     termZh: '循環流程圖',
-    definition: '一種視覺化的經濟模型，用來展示貨幣與商品／要素如何透過市場在家戶與廠商之間循環流動。',
-    page: 'p. 22'
+    definition: '一種視覺化的經濟模型，用來展示貨幣與商品／要素如何透過市場在家戶與廠商之間循環流動。'
   },
   {
     id: 'ppf',
     termEn: 'Production Possibilities Frontier',
     termZh: '生產可能邊界',
-    definition: '顯示在既定的生產要素與生產技術下，經濟體所能生產的各種產出組合的圖形。',
-    page: 'p. 24'
+    definition: '顯示在既定的生產要素與生產技術下，經濟體所能生產的各種產出組合的圖形。'
   },
   {
     id: 'micro',
     termEn: 'Microeconomics',
     termZh: '個體經濟學',
-    definition: '研究家戶與廠商如何做決策，以及他們如何在特定市場中互動的經濟學分支。',
-    page: 'p. 27'
+    definition: '研究家戶與廠商如何做決策，以及他們如何在特定市場中互動的經濟學分支。'
   },
   {
     id: 'macro',
     termEn: 'Macroeconomics',
     termZh: '總體經濟學',
-    definition: '研究整體經濟現象的經濟學分支，包含通貨膨脹、失業率與經濟成長。',
-    page: 'p. 27'
+    definition: '研究整體經濟現象的經濟學分支，包含通貨膨脹、失業率與經濟成長。'
   },
   {
     id: 'positive',
     termEn: 'Positive Statements',
     termZh: '實證陳述',
-    definition: '試圖描述「世界實際上是什麼樣子」的主張，原則上可透過檢驗數據證據來證實或反駁。',
-    page: 'p. 28'
+    definition: '試圖描述「世界實際上是什麼樣子」的主張，原則上可透過檢驗數據證據來證實或反駁。'
   },
   {
     id: 'normative',
     termEn: 'Normative Statements',
     termZh: '規範陳述',
-    definition: '試圖主張「世界應該是什麼樣子」的處方性陳述，涉及價值判斷與倫理觀點，無法單靠數據決定。',
-    page: 'p. 28'
+    definition: '試圖主張「世界應該是什麼樣子」的處方性陳述，涉及價值判斷與倫理觀點，無法單靠數據決定。'
   }
 ]
 
@@ -110,7 +103,7 @@ const quizQuestions: QuizQuestion[] = [
       { id: 'd', text: 'd. 既無效率又不可行。' }
     ],
     correctId: 'b',
-    explanation: '如同 Figure 2 的點 D，落在 PPF 內部代表現有資源可以達成（可行），但尚未充分利用資源（無效率）。'
+    explanation: '如同前面 PPF 圖上的點 D，落在 PPF 內部代表現有資源可以達成（可行），但尚未充分利用資源（無效率）。'
   },
   {
     id: 'q4',
@@ -180,7 +173,7 @@ interface ProblemItem {
 const problems: ProblemItem[] = [
   {
     id: 'p2',
-    number: 2,
+    number: 1,
     title: '槍砲與奶油 PPF：鷹派與鴿派誰的「和平紅利」較大？',
     prompt:
       '假設社會只生產軍備（「槍砲」）與消費品（「奶油」），且存在鷹派（偏好高軍備）與鴿派（偏好低軍備）。若鄰國裁軍使兩派同時將槍砲產量減少「相同數量」，哪一派獲得的「和平紅利（奶油產量增加量）」較大？',
@@ -192,7 +185,7 @@ const problems: ProblemItem[] = [
   },
   {
     id: 'p3',
-    number: 3,
+    number: 2,
     title: '潔淨環境 vs. 工業產出的 PPF 與綠色發電技術',
     prompt:
       '以 PPF 描繪「潔淨環境」與「工業產出」的權衡。如果工程師研發出排放更少污染物的新型發電技術，PPF 會如何變化？',
@@ -203,7 +196,7 @@ const problems: ProblemItem[] = [
   },
   {
     id: 'p4',
-    number: 4,
+    number: 3,
     title: 'Larry、Moe 與 Curly 的三人分段 PPF（割草 vs. 洗車）',
     prompt:
       '三人每天各工作 10 小時。每小時產能：Larry 可割 1 草坪或洗 1 車；Moe 可割 1 草坪或洗 2 車；Curly 可割 2 草坪或洗 1 車。計算配置 A（全割草）、B（全洗車）、C（每人各花一半時間）、D（Larry 各半、Moe 只洗車、Curly 只割草）的產出，並找出無效率的配置。',
@@ -248,8 +241,7 @@ function toggleProblem(id: string) {
           "
           @click="toggleCard(card.id)"
         >
-          <div class="flex w-full items-center justify-between text-[11px] font-mono text-slate-400">
-            <span>{{ card.page }}</span>
+          <div class="flex w-full items-center justify-end text-[11px] text-slate-400">
             <span class="text-indigo-600 font-sans font-semibold">
               {{ flippedCards[card.id] ? '點擊看名詞' : '點擊看定義' }}
             </span>
@@ -274,7 +266,7 @@ function toggleProblem(id: string) {
         <div>
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
             <Award class="h-4 w-4" />
-            <span>Quick Check Multiple Choice (p. 35)</span>
+            <span>隨堂測驗 · Quick Check</span>
           </div>
           <h2 class="mt-1 text-2xl font-bold text-slate-900">
             即時隨堂測驗（共 6 題）
@@ -339,7 +331,7 @@ function toggleProblem(id: string) {
     <!-- Part C: Problems and Applications -->
     <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
       <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">
-        Problems and Applications (pp. 35–36)
+        應用練習 · Problems and Applications
       </div>
       <h2 class="mt-1 text-2xl font-bold text-slate-900">
         精選習題與應用解析
@@ -361,7 +353,7 @@ function toggleProblem(id: string) {
           >
             <div class="flex items-center gap-2.5">
               <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-indigo-100 text-xs font-bold text-indigo-700">
-                P{{ prob.number }}
+                Q{{ prob.number }}
               </span>
               <span class="text-sm font-bold text-slate-900">{{ prob.title }}</span>
             </div>

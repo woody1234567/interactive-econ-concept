@@ -14,10 +14,10 @@ const { markSectionComplete } = useLearningProgress('ch01')
 
 const sections = [
   { id: 'sec-intro', label: '導論：稀少性與十大原理' },
-  { id: 'sec-tradeoffs', label: '1-1a–b 權衡取捨與機會成本' },
-  { id: 'sec-marginal', label: '1-1c–d 邊際思考與誘因反應' },
-  { id: 'sec-markets', label: '1-2 貿易、市場與政府角色' },
-  { id: 'sec-macro', label: '1-3 生產力、通膨與短期權衡' },
+  { id: 'sec-tradeoffs', label: '權衡取捨與機會成本' },
+  { id: 'sec-marginal', label: '邊際思考與誘因反應' },
+  { id: 'sec-markets', label: '貿易、市場與政府角色' },
+  { id: 'sec-macro', label: '生產力、通膨與短期權衡' },
   { id: 'sec-assessment', label: '字卡、隨堂測驗與習題' }
 ]
 </script>
@@ -27,7 +27,7 @@ const sections = [
     chapter-key="ch01"
     part-label="Part I · Introduction · Chapter 1"
     title-zh="經濟學十大原理"
-    subtitle-en="Ten Principles of Economics (Mankiw pp. 3–18)"
+    subtitle-en="Ten Principles of Economics"
     :sections="sections"
   >
     <IntroScarcity @complete="markSectionComplete('sec-intro')" />

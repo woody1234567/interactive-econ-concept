@@ -5,14 +5,13 @@ const emit = defineEmits<{
 
 const { progress, saveQuizAnswer } = useLearningProgress('ch05')
 
-// 1. Key Concepts Flashcards (all 6 terms on p. 108)
+// 1. Key Concepts Flashcards
 interface Flashcard {
   id: string
   termEn: string
   termZh: string
   definition: string
   formula?: string
-  page: string
 }
 
 const flashcards: Flashcard[] = [
@@ -20,48 +19,42 @@ const flashcards: Flashcard[] = [
     id: 'elasticity',
     termEn: 'Elasticity',
     termZh: '彈性',
-    definition: '衡量需求量或供給量對其任一決定因素變動之反應程度的指標。',
-    page: 'p. 90'
+    definition: '衡量需求量或供給量對其任一決定因素變動之反應程度的指標。'
   },
   {
     id: 'ped',
     termEn: 'Price Elasticity of Demand',
     termZh: '需求價格彈性',
     definition: '衡量商品需求量對該商品價格變動之反應程度；以需求量變動百分比除以價格變動百分比（慣例取正值）。',
-    formula: '|%ΔQd ÷ %ΔP|',
-    page: 'p. 90'
+    formula: '|%ΔQd ÷ %ΔP|'
   },
   {
     id: 'tr',
     termEn: 'Total Revenue',
     termZh: '總收益',
     definition: '買家支付且由賣家收到的總金額，等於商品價格乘以銷售數量。',
-    formula: 'TR = P × Q',
-    page: 'p. 94'
+    formula: 'TR = P × Q'
   },
   {
     id: 'ied',
     termEn: 'Income Elasticity of Demand',
     termZh: '需求所得彈性',
     definition: '衡量商品需求量對消費者所得變動之反應程度；正常財為正、劣等財為負。',
-    formula: '%ΔQd ÷ %ΔIncome',
-    page: 'p. 97'
+    formula: '%ΔQd ÷ %ΔIncome'
   },
   {
     id: 'xped',
     termEn: 'Cross-Price Elasticity of Demand',
     termZh: '需求交叉價格彈性',
     definition: '衡量商品 1 需求量對商品 2 價格變動之反應程度；替代品為正、互補品為負。',
-    formula: '%ΔQ₁ ÷ %ΔP₂',
-    page: 'p. 98'
+    formula: '%ΔQ₁ ÷ %ΔP₂'
   },
   {
     id: 'pes',
     termEn: 'Price Elasticity of Supply',
     termZh: '供給價格彈性',
     definition: '衡量商品供給量對該商品價格變動之反應程度，取決於賣方調整產量的彈性與時間長短。',
-    formula: '%ΔQs ÷ %ΔP',
-    page: 'p. 98'
+    formula: '%ΔQs ÷ %ΔP'
   }
 ]
 
@@ -71,7 +64,7 @@ function toggleCard(id: string) {
   emit('complete')
 }
 
-// 2. Quick Check Multiple Choice (all 6 questions on p. 108)
+// 2. Quick Check Multiple Choice
 interface QuizQuestion {
   id: string
   question: string
@@ -167,35 +160,35 @@ const correctCount = computed(() =>
   quizQuestions.filter((q) => progress.value.quizAnswers[q.id] === q.correctId).length
 )
 
-// 3. Representative Problems & Applications (pp. 109-110) using UAccordion
+// 3. Representative Problems & Applications using UAccordion
 const problemItems = [
   {
-    label: '習題 2：商務客 vs. 度假客的紐約—波士頓機票彈性 (p. 109)',
+    label: '應用題 1：商務客 vs. 度假客的紐約—波士頓機票彈性',
     content:
       '當機票價格從 $200 漲到 $250（中點法 %ΔP = 50 / 225 ≈ 22.2%）：(i) 商務客需求量從 2,000 降至 1,900（%ΔQ = −100 / 1,950 ≈ −5.1%），需求彈性 ≈ 0.23（缺乏彈性）；(ii) 度假客需求量從 800 降至 600（%ΔQ = −200 / 700 ≈ −28.6%），需求彈性 ≈ 1.29（富有彈性）。原因在於商務客行程固定、幾乎沒有替代時間與交通選項，而度假客行程彈性大、容易改期或換地點。'
   },
   {
-    label: '習題 3：暖氣油的短期 (0.2) vs. 長期 (0.7) 需求變化 (p. 109)',
+    label: '應用題 2：暖氣油的短期 (0.2) vs. 長期 (0.7) 需求變化',
     content:
       '價格從 $1.80 漲到 $2.20，中點法 %ΔP = (2.20 − 1.80) / 2.00 = +20%。短期需求量變動 = 0.2 × 20% = 減少 4%；長期需求量變動 = 0.7 × 20% = 減少 14%。長期彈性較大是因為住戶有足夠時間改善房屋隔熱、更換更省能的暖氣設備或改用天然氣。'
   },
   {
-    label: '習題 6：DVD 的價格彈性與所得彈性計算 (p. 109)',
+    label: '應用題 3：DVD 的價格彈性與所得彈性計算',
     content:
       '(a) 價格從 $8 漲至 $10（%ΔP = 2/9 ≈ 22.2%）：所得 $10,000 時 Q 從 40→32（%ΔQ = −8/36 ≈ −22.2%），價格彈性 = 1.0；所得 $12,000 時 Q 從 50→45（%ΔQ = −5/47.5 ≈ −10.5%），價格彈性 ≈ 0.47。(b) 所得從 $10,000 增至 $12,000（%ΔI = 2,000/11,000 ≈ 18.2%）：P=$12 時 Q 從 24→30（%ΔQ = 6/27 ≈ 22.2%），所得彈性 ≈ +1.22；P=$16 時 Q 從 8→12（%ΔQ = 4/10 = 40%），所得彈性 ≈ +2.20（皆為正常財）。'
   },
   {
-    label: '習題 9：加油站的 Walt 與 Jessie 誰的彈性是 0、誰是 1？ (p. 109)',
+    label: '應用題 4：加油站的 Walt 與 Jessie 誰的彈性是 0、誰是 1？',
     content:
       'Walt 沒看油價就說「給我 10 加侖汽油」：無論價格怎麼變，需求量永遠固定為 10 加侖，因此需求價格彈性 = 0（完全無彈性）。Jessie 說「給我 10 美元的汽油」：無論價格怎麼變，總支出 P × Q 永遠固定為 $10（價格漲 10% 就少買約 10% 的量），因此需求價格彈性 = 1（單一彈性）。'
   },
   {
-    label: '習題 10：政府香菸漲價政策與青少年吸菸彈性 (pp. 109–110)',
+    label: '應用題 5：政府香菸漲價政策與青少年吸菸彈性',
     content:
       '(a) 香菸需求彈性為 0.4，欲使吸菸量減少 20%，需要價格上漲 20% ÷ 0.4 = 50%（以中點法或起始價推算，每包 $2 需漲至約 $3 或 $3.33）。(b) 長期（5 年後）效果比短期（1 年後）更大，因為長期需求彈性較高。(c) 青少年需求彈性高於成人，因為香菸支出占青少年零用錢比例較高、且成癮程度通常較淺，較容易因漲價而戒菸或不開始抽。'
   },
   {
-    label: '習題 12：為何全球乾旱提高農民總收入，但「僅堪薩斯乾旱」卻傷害堪薩斯農民？ (p. 110)',
+    label: '應用題 6：為何全球乾旱提高農民總收入，但「僅堪薩斯乾旱」卻傷害堪薩斯農民？',
     content:
       '全球乾旱使「世界穀物供給」大幅左移，因穀物整體需求缺乏彈性，世界糧價暴漲幅度大於減產幅度，農民總收益上升。但若「只有堪薩斯」發生乾旱，因堪薩斯僅占世界穀物供給的一小部分，世界穀物價格幾乎不會上漲（單一地區面臨極具彈性的需求），堪薩斯農民產量銳減卻賣不到高價，總收益因此暴跌！'
   }
@@ -210,7 +203,7 @@ const problemItems = [
         <div>
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
             <UIcon name="i-lucide-layers" class="h-4 w-4" />
-            <span>Key Concepts · 核心概念字卡 (p. 108)</span>
+            <span>Key Concepts · 核心概念字卡</span>
           </div>
           <h2 class="mt-1 text-2xl font-bold text-slate-900">
             點擊翻轉複習本章 6 大核心名詞
@@ -234,8 +227,7 @@ const problemItems = [
           "
           @click="toggleCard(card.id)"
         >
-          <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
-            <span>{{ card.page }}</span>
+          <div class="flex items-center justify-end text-[11px] font-mono text-slate-400">
             <span class="text-indigo-600 font-semibold">
               {{ flippedCards[card.id] ? '點擊收合' : '點擊看定義' }}
             </span>
@@ -264,7 +256,7 @@ const problemItems = [
         <div>
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600">
             <UIcon name="i-lucide-award" class="h-4 w-4" />
-            <span>Quick Check Multiple Choice · 課本隨堂選擇題 (p. 108)</span>
+            <span>Quick Check Multiple Choice · 隨堂選擇題</span>
           </div>
           <h2 class="mt-1 text-2xl font-bold text-slate-900">
             即時測驗與詳解（自動儲存進度）
@@ -330,7 +322,7 @@ const problemItems = [
     <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
       <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600">
         <UIcon name="i-lucide-book-open" class="h-4 w-4" />
-        <span>Problems and Applications · 精選習題與分步詳解 (pp. 109–110)</span>
+        <span>Problems and Applications · 精選應用題與分步詳解</span>
       </div>
       <h2 class="mt-1 text-2xl font-bold text-slate-900">
         課後應用題詳解

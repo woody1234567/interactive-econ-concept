@@ -122,7 +122,7 @@ function resetDefaults() {
       <div>
         <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
           <TrendingUp class="h-4 w-4" />
-          <span>2-1e · Figures 2 &amp; 3 · Production Possibilities Frontier (pp. 24–26)</span>
+          <span>經濟模型二 · 生產可能邊界 (Production Possibilities Frontier)</span>
         </div>
         <h2 class="mt-1 text-2xl font-bold text-slate-900">
           第二個經濟模型：生產可能邊界（PPF）與機會成本
@@ -300,7 +300,7 @@ function resetDefaults() {
         <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
           <span>虛線橘線 = 切線斜率（邊際機會成本）</span>
           <span v-if="hasTechShift" class="font-semibold text-emerald-700">
-            綠線 = 電腦科技進步後的新 PPF（Figure 3）
+            綠線 = 電腦科技進步後的新 PPF
           </span>
         </div>
       </div>
@@ -342,7 +342,7 @@ function resetDefaults() {
         <!-- Slider 2: Computer Tech Advance (Figure 3) -->
         <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
           <div class="flex items-center justify-between text-xs font-bold text-emerald-900">
-            <span>Figure 3 電腦產業技術進步</span>
+            <span>模擬：電腦產業技術進步</span>
             <span class="font-mono">{{ formatNumber(computerTechMax) }} 台上限</span>
           </div>
           <input
@@ -363,7 +363,7 @@ function resetDefaults() {
               class="shrink-0 rounded-lg bg-emerald-600 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-700"
               @click="triggerFigure3Shift"
             >
-              套用 Figure 3
+              套用技術進步
             </button>
           </div>
         </div>

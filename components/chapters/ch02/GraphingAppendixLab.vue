@@ -73,7 +73,7 @@ const activeTrap = ref<'omitted' | 'reverse' | 'minivan'>('omitted')
 const traps = [
   {
     id: 'omitted' as const,
-    badge: 'Figure A-6 · 遺漏變數 (Omitted Variable)',
+    badge: '遺漏變數 (Omitted Variable)',
     title: '家中打火機數量越多，罹癌風險越高？',
     xAxis: '家中打火機數量',
     yAxis: '罹患癌症風險',
@@ -82,7 +82,7 @@ const traps = [
   },
   {
     id: 'reverse' as const,
-    badge: 'Figure A-7 · 反向因果 (Reverse Causality)',
+    badge: '反向因果 (Reverse Causality)',
     title: '警察越多的城市，暴力犯罪率越高？',
     xAxis: '每千人警察數',
     yAxis: '每千人暴力犯罪數',
@@ -91,7 +91,7 @@ const traps = [
   },
   {
     id: 'minivan' as const,
-    badge: 'p. 45 · 預期與時間順序陷阱',
+    badge: '預期與時間順序陷阱',
     title: '休旅車（Minivan）銷量增加，導致新生兒出生？',
     xAxis: '休旅車購買時間',
     yAxis: '家庭人口增加',
@@ -109,10 +109,10 @@ const currentTrap = computed(() => traps.find((t) => t.id === activeTrap.value) 
       <div>
         <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
           <LineChart class="h-4 w-4" />
-          <span>Appendix · Graphing: A Brief Review (pp. 37–45)</span>
+          <span>經濟學圖表基礎 · Graphing Basics</span>
         </div>
         <h2 class="mt-1 text-2xl font-bold text-slate-900">
-          附錄實驗室：需求曲線移動、斜率計算與因果陷阱
+          經濟學圖表基礎：需求曲線移動、斜率計算與因果陷阱
         </h2>
       </div>
       <button
@@ -325,7 +325,7 @@ const currentTrap = computed(() => traps.find((t) => t.id === activeTrap.value) 
         <!-- Slope Calculator (Figure A-5) -->
         <div class="rounded-xl border border-amber-200 bg-amber-50/60 p-4">
           <div class="text-xs font-bold text-amber-900">
-            3. 直線斜率計算器（Figure A-5, 在 D1 上任選兩點）
+            3. 直線斜率計算器（在 D1 上任選兩點）
           </div>
           <div class="mt-2.5 grid grid-cols-2 gap-2 text-xs">
             <label class="block">
@@ -372,7 +372,7 @@ const currentTrap = computed(() => traps.find((t) => t.id === activeTrap.value) 
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-sm font-bold text-rose-900">
           <AlertTriangle class="h-4 w-4 text-rose-600" />
-          <span>小心圖表裡的因果陷阱：相關 ≠ 因果（pp. 43–45）</span>
+          <span>小心圖表裡的因果陷阱：相關 ≠ 因果</span>
         </div>
         <div class="flex flex-wrap gap-1.5">
           <button

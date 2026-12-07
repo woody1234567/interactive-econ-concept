@@ -74,7 +74,7 @@ function mapY(val: number, maxVal: number) {
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
         <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">
-          3-1b · Specialization and Trade (Figure 2)
+          專業化與貿易 · Specialization and Trade
         </div>
         <h2 class="mt-1 text-2xl font-bold text-slate-900">
           專業化與貿易模擬器：如何突破 PPF？
@@ -177,7 +177,7 @@ function mapY(val: number, maxVal: number) {
       <!-- Frank Figure 2(a) -->
       <div class="rounded-xl border border-stone-200 bg-white p-4">
         <div class="flex items-center justify-between text-xs">
-          <span class="font-bold text-indigo-900">(a) Frank 的生產與消費</span>
+          <span class="font-bold text-indigo-900">Frank 的生產與消費</span>
           <span class="font-mono text-emerald-700 font-bold">
             A* ({{ sim.frankConsumption.potatoes }}, {{ sim.frankConsumption.meat }})
           </span>
@@ -256,7 +256,7 @@ function mapY(val: number, maxVal: number) {
       <!-- Rose Figure 2(b) -->
       <div class="rounded-xl border border-stone-200 bg-white p-4">
         <div class="flex items-center justify-between text-xs">
-          <span class="font-bold text-amber-900">(b) Rose 的生產與消費</span>
+          <span class="font-bold text-amber-900">Rose 的生產與消費</span>
           <span class="font-mono text-emerald-700 font-bold">
             B* ({{ sim.roseConsumption.potatoes }}, {{ sim.roseConsumption.meat }})
           </span>
@@ -337,7 +337,7 @@ function mapY(val: number, maxVal: number) {
     <div class="mt-6 overflow-x-auto rounded-xl border border-stone-200">
       <div class="bg-stone-50 px-4 py-2.5 text-xs font-bold text-slate-700 border-b border-stone-200 flex items-center gap-1.5">
         <Sparkles class="h-4 w-4 text-amber-500" />
-        (c) 貿易利得總表（The Gains from Trade: A Summary）
+        貿易利得總表（The Gains from Trade: A Summary）
       </div>
       <table class="w-full text-left text-sm">
         <thead class="bg-stone-50/60 text-xs text-slate-500 border-b border-stone-200">

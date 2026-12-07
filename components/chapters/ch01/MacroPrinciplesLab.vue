@@ -95,7 +95,7 @@ function markInteracted() {
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600">
           <TrendingUp class="h-4 w-4" />
-          <span>1-3a 原理 8 · Productivity &amp; Living Standards (p. 13)</span>
+          <span>原理 8 · Productivity &amp; Living Standards</span>
         </div>
         <button
           type="button"
@@ -198,7 +198,7 @@ function markInteracted() {
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-600">
           <Banknote class="h-4 w-4" />
-          <span>1-3b 原理 9 · Inflation 通貨膨脹 (pp. 13–15)</span>
+          <span>原理 9 · Inflation 通貨膨脹</span>
         </div>
         <div class="flex gap-2">
           <button
@@ -296,7 +296,7 @@ function markInteracted() {
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2 text-xs font-bold text-slate-800">
             <Newspaper class="h-4 w-4 text-indigo-600" />
-            <span>In the News (p. 14)：破窗謬誤（Broken Window Fallacy）</span>
+            <span>經典思考：破窗謬誤（Broken Window Fallacy）</span>
           </div>
           <button
             type="button"
@@ -323,7 +323,7 @@ function markInteracted() {
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
           <Activity class="h-4 w-4" />
-          <span>1-3c 原理 10 · Short-Run Trade-off &amp; Business Cycle (p. 15)</span>
+          <span>原理 10 · Short-Run Trade-off &amp; Business Cycle</span>
         </div>
         <button
           type="button"

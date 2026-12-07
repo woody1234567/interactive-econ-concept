@@ -62,7 +62,7 @@ function resetDefaults() {
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
         <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">
-          3-1a · Production Possibilities Frontier (Figure 1)
+          生產可能邊界 · Production Possibilities Frontier
         </div>
         <h2 class="mt-1 text-2xl font-bold text-slate-900">
           現代經濟的寓言：生產可能邊界（PPF）
@@ -168,7 +168,7 @@ function resetDefaults() {
       <!-- Frank's PPF -->
       <div class="rounded-xl border border-indigo-100 bg-stone-50/70 p-4">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-bold text-indigo-900">(b) Frank 的生產可能邊界</h3>
+          <h3 class="text-sm font-bold text-indigo-900">Frank 的生產可能邊界</h3>
           <span class="rounded-full bg-indigo-100 px-2.5 py-0.5 font-mono text-xs font-bold text-indigo-700">
             點 A ({{ frankPoint.potatoes }} oz 馬鈴薯, {{ frankPoint.meat }} oz 肉)
           </span>
@@ -276,7 +276,7 @@ function resetDefaults() {
       <!-- Rose's PPF -->
       <div class="rounded-xl border border-amber-100 bg-stone-50/70 p-4">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-bold text-amber-900">(c) Rose 的生產可能邊界</h3>
+          <h3 class="text-sm font-bold text-amber-900">Rose 的生產可能邊界</h3>
           <span class="rounded-full bg-amber-100 px-2.5 py-0.5 font-mono text-xs font-bold text-amber-800">
             點 B ({{ rosePoint.potatoes }} oz 馬鈴薯, {{ rosePoint.meat }} oz 肉)
           </span>
@@ -392,7 +392,7 @@ function resetDefaults() {
       <div class="flex items-start gap-2.5">
         <HelpCircle class="mt-0.5 h-5 w-5 shrink-0 text-indigo-600" />
         <div class="flex-1">
-          <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">Quick Quiz 1 (p. 52)</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">隨堂思考 · PPF 與貿易</div>
           <p class="mt-1 text-sm text-slate-800">
             魯賓遜（Robinson Crusoe）獨自流落荒島，每天靠採椰子與捕魚維生。如果他獨自生活，他的 PPF 是否限制了他的消費？如果他能與島上原住民貿易，他還會面臨相同的消費限制嗎？
           </p>

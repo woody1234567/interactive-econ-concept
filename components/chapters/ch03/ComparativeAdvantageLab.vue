@@ -40,7 +40,7 @@ function nameOf(id: string | 'tie') {
 <template>
   <section id="sec-comparative" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
     <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">
-      3-2 · Comparative Advantage &amp; The Price of the Trade (Table 1)
+      比較利益與貿易價格 · Comparative Advantage &amp; Trade Price
     </div>
     <h2 class="mt-1 text-2xl font-bold text-slate-900">
       比較利益：專業化分工的真正驅動力
@@ -56,7 +56,7 @@ function nameOf(id: string | 'tie') {
     <!-- Two Definitions Side-by-Side -->
     <div class="mt-5 grid gap-4 md:grid-cols-2">
       <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
-        <div class="text-xs font-bold uppercase text-slate-500">3-2a · Absolute Advantage</div>
+        <div class="text-xs font-bold uppercase text-slate-500">絕對利益 · Absolute Advantage</div>
         <h3 class="mt-1 text-base font-bold text-slate-900">絕對利益（比投入數量）</h3>
         <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
           生產某項商品時，所需<strong>投入（例如時間）較少</strong>的生產者擁有絕對利益。
@@ -74,7 +74,7 @@ function nameOf(id: string | 'tie') {
       </div>
 
       <div class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-4">
-        <div class="text-xs font-bold uppercase text-indigo-600">3-2b · Comparative Advantage</div>
+        <div class="text-xs font-bold uppercase text-indigo-600">比較利益 · Comparative Advantage</div>
         <h3 class="mt-1 text-base font-bold text-indigo-950">比較利益（比機會成本）</h3>
         <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">
           生產某項商品時，<strong>機會成本（Opportunity Cost）較低</strong>的生產者擁有比較利益。
@@ -96,7 +96,7 @@ function nameOf(id: string | 'tie') {
     <div class="mt-6 overflow-x-auto rounded-xl border border-stone-200">
       <div class="bg-stone-50 px-4 py-2.5 text-xs font-bold text-slate-700 border-b border-stone-200 flex items-center gap-1.5">
         <Scale class="h-4 w-4 text-indigo-600" />
-        Table 1：肉類與馬鈴薯的機會成本（互為倒數關係）
+        機會成本比較表：肉類與馬鈴薯（互為倒數關係）
       </div>
       <table class="w-full text-left text-sm">
         <thead class="bg-stone-50/60 text-xs text-slate-500 border-b border-stone-200">
@@ -146,7 +146,7 @@ function nameOf(id: string | 'tie') {
         <div>
           <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 flex items-center gap-1.5">
             <TrendingUp class="h-4 w-4" />
-            3-2d · The Price of the Trade（互動議價區間）
+            貿易價格 · The Price of the Trade（互動議價區間）
           </div>
           <h3 class="mt-1 text-lg font-bold text-slate-900">
             貿易價格要定在哪裡，雙方才會同時獲利？
@@ -259,7 +259,7 @@ function nameOf(id: string | 'tie') {
       <div class="flex items-start gap-2.5">
         <HelpCircle class="mt-0.5 h-5 w-5 shrink-0 text-indigo-600" />
         <div class="flex-1">
-          <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">Quick Quiz 2 (p. 54)</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">隨堂思考 · 絕對利益與比較利益</div>
           <p class="mt-1 text-sm text-slate-800">
             魯賓遜每小時可採 <strong>10 顆椰子</strong>或捕 <strong>1 條魚</strong>；他的朋友星期五（Friday）每小時可採 <strong>30 顆椰子</strong>或捕 <strong>2 條魚</strong>。兩人捕 1 條魚的機會成本分別是多少？誰在捕魚上有絕對利益？誰有比較利益？
           </p>

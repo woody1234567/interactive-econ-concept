@@ -90,7 +90,7 @@ function toggleRevealAll() {
   <section id="sec-disagree" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
     <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
       <MessageSquareWarning class="h-4 w-4" />
-      <span>2-3 · Why Economists Disagree &amp; Table 1 (pp. 30–32)</span>
+      <span>意見分歧與專業共識 · Why Economists Disagree</span>
     </div>
     <h2 class="mt-1 text-2xl font-bold text-slate-900">
       經濟學家為何意見分歧？以及他們驚人的高度共識
@@ -105,7 +105,7 @@ function toggleRevealAll() {
       <!-- 2-3a Scientific Judgments -->
       <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-5">
         <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">
-          原因一 · 2-3a 科學判斷差異 (p. 30–31)
+          原因一 · 科學判斷差異
         </div>
         <h3 class="mt-1 text-base font-bold text-slate-900">
           所得稅 vs. 消費稅：儲蓄對稅制有多敏感？
@@ -149,7 +149,7 @@ function toggleRevealAll() {
       <!-- 2-3b Differences in Values -->
       <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-5">
         <div class="text-xs font-bold uppercase tracking-wider text-amber-700">
-          原因二 · 2-3b 價值觀差異 (p. 31)
+          原因二 · 價值觀差異
         </div>
         <h3 class="mt-1 text-base font-bold text-slate-900">
           Peter 與 Paula 的水井稅：怎樣才算「公平」？
@@ -216,7 +216,7 @@ function toggleRevealAll() {
         <div>
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700">
             <Users class="h-4 w-4" />
-            <span>Table 1 · 20 項多數經濟學家達成共識的命題 (p. 32)</span>
+            <span>20 項多數經濟學家達成共識的命題</span>
           </div>
           <p class="mt-1 text-xs text-slate-600">
             先猜猜看專業經濟學家有多同意以下政策命題，再點擊各項目揭曉調查同意比例（78%–93%）！

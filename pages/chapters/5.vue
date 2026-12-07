@@ -13,11 +13,11 @@ useHead({
 const { markSectionComplete } = useLearningProgress('ch05')
 
 const sections = [
-  { id: 'sec-demand-elasticity', label: '5-1a–d 需求價格彈性與中點法' },
-  { id: 'sec-total-revenue', label: '5-1e–f 總收益與線性需求曲線' },
-  { id: 'sec-other-elasticities', label: '5-1g 所得與交叉價格彈性' },
-  { id: 'sec-supply-elasticity', label: '5-2 供給彈性與產能瓶頸' },
-  { id: 'sec-applications', label: '5-3 供需與彈性的三大應用' },
+  { id: 'sec-demand-elasticity', label: '需求價格彈性與中點法' },
+  { id: 'sec-total-revenue', label: '總收益與線性需求曲線' },
+  { id: 'sec-other-elasticities', label: '所得與交叉價格彈性' },
+  { id: 'sec-supply-elasticity', label: '供給彈性與產能瓶頸' },
+  { id: 'sec-applications', label: '供需與彈性的三大應用' },
   { id: 'sec-assessment', label: '字卡、隨堂測驗與習題' }
 ]
 </script>
@@ -27,7 +27,7 @@ const sections = [
     chapter-key="ch05"
     part-label="Part II · How Markets Work · Chapter 5"
     title-zh="彈性與其應用"
-    subtitle-en="Elasticity and Its Application (Mankiw pp. 89–110)"
+    subtitle-en="Elasticity and Its Application"
     :sections="sections"
   >
     <DemandElasticityLab @complete="markSectionComplete('sec-demand-elasticity')" />

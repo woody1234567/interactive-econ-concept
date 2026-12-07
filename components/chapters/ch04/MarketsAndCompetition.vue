@@ -112,7 +112,7 @@ function selectMarket(id: string) {
     <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
       <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
         <Store class="h-4 w-4" />
-        <span>Chapter 4 Intro · 4-1 市場與競爭 (pp. 65–67)</span>
+        <span>市場導覽 · 市場與競爭</span>
       </div>
       <h2 class="mt-1 text-2xl font-bold text-slate-900">
         為什麼這些商品的價格會劇烈波動？
@@ -196,7 +196,7 @@ function selectMarket(id: string) {
     <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
       <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
         <Scale class="h-4 w-4" />
-        <span>4-1a & 4-1b · 什麼是市場與競爭？</span>
+        <span>市場結構 · 什麼是市場與競爭？</span>
       </div>
       <h3 class="mt-1 text-xl font-bold text-slate-900">
         市場結構光譜探索器
@@ -260,7 +260,7 @@ function selectMarket(id: string) {
           <div class="flex items-start gap-2.5">
             <HelpCircle class="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
             <div class="text-xs sm:text-sm text-slate-800">
-              <span class="font-bold text-amber-800">隨堂小思考 (Quick Quiz, p. 67)：</span>
+              <span class="font-bold text-amber-800">隨堂小思考：</span>
               什麼是市場？完全競爭市場必須具備哪兩項核心特徵？
             </div>
           </div>

@@ -114,7 +114,7 @@ function markInteracted() {
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
           <PhoneCall class="h-4 w-4" />
-          <span>1-1c 原理 3 · Rational People Think at the Margin (pp. 6–7)</span>
+          <span>原理 3 · Rational People Think at the Margin</span>
         </div>
         <div class="flex gap-1.5">
           <button
@@ -357,7 +357,7 @@ function markInteracted() {
     <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
       <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-600">
         <ShieldAlert class="h-4 w-4" />
-        <span>1-1d 原理 4 · People Respond to Incentives (pp. 7–9)</span>
+        <span>原理 4 · People Respond to Incentives</span>
       </div>
       <h2 class="mt-1 text-2xl font-bold text-slate-900">
         人們對誘因做出反應：政策的直接效果與非預期後果
@@ -436,7 +436,7 @@ function markInteracted() {
       <div class="mt-5 rounded-xl border border-amber-200 bg-amber-50/40 p-4">
         <div class="flex items-center gap-2 text-xs font-bold text-amber-900">
           <Fuel class="h-4 w-4 text-amber-600" />
-          <span>Case Study：2005–2008 美國油價從 $2 漲到 $4 的誘因連鎖反應（點擊探索）</span>
+          <span>真實案例：2005–2008 美國油價從 $2 漲到 $4 的誘因連鎖反應（點擊探索）</span>
         </div>
         <div class="mt-3 flex flex-wrap gap-2">
           <button

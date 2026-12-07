@@ -90,7 +90,7 @@ const trCurvePath = computed(() => {
         <div>
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
             <UIcon name="i-lucide-trending-up" class="h-4 w-4" />
-            <span>5-1e–f · Figures 2, 3 &amp; 4 總收益與線性需求曲線 (pp. 94–97)</span>
+            <span>總收益分析 · 彈性與線性需求曲線</span>
           </div>
           <h2 class="mt-1 text-2xl font-bold text-slate-900">
             漲價會賺更多還是更少？總收益與線性需求彈性
@@ -124,7 +124,7 @@ const trCurvePath = computed(() => {
               實驗一：漲價面積拔河戰 — 面積 A（漲價多賺）vs. 面積 B（銷量流失）
             </h3>
             <p class="text-xs text-slate-500 mt-0.5">
-              比較價格從 $4 漲到 $5 時，缺乏彈性（Figure 3a）與富有彈性（Figure 3b）對總收益截然不同的影響。
+              比較價格從 $4 漲到 $5 時，缺乏彈性與富有彈性對總收益截然不同的影響。
             </p>
           </div>
           <div class="flex gap-2">
@@ -278,7 +278,7 @@ const trCurvePath = computed(() => {
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-base font-bold text-slate-900">
-              實驗二：直線需求曲線斜率固定，但彈性處處不同！（Figure 4）
+              實驗二：直線需求曲線斜率固定，但彈性處處不同！
             </h3>
             <p class="text-xs text-slate-500 mt-0.5">
               拖動價格滑桿沿著線性需求曲線 <span class="font-mono">Q = 14 − 2P</span> 移動，觀察「高價區富有彈性、低價區缺乏彈性」與總收益倒 U 曲線的對應關係。

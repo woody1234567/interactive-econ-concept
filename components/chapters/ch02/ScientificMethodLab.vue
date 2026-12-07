@@ -68,7 +68,7 @@ const activeCase = ref<'oil' | 'eve' | 'steam'>('oil')
 const cases = [
   {
     id: 'oil' as const,
-    tag: '歷史自然實驗 (p. 21)',
+    tag: '歷史自然實驗',
     title: '中東戰爭與原油供給中斷',
     summary:
       '經濟學家無法像物理學家一樣在實驗室隨意操縱一國的貨幣政策，因此必須密切觀察「歷史提供的自然實驗（Natural Experiments）」。當中東戰爭中斷原油供給、油價飆升時，雖然衝擊消費者生活水準，卻讓經濟學家得以研究關鍵自然資源對全球經濟的衝擊。',
@@ -76,7 +76,7 @@ const cases = [
   },
   {
     id: 'eve' as const,
-    tag: 'In the News (p. 33)',
+    tag: '虛擬經濟案例',
     title: '《EVE Online》的虛擬中央銀行總裁',
     summary:
       '冰島遊戲公司 CCP Games 聘請經濟學家 Eyjólfur Guðmundsson 管理超過 40 萬名玩家的星際虛擬經濟。遊戲中有原物料市場、貿易聯盟、通貨膨脹與景氣衰退，甚至出現現實罕見的「全額準備金銀行（Full-reserve banking）」可供學者研究。',
@@ -84,7 +84,7 @@ const cases = [
   },
   {
     id: 'steam' as const,
-    tag: 'In the News (p. 33)',
+    tag: '虛擬經濟案例',
     title: 'Valve / Steam 與歐元區危機專家',
     summary:
       'Valve 執行長 Gabe Newell 為了串聯《Team Fortress 2》等不同 Steam 遊戲的虛擬道具經濟（相當於建立共同貨幣並處理國際收支問題），特地延攬曾深入研究希臘債務與歐元區危機的經濟學家 Yanis Varoufakis 擔任駐社經濟學家。',
@@ -99,7 +99,7 @@ const currentCase = computed(() => cases.find((c) => c.id === activeCase.value) 
   <section id="sec-scientific" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
     <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
       <Beaker class="h-4 w-4" />
-      <span>2-1a – 2-1c · The Economist as Scientist</span>
+      <span>經濟學的科學方法 · The Economist as Scientist</span>
     </div>
     <h2 class="mt-1 text-2xl font-bold text-slate-900">
       經濟學家作為科學家：科學方法、假設藝術與經濟模型
@@ -126,9 +126,6 @@ const currentCase = computed(() => cases.find((c) => c.id === activeCase.value) 
             <Lightbulb class="h-4 w-4 text-amber-500" />
             <span>假設實驗 1：十層樓墜落物（物理類比）</span>
           </div>
-          <span class="rounded-full bg-indigo-100 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700">
-            p. 21
-          </span>
         </div>
 
         <p class="mt-2 text-xs text-slate-600 leading-relaxed">
@@ -196,9 +193,6 @@ const currentCase = computed(() => cases.find((c) => c.id === activeCase.value) 
             <Compass class="h-4 w-4 text-indigo-600" />
             <span>假設實驗 2：貨幣供給變動的價格假設</span>
           </div>
-          <span class="rounded-full bg-indigo-100 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700">
-            p. 21–22
-          </span>
         </div>
 
         <p class="mt-2 text-xs text-slate-600">
@@ -258,7 +252,7 @@ const currentCase = computed(() => cases.find((c) => c.id === activeCase.value) 
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-sm font-bold text-slate-900">
           <Gamepad2 class="h-4 w-4 text-indigo-600" />
-          <span>沒有實驗室怎麼辦？自然實驗與虛擬遊戲經濟（In the News）</span>
+          <span>沒有實驗室怎麼辦？自然實驗與虛擬遊戲經濟</span>
         </div>
         <div class="flex flex-wrap gap-1.5">
           <button

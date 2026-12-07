@@ -127,7 +127,7 @@ function resetSupplyLab() {
         <div>
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600">
             <TrendingUp class="h-4 w-4" />
-            <span>4-3a & 4-3b · Figure 5 & 6 供給法則與水平加總 (pp. 73–75)</span>
+            <span>供給基礎 · 供給法則與水平加總</span>
           </div>
           <h2 class="mt-1 text-2xl font-bold text-slate-900">
             個別供給與市場供給實驗室
@@ -302,7 +302,7 @@ function resetSupplyLab() {
     <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
       <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600">
         <Factory class="h-4 w-4" />
-        <span>4-3c · Table 2 & Figure 7 供給曲線移動 vs. 沿線移動 (pp. 75–76)</span>
+        <span>供給變動 · 供給曲線移動 vs. 沿線移動</span>
       </div>
       <h3 class="mt-1 text-xl font-bold text-slate-900">
         影響賣家決策的五大變數

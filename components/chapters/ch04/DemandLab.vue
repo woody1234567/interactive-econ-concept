@@ -162,7 +162,7 @@ function resetDemandLab() {
         <div>
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
             <TrendingDown class="h-4 w-4" />
-            <span>4-2a & 4-2b · Figure 1 & 2 需求法則與水平加總 (pp. 67–69)</span>
+            <span>需求基礎 · 需求法則與水平加總</span>
           </div>
           <h2 class="mt-1 text-2xl font-bold text-slate-900">
             個人需求與市場需求實驗室
@@ -226,7 +226,7 @@ function resetDemandLab() {
           @click="togglePeter"
         >
           <Users class="h-4 w-4" />
-          {{ includePeter ? '已加入第 3 位買家 Peter' : '+ 加入買家 Peter (p. 71)' }}
+          {{ includePeter ? '已加入第 3 位買家 Peter' : '+ 加入第 3 位買家 Peter' }}
         </button>
       </div>
 
@@ -379,7 +379,7 @@ function resetDemandLab() {
     <!-- Part B: Table 1 & Figure 3 — Shift vs. Movement -->
     <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
       <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">
-        4-2c · Table 1 & Figure 3 需求曲線移動 vs. 沿線移動 (pp. 69–71)
+        需求變動 · 需求曲線移動 vs. 沿線移動
       </div>
       <h3 class="mt-1 text-xl font-bold text-slate-900">
         哪些因素會讓需求曲線「整條移動」？
@@ -482,7 +482,7 @@ function resetDemandLab() {
     <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
       <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-600">
         <Cigarette class="h-4 w-4" />
-        <span>Case Study · Figure 4 減少吸菸量的兩種公共政策 (pp. 71–72)</span>
+        <span>案例分析 · 減少吸菸量的兩種公共政策</span>
       </div>
       <h3 class="mt-1 text-xl font-bold text-slate-900">
         反菸宣導 vs. 課徵菸稅：圖形上有何不同？
@@ -591,7 +591,7 @@ function resetDemandLab() {
           </div>
 
           <div class="rounded-xl bg-indigo-50/60 p-3.5 border border-indigo-100 text-xs text-slate-700">
-            <strong class="text-indigo-900">實證數據延伸（p. 72）：</strong>
+            <strong class="text-indigo-900">實證數據延伸：</strong>
             經濟學家發現香菸價格每上漲 10%，總吸菸量約減少 <strong>4%</strong>，青少年吸菸量更減少 <strong>12%</strong>。此外，實證研究顯示較低菸價常伴隨較高大麻使用率，代表香菸與大麻更像是<strong>互補品（Complements）</strong>而非替代品。
           </div>
         </div>

@@ -188,7 +188,7 @@ const curvePath = computed(() => {
         <div>
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
             <UIcon name="i-lucide-activity" class="h-4 w-4" />
-            <span>5-1a–d · Figure 1 &amp; FYI 需求價格彈性與中點法 (pp. 89–94)</span>
+            <span>需求價格彈性 · 中點法與決定因素</span>
           </div>
           <h2 class="mt-1 text-2xl font-bold text-slate-900">
             需求價格彈性、四大決定因素與中點法
@@ -378,7 +378,7 @@ const curvePath = computed(() => {
       <!-- Sub-lab 2: Figure 1 Five Varieties of Demand Curves -->
       <div class="mt-6">
         <h3 class="text-base font-bold text-slate-900">
-          實驗二：五種需求曲線光譜（Figure 1）
+          實驗二：五種需求曲線光譜
         </h3>
         <p class="text-xs text-slate-500 mt-0.5">
           經驗法則：通過同一點的曲線<strong>越平緩，彈性越大；越陡峭，彈性越小</strong>。點選下方五種情境觀察價格從 $4 漲到 $5（+22%）時的變化：
@@ -555,7 +555,7 @@ const curvePath = computed(() => {
         <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900">
-              FYI · 真實世界商品的需求彈性估計 (p. 94)
+              真實世界商品的需求彈性估計
             </h3>
             <UBadge color="neutral" variant="subtle" size="xs">
               實證估計值

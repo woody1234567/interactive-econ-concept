@@ -14,10 +14,10 @@ const { markSectionComplete } = useLearningProgress('ch03')
 
 const sections = [
   { id: 'sec-intro', label: '導論：全球相互依存' },
-  { id: 'sec-ppf', label: '3-1a 生產可能邊界 (PPF)' },
-  { id: 'sec-trade', label: '3-1b 專業化與貿易模擬' },
-  { id: 'sec-comparative', label: '3-2 比較利益與貿易價格' },
-  { id: 'sec-applications', label: '3-3 現實應用與國際貿易' },
+  { id: 'sec-ppf', label: '生產可能邊界 (PPF)' },
+  { id: 'sec-trade', label: '專業化與貿易模擬' },
+  { id: 'sec-comparative', label: '比較利益與貿易價格' },
+  { id: 'sec-applications', label: '現實應用與國際貿易' },
   { id: 'sec-assessment', label: '字卡、隨堂測驗與習題' }
 ]
 </script>
@@ -27,7 +27,7 @@ const sections = [
     chapter-key="ch03"
     part-label="Part I · Introduction · Chapter 3"
     title-zh="相互依存與貿易利得"
-    subtitle-en="Interdependence and the Gains from Trade (Mankiw pp. 47–61)"
+    subtitle-en="Interdependence and the Gains from Trade"
     :sections="sections"
   >
     <GlobalInterdependenceIntro @complete="markSectionComplete('sec-intro')" />

@@ -64,7 +64,7 @@ onUnmounted(() => {
         <div>
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600">
             <Scale class="h-4 w-4" />
-            <span>4-4a · Figure 8 & 9 市場均衡、剩餘與短缺 (pp. 77–79)</span>
+            <span>市場均衡 · 均衡價格、剩餘與短缺</span>
           </div>
           <h2 class="mt-1 text-2xl font-bold text-slate-900">
             市場均衡與價格自動調整模擬器
@@ -113,9 +113,9 @@ onUnmounted(() => {
           >
           <div class="mt-1 flex justify-between text-[11px] font-mono text-slate-500">
             <span>$1.00</span>
-            <span>$1.50 (Figure 9b 短缺)</span>
+            <span>$1.50 (短缺)</span>
             <span>$2.00 (均衡)</span>
-            <span>$2.50 (Figure 9a 剩餘)</span>
+            <span>$2.50 (剩餘)</span>
             <span>$3.00</span>
           </div>
         </div>

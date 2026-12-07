@@ -27,7 +27,7 @@ const showQuiz3 = ref(false)
 <template>
   <section id="sec-applications" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
     <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">
-      3-3 &amp; 3-4 · Applications of Comparative Advantage
+      真實應用 · Applications of Comparative Advantage
     </div>
     <h2 class="mt-1 text-2xl font-bold text-slate-900">
       比較利益的真實應用：從修剪草坪到國際貿易
@@ -40,7 +40,7 @@ const showQuiz3 = ref(false)
     <div class="mt-6 rounded-xl border border-stone-200 bg-stone-50/70 p-5">
       <div class="flex items-center gap-2 text-sm font-bold text-slate-900">
         <Scissors class="h-4 w-4 text-indigo-600" />
-        <span>3-3a：美式足球巨星 Tom Brady 應該自己修剪草坪嗎？</span>
+        <span>應用一：美式足球巨星 Tom Brady 應該自己修剪草坪嗎？</span>
       </div>
       <p class="mt-2 text-sm text-slate-600 leading-relaxed">
         假設 <strong>Tom Brady</strong> 只要 <strong>2 小時</strong>就能剪完草坪（絕對利益），但在這同樣的 2 小時內，他去拍電視廣告可以賺 <strong>$20,000</strong>。鄰居男孩 <strong>Forrest Gump</strong> 需要 <strong>4 小時</strong>才能剪完草坪，而在這 4 小時內他在麥當勞打工只能賺 <strong>$40</strong>。
@@ -104,7 +104,7 @@ const showQuiz3 = ref(false)
     <div class="mt-6 rounded-xl border border-indigo-200 bg-indigo-50/30 p-5">
       <div class="flex items-center gap-2 text-sm font-bold text-slate-900">
         <Globe class="h-4 w-4 text-indigo-600" />
-        <span>3-3b：美國應該與其他國家貿易嗎？（進口 Imports vs 出口 Exports）</span>
+        <span>應用二：美國應該與其他國家貿易嗎？（進口 Imports vs 出口 Exports）</span>
       </div>
 
       <div class="mt-3 grid gap-3 sm:grid-cols-2 text-xs">
@@ -189,7 +189,7 @@ const showQuiz3 = ref(false)
         >
           <span class="flex items-center gap-2 text-sm font-bold text-slate-900">
             <BookMarked class="h-4 w-4 text-indigo-600" />
-            FYI：Adam Smith 與 David Ricardo 的傳承
+            經濟思想史：Adam Smith 與 David Ricardo 的傳承
           </span>
           <span class="text-xs font-semibold text-indigo-600">{{ showHistory ? '收合' : '展開閱讀' }}</span>
         </button>
@@ -211,7 +211,7 @@ const showQuiz3 = ref(false)
         >
           <span class="flex items-center gap-2 text-sm font-bold text-slate-900">
             <Newspaper class="h-4 w-4 text-amber-600" />
-            In the News：婚姻中的家務分工（Emily Oster）
+            生活觀察：婚姻中的家務分工（Emily Oster）
           </span>
           <span class="text-xs font-semibold text-indigo-600">{{ showMarriageNews ? '收合' : '展開閱讀' }}</span>
         </button>
@@ -231,7 +231,7 @@ const showQuiz3 = ref(false)
       <div class="flex items-start gap-2.5">
         <HelpCircle class="mt-0.5 h-5 w-5 shrink-0 text-indigo-600" />
         <div class="flex-1">
-          <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">Quick Quiz 3 (p. 58)</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">隨堂思考 · 比較利益應用</div>
           <p class="mt-1 text-sm text-slate-800">
             假設一位技術高超的腦神經外科醫師，剛好也是全世界打字最快的人。她應該自己打字，還是雇用一位秘書？請解釋。
           </p>

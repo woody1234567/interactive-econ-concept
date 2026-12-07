@@ -123,7 +123,7 @@ function setGroup(group: 'all' | 'decisions' | 'interact' | 'economy') {
   <section id="sec-intro" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
     <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
       <BookOpen class="h-4 w-4" />
-      <span>Introduction · 導論與十大原理總覽 (pp. 3–4, Table 1)</span>
+      <span>Introduction · 導論與十大原理總覽</span>
     </div>
     <h2 class="mt-1 text-2xl font-bold text-slate-900">
       從「家庭管理」出發：為什麼我們需要經濟學？
@@ -173,7 +173,7 @@ function setGroup(group: 'all' | 'decisions' | 'interact' | 'economy') {
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2 text-xs font-bold text-slate-800">
           <Compass class="h-4 w-4 text-indigo-600" />
-          <span>Table 1 互動地圖：經濟學十大原理（點擊原理探索重點）</span>
+          <span>互動地圖：經濟學十大原理（點擊原理探索重點）</span>
         </div>
 
         <div class="flex flex-wrap gap-1.5">

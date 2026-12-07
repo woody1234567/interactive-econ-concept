@@ -106,7 +106,7 @@ function onCostChange() {
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
           <Scale class="h-4 w-4" />
-          <span>1-1a 原理 1 · People Face Trade-offs (pp. 4–5)</span>
+          <span>原理 1 · People Face Trade-offs</span>
         </div>
         <button
           type="button"
@@ -244,7 +244,7 @@ function onCostChange() {
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600">
           <GraduationCap class="h-4 w-4" />
-          <span>1-1b 原理 2 · Opportunity Cost 機會成本 (pp. 5–6)</span>
+          <span>原理 2 · Opportunity Cost 機會成本</span>
         </div>
         <div class="flex flex-wrap gap-2">
           <button

@@ -7,13 +7,12 @@ const emit = defineEmits<{
 
 const { progress, saveQuizAnswer } = useLearningProgress('ch01')
 
-// 1. Key Concepts Flashcards (16 terms, p. 17)
+// 1. Key Concepts Flashcards (16 terms)
 interface Flashcard {
   id: string
   termEn: string
   termZh: string
   definition: string
-  page: string
 }
 
 const flashcards: Flashcard[] = [
@@ -21,113 +20,97 @@ const flashcards: Flashcard[] = [
     id: 'scarcity',
     termEn: 'Scarcity',
     termZh: '稀少性',
-    definition: '社會資源有限的特性，因此無法生產出人們希望擁有的所有財貨與勞務。',
-    page: 'p. 4'
+    definition: '社會資源有限的特性，因此無法生產出人們希望擁有的所有財貨與勞務。'
   },
   {
     id: 'economics',
     termEn: 'Economics',
     termZh: '經濟學',
-    definition: '研究社會如何管理其稀少資源的學科。',
-    page: 'p. 4'
+    definition: '研究社會如何管理其稀少資源的學科。'
   },
   {
     id: 'efficiency',
     termEn: 'Efficiency',
     termZh: '效率',
-    definition: '社會從其稀少資源中獲得最大利益的特性（經濟大餅的大小）。',
-    page: 'p. 5'
+    definition: '社會從其稀少資源中獲得最大利益的特性（經濟大餅的大小）。'
   },
   {
     id: 'equality',
     termEn: 'Equality',
     termZh: '公平',
-    definition: '經濟繁榮在社會成員之間均勻分配的特性（經濟大餅如何切分）。',
-    page: 'p. 5'
+    definition: '經濟繁榮在社會成員之間均勻分配的特性（經濟大餅如何切分）。'
   },
   {
     id: 'opportunity_cost',
     termEn: 'Opportunity Cost',
     termZh: '機會成本',
-    definition: '為了獲得某項東西所必須放棄的一切代價（包含金錢支出與時間等隱性成本）。',
-    page: 'p. 6'
+    definition: '為了獲得某項東西所必須放棄的一切代價（包含金錢支出與時間等隱性成本）。'
   },
   {
     id: 'rational_people',
     termEn: 'Rational People',
     termZh: '理性人',
-    definition: '在既定機會下，有系統且有目的地盡最大努力達成目標的人。',
-    page: 'p. 6'
+    definition: '在既定機會下，有系統且有目的地盡最大努力達成目標的人。'
   },
   {
     id: 'marginal_change',
     termEn: 'Marginal Change',
     termZh: '邊際變動',
-    definition: '對現有行動計畫所做的小幅增量調整。',
-    page: 'p. 6'
+    definition: '對現有行動計畫所做的小幅增量調整。'
   },
   {
     id: 'incentive',
     termEn: 'Incentive',
     termZh: '誘因',
-    definition: '促使一個人採取行動的事物（例如懲罰或獎賞的前景）。',
-    page: 'p. 7'
+    definition: '促使一個人採取行動的事物（例如懲罰或獎賞的前景）。'
   },
   {
     id: 'market_economy',
     termEn: 'Market Economy',
     termZh: '市場經濟',
-    definition: '透過眾多企業與家庭在商品與勞務市場中互動的分散決策，來配置資源的經濟體系。',
-    page: 'p. 10'
+    definition: '透過眾多企業與家庭在商品與勞務市場中互動的分散決策，來配置資源的經濟體系。'
   },
   {
     id: 'property_rights',
     termEn: 'Property Rights',
     termZh: '財產權',
-    definition: '個人擁有並控制稀少資源的能力（需仰賴政府警察與法院保障）。',
-    page: 'p. 12'
+    definition: '個人擁有並控制稀少資源的能力（需仰賴政府警察與法院保障）。'
   },
   {
     id: 'market_failure',
     termEn: 'Market Failure',
     termZh: '市場失靈',
-    definition: '市場在自行運作的情況下，無法有效率地配置資源的狀態。',
-    page: 'p. 12'
+    definition: '市場在自行運作的情況下，無法有效率地配置資源的狀態。'
   },
   {
     id: 'externality',
     termEn: 'Externality',
     termZh: '外部性',
-    definition: '一個人的行為對旁觀者福祉所產生的影響（如工廠汙染或二手菸）。',
-    page: 'p. 12'
+    definition: '一個人的行為對旁觀者福祉所產生的影響（如工廠汙染或二手菸）。'
   },
   {
     id: 'market_power',
     termEn: 'Market Power',
     termZh: '市場力量',
-    definition: '單一經濟個體（或少數群體）對市場價格產生實質影響的能力（如獨占）。',
-    page: 'p. 12'
+    definition: '單一經濟個體（或少數群體）對市場價格產生實質影響的能力（如獨占）。'
   },
   {
     id: 'productivity',
     termEn: 'Productivity',
     termZh: '生產力',
-    definition: '每單位勞動投入所能生產的財貨與勞務數量，是生活水準的根本決定因素。',
-    page: 'p. 13'
+    definition: '每單位勞動投入所能生產的財貨與勞務數量，是生活水準的根本決定因素。'
   },
   {
     id: 'inflation',
     termEn: 'Inflation',
     termZh: '通貨膨脹',
-    definition: '經濟體中整體物價水準的上升。',
-    page: 'p. 14'
+    definition: '經濟體中整體物價水準的上升。'
   },
   {
     id: 'business_cycle',
     termEn: 'Business Cycle',
     termZh: '景氣循環',
-    definition: '經濟活動（如就業人數與商品產量）不規則且大致難以預測的波動。',
-    page: 'p. 15'
+    definition: '經濟活動（如就業人數與商品產量）不規則且大致難以預測的波動。'
   }
 ]
 
@@ -156,7 +139,7 @@ const quizQuestions: QuizQuestion[] = [
       { id: 'd', text: 'd. 政府如何阻止不受約束的自利所帶來的傷害。' }
     ],
     correctId: 'a',
-    explanation: '經濟學的核心定義即為研究社會如何管理其稀少資源（how society manages its scarce resources），參見 p. 4。'
+    explanation: '經濟學的核心定義即為研究社會如何管理其稀少資源（how society manages its scarce resources）。'
   },
   {
     id: 'q2',
@@ -180,7 +163,7 @@ const quizQuestions: QuizQuestion[] = [
       { id: 'd', text: 'd. 不會影響誘因的變動。' }
     ],
     correctId: 'b',
-    explanation: 'Margin 意指「邊緣」，邊際變動是對既有計畫邊緣所做的小幅微調（incrementally alters an existing plan），參見 p. 6。'
+    explanation: 'Margin 意指「邊緣」，邊際變動是對既有計畫邊緣所做的小幅微調（incrementally alters an existing plan）。'
   },
   {
     id: 'q4',
@@ -192,7 +175,7 @@ const quizQuestions: QuizQuestion[] = [
       { id: 'd', text: 'd. 不受管制的生產者或消費者將成本強加於無辜旁人的方式。' }
     ],
     correctId: 'b',
-    explanation: '在自由市場中，價格會引導追求自利的買賣雙方，自動協調出往往能最大化社會整體福祉的資源配置（p. 10–11）。'
+    explanation: '在自由市場中，價格會引導追求自利的買賣雙方，自動協調出往往能最大化社會整體福祉的資源配置。'
   },
   {
     id: 'q5',
@@ -216,7 +199,7 @@ const quizQuestions: QuizQuestion[] = [
       { id: 'd', text: 'd. 企業利用獨占力量大幅漲價。' }
     ],
     correctId: 'a',
-    explanation: '原理 9 強調：幾乎所有嚴重且持續的通貨膨脹，根本原因都是貨幣供給量過度成長，導致貨幣價值下降（pp. 14–15）。'
+    explanation: '原理 9 強調：幾乎所有嚴重且持續的通貨膨脹，根本原因都是貨幣供給量過度成長，導致貨幣價值下降。'
   }
 ]
 
@@ -323,7 +306,7 @@ function toggleProblem(id: string) {
         <span>Key Concepts · 核心名詞互動字卡（點擊翻面，共 16 個）</span>
       </div>
       <h2 class="mt-1 text-2xl font-bold text-slate-900">
-        本章 16 大核心經濟學名詞 (p. 17)
+        本章 16 大核心經濟學名詞
       </h2>
 
       <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -339,8 +322,7 @@ function toggleProblem(id: string) {
           "
           @click="toggleCard(card.id)"
         >
-          <div class="flex w-full items-center justify-between text-[11px] font-mono text-slate-400">
-            <span>{{ card.page }}</span>
+          <div class="flex w-full items-center justify-end text-[11px] text-slate-400">
             <span class="text-indigo-600 font-sans font-semibold">
               {{ flippedCards[card.id] ? '看名詞' : '看定義' }}
             </span>
@@ -365,7 +347,7 @@ function toggleProblem(id: string) {
         <div>
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
             <Award class="h-4 w-4" />
-            <span>Quick Check Multiple Choice (p. 17)</span>
+            <span>Quick Check · 隨堂選擇題</span>
           </div>
           <h2 class="mt-1 text-2xl font-bold text-slate-900">
             即時隨堂測驗（共 6 題）
@@ -430,7 +412,7 @@ function toggleProblem(id: string) {
     <!-- Part C: Problems and Applications -->
     <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
       <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">
-        Problems and Applications (p. 18)
+        Problems and Applications · 應用練習
       </div>
       <h2 class="mt-1 text-2xl font-bold text-slate-900">
         精選習題與應用解析
@@ -441,7 +423,7 @@ function toggleProblem(id: string) {
 
       <div class="mt-5 space-y-3">
         <div
-          v-for="prob in problems"
+          v-for="(prob, pIdx) in problems"
           :key="prob.id"
           class="rounded-xl border border-stone-200 bg-stone-50/40 overflow-hidden"
         >
@@ -452,7 +434,7 @@ function toggleProblem(id: string) {
           >
             <div class="flex items-center gap-2.5">
               <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-indigo-100 text-xs font-bold text-indigo-700">
-                P{{ prob.number }}
+                Q{{ pIdx + 1 }}
               </span>
               <span class="text-sm font-bold text-slate-900">{{ prob.title }}</span>
             </div>

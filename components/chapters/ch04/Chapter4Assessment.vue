@@ -8,36 +8,35 @@ const emit = defineEmits<{
 
 const { progress, saveQuizAnswer } = useLearningProgress('ch04')
 
-// 1. Key Concepts Flashcards (all 20 terms on p. 86)
+// 1. Key Concepts Flashcards (20 core terms)
 interface Flashcard {
   id: string
   termEn: string
   termZh: string
   definition: string
-  page: string
 }
 
 const flashcards: Flashcard[] = [
-  { id: 'market', termEn: 'Market', termZh: '市場', definition: '特定商品或服務的一群買家與賣家。', page: 'p. 66' },
-  { id: 'comp-mkt', termEn: 'Competitive Market', termZh: '競爭市場', definition: '擁有眾多買家與賣家，使單一參與者對市價影響微乎其微的市場。', page: 'p. 66' },
-  { id: 'qd', termEn: 'Quantity Demanded', termZh: '需求量', definition: '在特定價格下，買家願意且有能力購買的商品數量。', page: 'p. 67' },
-  { id: 'law-d', termEn: 'Law of Demand', termZh: '需求法則', definition: '其他條件不變下，商品價格上升時，其需求量下降。', page: 'p. 67' },
-  { id: 'd-sched', termEn: 'Demand Schedule', termZh: '需求表', definition: '顯示商品價格與需求量之間對應關係的表格。', page: 'p. 67' },
-  { id: 'd-curve', termEn: 'Demand Curve', termZh: '需求曲線', definition: '描繪商品價格與需求量之間關係的圖形（通常負斜率向下）。', page: 'p. 68' },
-  { id: 'normal', termEn: 'Normal Good', termZh: '正常財', definition: '其他條件不變下，所得增加會導致需求增加的商品。', page: 'p. 70' },
-  { id: 'inferior', termEn: 'Inferior Good', termZh: '劣等財', definition: '其他條件不變下，所得增加會導致需求減少的商品（如公車搭乘）。', page: 'p. 70' },
-  { id: 'substitutes', termEn: 'Substitutes', termZh: '替代品', definition: '當其中一種商品價格上升，會導致另一種商品需求增加的兩項商品（如優格與冰淇淋）。', page: 'p. 70' },
-  { id: 'complements', termEn: 'Complements', termZh: '互補品', definition: '當其中一種商品價格上升，會導致另一種商品需求減少的兩項商品（如汽車與汽油）。', page: 'p. 70' },
-  { id: 'qs', termEn: 'Quantity Supplied', termZh: '供給量', definition: '在特定價格下，賣家願意且有能力出售的商品數量。', page: 'p. 73' },
-  { id: 'law-s', termEn: 'Law of Supply', termZh: '供給法則', definition: '其他條件不變下，商品價格上升時，其供給量隨之上升。', page: 'p. 73' },
-  { id: 's-sched', termEn: 'Supply Schedule', termZh: '供給表', definition: '顯示商品價格與供給量之間對應關係的表格。', page: 'p. 74' },
-  { id: 's-curve', termEn: 'Supply Curve', termZh: '供給曲線', definition: '描繪商品價格與供給量之間關係的圖形（通常正斜率向上）。', page: 'p. 74' },
-  { id: 'eq', termEn: 'Equilibrium', termZh: '市場均衡', definition: '市場價格達到使供給量等於需求量的狀態。', page: 'p. 77' },
-  { id: 'eq-p', termEn: 'Equilibrium Price', termZh: '均衡價格', definition: '使市場供給量與需求量相等的價格（又稱市場結清價格）。', page: 'p. 77' },
-  { id: 'eq-q', termEn: 'Equilibrium Quantity', termZh: '均衡數量', definition: '在均衡價格下的供給量與需求量。', page: 'p. 77' },
-  { id: 'surplus', termEn: 'Surplus', termZh: '剩餘（超額供給）', definition: '供給量大於需求量的狀態，通常產生降價壓力。', page: 'p. 77' },
-  { id: 'shortage', termEn: 'Shortage', termZh: '短缺（超額需求）', definition: '需求量大於供給量的狀態，通常產生漲價壓力。', page: 'p. 78' },
-  { id: 'law-sd', termEn: 'Law of Supply and Demand', termZh: '供需法則', definition: '任何商品的價格都會自動調整，以使該商品的供給量與需求量達成平衡。', page: 'p. 79' }
+  { id: 'market', termEn: 'Market', termZh: '市場', definition: '特定商品或服務的一群買家與賣家。' },
+  { id: 'comp-mkt', termEn: 'Competitive Market', termZh: '競爭市場', definition: '擁有眾多買家與賣家，使單一參與者對市價影響微乎其微的市場。' },
+  { id: 'qd', termEn: 'Quantity Demanded', termZh: '需求量', definition: '在特定價格下，買家願意且有能力購買的商品數量。' },
+  { id: 'law-d', termEn: 'Law of Demand', termZh: '需求法則', definition: '其他條件不變下，商品價格上升時，其需求量下降。' },
+  { id: 'd-sched', termEn: 'Demand Schedule', termZh: '需求表', definition: '顯示商品價格與需求量之間對應關係的表格。' },
+  { id: 'd-curve', termEn: 'Demand Curve', termZh: '需求曲線', definition: '描繪商品價格與需求量之間關係的圖形（通常負斜率向下）。' },
+  { id: 'normal', termEn: 'Normal Good', termZh: '正常財', definition: '其他條件不變下，所得增加會導致需求增加的商品。' },
+  { id: 'inferior', termEn: 'Inferior Good', termZh: '劣等財', definition: '其他條件不變下，所得增加會導致需求減少的商品（如公車搭乘）。' },
+  { id: 'substitutes', termEn: 'Substitutes', termZh: '替代品', definition: '當其中一種商品價格上升，會導致另一種商品需求增加的兩項商品（如優格與冰淇淋）。' },
+  { id: 'complements', termEn: 'Complements', termZh: '互補品', definition: '當其中一種商品價格上升，會導致另一種商品需求減少的兩項商品（如汽車與汽油）。' },
+  { id: 'qs', termEn: 'Quantity Supplied', termZh: '供給量', definition: '在特定價格下，賣家願意且有能力出售的商品數量。' },
+  { id: 'law-s', termEn: 'Law of Supply', termZh: '供給法則', definition: '其他條件不變下，商品價格上升時，其供給量隨之上升。' },
+  { id: 's-sched', termEn: 'Supply Schedule', termZh: '供給表', definition: '顯示商品價格與供給量之間對應關係的表格。' },
+  { id: 's-curve', termEn: 'Supply Curve', termZh: '供給曲線', definition: '描繪商品價格與供給量之間關係的圖形（通常正斜率向上）。' },
+  { id: 'eq', termEn: 'Equilibrium', termZh: '市場均衡', definition: '市場價格達到使供給量等於需求量的狀態。' },
+  { id: 'eq-p', termEn: 'Equilibrium Price', termZh: '均衡價格', definition: '使市場供給量與需求量相等的價格（又稱市場結清價格）。' },
+  { id: 'eq-q', termEn: 'Equilibrium Quantity', termZh: '均衡數量', definition: '在均衡價格下的供給量與需求量。' },
+  { id: 'surplus', termEn: 'Surplus', termZh: '剩餘（超額供給）', definition: '供給量大於需求量的狀態，通常產生降價壓力。' },
+  { id: 'shortage', termEn: 'Shortage', termZh: '短缺（超額需求）', definition: '需求量大於供給量的狀態，通常產生漲價壓力。' },
+  { id: 'law-sd', termEn: 'Law of Supply and Demand', termZh: '供需法則', definition: '任何商品的價格都會自動調整，以使該商品的供給量與需求量達成平衡。' }
 ]
 
 const flippedCards = ref<Record<string, boolean>>({})
@@ -170,7 +169,7 @@ const problems: ProblemItem[] = [
   },
   {
     id: 'p3',
-    number: 3,
+    number: 2,
     title: '廂型車（Minivans）市場的五種衝擊',
     prompt: '判斷下列事件對廂型車市場的影響：(a) 家庭決定多生小孩；(b) 鋼鐵工人罷工推高鋼價；(c) 工程師發明新型自動化產線；(d) 休旅車（SUV）價格上漲；(e) 股市崩盤使民眾財富縮水。',
     solution: [
@@ -183,7 +182,7 @@ const problems: ProblemItem[] = [
   },
   {
     id: 'p8',
-    number: 8,
+    number: 3,
     title: '披薩市場的供需表與均衡求解',
     prompt: `給定披薩供需表（價格 $4–$9，共 ${PIZZA_SCHEDULE.length} 組價量資料）：(a) 市場均衡價格與數量為何？(b) 若實際價格高於均衡價會發生什麼？(c) 若低於均衡價呢？`,
     solution: [
@@ -194,18 +193,18 @@ const problems: ProblemItem[] = [
   },
   {
     id: 'p9',
-    number: 9,
+    number: 4,
     title: '柳橙市場的雙曲線同時右移',
     prompt: '科學家宣布吃柳橙可降低糖尿病風險，同時農民採用新肥料使柳橙產量大增。請問均衡價格與均衡數量會如何變化？',
     solution: [
       '健康研究改變消費者偏好 → 柳橙需求曲線向右移動（需求增加）。',
       '新肥料屬於技術／生產力提升 → 柳橙供給曲線向右移動（供給增加）。',
-      '綜合結果（對照 Table 4）：兩股力量都會推高均衡數量，故「均衡數量必然上升」；但需求增加推高價格、供給增加壓低價格，因此「均衡價格的變動方向不確定（Ambiguous）」，視兩條曲線的相對移動幅度而定。'
+      '綜合結果（對照供需變動矩陣）：兩股力量都會推高均衡數量，故「均衡數量必然上升」；但需求增加推高價格、供給增加壓低價格，因此「均衡價格的變動方向不確定（Ambiguous）」，視兩條曲線的相對移動幅度而定。'
     ]
   },
   {
     id: 'p10',
-    number: 10,
+    number: 5,
     title: '貝果（Bagels）與奶油起司（Cream Cheese）的互補推論',
     prompt: '貝果與奶油起司是互補品。(a) 若觀察到奶油起司均衡價格上升、且貝果均衡數量也上升，原因是「麵粉降價」還是「牛奶降價」？(b) 若奶油起司均衡價格上升、但貝果均衡數量下降，原因是「麵粉漲價」還是「牛奶漲價」？',
     solution: [
@@ -215,7 +214,7 @@ const problems: ProblemItem[] = [
   },
   {
     id: 'p11',
-    number: 11,
+    number: 6,
     title: '大學籃球票：垂直供給曲線與新生入學衝擊',
     prompt: `大學體育館座位固定為 ${BASKETBALL_TICKET_SCHEDULE[0].supply.toLocaleString()} 張，不論票價為何供給量都固定不變。(a) 此供給曲線有何特別之處？(b) 原本均衡票價與數量為何？(c) 明年擴招 5,000 名新生後，將新舊需求水平加總，新的均衡票價與數量為何？`,
     solution: [
@@ -238,7 +237,7 @@ function toggleProblem(id: string) {
     <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
       <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
         <Layers class="h-4 w-4" />
-        <span>Key Concepts · 核心名詞互動字卡（點擊翻面，p. 86）</span>
+        <span>核心名詞 · 互動複習字卡（點擊翻面）</span>
       </div>
       <h2 class="mt-1 text-2xl font-bold text-slate-900">
         本章 {{ flashcards.length }} 大核心經濟學名詞
@@ -257,8 +256,7 @@ function toggleProblem(id: string) {
           "
           @click="toggleCard(card.id)"
         >
-          <div class="flex w-full items-center justify-between text-[11px] font-mono text-slate-400">
-            <span>{{ card.page }}</span>
+          <div class="flex w-full items-center justify-end text-[11px]">
             <span class="text-indigo-600 font-sans font-semibold">
               {{ flippedCards[card.id] ? '名詞' : '定義' }}
             </span>
@@ -283,7 +281,7 @@ function toggleProblem(id: string) {
         <div>
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
             <Award class="h-4 w-4" />
-            <span>Quick Check Multiple Choice (p. 86)</span>
+            <span>隨堂測驗 · 觀念選擇題</span>
           </div>
           <h2 class="mt-1 text-2xl font-bold text-slate-900">
             即時隨堂測驗（共 {{ quizQuestions.length }} 題）
@@ -348,7 +346,7 @@ function toggleProblem(id: string) {
     <!-- Part C: Problems and Applications -->
     <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
       <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">
-        Problems and Applications (pp. 87–88)
+        延伸練習 · 情境習題與應用解析
       </div>
       <h2 class="mt-1 text-2xl font-bold text-slate-900">
         精選習題與應用解析
@@ -370,7 +368,7 @@ function toggleProblem(id: string) {
           >
             <div class="flex items-center gap-2.5">
               <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-indigo-100 text-xs font-bold text-indigo-700">
-                P{{ prob.number }}
+                {{ prob.number }}
               </span>
               <span class="text-sm font-bold text-slate-900">{{ prob.title }}</span>
             </div>

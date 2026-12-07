@@ -136,7 +136,7 @@ function resetSupply() {
         <div>
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600">
             <UIcon name="i-lucide-factory" class="h-4 w-4" />
-            <span>5-2 · Figures 5 &amp; 6 供給價格彈性與產能瓶頸 (pp. 98–101)</span>
+            <span>供給價格彈性 · 曲線光譜與產能瓶頸</span>
           </div>
           <h2 class="mt-1 text-2xl font-bold text-slate-900">
             供給價格彈性：海景土地、工廠產能與短長期差異
@@ -168,14 +168,14 @@ function resetSupply() {
         <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900">
-              實驗一：酪農牛奶供給彈性計算機 (p. 99)
+              實驗一：酪農牛奶供給彈性計算機
             </h3>
             <UBadge color="warning" variant="subtle" size="xs">
               中點法
             </UBadge>
           </div>
           <p class="mt-1 text-xs text-slate-500">
-            預設為課本範例：牛奶每加侖從 $2.85 漲至 $3.15（+10%），月產量從 9,000 增至 11,000 加侖（+20%）。
+            預設範例：牛奶每加侖從 $2.85 漲至 $3.15（+10%），月產量從 9,000 增至 11,000 加侖（+20%）。
           </p>
 
           <div class="mt-3 space-y-2.5 rounded-xl border border-stone-200 bg-white p-3.5">
@@ -265,7 +265,7 @@ function resetSupply() {
         <!-- Figure 5 Five Varieties of Supply Curves -->
         <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4">
           <h3 class="text-sm font-bold text-slate-900">
-            實驗二：五種供給曲線光譜（Figure 5）
+            實驗二：五種供給曲線光譜
           </h3>
           <div class="mt-2.5 flex flex-wrap gap-1.5">
             <UButton
@@ -333,7 +333,7 @@ function resetSupply() {
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 class="text-base font-bold text-slate-900">
-              實驗三：產能上限如何改變供給彈性（Figure 6）
+              實驗三：產能上限如何改變供給彈性
             </h3>
             <p class="text-xs text-slate-500 mt-0.5">
               切換工廠「閒置產能區」與「接近滿載區」，觀察同一條供給曲線為何前半段富有彈性、後半段卻變得極度缺乏彈性。

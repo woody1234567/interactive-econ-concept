@@ -18,37 +18,37 @@ interface MicroMacroItem {
 const microMacroItems: MicroMacroItem[] = [
   {
     id: 'm1',
-    text: '一個家庭決定要將多少所得存起來（Problem 5a）',
+    text: '一個家庭決定要將多少所得存起來',
     answer: 'micro',
     reason: '研究單一家戶的儲蓄決策，屬於個體經濟學（Microeconomics）。'
   },
   {
     id: 'm2',
-    text: '政府管制汽車廢氣排放對市場的影響（Problem 5b）',
+    text: '政府管制汽車廢氣排放對市場的影響',
     answer: 'micro',
     reason: '探討特定產業（汽車市場）與管制政策的互動，屬於個體經濟學。'
   },
   {
     id: 'm3',
-    text: '全國儲蓄率提高對整體經濟成長的影響（Problem 5c）',
+    text: '全國儲蓄率提高對整體經濟成長的影響',
     answer: 'macro',
     reason: '研究整體經濟成長與全國總儲蓄的關聯，屬於總體經濟學（Macroeconomics）。'
   },
   {
     id: 'm4',
-    text: '一家公司決定要雇用多少名員工（Problem 5d）',
+    text: '一家公司決定要雇用多少名員工',
     answer: 'micro',
     reason: '探討個別廠商的要素雇用決策，屬於個體經濟學。'
   },
   {
     id: 'm5',
-    text: '通貨膨脹率與貨幣數量變動之間的關係（Problem 5e）',
+    text: '通貨膨脹率與貨幣數量變動之間的關係',
     answer: 'macro',
     reason: '通貨膨脹與全國貨幣供給皆屬整體經濟現象，屬於總體經濟學。'
   },
   {
     id: 'm6',
-    text: '紐約市租金管制對當地租屋市場的影響（p. 27）',
+    text: '紐約市租金管制對當地租屋市場的影響',
     answer: 'micro',
     reason: '聚焦於特定地區的住宅市場，屬於個體經濟學。'
   }
@@ -76,42 +76,38 @@ interface PosNormItem {
 const posNormItems: PosNormItem[] = [
   {
     id: 'p1',
-    speaker: 'Polly (p. 28)',
+    speaker: 'Polly',
     text: '「最低工資法會導致失業。」',
     answer: 'positive',
     reason: '描述「世界是如何運作的」因果關係，原則上可用歷史數據加以驗證或反駁，屬於實證陳述（Positive）。'
   },
   {
     id: 'p2',
-    speaker: 'Norm (p. 28)',
+    speaker: 'Norm',
     text: '「政府應該調高最低工資。」',
     answer: 'normative',
     reason: '包含「應該（should）」的政策處方，涉及倫理與價值判斷，無法單靠數據驗證，屬於規範陳述（Normative）。'
   },
   {
     id: 'p3',
-    speaker: 'Problem 6a',
     text: '「社會在短期面臨通貨膨脹與失業之間的權衡。」',
     answer: 'positive',
     reason: '描述經濟體的客觀現象（菲利浦曲線），可由總體數據檢驗，屬於實證陳述。'
   },
   {
     id: 'p4',
-    speaker: 'Problem 6c',
     text: '「聯準會應該降低貨幣成長率。」',
     answer: 'normative',
     reason: '提出政府機關「應該」採取的行動建議，屬於規範陳述。'
   },
   {
     id: 'p5',
-    speaker: 'Problem 6d',
     text: '「社會應當要求領取福利救濟金的人積極找工作。」',
     answer: 'normative',
     reason: '涉及「應當（ought to）」與社會價值觀，無法單靠實證資料判定對錯，屬於規範陳述。'
   },
   {
     id: 'p6',
-    speaker: 'Problem 6e',
     text: '「較低的稅率會鼓勵人們多工作與多儲蓄。」',
     answer: 'positive',
     reason: '描述稅率誘因對勞動與儲蓄行為的因果預測，可由實證研究檢驗，屬於實證陳述。'
@@ -174,7 +170,7 @@ const activeAdviser = computed(() => advisers.find((a) => a.id === selectedAdvis
   <section id="sec-roles" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
     <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
       <Scale class="h-4 w-4" />
-      <span>2-1f &amp; 2-2 · Subfields &amp; The Economist as Policy Adviser (pp. 27–30)</span>
+      <span>經濟學分支與政策顧問 · Subfields &amp; Policy Adviser</span>
     </div>
     <h2 class="mt-1 text-2xl font-bold text-slate-900">
       個體 vs. 總體、實證 vs. 規範，以及白宮裡的經濟學家
@@ -227,7 +223,7 @@ const activeAdviser = computed(() => advisers.find((a) => a.id === selectedAdvis
         "
         @click="activeTab = 'washington'; emit('complete')"
       >
-        白宮政策決策權衡 (2-2b–2-2c)
+        白宮政策決策權衡
       </button>
     </div>
 
@@ -382,7 +378,7 @@ const activeAdviser = computed(() => advisers.find((a) => a.id === selectedAdvis
       </div>
 
       <blockquote class="rounded-xl border-l-4 border-indigo-500 bg-stone-50 p-4 text-xs leading-relaxed text-slate-700 italic">
-        「經濟學家與政治哲學家的思想，不論對錯，其力量都比一般人所理解的更為強大。實際上，世界正是由此主宰。自以為完全不受知識影響的實務人士，往往正是某位已故經濟學家的奴隸。」—— John Maynard Keynes (1935, p. 29)
+        「經濟學家與政治哲學家的思想，不論對錯，其力量都比一般人所理解的更為強大。實際上，世界正是由此主宰。自以為完全不受知識影響的實務人士，往往正是某位已故經濟學家的奴隸。」—— John Maynard Keynes (1935)
       </blockquote>
     </div>
   </section>

@@ -25,7 +25,7 @@ export const CHAPTERS: ChapterMeta[] = [
     part: 'Part I: 導論 (Introduction)',
     titleZh: '像經濟學家一樣思考',
     titleEn: 'Thinking Like an Economist',
-    description: '透過假設模擬、循環流程圖 1 美元旅程、外凸 PPF 與科技外移圖表、實證與規範挑戰、Table 1 共識探索及圖表附錄斜率與因果陷阱，掌握經濟學方法論。',
+    description: '透過假設模擬、循環流程圖 1 美元旅程、外凸 PPF 與科技外移圖表、實證與規範挑戰、經濟學家共識探索及圖表斜率與因果陷阱，掌握經濟學方法論。',
     status: 'available',
     estimatedMinutes: 40,
     interactiveCount: 7
@@ -45,7 +45,7 @@ export const CHAPTERS: ChapterMeta[] = [
     part: 'Part II: 市場如何運作 (How Markets Work)',
     titleZh: '供給與需求的市場力量',
     titleEn: 'The Market Forces of Supply and Demand',
-    description: '透過個人與市場供需水平加總、香菸政策對照、剩餘與短缺自動調整模擬、比較靜態三步驟與 Table 4 九宮格及災後漲價機制，完整掌握供需模型。',
+    description: '透過個人與市場供需水平加總、香菸政策對照、剩餘與短缺自動調整模擬、比較靜態三步驟與供需變動九宮格及災後漲價機制，完整掌握供需模型。',
     status: 'available',
     estimatedMinutes: 40,
     interactiveCount: 7

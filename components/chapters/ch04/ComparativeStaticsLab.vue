@@ -116,7 +116,7 @@ const directions: Array<{ key: ShiftDirection; label: string }> = [
         <div>
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
             <Compass class="h-4 w-4" />
-            <span>4-4b · Table 3 & Figures 10–12 比較靜態三步驟 (pp. 79–82)</span>
+            <span>均衡變動 · 比較靜態三步驟分析法</span>
           </div>
           <h2 class="mt-1 text-2xl font-bold text-slate-900">
             均衡變動三步驟與雙曲線移動實驗室
@@ -168,7 +168,7 @@ const directions: Array<{ key: ShiftDirection; label: string }> = [
           "
           @click="applyPreset('fig10')"
         >
-          Figure 10：炎熱夏天（需求右移）
+          情境一：炎熱夏天（需求右移）
         </button>
         <button
           type="button"
@@ -180,7 +180,7 @@ const directions: Array<{ key: ShiftDirection; label: string }> = [
           "
           @click="applyPreset('fig11')"
         >
-          Figure 11：颶風糖價大漲（供給左移）
+          情境二：颶風糖價大漲（供給左移）
         </button>
         <button
           type="button"
@@ -192,7 +192,7 @@ const directions: Array<{ key: ShiftDirection; label: string }> = [
           "
           @click="applyPreset('fig12a')"
         >
-          Figure 12a：熱浪＋颶風（需求大增、供給小減）
+          情境三 A：熱浪＋颶風（需求大增、供給小減）
         </button>
         <button
           type="button"
@@ -204,7 +204,7 @@ const directions: Array<{ key: ShiftDirection; label: string }> = [
           "
           @click="applyPreset('fig12b')"
         >
-          Figure 12b：熱浪＋颶風（需求小增、供給大減）
+          情境三 B：熱浪＋颶風（需求小增、供給大減）
         </button>
       </div>
 
@@ -367,7 +367,7 @@ const directions: Array<{ key: ShiftDirection; label: string }> = [
     <!-- Part B: Table 4 Interactive 3x3 Matrix -->
     <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
       <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">
-        Table 4 · 供需變動結果總整理矩陣 (p. 82)
+        比較靜態速查 · 供需變動結果總整理矩陣
       </div>
       <h3 class="mt-1 text-xl font-bold text-slate-900">
         點選九宮格任意情境，即時連動上方圖表

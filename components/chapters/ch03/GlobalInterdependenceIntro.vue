@@ -50,9 +50,9 @@ const dailyItems: DailyItem[] = [
   {
     id: 'textbook',
     time: '09:00',
-    item: '經濟學課本',
-    origin: '麻州、俄亥俄州 & 俄勒岡州',
-    detail: '由住在麻州的作者撰寫、俄亥俄州的出版社發行，並印在俄勒岡州樹木製成的紙張上。',
+    item: '閱讀書籍',
+    origin: '跨區域出版與造紙供應鏈',
+    detail: '一本書的誕生仰賴多地分工：由某地的作者撰寫、另一地的出版社排版發行，並印在遠方林區樹木製成的紙張上。',
     icon: BookOpen
   }
 ]

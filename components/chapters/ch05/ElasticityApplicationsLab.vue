@@ -67,7 +67,7 @@ function resetApplications() {
         <div>
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600">
             <UIcon name="i-lucide-globe" class="h-4 w-4" />
-            <span>5-3 · Figures 7, 8 &amp; 9 供需與彈性的三大應用 (pp. 101–107)</span>
+            <span>彈性實戰應用 · 三大真實市場謎題</span>
           </div>
           <h2 class="mt-1 text-2xl font-bold text-slate-900">
             三大經典謎題：農業悖論、OPEC 石油危機與反毒政策
@@ -102,7 +102,7 @@ function resetApplications() {
           :variant="activeTab === 'wheat' ? 'solid' : 'outline'"
           @click="activeTab = 'wheat'; emit('complete')"
         >
-          5-3a 農業好消息成壞消息？(Fig 7)
+          案例一：農業好消息成壞消息？
         </UButton>
         <UButton
           size="sm"
@@ -111,7 +111,7 @@ function resetApplications() {
           :variant="activeTab === 'opec' ? 'solid' : 'outline'"
           @click="activeTab = 'opec'; emit('complete')"
         >
-          5-3b OPEC 為何無法長期保高油價？(Fig 8)
+          案例二：OPEC 為何無法長期保高油價？
         </UButton>
         <UButton
           size="sm"
@@ -120,7 +120,7 @@ function resetApplications() {
           :variant="activeTab === 'drugs' ? 'solid' : 'outline'"
           @click="activeTab = 'drugs'; emit('complete')"
         >
-          5-3c 毒品查緝 vs. 反毒教育 (Fig 9)
+          案例三：毒品查緝 vs. 反毒教育
         </UButton>
       </div>
 
@@ -142,7 +142,7 @@ function resetApplications() {
               :variant="wheatDemandMode === 'inelastic' ? 'solid' : 'outline'"
               @click="wheatDemandMode = 'inelastic'; emit('complete')"
             >
-              真實小麥：缺乏彈性 (Fig 7)
+              真實小麥：缺乏彈性
             </UButton>
             <UButton
               size="xs"
@@ -448,7 +448,7 @@ function resetApplications() {
               :variant="drugPolicy === 'interdiction' ? 'solid' : 'outline'"
               @click="drugPolicy = 'interdiction'; emit('complete')"
             >
-              政策 A：毒品查緝 (Fig 9a)
+              政策 A：毒品查緝
             </UButton>
             <UButton
               size="xs"
@@ -456,7 +456,7 @@ function resetApplications() {
               :variant="drugPolicy === 'education' ? 'solid' : 'outline'"
               @click="drugPolicy = 'education'; emit('complete')"
             >
-              政策 B：反毒教育 (Fig 9b)
+              政策 B：反毒教育
             </UButton>
             <UButton
               size="xs"

@@ -81,7 +81,7 @@ function selectMechanism(id: string) {
     <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
       <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
         <Compass class="h-4 w-4" />
-        <span>4-5 · 結論：價格如何配置稀少資源 (p. 83)</span>
+        <span>核心結論 · 價格如何配置稀少資源</span>
       </div>
       <h2 class="mt-1 text-2xl font-bold text-slate-900">
         價格是「看不見的手」的指揮棒
@@ -110,7 +110,7 @@ function selectMechanism(id: string) {
     <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
       <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600">
         <Newspaper class="h-4 w-4" />
-        <span>In the News · 災後漲價是「反向搶劫」嗎？(pp. 84–85)</span>
+        <span>時事思辨 · 災後漲價是「反向搶劫」嗎？</span>
       </div>
       <h3 class="mt-1 text-xl font-bold text-slate-900">
         颶風桑迪（Hurricane Sandy）後的物資配置模擬器

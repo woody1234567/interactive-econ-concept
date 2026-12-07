@@ -114,7 +114,7 @@ const correctActivityCount = computed(() =>
   <section id="sec-circular-flow" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
     <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
       <ArrowRightLeft class="h-4 w-4" />
-      <span>2-1d · Figure 1 · The Circular-Flow Diagram (pp. 22–24)</span>
+      <span>經濟模型一 · 循環流程圖 (Circular-Flow Diagram)</span>
     </div>
     <h2 class="mt-1 text-2xl font-bold text-slate-900">
       第一個經濟模型：循環流程圖（Circular-Flow Diagram）

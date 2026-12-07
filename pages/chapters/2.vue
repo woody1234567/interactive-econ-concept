@@ -14,12 +14,12 @@ useHead({
 const { markSectionComplete } = useLearningProgress('ch02')
 
 const sections = [
-  { id: 'sec-scientific', label: '2-1a–c 科學方法與假設藝術' },
-  { id: 'sec-circular-flow', label: '2-1d 循環流程圖 (Figure 1)' },
-  { id: 'sec-ppf', label: '2-1e 生產可能邊界 (PPF)' },
-  { id: 'sec-roles', label: '2-1f & 2-2 角色與政策顧問' },
-  { id: 'sec-disagree', label: '2-3 分歧原因與共識 (Table 1)' },
-  { id: 'sec-appendix', label: '附錄：需求移動、斜率與因果' },
+  { id: 'sec-scientific', label: '科學方法與假設藝術' },
+  { id: 'sec-circular-flow', label: '循環流程圖' },
+  { id: 'sec-ppf', label: '生產可能邊界 (PPF)' },
+  { id: 'sec-roles', label: '角色與政策顧問' },
+  { id: 'sec-disagree', label: '分歧原因與共識' },
+  { id: 'sec-appendix', label: '圖表基礎：需求移動、斜率與因果' },
   { id: 'sec-assessment', label: '字卡、隨堂測驗與習題' }
 ]
 </script>
@@ -29,7 +29,7 @@ const sections = [
     chapter-key="ch02"
     part-label="Part I · Introduction · Chapter 2"
     title-zh="像經濟學家一樣思考"
-    subtitle-en="Thinking Like an Economist (Mankiw pp. 19–45, incl. Graphing Appendix)"
+    subtitle-en="Thinking Like an Economist"
     :sections="sections"
   >
     <ScientificMethodLab @complete="markSectionComplete('sec-scientific')" />

@@ -100,7 +100,7 @@ function resetGame() {
     <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
       <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600">
         <Store class="h-4 w-4" />
-        <span>1-2a &amp; 1-2b 原理 5–6 · Trade &amp; The Invisible Hand (pp. 9–11)</span>
+        <span>原理 5–6 · Trade &amp; The Invisible Hand</span>
       </div>
       <h2 class="mt-1 text-2xl font-bold text-slate-900">
         貿易、市場經濟與亞當斯密的「看不見的手」
@@ -253,7 +253,7 @@ function resetGame() {
           <div class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-4">
             <div class="flex items-center gap-1.5 text-xs font-bold text-indigo-800">
               <Sparkles class="h-3.5 w-3.5" />
-              <span>FYI：亞當斯密與《國富論》(1776)</span>
+              <span>延伸閱讀：亞當斯密與《國富論》(1776)</span>
             </div>
             <blockquote class="mt-2 border-l-2 border-indigo-400 pl-3 text-xs italic leading-relaxed text-slate-700">
               「我們期望得到晚餐，並非出自屠夫、釀酒商或麵包師的仁慈，而是出自他們對自身利益的關切。」
@@ -271,7 +271,7 @@ function resetGame() {
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
           <Landmark class="h-4 w-4" />
-          <span>1-2c 原理 7 · Governments Can Sometimes Improve Market Outcomes (pp. 11–12)</span>
+          <span>原理 7 · Governments Can Sometimes Improve Market Outcomes</span>
         </div>
         <div class="flex items-center gap-2">
           <span class="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700">
