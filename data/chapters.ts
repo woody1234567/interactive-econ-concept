@@ -89,5 +89,15 @@ export const CHAPTERS: ChapterMeta[] = [
     status: 'available',
     estimatedMinutes: 35,
     interactiveCount: 6
+  },
+  {
+    number: 9,
+    part: 'Part III: 市場與福利 (Markets and Welfare)',
+    titleZh: '應用：國際貿易',
+    titleEn: 'Application: International Trade',
+    description: '透過孤島國世界價格與比較利益互動圖、出口國與進口國 A–D 剩餘拆解、關稅與進口配額（含 VER）無謂損失實驗室、五大限制貿易論點公聽會攻防、WTO 多邊政治力與神祕發明家寓言，全面掌握國際貿易福利分析。',
+    status: 'available',
+    estimatedMinutes: 40,
+    interactiveCount: 6
   }
 ]
