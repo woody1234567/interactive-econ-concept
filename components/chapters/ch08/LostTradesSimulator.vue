@@ -25,6 +25,74 @@ function applyPreset(val: number, cost: number, taxVal: number) {
 function resetLab() {
   applyPreset(120, 80, 50)
 }
+
+// --- Reactive SVG 1 (Left Panel): Joe & Jane Price & Surplus Stack ---
+// Price range on Y-axis: $20 .. $195 -> SVG y: 205 .. 22
+const yMinP = 20
+const yMaxP = 195
+const plotTop = 22
+const plotBottom = 205
+
+function py(price: number) {
+  const clamped = Math.max(yMinP, Math.min(yMaxP, price))
+  return plotBottom - ((clamped - yMinP) / (yMaxP - yMinP)) * (plotBottom - plotTop)
+}
+
+const buyerY = computed(() => py(buyerValue.value))
+const sellerY = computed(() => py(sellerCost.value))
+const buyerPayY = computed(() =>
+  trade.value.buyerPriceWithTax !== null ? py(trade.value.buyerPriceWithTax) : buyerY.value
+)
+const sellerGetY = computed(() =>
+  trade.value.sellerReceivesWithTax !== null ? py(trade.value.sellerReceivesWithTax) : sellerY.value
+)
+
+// Tax comparison bar height (in SVG pixels) anchored at sellerY going upward
+const taxBarTopY = computed(() => py(sellerCost.value + cleaningTax.value))
+const taxBarHeight = computed(() => Math.max(0, sellerY.value - taxBarTopY.value))
+
+// --- Reactive SVG 2 (Right Panel): Market Wedge & Joe-Jane Position ---
+// Market curves: P_D(Q) = 190 - 1.5Q, P_S(Q) = 10 + 1.5Q => Q1 = 60, P1 = 100
+const mLeft = 218
+const mRight = 442
+const mMaxQ = 80
+
+function mx(q: number) {
+  const clamped = Math.max(0, Math.min(mMaxQ, q))
+  return mLeft + (clamped / mMaxQ) * (mRight - mLeft)
+}
+
+const mQ1 = 60
+const mP1 = 100
+const mQ2 = computed(() => Math.max(0, mQ1 - cleaningTax.value / 3))
+const mPB = computed(() => mP1 + cleaningTax.value / 2)
+const mPS = computed(() => mP1 - cleaningTax.value / 2)
+
+// Joe & Jane's exact position on the market spectrum based on their surplus gap (buyerValue - sellerCost)
+const dealGap = computed(() => buyerValue.value - sellerCost.value)
+const dealQ = computed(() => Math.max(4, Math.min(76, mQ1 - dealGap.value / 3)))
+const dealDemandP = computed(() => 190 - 1.5 * dealQ.value)
+const dealSupplyP = computed(() => 10 + 1.5 * dealQ.value)
+
+const revPoly = computed(() => {
+  if (cleaningTax.value <= 0) return ''
+  return `${mx(0)},${py(mPB.value)} ${mx(mQ2.value)},${py(mPB.value)} ${mx(mQ2.value)},${py(mPS.value)} ${mx(0)},${py(mPS.value)}`
+})
+
+const dwlPoly = computed(() => {
+  if (cleaningTax.value <= 0) return ''
+  return `${mx(mQ2.value)},${py(mPB.value)} ${mx(mQ1)},${py(mP1)} ${mx(mQ2.value)},${py(mPS.value)}`
+})
+
+const dealStatusColor = computed(() => {
+  if (trade.value.potentialGainsFromTrade <= 0) return '#64748b'
+  return trade.value.tradeOccurs ? '#059669' : '#e11d48'
+})
+
+const dealStatusLabel = computed(() => {
+  if (trade.value.potentialGainsFromTrade <= 0) return '原本無利得'
+  return trade.value.tradeOccurs ? 'Joe & Jane（成交）' : 'Joe & Jane（被嚇跑）'
+})
 </script>
 
 <template>
@@ -166,50 +234,271 @@ function resetLab() {
           </div>
         </div>
 
-        <!-- SVG: Why Q2 to Q1 creates the DWL triangle -->
+        <!-- Reactive SVG: Left = Joe & Jane Deal Breakdown, Right = Market DWL Triangle -->
         <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-3 sm:p-4">
-          <div class="text-xs font-semibold text-slate-700 mb-2">
-            放大整個市場：為什麼 $Q_2$ 到 $Q_1$ 之間會形成無謂損失三角形？
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-semibold text-slate-700">
+              即時連動圖解：單筆交易拆解 vs 市場無謂損失三角形（Q₂～Q₁）
+            </span>
+            <UBadge
+              size="xs"
+              :color="trade.potentialGainsFromTrade <= 0 ? 'neutral' : trade.tradeOccurs ? 'success' : 'error'"
+              variant="soft"
+            >
+              {{ trade.potentialGainsFromTrade <= 0 ? '無潛在利得' : trade.tradeOccurs ? '交易存活（位於 Q₂ 左側）' : '交易破局（落入無謂損失區）' }}
+            </UBadge>
           </div>
+
           <svg
-            viewBox="0 0 420 210"
+            viewBox="0 0 460 245"
             class="w-full h-auto max-w-full select-none"
             role="img"
-            aria-label="被稅收消滅的邊際交易示意圖"
+            aria-label="Joe 與 Jane 單筆交易與市場無謂損失即時連動圖"
           >
+            <!-- Divider between Left & Right panels -->
+            <line x1="176" y1="14" x2="176" y2="232" stroke="#e7e5e4" stroke-dasharray="4 4" stroke-width="1.2" />
+
+            <!-- ===== LEFT PANEL: Joe & Jane Price & Surplus Stack ===== -->
+            <text x="90" y="14" text-anchor="middle" class="fill-slate-700 text-[10px] font-bold">
+              單筆交易：利得 vs 稅額
+            </text>
+
+            <!-- Price axis (left) -->
+            <line x1="38" y1="22" x2="38" y2="205" stroke="#64748b" stroke-width="1.2" />
+            <g v-for="tick in [40, 80, 120, 160]" :key="'lt-' + tick">
+              <line x1="34" :y1="py(tick)" x2="38" :y2="py(tick)" stroke="#64748b" stroke-width="1" />
+              <text x="31" :y="py(tick) + 3" text-anchor="end" class="fill-slate-500 text-[9px]">${{ tick }}</text>
+            </g>
+
+            <!-- Case A: Trade Occurs -> Stacked Surplus + Tax -->
+            <g v-if="trade.tradeOccurs && trade.potentialGainsFromTrade > 0">
+              <!-- Buyer Surplus -->
+              <rect
+                x="52"
+                :y="buyerY"
+                width="46"
+                :height="Math.max(0, buyerPayY - buyerY)"
+                rx="2"
+                fill="#818cf8"
+                fill-opacity="0.75"
+                class="transition-all duration-200"
+              />
+              <!-- Tax Revenue -->
+              <rect
+                v-if="cleaningTax > 0"
+                x="52"
+                :y="buyerPayY"
+                width="46"
+                :height="Math.max(0, sellerGetY - buyerPayY)"
+                fill="#10b981"
+                fill-opacity="0.8"
+                class="transition-all duration-200"
+              />
+              <!-- Seller Surplus -->
+              <rect
+                x="52"
+                :y="sellerGetY"
+                width="46"
+                :height="Math.max(0, sellerY - sellerGetY)"
+                rx="2"
+                fill="#fbbf24"
+                fill-opacity="0.8"
+                class="transition-all duration-200"
+              />
+              <text
+                v-if="cleaningTax >= 15"
+                x="75"
+                :y="(buyerPayY + sellerGetY) / 2 + 3"
+                text-anchor="middle"
+                class="fill-white text-[9px] font-bold"
+              >
+                稅 ${{ cleaningTax }}
+              </text>
+            </g>
+
+            <!-- Case B: Trade Cancelled -> Pure DWL vs Taller Tax Bar -->
+            <g v-else-if="trade.potentialGainsFromTrade > 0">
+              <rect
+                x="52"
+                :y="buyerY"
+                width="42"
+                :height="Math.max(0, sellerY - buyerY)"
+                rx="2"
+                fill="#fb7185"
+                fill-opacity="0.45"
+                stroke="#e11d48"
+                stroke-dasharray="3 2"
+                stroke-width="1.2"
+                class="transition-all duration-200"
+              />
+              <text
+                x="73"
+                :y="(buyerY + sellerY) / 2 + 3"
+                text-anchor="middle"
+                class="fill-rose-900 text-[9px] font-bold"
+              >
+                DWL
+              </text>
+
+              <!-- Side-by-side Tax Bar showing Tax > Gains -->
+              <rect
+                x="102"
+                :y="taxBarTopY"
+                width="16"
+                :height="taxBarHeight"
+                rx="2"
+                fill="#e11d48"
+                fill-opacity="0.85"
+                class="transition-all duration-200"
+              />
+              <text
+                x="122"
+                :y="taxBarTopY + taxBarHeight / 2 + 3"
+                class="fill-rose-700 text-[9px] font-bold"
+              >
+                稅 ${{ cleaningTax }}
+              </text>
+            </g>
+
+            <!-- Case C: No potential gains (sellerCost >= buyerValue) -->
+            <g v-else>
+              <line
+                x1="75"
+                :y1="Math.min(buyerY, sellerY)"
+                x2="75"
+                :y2="Math.max(buyerY, sellerY)"
+                stroke="#94a3b8"
+                stroke-dasharray="3 2"
+                stroke-width="2"
+              />
+              <text x="90" y="222" text-anchor="middle" class="fill-slate-500 text-[9px] font-semibold">
+                成本 ≥ 願付，無交易空間
+              </text>
+            </g>
+
+            <!-- Live Marker Lines for Jane (Buyer) and Joe (Seller) -->
+            <line x1="38" :y1="buyerY" x2="104" :y2="buyerY" stroke="#4f46e5" stroke-width="1.6" class="transition-all duration-200" />
+            <circle cx="48" :cy="buyerY" r="3.5" fill="#4f46e5" class="transition-all duration-200" />
+            <text x="108" :y="buyerY + 3" class="fill-indigo-700 text-[9px] font-bold transition-all duration-200">
+              願付 ${{ buyerValue }}
+            </text>
+
+            <line x1="38" :y1="sellerY" x2="104" :y2="sellerY" stroke="#d97706" stroke-width="1.6" class="transition-all duration-200" />
+            <circle cx="48" :cy="sellerY" r="3.5" fill="#d97706" class="transition-all duration-200" />
+            <text x="108" :y="sellerY + 3" class="fill-amber-700 text-[9px] font-bold transition-all duration-200">
+              成本 ${{ sellerCost }}
+            </text>
+
+            <text
+              v-if="trade.potentialGainsFromTrade > 0"
+              x="90"
+              y="224"
+              text-anchor="middle"
+              class="text-[9px] font-semibold"
+              :class="trade.tradeOccurs ? 'fill-emerald-700' : 'fill-rose-700'"
+            >
+              {{ trade.tradeOccurs ? `利得 $${trade.potentialGainsFromTrade} ≥ 稅 $${cleaningTax}` : `利得 $${trade.potentialGainsFromTrade} < 稅 $${cleaningTax}` }}
+            </text>
+
+            <!-- ===== RIGHT PANEL: Live Market Wedge & DWL Triangle ===== -->
+            <text x="328" y="14" text-anchor="middle" class="fill-slate-700 text-[10px] font-bold">
+              市場縮影：Joe &amp; Jane 落在哪一區？
+            </text>
+
+            <!-- Shaded Tax Revenue & DWL Triangle -->
+            <polygon
+              v-if="cleaningTax > 0"
+              :points="revPoly"
+              fill="#34d399"
+              fill-opacity="0.28"
+              class="transition-all duration-200"
+            />
+            <polygon
+              v-if="cleaningTax > 0"
+              :points="dwlPoly"
+              fill="#fb7185"
+              fill-opacity="0.45"
+              class="transition-all duration-200"
+            />
+
             <!-- Axes -->
-            <line x1="48" y1="18" x2="48" y2="176" stroke="#475569" stroke-width="1.5" />
-            <line x1="48" y1="176" x2="395" y2="176" stroke="#475569" stroke-width="1.5" />
+            <line :x1="mLeft" :y1="plotTop" :x2="mLeft" :y2="plotBottom" stroke="#475569" stroke-width="1.4" />
+            <line :x1="mLeft" :y1="plotBottom" :x2="mRight" :y2="plotBottom" stroke="#475569" stroke-width="1.4" />
 
-            <!-- DWL Triangle between Q2=190 and Q1=270 -->
-            <polygon points="190,62 270,102 190,134" fill="#fb7185" fill-opacity="0.35" />
+            <!-- Demand & Supply Curves -->
+            <line :x1="mx(0)" :y1="py(190)" :x2="mx(80)" :y2="py(70)" stroke="#4f46e5" stroke-width="2.2" />
+            <line :x1="mx(0)" :y1="py(10)" :x2="mx(80)" :y2="py(130)" stroke="#d97706" stroke-width="2.2" />
+            <text :x="mx(75)" :y="py(72)" class="fill-indigo-700 text-[10px] font-bold">D</text>
+            <text :x="mx(75)" :y="py(134)" class="fill-amber-700 text-[10px] font-bold">S</text>
 
-            <!-- Demand & Supply -->
-            <line x1="60" y1="24" x2="365" y2="150" stroke="#4f46e5" stroke-width="2.5" />
-            <line x1="60" y1="168" x2="365" y2="68" stroke="#d97706" stroke-width="2.5" />
+            <!-- Equilibrium Q1 guide -->
+            <line :x1="mx(mQ1)" :y1="py(mP1)" :x2="mx(mQ1)" :y2="plotBottom" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1.1" />
+            <circle :cx="mx(mQ1)" :cy="py(mP1)" r="3.5" fill="#0f172a" />
 
-            <!-- Tax wedge at Q2 -->
-            <line x1="190" y1="62" x2="190" y2="134" stroke="#0f172a" stroke-width="2.5" />
-            <line x1="190" y1="134" x2="190" y2="176" stroke="#64748b" stroke-dasharray="3 3" stroke-width="1.2" />
-            <line x1="270" y1="102" x2="270" y2="176" stroke="#64748b" stroke-dasharray="3 3" stroke-width="1.2" />
+            <!-- Live Tax Wedge at Q2 -->
+            <g v-if="cleaningTax > 0">
+              <line
+                :x1="mx(mQ2)"
+                :y1="py(mPB)"
+                :x2="mx(mQ2)"
+                :y2="py(mPS)"
+                stroke="#0f172a"
+                stroke-width="2.5"
+                class="transition-all duration-200"
+              />
+              <line
+                :x1="mx(mQ2)"
+                :y1="py(mPS)"
+                :x2="mx(mQ2)"
+                :y2="plotBottom"
+                stroke="#475569"
+                stroke-dasharray="3 3"
+                stroke-width="1.1"
+                class="transition-all duration-200"
+              />
+              <text
+                :x="mx(mQ2) - 5"
+                :y="py(mP1) + 3"
+                text-anchor="end"
+                class="fill-slate-800 text-[9px] font-bold transition-all duration-200"
+              >
+                T=${{ cleaningTax }}
+              </text>
+            </g>
 
-            <!-- Sample Lost Trade Vertical Arrows inside Q2..Q1 -->
-            <line x1="226" y1="81" x2="226" y2="119" stroke="#e11d48" stroke-width="2.2" />
-            <circle cx="226" cy="81" r="3.5" fill="#4f46e5" />
-            <circle cx="226" cy="119" r="3.5" fill="#d97706" />
+            <!-- Live Joe & Jane Transaction Position on the Market -->
+            <line
+              :x1="mx(dealQ)"
+              :y1="py(dealDemandP)"
+              :x2="mx(dealQ)"
+              :y2="py(dealSupplyP)"
+              :stroke="dealStatusColor"
+              stroke-width="2.8"
+              class="transition-all duration-200"
+            />
+            <circle :cx="mx(dealQ)" :cy="py(dealDemandP)" r="3.8" fill="#4f46e5" stroke="#fff" stroke-width="1.2" class="transition-all duration-200" />
+            <circle :cx="mx(dealQ)" :cy="py(dealSupplyP)" r="3.8" fill="#d97706" stroke="#fff" stroke-width="1.2" class="transition-all duration-200" />
 
-            <!-- Callout Labels -->
-            <text x="182" y="102" text-anchor="end" class="fill-slate-800 text-[11px] font-bold">稅額 T</text>
-            <text x="234" y="68" class="fill-indigo-700 text-[11px] font-bold">買方評價（仍高於成本）</text>
-            <text x="234" y="138" class="fill-amber-700 text-[11px] font-bold">賣方成本</text>
-            <text x="278" y="98" class="fill-rose-700 text-[11px] font-bold">消失的貿易利得</text>
+            <!-- Floating label for Joe & Jane -->
+            <text
+              :x="Math.min(402, Math.max(255, mx(dealQ)))"
+              :y="Math.max(32, Math.min(py(dealDemandP), py(dealSupplyP)) - 8)"
+              text-anchor="middle"
+              :fill="dealStatusColor"
+              class="text-[9.5px] font-bold transition-all duration-200"
+            >
+              {{ dealStatusLabel }}
+            </text>
 
-            <!-- Quantity reduction bracket -->
-            <line x1="192" y1="188" x2="268" y2="188" stroke="#e11d48" stroke-width="1.8" />
-            <text x="190" y="191" text-anchor="end" class="fill-slate-800 text-[11px] font-bold">Q₂ </text>
-            <text x="272" y="191" class="fill-slate-800 text-[11px] font-bold"> Q₁</text>
-            <text x="230" y="204" text-anchor="middle" class="fill-rose-700 text-[10px] font-semibold">
-              每一筆「買方評價 − 賣方成本 &lt; 稅額」的交易都被嚇跑
+            <!-- X-axis Labels -->
+            <text v-if="cleaningTax > 0" :x="mx(mQ2)" :y="plotBottom + 13" text-anchor="middle" class="fill-slate-800 text-[9.5px] font-bold transition-all duration-200">
+              Q₂
+            </text>
+            <text :x="mx(mQ1)" :y="plotBottom + 13" text-anchor="middle" class="fill-slate-600 text-[9.5px] font-semibold">
+              Q₁
+            </text>
+            <text x="330" y="234" text-anchor="middle" class="fill-slate-500 text-[9.5px]">
+              拖曳左側滑桿，觀察「稅額楔子 Q₂」與「Joe &amp; Jane 交易位置」即時移動
             </text>
           </svg>
         </div>
