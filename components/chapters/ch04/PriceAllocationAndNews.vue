@@ -78,7 +78,7 @@ function selectMechanism(id: string) {
 <template>
   <section id="sec-allocation" class="scroll-mt-24 space-y-6">
     <!-- 4-5 Conclusion: How Prices Allocate Resources -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
         <Compass class="h-4 w-4" />
         <span>核心結論 · 價格如何配置稀少資源</span>
@@ -107,7 +107,7 @@ function selectMechanism(id: string) {
     </div>
 
     <!-- In the News: Price Gouging after Disasters (pp. 84-85) -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600">
         <Newspaper class="h-4 w-4" />
         <span>時事思辨 · 災後漲價是「反向搶劫」嗎？</span>

@@ -7,6 +7,13 @@ export default defineAppConfig({
       warning: 'amber',
       error: 'rose',
       neutral: 'stone'
+    },
+    tabs: {
+      slots: {
+        list: 'overflow-x-auto max-w-full',
+        trigger: 'shrink-0',
+        label: 'whitespace-nowrap'
+      }
     }
   }
 })

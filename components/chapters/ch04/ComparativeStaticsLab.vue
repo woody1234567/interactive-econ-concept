@@ -111,7 +111,7 @@ const directions: Array<{ key: ShiftDirection; label: string }> = [
 <template>
   <section id="sec-comparative" class="scroll-mt-24 space-y-6">
     <!-- Part A: Three Steps + Figures 10, 11, 12 Sandbox -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
@@ -365,7 +365,7 @@ const directions: Array<{ key: ShiftDirection; label: string }> = [
     </div>
 
     <!-- Part B: Table 4 Interactive 3x3 Matrix -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">
         比較靜態速查 · 供需變動結果總整理矩陣
       </div>

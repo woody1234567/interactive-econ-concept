@@ -12,7 +12,7 @@ utils/
 tests/
   └── ch<NN>Economy.test.ts            # Vitest tests verifying textbook figures/tables
 components/
-  ├── ChapterPageShell.vue             # Shared Nuxt UI chapter shell (banner, progress, sidebar, mobile USlideover)
+  ├── ChapterPageShell.vue             # Shared Nuxt UI chapter shell (banner, progress, sticky desktop sidebar, sticky mobile bar + USlideover)
   └── chapters/
       └── ch<NN>/
           ├── <Topic1>.vue             # Intro / hook section
@@ -113,18 +113,25 @@ This repo runs **Nuxt UI v3 (`@nuxt/ui@^3`)** + **Tailwind CSS v4** with light m
 All chapter components must be designed **mobile-first** so learners get a smooth, overflow-free experience on phones (`375px`), tablets (`768px`), and desktops (`1280px+`):
 
 - **Section Cards & Headers**:
-  - Use responsive container padding (`p-4 sm:p-6`) and responsive headings (`text-lg sm:text-xl`).
+  - Use responsive container padding (`p-4 sm:p-6` or `p-4 sm:p-6 lg:p-8`; never bare `p-6 sm:p-8`) and responsive headings (`text-lg sm:text-xl`).
   - Stack section headers with action buttons (e.g., title + "重設預設值" `UButton`) on mobile: `flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3`.
+  - Anchor offset is handled globally in `assets/css/main.css` (`section[id]` clears both the sticky site header and `<ChapterPageShell>`'s sticky mobile chapter bar).
 - **Adaptive Grids & Split Labs**:
   - Control panel + SVG chart splits: `grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6` (or `grid-cols-1 lg:grid-cols-2`).
   - KPI / summary metric cards and flashcards: `grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4`.
+  - Never use unprefixed `grid-cols-3` or higher (`grid-cols-1 sm:grid-cols-3` instead). Reserve bare `grid-cols-2` only for compact 2-up numeric tiles.
   - Always include `min-w-0` on grid/flex children containing SVGs, tables, or long text so they shrink properly instead of forcing horizontal page scroll.
 - **Tables & Overflow Prevention**:
   - Wrap every schedule, payoff matrix, or comparison table (`<table>` / `<UTable>`) inside `<div class="w-full overflow-x-auto">`.
-  - Never apply hardcoded pixel widths (e.g., `w-[520px]`) to outer cards or chart wrappers.
+  - Never apply hardcoded pixel widths (e.g., `w-[520px]`, `min-w-[240px]` without `sm:` prefix) to outer cards or chart wrappers.
+- **SVGs on Mobile**:
+  - Use `w-full h-auto max-w-full select-none` with an explicit `viewBox`.
+  - Keep SVG label text `>= 10px` (prefer `11px`–`12px` in `320`–`480` viewBoxes; avoid `text-[8px]`/`text-[9px]`).
+  - For small secondary/illustration SVGs placed in a stacked grid on mobile, cap width with `max-w-[240px] mx-auto md:max-w-none`.
 - **Touch-Friendly Controls & Navigation**:
   - Wrap scenario/preset `<UButton>` groups with `flex flex-wrap gap-2`.
-  - Keep `<USlider>` / range inputs full-width (`w-full`) with clear numeric labels above or beside them, and ensure `<UTabs>` labels remain concise so they do not clip on narrow viewports.
+  - Keep `<USlider>` / `.econ-slider` range inputs full-width (`w-full`) with clear numeric labels above them (`flex flex-wrap items-center justify-between gap-2`).
+  - `<UTabs>` uses global responsive defaults in `app.config.ts` (`list: 'overflow-x-auto max-w-full'`, `trigger: 'shrink-0'`, `label: 'whitespace-nowrap'`) so tabs remain readable and horizontally scrollable on phones without truncating Chinese labels. Keep tab labels concise regardless.
 
 ### Self-Contained Narrative Story Box Pattern
 Every major teaching section or interactive lab should open with a concise **背景故事 / 情境故事** block before the controls so learners who have never read Mankiw's textbook still have complete context:

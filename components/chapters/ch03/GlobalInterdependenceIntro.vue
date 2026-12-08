@@ -74,7 +74,7 @@ function selectItem(id: string) {
 </script>
 
 <template>
-  <section id="sec-intro" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+  <section id="sec-intro" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
         <Globe2 class="h-4 w-4" />

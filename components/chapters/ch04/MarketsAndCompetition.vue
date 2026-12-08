@@ -109,7 +109,7 @@ function selectMarket(id: string) {
 <template>
   <section id="sec-markets" class="scroll-mt-24 space-y-6">
     <!-- Card 1: Opening Hook -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
         <Store class="h-4 w-4" />
         <span>市場導覽 · 市場與競爭</span>
@@ -193,7 +193,7 @@ function selectMarket(id: string) {
     </div>
 
     <!-- Card 2: Market & Competition Spectrum -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
         <Scale class="h-4 w-4" />
         <span>市場結構 · 什麼是市場與競爭？</span>

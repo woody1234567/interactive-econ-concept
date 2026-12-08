@@ -102,7 +102,7 @@ function onCostChange() {
 <template>
   <section id="sec-tradeoffs" class="scroll-mt-24 space-y-6">
     <!-- Principle 1 Card -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
           <Scale class="h-4 w-4" />
@@ -240,7 +240,7 @@ function onCostChange() {
     </div>
 
     <!-- Principle 2 Card -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600">
           <GraduationCap class="h-4 w-4" />

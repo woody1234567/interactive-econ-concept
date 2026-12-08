@@ -224,7 +224,7 @@ const supplyLine = computed(() => {
               :style="{ width: `${result.sellerSharePct}%` }"
             />
           </div>
-          <div class="grid grid-cols-3 gap-2 pt-1 text-center text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-center text-xs">
             <div class="rounded-lg bg-stone-50 p-2">
               <div class="text-slate-500">買方實付</div>
               <div class="font-bold text-indigo-700">${{ result.priceBuyersPay.toFixed(2) }}</div>

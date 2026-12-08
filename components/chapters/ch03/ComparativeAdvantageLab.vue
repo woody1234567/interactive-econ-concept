@@ -38,7 +38,7 @@ function nameOf(id: string | 'tie') {
 </script>
 
 <template>
-  <section id="sec-comparative" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+  <section id="sec-comparative" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
     <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">
       比較利益與貿易價格 · Comparative Advantage &amp; Trade Price
     </div>

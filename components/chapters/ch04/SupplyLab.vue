@@ -122,7 +122,7 @@ function resetSupplyLab() {
 <template>
   <section id="sec-supply" class="scroll-mt-24 space-y-6">
     <!-- Part A: Figure 5 & 6 Individual vs Market Supply -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600">
@@ -205,12 +205,12 @@ function resetSupplyLab() {
             <line x1="38" y1="155" x2="225" y2="155" stroke="#475569" stroke-width="1.5" />
             <text x="10" y="16" class="fill-slate-500 text-[9px] font-semibold">價格 ($)</text>
             <text x="180" y="182" class="fill-slate-500 text-[9px] font-semibold">數量 (支)</text>
-            <text x="32" y="29" text-anchor="end" class="fill-slate-400 text-[8px] font-mono">$3</text>
-            <text x="32" y="72" text-anchor="end" class="fill-slate-400 text-[8px] font-mono">$2</text>
-            <text x="32" y="115" text-anchor="end" class="fill-slate-400 text-[8px] font-mono">$1</text>
-            <text :x="xInd(2)" y="167" text-anchor="middle" class="fill-slate-400 text-[8px] font-mono">2</text>
-            <text :x="xInd(5)" y="167" text-anchor="middle" class="fill-slate-400 text-[8px] font-mono">5</text>
-            <text :x="xInd(8)" y="167" text-anchor="middle" class="fill-slate-400 text-[8px] font-mono">8</text>
+            <text x="32" y="29" text-anchor="end" class="fill-slate-400 text-[10px] font-mono">$3</text>
+            <text x="32" y="72" text-anchor="end" class="fill-slate-400 text-[10px] font-mono">$2</text>
+            <text x="32" y="115" text-anchor="end" class="fill-slate-400 text-[10px] font-mono">$1</text>
+            <text :x="xInd(2)" y="167" text-anchor="middle" class="fill-slate-400 text-[10px] font-mono">2</text>
+            <text :x="xInd(5)" y="167" text-anchor="middle" class="fill-slate-400 text-[10px] font-mono">5</text>
+            <text :x="xInd(8)" y="167" text-anchor="middle" class="fill-slate-400 text-[10px] font-mono">8</text>
             <!-- Ben: (0, $0.50) to (5, $3.00) -->
             <line :x1="xInd(0)" :y1="yP(0.5)" :x2="xInd(5)" :y2="yP(3)" stroke="#4f46e5" stroke-width="2.5" />
             <line :x1="38" :y1="yP(selectedPrice)" :x2="xInd(benQ)" :y2="yP(selectedPrice)" stroke="#4f46e5" stroke-dasharray="3,3" stroke-width="1.2" />
@@ -227,12 +227,12 @@ function resetSupplyLab() {
             <line x1="38" y1="155" x2="225" y2="155" stroke="#475569" stroke-width="1.5" />
             <text x="10" y="16" class="fill-slate-500 text-[9px] font-semibold">價格 ($)</text>
             <text x="180" y="182" class="fill-slate-500 text-[9px] font-semibold">數量 (支)</text>
-            <text x="32" y="29" text-anchor="end" class="fill-slate-400 text-[8px] font-mono">$3</text>
-            <text x="32" y="72" text-anchor="end" class="fill-slate-400 text-[8px] font-mono">$2</text>
-            <text x="32" y="115" text-anchor="end" class="fill-slate-400 text-[8px] font-mono">$1</text>
-            <text :x="xInd(2)" y="167" text-anchor="middle" class="fill-slate-400 text-[8px] font-mono">2</text>
-            <text :x="xInd(5)" y="167" text-anchor="middle" class="fill-slate-400 text-[8px] font-mono">5</text>
-            <text :x="xInd(8)" y="167" text-anchor="middle" class="fill-slate-400 text-[8px] font-mono">8</text>
+            <text x="32" y="29" text-anchor="end" class="fill-slate-400 text-[10px] font-mono">$3</text>
+            <text x="32" y="72" text-anchor="end" class="fill-slate-400 text-[10px] font-mono">$2</text>
+            <text x="32" y="115" text-anchor="end" class="fill-slate-400 text-[10px] font-mono">$1</text>
+            <text :x="xInd(2)" y="167" text-anchor="middle" class="fill-slate-400 text-[10px] font-mono">2</text>
+            <text :x="xInd(5)" y="167" text-anchor="middle" class="fill-slate-400 text-[10px] font-mono">5</text>
+            <text :x="xInd(8)" y="167" text-anchor="middle" class="fill-slate-400 text-[10px] font-mono">8</text>
             <!-- Jerry: (0, $1.00) to (8, $3.00) -->
             <line :x1="xInd(0)" :y1="yP(1.0)" :x2="xInd(8)" :y2="yP(3)" stroke="#d97706" stroke-width="2.5" />
             <line :x1="38" :y1="yP(selectedPrice)" :x2="xInd(jerryQ)" :y2="yP(selectedPrice)" stroke="#d97706" stroke-dasharray="3,3" stroke-width="1.2" />
@@ -249,12 +249,12 @@ function resetSupplyLab() {
             <line x1="38" y1="155" x2="225" y2="155" stroke="#475569" stroke-width="1.5" />
             <text x="10" y="16" class="fill-slate-500 text-[9px] font-semibold">價格 ($)</text>
             <text x="180" y="182" class="fill-slate-500 text-[9px] font-semibold">數量 (支)</text>
-            <text x="32" y="29" text-anchor="end" class="fill-slate-400 text-[8px] font-mono">$3</text>
-            <text x="32" y="72" text-anchor="end" class="fill-slate-400 text-[8px] font-mono">$2</text>
-            <text x="32" y="115" text-anchor="end" class="fill-slate-400 text-[8px] font-mono">$1</text>
-            <text :x="xMkt(4)" y="167" text-anchor="middle" class="fill-slate-400 text-[8px] font-mono">4</text>
-            <text :x="xMkt(7)" y="167" text-anchor="middle" class="fill-slate-400 text-[8px] font-mono">7</text>
-            <text :x="xMkt(13)" y="167" text-anchor="middle" class="fill-slate-400 text-[8px] font-mono">13</text>
+            <text x="32" y="29" text-anchor="end" class="fill-slate-400 text-[10px] font-mono">$3</text>
+            <text x="32" y="72" text-anchor="end" class="fill-slate-400 text-[10px] font-mono">$2</text>
+            <text x="32" y="115" text-anchor="end" class="fill-slate-400 text-[10px] font-mono">$1</text>
+            <text :x="xMkt(4)" y="167" text-anchor="middle" class="fill-slate-400 text-[10px] font-mono">4</text>
+            <text :x="xMkt(7)" y="167" text-anchor="middle" class="fill-slate-400 text-[10px] font-mono">7</text>
+            <text :x="xMkt(13)" y="167" text-anchor="middle" class="fill-slate-400 text-[10px] font-mono">13</text>
             <!-- Kinked Market Supply: (0, $0.50) -> (1, $1.00) -> (13, $3.00) -->
             <polyline
               :points="`${xMkt(0)},${yP(0.5)} ${xMkt(1)},${yP(1.0)} ${xMkt(13)},${yP(3.0)}`"
@@ -299,7 +299,7 @@ function resetSupplyLab() {
     </div>
 
     <!-- Part B: Table 2 & Figure 7 — Shift vs. Movement -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600">
         <Factory class="h-4 w-4" />
         <span>供給變動 · 供給曲線移動 vs. 沿線移動</span>

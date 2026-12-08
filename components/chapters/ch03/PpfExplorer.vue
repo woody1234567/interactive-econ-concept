@@ -58,7 +58,7 @@ function resetDefaults() {
 </script>
 
 <template>
-  <section id="sec-ppf" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+  <section id="sec-ppf" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
         <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">

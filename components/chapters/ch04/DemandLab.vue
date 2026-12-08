@@ -157,7 +157,7 @@ function resetDemandLab() {
 <template>
   <section id="sec-demand" class="scroll-mt-24 space-y-6">
     <!-- Part A: Figure 1 & 2 Individual vs Market Demand -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
@@ -263,14 +263,14 @@ function resetDemandLab() {
             <text x="10" y="16" class="fill-slate-500 text-[9px] font-semibold">價格 ($)</text>
             <text x="180" y="182" class="fill-slate-500 text-[9px] font-semibold">數量 (支)</text>
             <!-- Y ticks -->
-            <text x="32" y="29" text-anchor="end" class="fill-slate-400 text-[8px] font-mono">$3</text>
-            <text x="32" y="72" text-anchor="end" class="fill-slate-400 text-[8px] font-mono">$2</text>
-            <text x="32" y="115" text-anchor="end" class="fill-slate-400 text-[8px] font-mono">$1</text>
-            <text x="32" y="158" text-anchor="end" class="fill-slate-400 text-[8px] font-mono">0</text>
+            <text x="32" y="29" text-anchor="end" class="fill-slate-400 text-[10px] font-mono">$3</text>
+            <text x="32" y="72" text-anchor="end" class="fill-slate-400 text-[10px] font-mono">$2</text>
+            <text x="32" y="115" text-anchor="end" class="fill-slate-400 text-[10px] font-mono">$1</text>
+            <text x="32" y="158" text-anchor="end" class="fill-slate-400 text-[10px] font-mono">0</text>
             <!-- X ticks -->
-            <text :x="xInd(4)" y="167" text-anchor="middle" class="fill-slate-400 text-[8px] font-mono">4</text>
-            <text :x="xInd(8)" y="167" text-anchor="middle" class="fill-slate-400 text-[8px] font-mono">8</text>
-            <text :x="xInd(12)" y="167" text-anchor="middle" class="fill-slate-400 text-[8px] font-mono">12</text>
+            <text :x="xInd(4)" y="167" text-anchor="middle" class="fill-slate-400 text-[10px] font-mono">4</text>
+            <text :x="xInd(8)" y="167" text-anchor="middle" class="fill-slate-400 text-[10px] font-mono">8</text>
+            <text :x="xInd(12)" y="167" text-anchor="middle" class="fill-slate-400 text-[10px] font-mono">12</text>
             <!-- Curve -->
             <line :x1="xInd(0)" :y1="yP(3)" :x2="xInd(12)" :y2="yP(0)" stroke="#4f46e5" stroke-width="2.5" />
             <!-- Dashed guides -->
@@ -288,13 +288,13 @@ function resetDemandLab() {
             <line x1="38" y1="155" x2="225" y2="155" stroke="#475569" stroke-width="1.5" />
             <text x="10" y="16" class="fill-slate-500 text-[9px] font-semibold">價格 ($)</text>
             <text x="180" y="182" class="fill-slate-500 text-[9px] font-semibold">數量 (支)</text>
-            <text x="32" y="29" text-anchor="end" class="fill-slate-400 text-[8px] font-mono">$3</text>
-            <text x="32" y="72" text-anchor="end" class="fill-slate-400 text-[8px] font-mono">$2</text>
-            <text x="32" y="115" text-anchor="end" class="fill-slate-400 text-[8px] font-mono">$1</text>
-            <text x="32" y="158" text-anchor="end" class="fill-slate-400 text-[8px] font-mono">0</text>
-            <text :x="xInd(4)" y="167" text-anchor="middle" class="fill-slate-400 text-[8px] font-mono">4</text>
-            <text :x="xInd(8)" y="167" text-anchor="middle" class="fill-slate-400 text-[8px] font-mono">8</text>
-            <text :x="xInd(12)" y="167" text-anchor="middle" class="fill-slate-400 text-[8px] font-mono">12</text>
+            <text x="32" y="29" text-anchor="end" class="fill-slate-400 text-[10px] font-mono">$3</text>
+            <text x="32" y="72" text-anchor="end" class="fill-slate-400 text-[10px] font-mono">$2</text>
+            <text x="32" y="115" text-anchor="end" class="fill-slate-400 text-[10px] font-mono">$1</text>
+            <text x="32" y="158" text-anchor="end" class="fill-slate-400 text-[10px] font-mono">0</text>
+            <text :x="xInd(4)" y="167" text-anchor="middle" class="fill-slate-400 text-[10px] font-mono">4</text>
+            <text :x="xInd(8)" y="167" text-anchor="middle" class="fill-slate-400 text-[10px] font-mono">8</text>
+            <text :x="xInd(12)" y="167" text-anchor="middle" class="fill-slate-400 text-[10px] font-mono">12</text>
             <!-- Curve: (1, $3) to (7, $0) -->
             <line :x1="xInd(1)" :y1="yP(3)" :x2="xInd(7)" :y2="yP(0)" stroke="#d97706" stroke-width="2.5" />
             <line :x1="38" :y1="yP(selectedPrice)" :x2="xInd(nichQ)" :y2="yP(selectedPrice)" stroke="#d97706" stroke-dasharray="3,3" stroke-width="1.2" />
@@ -311,13 +311,13 @@ function resetDemandLab() {
             <line x1="38" y1="155" x2="225" y2="155" stroke="#475569" stroke-width="1.5" />
             <text x="10" y="16" class="fill-slate-500 text-[9px] font-semibold">價格 ($)</text>
             <text x="180" y="182" class="fill-slate-500 text-[9px] font-semibold">數量 (支)</text>
-            <text x="32" y="29" text-anchor="end" class="fill-slate-400 text-[8px] font-mono">$3</text>
-            <text x="32" y="72" text-anchor="end" class="fill-slate-400 text-[8px] font-mono">$2</text>
-            <text x="32" y="115" text-anchor="end" class="fill-slate-400 text-[8px] font-mono">$1</text>
-            <text x="32" y="158" text-anchor="end" class="fill-slate-400 text-[8px] font-mono">0</text>
-            <text :x="xMkt(7)" y="167" text-anchor="middle" class="fill-slate-400 text-[8px] font-mono">7</text>
-            <text :x="xMkt(13)" y="167" text-anchor="middle" class="fill-slate-400 text-[8px] font-mono">13</text>
-            <text :x="xMkt(19)" y="167" text-anchor="middle" class="fill-slate-400 text-[8px] font-mono">19</text>
+            <text x="32" y="29" text-anchor="end" class="fill-slate-400 text-[10px] font-mono">$3</text>
+            <text x="32" y="72" text-anchor="end" class="fill-slate-400 text-[10px] font-mono">$2</text>
+            <text x="32" y="115" text-anchor="end" class="fill-slate-400 text-[10px] font-mono">$1</text>
+            <text x="32" y="158" text-anchor="end" class="fill-slate-400 text-[10px] font-mono">0</text>
+            <text :x="xMkt(7)" y="167" text-anchor="middle" class="fill-slate-400 text-[10px] font-mono">7</text>
+            <text :x="xMkt(13)" y="167" text-anchor="middle" class="fill-slate-400 text-[10px] font-mono">13</text>
+            <text :x="xMkt(19)" y="167" text-anchor="middle" class="fill-slate-400 text-[10px] font-mono">19</text>
             <!-- Baseline Market Curve -->
             <line
               :x1="xMkt(1)"
@@ -377,7 +377,7 @@ function resetDemandLab() {
     </div>
 
     <!-- Part B: Table 1 & Figure 3 — Shift vs. Movement -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">
         需求變動 · 需求曲線移動 vs. 沿線移動
       </div>
@@ -479,7 +479,7 @@ function resetDemandLab() {
     </div>
 
     <!-- Part C: Case Study — Two Ways to Reduce Smoking (Figure 4, p. 72) -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-600">
         <Cigarette class="h-4 w-4" />
         <span>案例分析 · 減少吸菸量的兩種公共政策</span>

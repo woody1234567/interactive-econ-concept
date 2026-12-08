@@ -198,7 +198,7 @@ const problemItems = [
 <template>
   <section id="sec-assessment" class="scroll-mt-24 space-y-8">
     <!-- 1. Key Concepts Flashcards -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
@@ -251,7 +251,7 @@ const problemItems = [
     </div>
 
     <!-- 2. Quick Check Multiple Choice -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600">
@@ -319,7 +319,7 @@ const problemItems = [
     </div>
 
     <!-- 3. Problems and Applications -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600">
         <UIcon name="i-lucide-book-open" class="h-4 w-4" />
         <span>Problems and Applications · 精選應用題與分步詳解</span>

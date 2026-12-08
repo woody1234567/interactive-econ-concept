@@ -120,7 +120,7 @@ function setGroup(group: 'all' | 'decisions' | 'interact' | 'economy') {
 </script>
 
 <template>
-  <section id="sec-intro" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+  <section id="sec-intro" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
     <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
       <BookOpen class="h-4 w-4" />
       <span>Introduction · 導論與十大原理總覽</span>

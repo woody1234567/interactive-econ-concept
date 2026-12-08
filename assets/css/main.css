@@ -9,18 +9,36 @@
 
   body {
     @apply bg-stone-50 text-slate-900 antialiased;
+    overflow-x: clip;
+  }
+
+  /* Ensure anchor jumps clear sticky header + mobile chapter bar */
+  section[id] {
+    scroll-margin-top: 7.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    section[id] {
+      scroll-margin-top: 6rem;
+    }
   }
 }
 
 /* Custom range slider styling (retained for backward compatibility with Ch01-04 labs; new labs may also use <USlider>) */
+input[type='range'].econ-slider,
+input[type='range'].econ-slider-amber,
+input[type='range'].econ-slider-emerald {
+  touch-action: pan-y;
+}
+
 input[type='range'].econ-slider {
-  @apply h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-indigo-600;
+  @apply h-2.5 sm:h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-indigo-600;
 }
 
 input[type='range'].econ-slider-amber {
-  @apply h-2 w-full cursor-pointer appearance-none rounded-lg bg-amber-100 accent-amber-600;
+  @apply h-2.5 sm:h-2 w-full cursor-pointer appearance-none rounded-lg bg-amber-100 accent-amber-600;
 }
 
 input[type='range'].econ-slider-emerald {
-  @apply h-2 w-full cursor-pointer appearance-none rounded-lg bg-emerald-100 accent-emerald-600;
+  @apply h-2.5 sm:h-2 w-full cursor-pointer appearance-none rounded-lg bg-emerald-100 accent-emerald-600;
 }

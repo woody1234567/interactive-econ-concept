@@ -84,15 +84,17 @@ Follow [references/chapter-architecture.md](./references/chapter-architecture.md
   - Keep custom interactive SVG diagrams (`viewBox`, crisp labels, dynamic markers, reset-to-defaults `UButton`) for economic graphs and simulations.
 - **Responsive Design (響應式設計 · Mobile-First)**:
   - Every generated page, interactive lab, SVG chart, table, flashcard grid, and quiz must be **mobile-first responsive** across phones (`375px`), tablets (`768px`), and desktops (`1280px+`) with **zero unintended horizontal page overflow**.
-  - Stack multi-column lab layouts vertically on small screens (`grid-cols-1 lg:grid-cols-2` or `lg:grid-cols-12`) and use responsive card grids (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`) and responsive spacing (`p-4 sm:p-6`).
-  - Add `min-w-0` on flex/grid children that hold charts or tables, wrap every data table in `overflow-x-auto`, and use `flex-wrap gap-2` for preset/scenario button groups so controls stay touch-friendly and never clip on mobile.
-  - Ensure SVG `viewBox` aspect ratios and label font sizes remain legible on `375px` viewports (`w-full h-auto max-w-full`), and avoid hardcoded pixel widths on containers.
+  - Use mobile-friendly outer section padding (`p-4 sm:p-6` or `p-4 sm:p-6 lg:p-8` — never bare `p-6 sm:p-8`) and stack section headers with action buttons via `flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3`.
+  - Stack multi-column lab layouts vertically on small screens (`grid-cols-1 lg:grid-cols-2` or `grid-cols-1 lg:grid-cols-12`) and never use unprefixed `grid-cols-3` or higher (use `grid-cols-1 sm:grid-cols-3` or `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`). Reserve unprefixed `grid-cols-2` strictly for compact numeric KPI pairs.
+  - Add `min-w-0` on flex/grid children that hold charts, tables, or long text; wrap every data table in `<div class="w-full overflow-x-auto">`; and use `flex flex-wrap gap-2` for preset/scenario button groups so touch targets never clip on mobile.
+  - Keep `<UTabs>` labels concise (global `app.config.ts` makes tab lists horizontally scrollable on narrow screens so labels never truncate into unreadable fragments).
+  - Ensure SVG `viewBox` aspect ratios and label font sizes remain legible on `375px` viewports (`w-full h-auto max-w-full select-none`, SVG text `>= 10px` and preferably `11px`–`12px`, never `text-[8px]`/`text-[9px]`), avoid hardcoded pixel widths on containers, and constrain mini-SVGs when stacked (`max-w-[240px] mx-auto md:max-w-none`).
 - **Components**: Place section components under `components/chapters/ch<NN>/`, each emitting `@complete` when the learner interacts with it.
 - **Assessment Module**: Always include:
   1. **Key Concepts Flashcards** (click-to-flip cards with clear beginner-friendly definitions and everyday examples — do not show textbook page numbers).
   2. **Quick Check Multiple Choice** (self-contained review questions with instant feedback, plain-language explanations, and `saveQuizAnswer` persistence — never reference "the textbook" or "Figure X").
   3. **Problems and Applications** (selected representative real-world problems with all necessary data stated inline and step-by-step expandable solutions, e.g. using `<UAccordion>`).
-- **Chapter Page**: Create `pages/chapters/<N>.vue` wrapped in the shared `<ChapterPageShell>` component (which automatically provides the banner, `UProgress` bar, desktop sticky sidebar, mobile `USlideover` drawer, reset `UToast`, and `useLearningProgress('ch<NN>')`).
+- **Chapter Page**: Create `pages/chapters/<N>.vue` wrapped in the shared `<ChapterPageShell>` component (which automatically provides the banner, `UProgress` bar, desktop sticky sidebar, sticky mobile/tablet chapter bar + `USlideover` drawer, reset `UToast`, and `useLearningProgress('ch<NN>')`).
 
 ### 5. Register Chapter & Prerender Route
 
@@ -113,7 +115,8 @@ pnpm generate
 - `pnpm typecheck` must exit with code 0.
 - `pnpm generate` must prerender `/` and `/chapters/<N>` cleanly.
   - **Windows Sandbox Note**: If `pnpm generate` fails with a transient `EPERM: operation not permitted, mkdir ...`, retry the exact command up to twice before treating it as a real error.
-- Only declare the chapter complete after all three checks succeed.
+- **Mobile Responsive Self-Check**: Verify all new components under `components/chapters/ch<NN>/` have no unprefixed `grid-cols-3+`, no fixed pixel widths (`w-[...px]`/`min-w-[...px]`), no unwrapped `<table>` elements, no `< 10px` SVG text (`text-[8px]`/`text-[9px]`), and use `p-4 sm:p-6` section padding.
+- Only declare the chapter complete after all checks succeed.
 
 ## Common Mistakes
 
@@ -124,4 +127,4 @@ pnpm generate
 5. **Hardcoding numbers in Vue templates instead of tested utilities**: Always keep textbook math in `utils/ch<NN>Economy.ts` with Vitest coverage so SVG charts and summary tables never drift out of sync.
 6. **Using Nuxt UI v4-only components on Nuxt 3**: This repo runs `@nuxt/ui@^3` on Nuxt 3 (Tailwind CSS v4). Stick to standard Nuxt UI v3 components (`UButton`, `UBadge`, `UCard`, `USlider`, `UTabs`, `UAccordion`, `UAlert`, `UTooltip`, `UModal`, `USlideover`, `UDropdownMenu`, `UProgress`, `UIcon`, `UInput`, `USelect`, `UTable`).
 7. **Assuming the learner has read Mankiw's textbook or exposing textbook mappings**: Never jump straight into sliders, character names, or 「課本設定」 without a self-contained background story, and never display textbook page numbers (`pp. 89–110`), figure/table numbers (`Figure 1`, `Table 2`), section codes (`5-1a`), or `Mankiw` citations in the rendered UI.
-8. **Desktop-only layouts that break on mobile**: Never use unprefixed multi-column grids (`grid-cols-2`/`grid-cols-3` without `grid-cols-1` mobile base), fixed pixel widths (e.g., `w-[500px]`), or unwrapped wide tables/button bars that cause horizontal overflow on `375px` mobile screens.
+8. **Desktop-only layouts that break on mobile**: Never use unprefixed `grid-cols-3+` (or `grid-cols-2` for wide cards), bare `p-6 sm:p-8` section padding, fixed pixel widths (e.g., `w-[500px]`), `< 10px` SVG labels, or unwrapped wide tables/button bars that cause horizontal overflow or unreadable text on `375px` mobile screens.

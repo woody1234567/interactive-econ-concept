@@ -104,7 +104,7 @@ const currentTrap = computed(() => traps.find((t) => t.id === activeTrap.value) 
 </script>
 
 <template>
-  <section id="sec-appendix" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+  <section id="sec-appendix" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div>
         <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
@@ -287,7 +287,7 @@ const currentTrap = computed(() => traps.find((t) => t.id === activeTrap.value) 
           <div class="text-xs font-bold text-slate-800">
             1. 改變年所得（非座標軸變數 → 整條曲線左右移動 Shift）
           </div>
-          <div class="mt-2.5 grid grid-cols-3 gap-2">
+          <div class="mt-2.5 grid grid-cols-1 sm:grid-cols-3 gap-2">
             <button
               v-for="inc in EMMA_INCOME_LEVELS"
               :key="inc"
@@ -394,12 +394,12 @@ const currentTrap = computed(() => traps.find((t) => t.id === activeTrap.value) 
 
       <div class="mt-4 grid gap-4 md:grid-cols-[200px_1fr] items-center rounded-xl border border-stone-200 bg-white p-4">
         <!-- Mini upward-sloping correlation SVG -->
-        <svg viewBox="0 0 180 120" class="w-full h-auto select-none">
+        <svg viewBox="0 0 180 120" class="w-full max-w-[240px] mx-auto md:max-w-none h-auto select-none">
           <line x1="28" y1="96" x2="168" y2="96" stroke="#334155" stroke-width="1.5" />
           <line x1="28" y1="96" x2="28" y2="14" stroke="#334155" stroke-width="1.5" />
           <line x1="38" y1="88" x2="154" y2="24" stroke="#e11d48" stroke-width="3" stroke-linecap="round" />
-          <text x="32" y="14" class="fill-slate-600 text-[8px] font-bold">{{ currentTrap.yAxis }}</text>
-          <text x="166" y="112" text-anchor="end" class="fill-slate-600 text-[8px] font-bold">{{ currentTrap.xAxis }}</text>
+          <text x="32" y="14" class="fill-slate-600 text-[10px] font-bold">{{ currentTrap.yAxis }}</text>
+          <text x="166" y="112" text-anchor="end" class="fill-slate-600 text-[10px] font-bold">{{ currentTrap.xAxis }}</text>
         </svg>
 
         <div class="space-y-2 text-xs sm:text-sm">

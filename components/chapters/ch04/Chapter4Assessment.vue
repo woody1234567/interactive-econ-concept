@@ -234,7 +234,7 @@ function toggleProblem(id: string) {
 <template>
   <section id="sec-assessment" class="scroll-mt-24 space-y-8">
     <!-- Part A: Key Concepts Flashcards -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
         <Layers class="h-4 w-4" />
         <span>核心名詞 · 互動複習字卡（點擊翻面）</span>
@@ -276,7 +276,7 @@ function toggleProblem(id: string) {
     </div>
 
     <!-- Part B: Quick Check Multiple Choice -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
@@ -344,7 +344,7 @@ function toggleProblem(id: string) {
     </div>
 
     <!-- Part C: Problems and Applications -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">
         延伸練習 · 情境習題與應用解析
       </div>

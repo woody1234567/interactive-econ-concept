@@ -110,7 +110,7 @@ function markInteracted() {
 <template>
   <section id="sec-marginal" class="scroll-mt-24 space-y-6">
     <!-- Principle 3: Marginal Thinking -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
           <PhoneCall class="h-4 w-4" />
@@ -191,7 +191,7 @@ function markInteracted() {
         </div>
 
         <div class="flex flex-col justify-between gap-3">
-          <div class="grid grid-cols-3 gap-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div class="rounded-xl border border-stone-200 bg-stone-50 p-3 text-center">
               <div class="text-[11px] text-slate-500">平均成本（陷阱）</div>
               <div class="mt-1 font-mono text-lg font-extrabold text-slate-700">${{ phoneResult.averageCostForCall.toFixed(2) }}</div>
@@ -240,7 +240,7 @@ function markInteracted() {
         </div>
         <div class="grid gap-5 lg:grid-cols-2">
           <div class="space-y-4 rounded-xl border border-stone-200 bg-stone-50/60 p-4">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-bold text-slate-800">班機參數：200 座客機飛一趟成本 $100,000（平均 $500/座）</span>
               <button
                 type="button"
@@ -278,7 +278,7 @@ function markInteracted() {
         </div>
 
         <div class="flex flex-col justify-between gap-3">
-          <div class="grid grid-cols-3 gap-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div class="rounded-xl border border-stone-200 bg-stone-50 p-3 text-center">
               <div class="text-[11px] text-slate-500">每座平均成本</div>
               <div class="mt-1 font-mono text-lg font-extrabold text-slate-700">${{ airlineResult.averageCostPerSeat }}</div>
@@ -354,7 +354,7 @@ function markInteracted() {
     </div>
 
     <!-- Principle 4: Incentives -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-600">
         <ShieldAlert class="h-4 w-4" />
         <span>原理 4 · People Respond to Incentives</span>

@@ -96,7 +96,7 @@ const currentCase = computed(() => cases.find((c) => c.id === activeCase.value) 
 </script>
 
 <template>
-  <section id="sec-scientific" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+  <section id="sec-scientific" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
     <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
       <Beaker class="h-4 w-4" />
       <span>經濟學的科學方法 · The Economist as Scientist</span>

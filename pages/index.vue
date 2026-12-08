@@ -32,7 +32,7 @@ function getCompletionRate(chNumber: number, totalSections = 6) {
     <section
       class="relative overflow-hidden border-b border-stone-200 bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white"
     >
-      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div class="max-w-3xl">
           <UBadge
             color="primary"
@@ -43,22 +43,22 @@ function getCompletionRate(chNumber: number, totalSections = 6) {
           >
             經濟學原理互動式學習平台
           </UBadge>
-          <h1 class="mt-5 text-3xl font-extrabold tracking-tight sm:text-5xl">
+          <h1 class="mt-4 sm:mt-5 text-2xl font-extrabold tracking-tight sm:text-5xl leading-tight">
             把靜態經濟學課本，<br class="hidden sm:inline" />
             變成可親手操縱的動態實驗室
           </h1>
           <p
-            class="mt-4 text-base leading-relaxed text-indigo-100/90 sm:text-lg"
+            class="mt-3 sm:mt-4 text-sm leading-relaxed text-indigo-100/90 sm:text-lg"
           >
             不再只是背誦定義與死記圖表。透過可拖曳的生產可能邊界（PPF）、即時供需均衡與貿易模擬器，親眼看見經濟學模型如何運作。
           </p>
-          <div class="mt-8 flex flex-wrap items-center gap-4">
+          <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
             <UButton
               to="/chapters/1"
               color="secondary"
               size="lg"
               trailing-icon="i-lucide-arrow-right"
-              class="rounded-xl font-bold text-slate-950 shadow-lg shadow-amber-500/20"
+              class="justify-center rounded-xl font-bold text-slate-950 shadow-lg shadow-amber-500/20"
             >
               從 Chapter 1 開始學習
             </UButton>
@@ -67,7 +67,7 @@ function getCompletionRate(chNumber: number, totalSections = 6) {
               variant="subtle"
               color="neutral"
               size="lg"
-              class="rounded-xl bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20"
+              class="justify-center rounded-xl bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/20"
             >
               瀏覽章節藍圖
             </UButton>
@@ -79,27 +79,27 @@ function getCompletionRate(chNumber: number, totalSections = 6) {
     <!-- Chapter Roadmap -->
     <section
       id="chapter-roadmap"
-      class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8"
+      class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8"
     >
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div class="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end sm:gap-4">
         <div>
-          <h2 class="text-2xl font-bold tracking-tight text-slate-900">
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
             章節互動地圖
           </h2>
-          <p class="mt-1 text-sm text-slate-600">
+          <p class="mt-1 text-xs sm:text-sm text-slate-600">
             依循 Mankiw 教材架構逐步建置，目標擴充至全書 36 章互動教學。
           </p>
         </div>
-        <UBadge color="primary" variant="soft" size="md">
+        <UBadge color="primary" variant="soft" size="md" class="shrink-0">
           目前開放：{{ availableChapters.length }} / 36 章
         </UBadge>
       </div>
 
-      <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-6 sm:mt-8 grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
         <div
           v-for="ch in CHAPTERS"
           :key="ch.number"
-          class="relative flex flex-col justify-between rounded-2xl border p-6 transition-all"
+          class="relative flex flex-col justify-between rounded-2xl border p-4 sm:p-6 transition-all"
           :class="
             ch.status === 'available'
               ? 'border-indigo-200 bg-white shadow-md shadow-indigo-900/5 hover:border-indigo-400 hover:shadow-lg'

@@ -92,7 +92,7 @@ function resetAll() {
 <template>
   <section id="sec-other-elasticities" class="scroll-mt-24">
     <div
-      class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8"
+      class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8"
     >
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>

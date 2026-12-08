@@ -224,7 +224,7 @@ function onInteract() {
         </div>
 
         <div class="lg:col-span-6 min-w-0 space-y-3">
-          <div class="grid grid-cols-3 gap-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div class="rounded-xl border border-stone-200 bg-white p-3">
               <div class="text-[11px] text-slate-500">市場需求量</div>
               <div class="text-lg font-bold text-indigo-800">{{ organResult.quantityDemanded }} 單位</div>

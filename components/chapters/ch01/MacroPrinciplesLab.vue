@@ -91,7 +91,7 @@ function markInteracted() {
 <template>
   <section id="sec-macro" class="scroll-mt-24 space-y-6">
     <!-- Principle 8: Productivity -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600">
           <TrendingUp class="h-4 w-4" />
@@ -166,11 +166,11 @@ function markInteracted() {
             <line x1="42" y1="140" x2="345" y2="140" stroke="#94a3b8" stroke-width="1.2" />
             <!-- Reference horizontal lines -->
             <line x1="42" y1="140" x2="345" y2="140" stroke="#e2e8f0" stroke-dasharray="3 3" />
-            <text x="36" y="143" text-anchor="end" class="fill-slate-400 text-[9px]">1x</text>
-            <text x="36" y="26" text-anchor="end" class="fill-slate-400 text-[9px]">{{ (maxCurveIndex / 100).toFixed(0) }}x</text>
-            <text x="42" y="156" text-anchor="middle" class="fill-slate-500 text-[9px]">第 0 年</text>
-            <text x="191" y="156" text-anchor="middle" class="fill-slate-500 text-[9px]">第 50 年</text>
-            <text x="336" y="156" text-anchor="middle" class="fill-slate-500 text-[9px]">第 100 年</text>
+            <text x="36" y="143" text-anchor="end" class="fill-slate-400 text-[10px]">1x</text>
+            <text x="36" y="26" text-anchor="end" class="fill-slate-400 text-[10px]">{{ (maxCurveIndex / 100).toFixed(0) }}x</text>
+            <text x="42" y="156" text-anchor="middle" class="fill-slate-500 text-[10px]">第 0 年</text>
+            <text x="191" y="156" text-anchor="middle" class="fill-slate-500 text-[10px]">第 50 年</text>
+            <text x="336" y="156" text-anchor="middle" class="fill-slate-500 text-[10px]">第 100 年</text>
 
             <path :d="growthPathD" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" />
           </svg>
@@ -194,7 +194,7 @@ function markInteracted() {
     </div>
 
     <!-- Principle 9: Inflation + In the News Broken Window -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-600">
           <Banknote class="h-4 w-4" />
@@ -242,14 +242,14 @@ function markInteracted() {
             class="econ-slider-amber mt-3 w-full"
             @input="markInteracted"
           />
-          <div class="mt-2 flex justify-between text-[11px] text-slate-500">
+          <div class="mt-2 flex flex-wrap justify-between gap-1 text-[11px] text-slate-500">
             <span>低通膨 (1–2%)</span>
             <span>2000s 美國 (2.5%)</span>
             <span>1970s 高通膨 (7–10%)</span>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="rounded-xl border border-rose-200 bg-rose-50/60 p-4 flex flex-col justify-center">
             <div class="text-xs font-semibold text-rose-800">物價翻倍時間</div>
             <div class="mt-1 font-mono text-2xl font-extrabold text-rose-950">
@@ -319,7 +319,7 @@ function markInteracted() {
     </div>
 
     <!-- Principle 10: Short-Run Trade-off -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
           <Activity class="h-4 w-4" />
