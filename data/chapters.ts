@@ -99,5 +99,15 @@ export const CHAPTERS: ChapterMeta[] = [
     status: 'available',
     estimatedMinutes: 40,
     interactiveCount: 6
+  },
+  {
+    number: 10,
+    part: 'Part IV: 公共部門經濟學 (The Economics of the Public Sector)',
+    titleZh: '外部性',
+    titleEn: 'Externalities',
+    description: '透過造紙廠戴奧辛與生活外部性分類、煉鋁／教育／社區劇院社會最適實驗室、快樂谷許可證交易與矯正稅等價雙面板、寇斯定理談判桌及胡村 Zlurp 福利實戰，全面掌握外部性與市場失靈對策。',
+    status: 'available',
+    estimatedMinutes: 40,
+    interactiveCount: 6
   }
 ]
