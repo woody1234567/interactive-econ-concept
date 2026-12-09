@@ -119,5 +119,15 @@ export const CHAPTERS: ChapterMeta[] = [
     status: 'available',
     estimatedMinutes: 40,
     interactiveCount: 6
+  },
+  {
+    number: 12,
+    part: 'Part IV: 公共部門經濟學 (The Economics of the Public Sector)',
+    titleZh: '稅制的設計',
+    titleEn: 'The Design of the Tax System',
+    description: '透過百年政府收支與高齡化財政模擬、披薩無謂損失與 40 年複利對照、邊際與平均稅率及定額稅計算機、受益與量能原則及五等分位分布、企業稅蒼蠅紙謬誤與效率公平歷史鐘擺，全面掌握稅制設計核心。',
+    status: 'available',
+    estimatedMinutes: 40,
+    interactiveCount: 6
   }
 ]
