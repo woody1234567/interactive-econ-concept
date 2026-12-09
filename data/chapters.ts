@@ -109,5 +109,15 @@ export const CHAPTERS: ChapterMeta[] = [
     status: 'available',
     estimatedMinutes: 40,
     interactiveCount: 6
+  },
+  {
+    number: 11,
+    part: 'Part IV: 公共部門經濟學 (The Economics of the Public Sector)',
+    titleZh: '公共財與共有資源',
+    titleEn: 'Public Goods and Common Resources',
+    description: '透過排他性與敵對性四象限互動分類與動態邊界轉換、小鎮煙火搭便車與室友租片模擬、紅綠燈成本效益與統計生命價值計算機、維克南湖泊共有財悲劇矯正稅模擬，以及尖峰擁擠定價與牛象產權之謎，全面掌握公共財與共有資源。',
+    status: 'available',
+    estimatedMinutes: 40,
+    interactiveCount: 6
   }
 ]
