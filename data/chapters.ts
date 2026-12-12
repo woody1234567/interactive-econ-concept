@@ -139,5 +139,15 @@ export const CHAPTERS: ChapterMeta[] = [
     status: 'available',
     estimatedMinutes: 40,
     interactiveCount: 6
+  },
+  {
+    number: 14,
+    part: 'Part V: 廠商行為與產業組織 (Firm Behavior and the Organization of Industry)',
+    titleZh: '競爭市場中的廠商',
+    titleEn: 'Firms in Competitive Markets',
+    description: '透過加油站與自來水公司市場勢力對照、酪農場邊際決策與 MC 供給線推導、短期歇業與沉沒成本生活沙盒、市場水平加總與零經濟利潤拆解，以及需求衝擊三階段劇場與油漆工成本階梯，全面掌握完全競爭市場。',
+    status: 'available',
+    estimatedMinutes: 40,
+    interactiveCount: 6
   }
 ]
