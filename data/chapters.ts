@@ -179,5 +179,25 @@ export const CHAPTERS: ChapterMeta[] = [
     status: 'available',
     estimatedMinutes: 40,
     interactiveCount: 6
+  },
+  {
+    number: 18,
+    part: 'Part VI: 勞動市場經濟學 (The Economics of Labor Markets)',
+    titleZh: '生產要素市場',
+    titleEn: 'The Markets for the Factors of Production',
+    description: '透過工程師與加油員薪資之謎、蘋果衍生需求雙市場、果園生產函數與 VMPL 最適僱用實驗室、工作與休閒機會成本、生產力與實質薪資歷史實證、獨買對照，以及颶風採果梯與黑死病跨要素連動模擬，全面掌握新古典分配理論。',
+    status: 'available',
+    estimatedMinutes: 40,
+    interactiveCount: 6
+  },
+  {
+    number: 19,
+    part: 'Part VI: 勞動市場經濟學 (The Economics of Labor Markets)',
+    titleZh: '所得與歧視',
+    titleEn: 'Earnings and Discrimination',
+    description: '透過海灘巡查與清潔員補償性工資雙市場模擬、技能溢酬與大學投資報酬率計算機、人力資本 vs. 學歷訊號政策模擬、超級巨星檢測器、高於均衡工資失業圖，以及履歷田野實驗與利潤動機動態演化模擬，全面剖析薪資差異與歧視經濟學。',
+    status: 'available',
+    estimatedMinutes: 40,
+    interactiveCount: 6
   }
 ]
