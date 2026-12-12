@@ -129,5 +129,15 @@ export const CHAPTERS: ChapterMeta[] = [
     status: 'available',
     estimatedMinutes: 40,
     interactiveCount: 6
+  },
+  {
+    number: 13,
+    part: 'Part V: 廠商行為與產業組織 (Firm Behavior and the Organization of Industry)',
+    titleZh: '生產成本',
+    titleEn: 'The Costs of Production',
+    description: '透過餅乾工廠經濟與會計利潤對照、短期生產函數與總成本斜率連動、咖啡店四曲線與 GPA 類比、定額稅與從量稅移位實驗室，以及汽車工廠短期長期包絡線與別針工廠規模經濟，完整掌握生產成本模型。',
+    status: 'available',
+    estimatedMinutes: 40,
+    interactiveCount: 6
   }
 ]
