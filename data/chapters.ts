@@ -149,5 +149,35 @@ export const CHAPTERS: ChapterMeta[] = [
     status: 'available',
     estimatedMinutes: 40,
     interactiveCount: 6
+  },
+  {
+    number: 15,
+    part: 'Part V: 廠商行為與產業組織 (Firm Behavior and the Organization of Industry)',
+    titleZh: '獨佔',
+    titleEn: 'Monopoly',
+    description: '透過進入障礙與自來水管網自然獨佔模擬、水廠產量與價格效果拆解、獨佔定價二步驟與專利藥案例、無謂損失與競租分析、出版社差別定價寓言，以及自然獨佔管制兩難與四大公共政策，全面掌握獨佔經濟學。',
+    status: 'available',
+    estimatedMinutes: 45,
+    interactiveCount: 6
+  },
+  {
+    number: 16,
+    part: 'Part V: 廠商行為與產業組織 (Firm Behavior and the Organization of Industry)',
+    titleZh: '獨占性競爭',
+    titleEn: 'Monopolistic Competition',
+    description: '透過書店小說謎題與四大市場決策樹、N 家廠商動態進出與相切均衡模擬、超額產能與價格加價雙面板對照、進入外部性天平、眼鏡自然實驗與穀片品質訊號模擬器，以及品牌聲譽與三種市場總比較，全面掌握獨占性競爭。',
+    status: 'available',
+    estimatedMinutes: 40,
+    interactiveCount: 6
+  },
+  {
+    number: 17,
+    part: 'Part V: 廠商行為與產業組織 (Firm Behavior and the Organization of Industry)',
+    titleZh: '寡占市場',
+    titleEn: 'Oligopoly',
+    description: '透過傑克與吉兒雙占水井互動圖、N 家寡占收斂與產量／價格效果天平、四大囚徒困境 2×2 矩陣分析器、重複賽局與以牙還牙實戰沙盒，以及反托拉斯法與維持轉售價格／掠奪性定價／搭售三大爭議實驗室，全面掌握寡占與賽局理論。',
+    status: 'available',
+    estimatedMinutes: 40,
+    interactiveCount: 6
   }
 ]
