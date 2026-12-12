@@ -199,5 +199,25 @@ export const CHAPTERS: ChapterMeta[] = [
     status: 'available',
     estimatedMinutes: 40,
     interactiveCount: 6
+  },
+  {
+    number: 20,
+    part: 'Part VI: 勞動市場經濟學 (The Economics of Labor Markets)',
+    titleZh: '所得不均與貧窮',
+    titleEn: 'Income Inequality and Poverty',
+    description: '透過家庭五等分位歷史演變與全球 25 國差距比較、貧窮線走勢與 15 倍縮至 2.1 倍量測修正、生命週期與柳橙霜害平滑模擬、功利主義漏水桶與三大政治哲學沙盒、負所得稅與最低工資彈性圖，以及有效邊際稅率貧窮陷阱與跨國稅制悖論，全面剖析所得分配與反貧窮政策。',
+    status: 'available',
+    estimatedMinutes: 40,
+    interactiveCount: 6
+  },
+  {
+    number: 21,
+    part: 'Part VII: 進階專題研究 (Topics for Further Study)',
+    titleZh: '消費者選擇理論',
+    titleEn: 'The Theory of Consumer Choice',
+    description: '透過預算限制線即時模擬、無異曲線與邊際替代率探測、完全替代／互補偏好光譜、相切最適點與需求曲線雙圖連動、所得與替代效果兩步驟分解、季芬財實驗室，以及凱莉勞動供給與索爾跨期儲蓄應用，全面掌握消費者選擇理論。',
+    status: 'available',
+    estimatedMinutes: 45,
+    interactiveCount: 6
   }
 ]
