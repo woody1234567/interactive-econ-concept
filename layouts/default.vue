@@ -1,16 +1,3 @@
-<script setup lang="ts">
-import type { DropdownMenuItem } from "@nuxt/ui";
-import { CHAPTERS } from "~/data/chapters";
-
-const chapterMenuItems = computed<DropdownMenuItem[][]>(() => [
-  CHAPTERS.filter((ch) => ch.status === "available").map((ch) => ({
-    label: `Ch ${ch.number}：${ch.titleZh}`,
-    icon: "i-lucide-book-open",
-    to: `/chapters/${ch.number}`,
-  })),
-]);
-</script>
-
 <template>
   <div class="min-h-screen flex flex-col bg-stone-50 text-slate-900">
     <header
@@ -38,26 +25,14 @@ const chapterMenuItems = computed<DropdownMenuItem[][]>(() => [
         <nav class="flex shrink-0 items-center gap-1.5 sm:gap-3 text-sm font-medium">
           <UButton
             to="/"
-            variant="ghost"
-            color="neutral"
+            variant="soft"
+            color="primary"
             size="sm"
             icon="i-lucide-layout-grid"
             aria-label="章節目錄"
           >
-            <span class="hidden sm:inline">章節目錄</span>
+            章節目錄
           </UButton>
-          <UDropdownMenu :items="chapterMenuItems" :content="{ align: 'end' }">
-            <UButton
-              color="primary"
-              variant="soft"
-              size="sm"
-              icon="i-lucide-book-open"
-              trailing-icon="i-lucide-chevron-down"
-            >
-              <span class="sm:hidden">章節</span>
-              <span class="hidden sm:inline">快速切換章節</span>
-            </UButton>
-          </UDropdownMenu>
         </nav>
       </div>
     </header>
