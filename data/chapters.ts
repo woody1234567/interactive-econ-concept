@@ -219,5 +219,35 @@ export const CHAPTERS: ChapterMeta[] = [
     status: 'available',
     estimatedMinutes: 45,
     interactiveCount: 6
+  },
+  {
+    number: 22,
+    part: 'Part VII: 進階專題研究 (Topics for Further Study)',
+    titleZh: '個體經濟學的前沿',
+    titleEn: 'Frontiers of Microeconomics',
+    description: '透過委託代理與道德風險實驗室、二手車檸檬市場與車險自負額篩選、孔多塞投票循環與波達 IIA 逆轉、中位數選民兩黨競選、左位數里程斷崖，以及最後通牒賽局與跨期承諾儲蓄，全面探索不對稱資訊、政治經濟學與行為經濟學三大前沿。',
+    status: 'available',
+    estimatedMinutes: 40,
+    interactiveCount: 6
+  },
+  {
+    number: 23,
+    part: 'Part VIII: 總體經濟學的數據 (The Data of Macroeconomics)',
+    titleZh: '衡量一國的所得',
+    titleEn: "Measuring a Nation's Income",
+    description: '透過循環流程與個體／總體分類、GDP 定義七關鍵字檢核與附加價值／五大所得瀑布、Y = C + I + G + NX 結構與進口抵銷記帳沙盒、熱狗漢堡實質與名目 GDP 雙圖連動、長期成長與景氣衰退時間軸，以及四大盲點測試、跨國生活品質散佈圖與超越 GDP 福祉指數，全面掌握國民所得衡量。',
+    status: 'available',
+    estimatedMinutes: 40,
+    interactiveCount: 6
+  },
+  {
+    number: 24,
+    part: 'Part VIII: 總體經濟學的數據 (The Data of Macroeconomics)',
+    titleZh: '衡量生活成本',
+    titleEn: 'Measuring the Cost of Living',
+    description: '透過 CPI 五步驟與家庭購物籃權重甜甜圈圖、蘋果水梨替代偏誤與三大偏誤挑戰、CPI 與 GDP 平減指數雙軌對決、Babe Ruth 與影史票房跨時空換算、COLA 指數化，以及 Sally 的 DVD 購買力與未預期通膨借貸沙盒，全面掌握物價指數與通膨校正。',
+    status: 'available',
+    estimatedMinutes: 40,
+    interactiveCount: 6
   }
 ]
