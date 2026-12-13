@@ -279,5 +279,25 @@ export const CHAPTERS: ChapterMeta[] = [
     status: 'available',
     estimatedMinutes: 40,
     interactiveCount: 6
+  },
+  {
+    number: 28,
+    part: 'Part IX: 長期實質經濟 (The Real Economy in the Long Run)',
+    titleZh: '失業',
+    titleEn: 'Unemployment',
+    description: '透過成人人口三分法計算機與男女勞參率趨勢、自然與循環失業走勢及 U-1～U-6 低度就業階梯、失業期間悖論模擬器、部門移動與失業保險權衡、最低工資勞動剩餘圖、工會雙部門外溢效應及福特日薪五美元效率工資模型，全面掌握失業衡量與長期成因。',
+    status: 'available',
+    estimatedMinutes: 45,
+    interactiveCount: 7
+  },
+  {
+    number: 29,
+    part: 'Part X: 長期的貨幣與物價 (Money and Prices in the Long Run)',
+    titleZh: '貨幣制度',
+    titleEn: 'The Monetary System',
+    description: '透過餐廳紙鈔與黃金篩選器、M1/M2 貨幣存量與流動性光譜、央行架構與公開市場操作、部分準備 T 字帳與貨幣乘數、銀行資本槓桿放大器、四大貨幣政策工具、Elmendyn 小鎮擠兌控制模擬及聯邦資金利率供需圖，全面掌握貨幣制度。',
+    status: 'available',
+    estimatedMinutes: 45,
+    interactiveCount: 7
   }
 ]
