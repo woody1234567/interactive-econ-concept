@@ -249,5 +249,35 @@ export const CHAPTERS: ChapterMeta[] = [
     status: 'available',
     estimatedMinutes: 40,
     interactiveCount: 6
+  },
+  {
+    number: 25,
+    part: 'Part IX: 長期實質經濟 (The Real Economy in the Long Run)',
+    titleZh: '生產與成長',
+    titleEn: 'Production and Growth',
+    description: '透過 13 國百年成長排行榜與 70 法則複利賽跑、魯賓遜孤島與規模報酬不變生產函數、資本報酬遞減與追趕效應模擬、外人投資 GDP/GNP 拆解、五大公共政策工具箱，以及馬爾薩斯／資本稀釋／克雷默人口假說，全面掌握長期經濟成長引擎。',
+    status: 'available',
+    estimatedMinutes: 45,
+    interactiveCount: 6
+  },
+  {
+    number: 26,
+    part: 'Part IX: 長期實質經濟 (The Real Economy in the Long Run)',
+    titleZh: '儲蓄、投資與金融體系',
+    titleEn: 'Saving, Investment, and the Financial System',
+    description: '透過金融體系地圖與債券定價模擬、股市指標與指數基金複利對照、封閉經濟體儲蓄投資恆等式與生活分類挑戰、可貸資金市場均衡與三人校園借貸沙盒、三大財政政策與排擠效果實驗室，以及百年國債軌跡與金融危機六階段骨牌，全面掌握金融市場如何協調儲蓄與投資。',
+    status: 'available',
+    estimatedMinutes: 40,
+    interactiveCount: 6
+  },
+  {
+    number: 27,
+    part: 'Part IX: 長期實質經濟 (The Real Economy in the Long Run)',
+    titleZh: '財務金融的基本工具',
+    titleEn: 'The Basic Tools of Finance',
+    description: '透過現值折現與百萬樂透計算機、七十法則複利雙軌比較、凹形效用函數與保險資訊不對稱分類、持股分散風險與股債配置前緣、股利折現合理價模型，以及隨機漫步、5,000 人擲硬幣與效率市場思辨，全面掌握財務金融核心工具。',
+    status: 'available',
+    estimatedMinutes: 40,
+    interactiveCount: 6
   }
 ]
