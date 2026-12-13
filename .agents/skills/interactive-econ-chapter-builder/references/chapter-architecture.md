@@ -163,8 +163,8 @@ Add or update the chapter entry in `CHAPTERS`:
   titleEn: 'Elasticity and Its Application',
   description: '...',
   status: 'available',
-  estimatedMinutes: 40,
-  interactiveCount: 6
+  estimatedMinutes: 40, // scale with chapter length and section count
+  interactiveCount: <N_SECTIONS> // match actual component count; do not default to 6
 }
 ```
 

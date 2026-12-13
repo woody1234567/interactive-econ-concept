@@ -59,8 +59,8 @@ Present a concise, structured proposal in Traditional Chinese covering:
 - Proposed sections, including the **self-contained background story / real-world hook（背景故事／情境導引）** that will open each section so a reader who has never opened the textbook can immediately grasp the motivation and characters.
 - How each textbook Figure/Table/concept becomes an interactive widget (sliders, SVG graphs, shiftable curves, calculators, sandboxes, Nuxt UI tabs/accordions/alerts).
 - For **concept-heavy chapters** with few mathematical formulas (e.g., Chapter 1), proactively propose alternative interactive formats such as scenario decision cards, trade-off comparators, or click classification games.
-- For **large chapters** (25+ pages), propose sensible grouping into 5–7 digestible sections.
-- List the planned utility module (`utils/ch<NN>*.ts`), unit test file (`tests/ch<NN>*.test.ts`), and components (`components/chapters/ch<NN>/*.vue`).
+- For **section & interactive component count**, decompose **flexibly based on the chapter's actual conceptual density**—do NOT default to 6 sections/components or imitate the count of earlier chapters. Each distinct economic mechanism, graph, or major case study should get its own focused, digestible section when combining them would overcrowd a single component (short chapters might naturally have 4–5 sections; dense or multi-part chapters might have 8–12+). Only group closely related mini-concepts when they genuinely belong in one learning flow.
+- List the planned utility module (`utils/ch<NN>*.ts`), unit test file (`tests/ch<NN>*.test.ts`), and components (`components/chapters/ch<NN>/*.vue`), along with the rationale for how many sections were chosen.
 
 Wait for explicit user approval or adjustments before proceeding to Step 3.
 
@@ -98,7 +98,7 @@ Follow [references/chapter-architecture.md](./references/chapter-architecture.md
 
 ### 5. Register Chapter & Prerender Route
 
-- Update `data/chapters.ts`: set Chapter `<N>` to `status: 'available'` (adding the entry if not yet listed) with `estimatedMinutes` and `interactiveCount`.
+- Update `data/chapters.ts`: set Chapter `<N>` to `status: 'available'` (adding the entry if not yet listed) with `estimatedMinutes` and `interactiveCount` matching the **actual** number of interactive section components built for that chapter (do not copy `6` by default).
 - Update `nuxt.config.ts`: add `'/chapters/<N>'` to `nitro.prerender.routes`.
 
 ### 6. Automated Verification (Strict Gate)
@@ -128,3 +128,4 @@ pnpm generate
 6. **Using Nuxt UI v4-only components on Nuxt 3**: This repo runs `@nuxt/ui@^3` on Nuxt 3 (Tailwind CSS v4). Stick to standard Nuxt UI v3 components (`UButton`, `UBadge`, `UCard`, `USlider`, `UTabs`, `UAccordion`, `UAlert`, `UTooltip`, `UModal`, `USlideover`, `UDropdownMenu`, `UProgress`, `UIcon`, `UInput`, `USelect`, `UTable`).
 7. **Assuming the learner has read Mankiw's textbook or exposing textbook mappings**: Never jump straight into sliders, character names, or 「課本設定」 without a self-contained background story, and never display textbook page numbers (`pp. 89–110`), figure/table numbers (`Figure 1`, `Table 2`), section codes (`5-1a`), or `Mankiw` citations in the rendered UI.
 8. **Desktop-only layouts that break on mobile**: Never use unprefixed `grid-cols-3+` (or `grid-cols-2` for wide cards), bare `p-6 sm:p-8` section padding, fixed pixel widths (e.g., `w-[500px]`), `< 10px` SVG labels, or unwrapped wide tables/button bars that cause horizontal overflow or unreadable text on `375px` mobile screens.
+9. **Forcing a fixed section/component count (e.g., always 6)**: Do not cram unrelated models into one component or pad a short chapter just to match previous chapters. Let the chapter's actual concepts determine how many sections are built, and set `interactiveCount` to match.
