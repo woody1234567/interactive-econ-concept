@@ -22,7 +22,7 @@
           </div>
         </NuxtLink>
 
-        <nav class="flex shrink-0 items-center gap-1.5 sm:gap-3 text-sm font-medium">
+        <nav class="flex shrink-0 items-center gap-1.5 sm:gap-2.5 text-sm font-medium">
           <UButton
             to="/"
             variant="soft"
@@ -33,6 +33,7 @@
           >
             章節目錄
           </UButton>
+          <ChapterQuickNav />
         </nav>
       </div>
     </header>
