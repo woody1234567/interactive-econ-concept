@@ -62,15 +62,15 @@ const problemAccordionItems = computed(() =>
 <template>
   <section
     id="sec-assessment"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="success" variant="subtle" size="sm">綜合評量與立場統整</UBadge>
-          <span class="text-xs font-medium text-stone-500">Policy Compass, Flashcards, Quiz & Problems</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">Policy Compass, Flashcards, Quiz & Problems</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           政策羅盤、核心字卡、隨堂測驗與應用題
         </h2>
       </div>
@@ -90,8 +90,8 @@ const problemAccordionItems = computed(() =>
 
     <!-- Policy Compass -->
     <div v-if="activeTab === 'compass'" class="mt-5 space-y-4">
-      <div class="rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-        <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+      <div class="rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
           結語 · 沒有白吃的午餐，也沒有標準答案
         </div>
         經濟學的價值不在於替你選出唯一正確的立場，而是幫你看清每一項動聽口號背後隱藏的代價與權衡。點選你在六大辯論中的傾向，檢視你的選擇所對應的政策權衡！
@@ -101,9 +101,9 @@ const problemAccordionItems = computed(() =>
         <div
           v-for="item in CH36_DEBATE_COMPASS"
           :key="item.id"
-          class="rounded-xl border border-stone-200 bg-stone-50/40 p-4 space-y-2.5"
+          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 space-y-2.5"
         >
-          <div class="text-sm font-bold text-stone-900">{{ item.topic }}</div>
+          <div class="text-sm font-bold text-stone-900 dark:text-stone-100">{{ item.topic }}</div>
           <div class="flex flex-wrap gap-2">
             <UButton
               size="xs"
@@ -122,7 +122,7 @@ const problemAccordionItems = computed(() =>
               反方：{{ item.conLabel }}
             </UButton>
           </div>
-          <p class="text-xs text-stone-600 leading-relaxed">
+          <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
             <strong>核心權衡：</strong>{{ item.tradeOff }}
           </p>
         </div>
@@ -139,7 +139,7 @@ const problemAccordionItems = computed(() =>
 
     <!-- Flashcards -->
     <div v-else-if="activeTab === 'flashcards'" class="mt-5">
-      <p class="text-xs sm:text-sm text-stone-600 mb-4">
+      <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 mb-4">
         點擊任一張字卡翻面，查看白話定義與生活範例。
       </p>
       <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
@@ -150,27 +150,27 @@ const problemAccordionItems = computed(() =>
           class="text-left rounded-xl border p-4 min-h-[148px] flex flex-col justify-between transition-all cursor-pointer"
           :class="
             flipped[card.termEn]
-              ? 'border-indigo-400 bg-indigo-50/60'
-              : 'border-stone-200 bg-stone-50/40 hover:border-indigo-300'
+              ? 'border-indigo-400 bg-indigo-50/60 dark:bg-indigo-950/40'
+              : 'border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 hover:border-indigo-300 dark:hover:border-indigo-700'
           "
           @click="toggleCard(card.termEn)"
         >
           <template v-if="!flipped[card.termEn]">
             <div>
-              <div class="text-xs font-bold text-indigo-600 mb-1">點擊翻面看定義</div>
-              <div class="text-base font-bold text-stone-900">{{ card.termZh }}</div>
-              <div class="text-xs text-stone-500 mt-0.5">{{ card.termEn }}</div>
+              <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400 mb-1">點擊翻面看定義</div>
+              <div class="text-base font-bold text-stone-900 dark:text-stone-100">{{ card.termZh }}</div>
+              <div class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">{{ card.termEn }}</div>
             </div>
-            <div class="text-xs text-stone-400 flex items-center gap-1 mt-3">
+            <div class="text-xs text-stone-400 dark:text-stone-500 flex items-center gap-1 mt-3">
               <UIcon name="i-lucide-rotate-cw" class="w-3.5 h-3.5" />
               翻轉查看說明
             </div>
           </template>
           <template v-else>
             <div class="space-y-2">
-              <div class="text-xs font-bold text-indigo-800">{{ card.termZh }}</div>
-              <p class="text-xs sm:text-sm text-stone-800 leading-relaxed">{{ card.definition }}</p>
-              <p class="text-xs text-stone-600 border-t border-indigo-200/70 pt-2">
+              <div class="text-xs font-bold text-indigo-800 dark:text-indigo-300">{{ card.termZh }}</div>
+              <p class="text-xs sm:text-sm text-stone-800 dark:text-stone-200 leading-relaxed">{{ card.definition }}</p>
+              <p class="text-xs text-stone-600 dark:text-stone-400 border-t border-indigo-200/70 dark:border-indigo-800/60 pt-2">
                 <strong>例子：</strong>{{ card.example }}
               </p>
             </div>
@@ -184,9 +184,9 @@ const problemAccordionItems = computed(() =>
       <div
         v-for="(q, index) in CH36_QUIZ_QUESTIONS"
         :key="q.id"
-        class="rounded-xl border border-stone-200 bg-stone-50/40 p-4"
+        class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4"
       >
-        <div class="text-sm font-bold text-stone-900 mb-3">
+        <div class="text-sm font-bold text-stone-900 dark:text-stone-100 mb-3">
           {{ index + 1 }}. {{ q.prompt }}
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -198,11 +198,11 @@ const problemAccordionItems = computed(() =>
             :class="[
               progress.quizAnswers[q.id] === opt.id
                 ? opt.id === q.correctId
-                  ? 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold'
-                  : 'border-rose-500 bg-rose-50 text-rose-900 font-semibold'
+                  ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200 font-semibold'
+                  : 'border-rose-500 bg-rose-50 dark:bg-rose-950/35 text-rose-900 dark:text-rose-200 font-semibold'
                 : progress.quizAnswers[q.id] && opt.id === q.correctId
-                  ? 'border-emerald-300 bg-emerald-50/50 text-emerald-900'
-                  : 'border-stone-200 bg-white hover:border-indigo-300 text-stone-700'
+                  ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50/50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200'
+                  : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 hover:border-indigo-300 dark:hover:border-indigo-700 text-stone-700 dark:text-stone-300'
             ]"
             @click="chooseOption(q.id, opt.id)"
           >
@@ -224,13 +224,13 @@ const problemAccordionItems = computed(() =>
 
     <!-- Problems and Applications -->
     <div v-else class="mt-5">
-      <p class="text-xs sm:text-sm text-stone-600 mb-4">
+      <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 mb-4">
         展開各題查看題幹與分步驟解析，練習將六大辯論工具套用到真實政策分析中。
       </p>
       <UAccordion :items="problemAccordionItems">
         <template #body="{ item }">
-          <div class="space-y-3 pb-2 text-xs sm:text-sm text-stone-700 leading-relaxed">
-            <div class="rounded-lg bg-stone-50 border border-stone-200 p-3">
+          <div class="space-y-3 pb-2 text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+            <div class="rounded-lg bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-800 p-3">
               <strong>題目：</strong>{{ item.content }}
             </div>
             <div class="space-y-2 pl-1">

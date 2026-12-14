@@ -116,15 +116,15 @@ const currAdSeg = computed(() => getAdSegment(effectiveMs.value))
 <template>
   <section
     id="sec-money-and-ad"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="primary" variant="subtle" size="sm">互動實驗 · 雙面板連動</UBadge>
-          <span class="text-xs font-medium text-stone-500">Interest-Rate Effect & Monetary Injection</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">Interest-Rate Effect & Monetary Injection</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           貨幣市場與總合需求的雙圖連動
         </h2>
       </div>
@@ -140,8 +140,8 @@ const currAdSeg = computed(() => getAdSegment(effectiveMs.value))
       </UButton>
     </div>
 
-    <div class="mt-4 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+    <div class="mt-4 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         背景故事 · 為什麼「物價上漲」與「央行印鈔」的圖形長得不一樣？
       </div>
       總合需求曲線（Aggregate Demand, AD）描繪了不同物價水準下，全國家庭、企業與政府合計想購買的總產出。
@@ -160,10 +160,10 @@ const currAdSeg = computed(() => getAdSegment(effectiveMs.value))
     </div>
 
     <!-- Controls Bar -->
-    <div class="mt-4 rounded-xl border border-stone-200 bg-stone-50/60 p-4">
+    <div class="mt-4 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4">
       <div v-if="mode === 'price'" class="space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <label class="text-xs sm:text-sm font-semibold text-stone-800">
+          <label class="text-xs sm:text-sm font-semibold text-stone-800 dark:text-stone-200">
             調整物價水準（Price Level, P）
           </label>
           <UBadge color="primary" variant="solid" size="sm">P = {{ priceLevel }}（基準 100）</UBadge>
@@ -185,7 +185,7 @@ const currAdSeg = computed(() => getAdSegment(effectiveMs.value))
 
       <div v-else class="space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <label class="text-xs sm:text-sm font-semibold text-stone-800">
+          <label class="text-xs sm:text-sm font-semibold text-stone-800 dark:text-stone-200">
             調整央行貨幣供給（Money Supply, MS）
           </label>
           <UBadge color="secondary" variant="solid" size="sm">MS = ${{ moneySupply }}B（基準 $1000B）</UBadge>
@@ -206,31 +206,31 @@ const currAdSeg = computed(() => getAdSegment(effectiveMs.value))
       </div>
 
       <!-- KPI Strip -->
-      <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-3 border-t border-stone-200">
-        <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-          <div class="text-xs text-stone-500">均衡利率 r</div>
-          <div class="text-sm sm:text-base font-bold text-indigo-700">
+      <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-3 border-t border-stone-200 dark:border-stone-800">
+        <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+          <div class="text-xs text-stone-500 dark:text-stone-400">均衡利率 r</div>
+          <div class="text-sm sm:text-base font-bold text-indigo-700 dark:text-indigo-300">
             {{ current.moneyMarket.equilibriumRate }}%
           </div>
         </div>
-        <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-          <div class="text-xs text-stone-500">利率變化 Δr</div>
+        <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+          <div class="text-xs text-stone-500 dark:text-stone-400">利率變化 Δr</div>
           <div
             class="text-sm sm:text-base font-bold"
-            :class="current.moneyMarket.equilibriumRate > baseline.baselineRate ? 'text-rose-600' : current.moneyMarket.equilibriumRate < baseline.baselineRate ? 'text-emerald-600' : 'text-stone-700'"
+            :class="current.moneyMarket.equilibriumRate > baseline.baselineRate ? 'text-rose-600 dark:text-rose-400' : current.moneyMarket.equilibriumRate < baseline.baselineRate ? 'text-emerald-600 dark:text-emerald-400' : 'text-stone-700 dark:text-stone-300'"
           >
             {{ current.moneyMarket.equilibriumRate - baseline.baselineRate > 0 ? '+' : '' }}{{ (current.moneyMarket.equilibriumRate - baseline.baselineRate).toFixed(1) }}%
           </div>
         </div>
-        <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-          <div class="text-xs text-stone-500">總合需求量 Y</div>
-          <div class="text-sm sm:text-base font-bold text-stone-900">
+        <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+          <div class="text-xs text-stone-500 dark:text-stone-400">總合需求量 Y</div>
+          <div class="text-sm sm:text-base font-bold text-stone-900 dark:text-stone-100">
             ${{ current.output }}B
           </div>
         </div>
-        <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-          <div class="text-xs text-stone-500">圖形變動性質</div>
-          <div class="text-xs sm:text-sm font-bold text-amber-700 mt-0.5">
+        <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+          <div class="text-xs text-stone-500 dark:text-stone-400">圖形變動性質</div>
+          <div class="text-xs sm:text-sm font-bold text-amber-700 dark:text-amber-300 mt-0.5">
             {{ mode === 'price' ? '沿 AD 線移動' : current.adCurveShift === 0 ? '無移動' : current.adCurveShift > 0 ? `AD 右移 +$${current.adCurveShift}B` : `AD 左移 -$${Math.abs(current.adCurveShift)}B` }}
           </div>
         </div>
@@ -240,18 +240,18 @@ const currAdSeg = computed(() => getAdSegment(effectiveMs.value))
     <!-- Dual Linked SVG Panels -->
     <div class="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
       <!-- Panel (a): Money Market -->
-      <div class="min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
-        <div class="text-xs font-bold text-stone-800 mb-2">（左圖）貨幣市場 Money Market</div>
+      <div class="min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
+        <div class="text-xs font-bold text-stone-800 dark:text-stone-200 mb-2">（左圖）貨幣市場 Money Market</div>
         <svg
           viewBox="0 0 320 240"
           class="w-full h-auto max-w-full select-none"
           role="img"
           aria-label="貨幣市場變動圖"
         >
-          <line :x1="mmPlot.left" :y1="mmPlot.top" :x2="mmPlot.left" :y2="mmPlot.bottom" stroke="#44403c" stroke-width="2" />
-          <line :x1="mmPlot.left" :y1="mmPlot.bottom" :x2="mmPlot.right" :y2="mmPlot.bottom" stroke="#44403c" stroke-width="2" />
-          <text :x="mmPlot.left - 4" :y="mmPlot.top - 6" text-anchor="middle" font-size="11" font-weight="700" fill="#44403c">利率 r</text>
-          <text :x="mmPlot.right" :y="mmPlot.bottom + 30" text-anchor="end" font-size="11" font-weight="700" fill="#44403c">貨幣量 ($B)</text>
+          <line :x1="mmPlot.left" :y1="mmPlot.top" :x2="mmPlot.left" :y2="mmPlot.bottom" stroke="var(--econ-svg-axis)" stroke-width="2" />
+          <line :x1="mmPlot.left" :y1="mmPlot.bottom" :x2="mmPlot.right" :y2="mmPlot.bottom" stroke="var(--econ-svg-axis)" stroke-width="2" />
+          <text :x="mmPlot.left - 4" :y="mmPlot.top - 6" text-anchor="middle" font-size="11" font-weight="700" fill="var(--econ-svg-text)">利率 r</text>
+          <text :x="mmPlot.right" :y="mmPlot.bottom + 30" text-anchor="end" font-size="11" font-weight="700" fill="var(--econ-svg-text)">貨幣量 ($B)</text>
 
           <!-- Baseline MS -->
           <line
@@ -263,7 +263,7 @@ const currAdSeg = computed(() => getAdSegment(effectiveMs.value))
             :stroke-width="mode === 'money' && moneySupply !== BASE_MONEY_SUPPLY ? 1.8 : 2.8"
             :stroke-dasharray="mode === 'money' && moneySupply !== BASE_MONEY_SUPPLY ? '4 4' : undefined"
           />
-          <text :x="mmX(BASE_MONEY_SUPPLY) - 4" :y="mmPlot.top + 16" text-anchor="end" font-size="11" font-weight="700" fill="#b45309">
+          <text :x="mmX(BASE_MONEY_SUPPLY) - 4" :y="mmPlot.top + 16" text-anchor="end" font-size="11" font-weight="700" fill="var(--econ-svg-amber-text)">
             MS1
           </text>
 
@@ -277,7 +277,7 @@ const currAdSeg = computed(() => getAdSegment(effectiveMs.value))
               stroke="#059669"
               stroke-width="3"
             />
-            <text :x="mmX(effectiveMs) + 4" :y="mmPlot.top + 16" font-size="11" font-weight="700" fill="#047857">
+            <text :x="mmX(effectiveMs) + 4" :y="mmPlot.top + 16" font-size="11" font-weight="700" fill="var(--econ-svg-emerald-text)">
               MS2
             </text>
           </g>
@@ -292,7 +292,7 @@ const currAdSeg = computed(() => getAdSegment(effectiveMs.value))
             :stroke-width="mode === 'price' && priceLevel !== BASE_PRICE_LEVEL ? 1.8 : 2.8"
             :stroke-dasharray="mode === 'price' && priceLevel !== BASE_PRICE_LEVEL ? '4 4' : undefined"
           />
-          <text :x="baseMdSeg.x2" :y="baseMdSeg.y2 - 6" text-anchor="end" font-size="11" font-weight="700" fill="#4338ca">
+          <text :x="baseMdSeg.x2" :y="baseMdSeg.y2 - 6" text-anchor="end" font-size="11" font-weight="700" fill="var(--econ-svg-indigo-text)">
             MD1
           </text>
 
@@ -306,7 +306,7 @@ const currAdSeg = computed(() => getAdSegment(effectiveMs.value))
               stroke="#e11d48"
               stroke-width="3"
             />
-            <text :x="currMdSeg.x1 + 6" :y="currMdSeg.y1 + 4" font-size="11" font-weight="700" fill="#be123c">
+            <text :x="currMdSeg.x1 + 6" :y="currMdSeg.y1 + 4" font-size="11" font-weight="700" fill="var(--econ-svg-rose-text)">
               MD2
             </text>
           </g>
@@ -317,11 +317,11 @@ const currAdSeg = computed(() => getAdSegment(effectiveMs.value))
             :y1="mmY(baseline.baselineRate)"
             :x2="mmX(BASE_MONEY_SUPPLY)"
             :y2="mmY(baseline.baselineRate)"
-            stroke="#78716c"
+            stroke="var(--econ-svg-muted)"
             stroke-dasharray="3 3"
           />
-          <circle :cx="mmX(BASE_MONEY_SUPPLY)" :cy="mmY(baseline.baselineRate)" r="4.5" fill="#78716c" />
-          <text :x="mmPlot.left - 6" :y="mmY(baseline.baselineRate) + 4" text-anchor="end" font-size="11" fill="#57534e">
+          <circle :cx="mmX(BASE_MONEY_SUPPLY)" :cy="mmY(baseline.baselineRate)" r="4.5" fill="var(--econ-svg-muted)" />
+          <text :x="mmPlot.left - 6" :y="mmY(baseline.baselineRate) + 4" text-anchor="end" font-size="11" fill="var(--econ-svg-muted)">
             5%
           </text>
 
@@ -341,7 +341,7 @@ const currAdSeg = computed(() => getAdSegment(effectiveMs.value))
               :cy="mmY(current.moneyMarket.equilibriumRate)"
               r="5.5"
               fill="#059669"
-              stroke="#ffffff"
+              stroke="var(--econ-svg-point-stroke)"
               stroke-width="1.8"
             />
             <text
@@ -350,7 +350,7 @@ const currAdSeg = computed(() => getAdSegment(effectiveMs.value))
               text-anchor="end"
               font-size="11"
               font-weight="700"
-              fill="#047857"
+              fill="var(--econ-svg-emerald-text)"
             >
               {{ current.moneyMarket.equilibriumRate }}%
             </text>
@@ -359,18 +359,18 @@ const currAdSeg = computed(() => getAdSegment(effectiveMs.value))
       </div>
 
       <!-- Panel (b): Aggregate Demand -->
-      <div class="min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
-        <div class="text-xs font-bold text-stone-800 mb-2">（右圖）總合需求曲線 Aggregate Demand</div>
+      <div class="min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
+        <div class="text-xs font-bold text-stone-800 dark:text-stone-200 mb-2">（右圖）總合需求曲線 Aggregate Demand</div>
         <svg
           viewBox="0 0 320 240"
           class="w-full h-auto max-w-full select-none"
           role="img"
           aria-label="總合需求曲線移動圖"
         >
-          <line :x1="adPlot.left" :y1="adPlot.top" :x2="adPlot.left" :y2="adPlot.bottom" stroke="#44403c" stroke-width="2" />
-          <line :x1="adPlot.left" :y1="adPlot.bottom" :x2="adPlot.right" :y2="adPlot.bottom" stroke="#44403c" stroke-width="2" />
-          <text :x="adPlot.left - 4" :y="adPlot.top - 6" text-anchor="middle" font-size="11" font-weight="700" fill="#44403c">物價 P</text>
-          <text :x="adPlot.right" :y="adPlot.bottom + 30" text-anchor="end" font-size="11" font-weight="700" fill="#44403c">產出量 Y ($B)</text>
+          <line :x1="adPlot.left" :y1="adPlot.top" :x2="adPlot.left" :y2="adPlot.bottom" stroke="var(--econ-svg-axis)" stroke-width="2" />
+          <line :x1="adPlot.left" :y1="adPlot.bottom" :x2="adPlot.right" :y2="adPlot.bottom" stroke="var(--econ-svg-axis)" stroke-width="2" />
+          <text :x="adPlot.left - 4" :y="adPlot.top - 6" text-anchor="middle" font-size="11" font-weight="700" fill="var(--econ-svg-text)">物價 P</text>
+          <text :x="adPlot.right" :y="adPlot.bottom + 30" text-anchor="end" font-size="11" font-weight="700" fill="var(--econ-svg-text)">產出量 Y ($B)</text>
 
           <!-- Baseline AD1 -->
           <line
@@ -382,7 +382,7 @@ const currAdSeg = computed(() => getAdSegment(effectiveMs.value))
             :stroke-width="mode === 'money' && moneySupply !== BASE_MONEY_SUPPLY ? 1.8 : 3"
             :stroke-dasharray="mode === 'money' && moneySupply !== BASE_MONEY_SUPPLY ? '4 4' : undefined"
           />
-          <text :x="baseAdSeg.x2 + 4" :y="baseAdSeg.y2" font-size="11" font-weight="700" fill="#4338ca">
+          <text :x="baseAdSeg.x2 + 4" :y="baseAdSeg.y2" font-size="11" font-weight="700" fill="var(--econ-svg-indigo-text)">
             AD1
           </text>
 
@@ -396,7 +396,7 @@ const currAdSeg = computed(() => getAdSegment(effectiveMs.value))
               stroke="#059669"
               stroke-width="3"
             />
-            <text :x="currAdSeg.x1 + 6" :y="currAdSeg.y1 + 6" font-size="11" font-weight="700" fill="#047857">
+            <text :x="currAdSeg.x1 + 6" :y="currAdSeg.y1 + 6" font-size="11" font-weight="700" fill="var(--econ-svg-emerald-text)">
               AD2
             </text>
           </g>
@@ -407,7 +407,7 @@ const currAdSeg = computed(() => getAdSegment(effectiveMs.value))
             :y1="adY(BASE_PRICE_LEVEL)"
             :x2="adX(baseline.output)"
             :y2="adY(BASE_PRICE_LEVEL)"
-            stroke="#78716c"
+            stroke="var(--econ-svg-muted)"
             stroke-dasharray="3 3"
           />
           <line
@@ -415,12 +415,12 @@ const currAdSeg = computed(() => getAdSegment(effectiveMs.value))
             :y1="adY(BASE_PRICE_LEVEL)"
             :x2="adX(baseline.output)"
             :y2="adPlot.bottom"
-            stroke="#78716c"
+            stroke="var(--econ-svg-muted)"
             stroke-dasharray="3 3"
           />
-          <circle :cx="adX(baseline.output)" :cy="adY(BASE_PRICE_LEVEL)" r="4.5" fill="#78716c" />
-          <text :x="adPlot.left - 6" :y="adY(BASE_PRICE_LEVEL) + 4" text-anchor="end" font-size="11" fill="#57534e">100</text>
-          <text :x="adX(baseline.output)" :y="adPlot.bottom + 15" text-anchor="middle" font-size="11" fill="#57534e">2000</text>
+          <circle :cx="adX(baseline.output)" :cy="adY(BASE_PRICE_LEVEL)" r="4.5" fill="var(--econ-svg-muted)" />
+          <text :x="adPlot.left - 6" :y="adY(BASE_PRICE_LEVEL) + 4" text-anchor="end" font-size="11" fill="var(--econ-svg-muted)">100</text>
+          <text :x="adX(baseline.output)" :y="adPlot.bottom + 15" text-anchor="middle" font-size="11" fill="var(--econ-svg-muted)">2000</text>
 
           <!-- Current Point -->
           <g v-if="current.output !== baseline.output || effectiveP !== BASE_PRICE_LEVEL">
@@ -447,7 +447,7 @@ const currAdSeg = computed(() => getAdSegment(effectiveMs.value))
               :cy="adY(effectiveP)"
               r="5.5"
               fill="#059669"
-              stroke="#ffffff"
+              stroke="var(--econ-svg-point-stroke)"
               stroke-width="1.8"
             />
             <text
@@ -457,7 +457,7 @@ const currAdSeg = computed(() => getAdSegment(effectiveMs.value))
               text-anchor="end"
               font-size="11"
               font-weight="700"
-              fill="#047857"
+              fill="var(--econ-svg-emerald-text)"
             >
               {{ effectiveP }}
             </text>
@@ -467,7 +467,7 @@ const currAdSeg = computed(() => getAdSegment(effectiveMs.value))
               text-anchor="middle"
               font-size="11"
               font-weight="700"
-              fill="#047857"
+              fill="var(--econ-svg-emerald-text)"
             >
               {{ current.output }}
             </text>

@@ -131,14 +131,14 @@ function resetSupply() {
 
 <template>
   <section id="sec-supply-elasticity" class="scroll-mt-24">
-    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
+    <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
             <UIcon name="i-lucide-factory" class="h-4 w-4" />
             <span>供給價格彈性 · 曲線光譜與產能瓶頸</span>
           </div>
-          <h2 class="mt-1 text-2xl font-bold text-slate-900">
+          <h2 class="mt-1 text-2xl font-bold text-slate-900 dark:text-stone-100">
             供給價格彈性：海景土地、工廠產能與短長期差異
           </h2>
         </div>
@@ -155,8 +155,8 @@ function resetSupply() {
       </div>
 
       <!-- Self-contained Background Story -->
-      <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-        <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+      <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
           背景故事 · 為什麼海景第一排變不出新土地，但工廠可以加班？
         </div>
         現在我們把鏡頭轉向<strong>賣方（生產者）</strong>。假設海邊豪宅區的地價翻倍，開發商卻幾乎無法憑空變出更多「海景第一排」土地，這叫<strong>供給缺乏彈性</strong>；相反地，如果暢銷書或電動車漲價，印刷廠與車廠可以馬上加開夜班，長期甚至蓋新工廠、吸引新競爭者進場，這叫<strong>供給富有彈性</strong>。此外，即使在同一家工廠裡，當機器還空轉時很容易增產，但一旦接近 100% 滿載，想再多擠出一點產量就得蓋新廠房，供給會瞬間變得缺乏彈性！
@@ -165,25 +165,25 @@ function resetSupply() {
       <!-- Sub-lab 1: Milk Midpoint Calculator + Figure 5 -->
       <div class="mt-6 grid gap-5 lg:grid-cols-2">
         <!-- Milk Calculator -->
-        <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-900">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-stone-100">
               實驗一：酪農牛奶供給彈性計算機
             </h3>
             <UBadge color="warning" variant="subtle" size="xs">
               中點法
             </UBadge>
           </div>
-          <p class="mt-1 text-xs text-slate-500">
+          <p class="mt-1 text-xs text-slate-500 dark:text-stone-400">
             預設範例：牛奶每加侖從 $2.85 漲至 $3.15（+10%），月產量從 9,000 增至 11,000 加侖（+20%）。
           </p>
 
-          <div class="mt-3 space-y-2.5 rounded-xl border border-stone-200 bg-white p-3.5">
+          <div class="mt-3 space-y-2.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3.5">
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <div class="flex justify-between text-xs font-semibold text-slate-700">
+                <div class="flex justify-between text-xs font-semibold text-slate-700 dark:text-stone-300">
                   <span>原價格 P₁</span>
-                  <span class="font-mono text-amber-700">{{ formatCh05Dollar(milkP1) }}</span>
+                  <span class="font-mono text-amber-700 dark:text-amber-300">{{ formatCh05Dollar(milkP1) }}</span>
                 </div>
                 <input
                   v-model.number="milkP1"
@@ -196,9 +196,9 @@ function resetSupply() {
                 >
               </div>
               <div>
-                <div class="flex justify-between text-xs font-semibold text-slate-700">
+                <div class="flex justify-between text-xs font-semibold text-slate-700 dark:text-stone-300">
                   <span>新價格 P₂</span>
-                  <span class="font-mono text-amber-700">{{ formatCh05Dollar(milkP2) }}</span>
+                  <span class="font-mono text-amber-700 dark:text-amber-300">{{ formatCh05Dollar(milkP2) }}</span>
                 </div>
                 <input
                   v-model.number="milkP2"
@@ -214,9 +214,9 @@ function resetSupply() {
 
             <div class="grid grid-cols-2 gap-3 pt-1">
               <div>
-                <div class="flex justify-between text-xs font-semibold text-slate-700">
+                <div class="flex justify-between text-xs font-semibold text-slate-700 dark:text-stone-300">
                   <span>原產量 Q₁</span>
-                  <span class="font-mono text-amber-700">{{ milkQ1.toLocaleString() }}</span>
+                  <span class="font-mono text-amber-700 dark:text-amber-300">{{ milkQ1.toLocaleString() }}</span>
                 </div>
                 <input
                   v-model.number="milkQ1"
@@ -229,9 +229,9 @@ function resetSupply() {
                 >
               </div>
               <div>
-                <div class="flex justify-between text-xs font-semibold text-slate-700">
+                <div class="flex justify-between text-xs font-semibold text-slate-700 dark:text-stone-300">
                   <span>新產量 Q₂</span>
-                  <span class="font-mono text-amber-700">{{ milkQ2.toLocaleString() }}</span>
+                  <span class="font-mono text-amber-700 dark:text-amber-300">{{ milkQ2.toLocaleString() }}</span>
                 </div>
                 <input
                   v-model.number="milkQ2"
@@ -245,13 +245,13 @@ function resetSupply() {
               </div>
             </div>
 
-            <div class="mt-2 flex items-center justify-between rounded-lg bg-amber-50/70 px-3 py-2.5 border border-amber-200/70">
-              <div class="text-xs text-slate-700 font-mono">
+            <div class="mt-2 flex items-center justify-between rounded-lg bg-amber-50/70 dark:bg-amber-950/35 px-3 py-2.5 border border-amber-200/70 dark:border-amber-800/60">
+              <div class="text-xs text-slate-700 dark:text-stone-300 font-mono">
                 %ΔP = {{ milkResult.pctChangeP !== null ? formatPercent(milkResult.pctChangeP) : '—' }} ｜
                 %ΔQs = {{ milkResult.pctChangeQ !== null ? formatPercent(milkResult.pctChangeQ) : '—' }}
               </div>
               <div class="flex items-center gap-1.5">
-                <span class="font-mono text-lg font-extrabold text-amber-700">
+                <span class="font-mono text-lg font-extrabold text-amber-700 dark:text-amber-300">
                   Es = {{ milkResult.elasticity !== null ? milkResult.elasticity.toFixed(2) : '—' }}
                 </span>
                 <UBadge color="warning" variant="solid" size="xs">
@@ -263,8 +263,8 @@ function resetSupply() {
         </div>
 
         <!-- Figure 5 Five Varieties of Supply Curves -->
-        <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4">
-          <h3 class="text-sm font-bold text-slate-900">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-stone-100">
             實驗二：五種供給曲線光譜
           </h3>
           <div class="mt-2.5 flex flex-wrap gap-1.5">
@@ -280,27 +280,27 @@ function resetSupply() {
             </UButton>
           </div>
 
-          <div class="mt-3 rounded-xl border border-stone-200 bg-white p-3">
+          <div class="mt-3 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
             <svg viewBox="0 0 360 225" class="w-full h-auto select-none">
-              <line x1="54" y1="18" x2="54" y2="188" stroke="#475569" stroke-width="1.8" />
-              <line x1="54" y1="188" x2="342" y2="188" stroke="#475569" stroke-width="1.8" />
-              <text x="16" y="24" class="fill-slate-700 text-[11px] font-bold">價格 P</text>
-              <text x="294" y="212" class="fill-slate-700 text-[11px] font-bold">數量 Q</text>
+              <line x1="54" y1="18" x2="54" y2="188" stroke="var(--econ-svg-axis)" stroke-width="1.8" />
+              <line x1="54" y1="188" x2="342" y2="188" stroke="var(--econ-svg-axis)" stroke-width="1.8" />
+              <text x="16" y="24" class="fill-slate-700 dark:fill-stone-200 text-[11px] font-bold">價格 P</text>
+              <text x="294" y="212" class="fill-slate-700 dark:fill-stone-200 text-[11px] font-bold">數量 Q</text>
 
               <!-- Guides -->
-              <line x1="54" :y1="s5Y(4)" :x2="s5X(100)" :y2="s5Y(4)" stroke="#94a3b8" stroke-dasharray="4 3" />
-              <text x="28" :y="s5Y(4) + 4" class="fill-slate-700 text-[11px] font-mono font-bold">$4</text>
+              <line x1="54" :y1="s5Y(4)" :x2="s5X(100)" :y2="s5Y(4)" stroke="var(--econ-svg-muted-slate)" stroke-dasharray="4 3" />
+              <text x="28" :y="s5Y(4) + 4" class="fill-slate-700 dark:fill-stone-200 text-[11px] font-mono font-bold">$4</text>
 
               <template v-if="selectedSupply.qAt5 !== null">
-                <line x1="54" :y1="s5Y(5)" :x2="s5X(selectedSupply.qAt5)" :y2="s5Y(5)" stroke="#94a3b8" stroke-dasharray="4 3" />
-                <text x="28" :y="s5Y(5) + 4" class="fill-amber-700 text-[11px] font-mono font-bold">$5</text>
+                <line x1="54" :y1="s5Y(5)" :x2="s5X(selectedSupply.qAt5)" :y2="s5Y(5)" stroke="var(--econ-svg-muted-slate)" stroke-dasharray="4 3" />
+                <text x="28" :y="s5Y(5) + 4" class="fill-amber-700 dark:fill-amber-300 text-[11px] font-mono font-bold">$5</text>
 
-                <line :x1="s5X(100)" :y1="s5Y(4)" :x2="s5X(100)" y2="188" stroke="#94a3b8" stroke-dasharray="4 3" />
-                <text :x="s5X(100) - 10" y="203" class="fill-slate-700 text-[10px] font-mono font-bold">100</text>
+                <line :x1="s5X(100)" :y1="s5Y(4)" :x2="s5X(100)" y2="188" stroke="var(--econ-svg-muted-slate)" stroke-dasharray="4 3" />
+                <text :x="s5X(100) - 10" y="203" class="fill-slate-700 dark:fill-stone-200 text-[10px] font-mono font-bold">100</text>
 
                 <template v-if="selectedSupply.qAt5 !== 100">
                   <line :x1="s5X(selectedSupply.qAt5)" :y1="s5Y(5)" :x2="s5X(selectedSupply.qAt5)" y2="188" stroke="#d97706" stroke-dasharray="4 3" />
-                  <text :x="s5X(selectedSupply.qAt5) - 10" y="203" class="fill-amber-700 text-[10px] font-mono font-bold">
+                  <text :x="s5X(selectedSupply.qAt5) - 10" y="203" class="fill-amber-700 dark:fill-amber-300 text-[10px] font-mono font-bold">
                     {{ selectedSupply.qAt5 }}
                   </text>
                 </template>
@@ -308,34 +308,34 @@ function resetSupply() {
 
               <path :d="supplyCurvePath" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round" />
 
-              <circle v-if="selectedSupply.id !== 'perfectly-elastic'" :cx="s5X(100)" :cy="s5Y(4)" r="4.5" fill="#0f172a" />
+              <circle v-if="selectedSupply.id !== 'perfectly-elastic'" :cx="s5X(100)" :cy="s5Y(4)" r="4.5" fill="var(--econ-svg-text)" />
               <circle
                 v-if="selectedSupply.qAt5 !== null"
                 :cx="s5X(selectedSupply.qAt5)"
                 :cy="s5Y(5)"
                 r="5"
                 fill="#d97706"
-                stroke="#fff"
+                stroke="var(--econ-svg-point-stroke)"
                 stroke-width="1.5"
               />
-              <text x="270" y="34" class="fill-amber-700 text-[11px] font-bold">{{ selectedSupply.elasticityText }}</text>
+              <text x="270" y="34" class="fill-amber-700 dark:fill-amber-300 text-[11px] font-bold">{{ selectedSupply.elasticityText }}</text>
             </svg>
-            <div class="mt-2 rounded-lg bg-stone-50 p-2.5 text-xs text-slate-700">
+            <div class="mt-2 rounded-lg bg-stone-50 dark:bg-stone-800/60 p-2.5 text-xs text-slate-700 dark:text-stone-300">
               <div><strong>代表案例：</strong>{{ selectedSupply.example }}</div>
-              <p class="mt-1 text-slate-600">{{ selectedSupply.summary }}</p>
+              <p class="mt-1 text-slate-600 dark:text-stone-400">{{ selectedSupply.summary }}</p>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Sub-lab 2: Figure 6 Capacity Constraint -->
-      <div class="mt-6 rounded-xl border border-stone-200 bg-stone-50/60 p-5">
+      <div class="mt-6 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 class="text-base font-bold text-slate-900">
+            <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">
               實驗三：產能上限如何改變供給彈性
             </h3>
-            <p class="text-xs text-slate-500 mt-0.5">
+            <p class="text-xs text-slate-500 dark:text-stone-400 mt-0.5">
               切換工廠「閒置產能區」與「接近滿載區」，觀察同一條供給曲線為何前半段富有彈性、後半段卻變得極度缺乏彈性。
             </p>
           </div>
@@ -360,12 +360,12 @@ function resetSupply() {
         </div>
 
         <div class="mt-4 grid gap-4 lg:grid-cols-[1.15fr_1fr] items-center">
-          <div class="rounded-xl border border-stone-200 bg-white p-4">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4">
             <svg viewBox="0 0 360 225" class="w-full h-auto select-none">
-              <line x1="54" y1="18" x2="54" y2="190" stroke="#475569" stroke-width="1.8" />
-              <line x1="54" y1="190" x2="342" y2="190" stroke="#475569" stroke-width="1.8" />
-              <text x="16" y="24" class="fill-slate-700 text-[11px] font-bold">價格 P</text>
-              <text x="294" y="214" class="fill-slate-700 text-[11px] font-bold">數量 Q</text>
+              <line x1="54" y1="18" x2="54" y2="190" stroke="var(--econ-svg-axis)" stroke-width="1.8" />
+              <line x1="54" y1="190" x2="342" y2="190" stroke="var(--econ-svg-axis)" stroke-width="1.8" />
+              <text x="16" y="24" class="fill-slate-700 dark:fill-stone-200 text-[11px] font-bold">價格 P</text>
+              <text x="294" y="214" class="fill-slate-700 dark:fill-stone-200 text-[11px] font-bold">數量 Q</text>
 
               <!-- Smooth convex capacity supply curve passing through (100,3), (200,4), (500,12), (525,15) -->
               <path
@@ -381,7 +381,7 @@ function resetSupply() {
                 :y1="s6Y(activeCapacity.p1)"
                 :x2="s6X(activeCapacity.q1)"
                 :y2="s6Y(activeCapacity.p1)"
-                stroke="#94a3b8"
+                stroke="var(--econ-svg-muted-slate)"
                 stroke-dasharray="4 3"
               />
               <line
@@ -397,7 +397,7 @@ function resetSupply() {
                 :y1="s6Y(activeCapacity.p1)"
                 :x2="s6X(activeCapacity.q1)"
                 y2="190"
-                stroke="#94a3b8"
+                stroke="var(--econ-svg-muted-slate)"
                 stroke-dasharray="4 3"
               />
               <line
@@ -410,35 +410,35 @@ function resetSupply() {
               />
 
               <!-- Labels for active points -->
-              <text x="22" :y="s6Y(activeCapacity.p1) + 4" class="fill-slate-600 text-[10px] font-mono font-bold">
+              <text x="22" :y="s6Y(activeCapacity.p1) + 4" class="fill-slate-600 dark:fill-stone-300 text-[10px] font-mono font-bold">
                 ${{ activeCapacity.p1 }}
               </text>
-              <text x="22" :y="s6Y(activeCapacity.p2) + 4" class="fill-indigo-700 text-[10px] font-mono font-bold">
+              <text x="22" :y="s6Y(activeCapacity.p2) + 4" class="fill-indigo-700 dark:fill-indigo-300 text-[10px] font-mono font-bold">
                 ${{ activeCapacity.p2 }}
               </text>
-              <text :x="s6X(activeCapacity.q1) - 10" y="204" class="fill-slate-600 text-[10px] font-mono font-bold">
+              <text :x="s6X(activeCapacity.q1) - 10" y="204" class="fill-slate-600 dark:fill-stone-300 text-[10px] font-mono font-bold">
                 {{ activeCapacity.q1 }}
               </text>
-              <text :x="s6X(activeCapacity.q2) - 8" y="204" class="fill-indigo-700 text-[10px] font-mono font-bold">
+              <text :x="s6X(activeCapacity.q2) - 8" y="204" class="fill-indigo-700 dark:fill-indigo-300 text-[10px] font-mono font-bold">
                 {{ activeCapacity.q2 }}
               </text>
 
-              <circle :cx="s6X(activeCapacity.q1)" :cy="s6Y(activeCapacity.p1)" r="4.5" fill="#0f172a" />
+              <circle :cx="s6X(activeCapacity.q1)" :cy="s6Y(activeCapacity.p1)" r="4.5" fill="var(--econ-svg-text)" />
               <circle
                 :cx="s6X(activeCapacity.q2)"
                 :cy="s6Y(activeCapacity.p2)"
                 r="5.5"
                 :fill="activeCapacityId === 'idle-capacity' ? '#10b981' : '#e11d48'"
-                stroke="#fff"
+                stroke="var(--econ-svg-point-stroke)"
                 stroke-width="1.5"
               />
             </svg>
           </div>
 
           <div class="space-y-3">
-            <div class="rounded-xl border border-stone-200 bg-white p-4">
+            <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4">
               <div class="flex items-center justify-between">
-                <span class="text-sm font-bold text-slate-900">{{ activeCapacity.titleZh }}</span>
+                <span class="text-sm font-bold text-slate-900 dark:text-stone-100">{{ activeCapacity.titleZh }}</span>
                 <UBadge
                   :color="activeCapacityId === 'idle-capacity' ? 'success' : 'error'"
                   variant="solid"
@@ -448,14 +448,14 @@ function resetSupply() {
                 </UBadge>
               </div>
               <div class="mt-2.5 grid grid-cols-2 gap-2 text-xs font-mono">
-                <div class="rounded-lg bg-stone-50 p-2">
+                <div class="rounded-lg bg-stone-50 dark:bg-stone-800/60 p-2">
                   價格變動：{{ formatPercent(activeCapacity.elasticityResult.pctChangeP ?? 0) }}
                 </div>
-                <div class="rounded-lg bg-stone-50 p-2">
+                <div class="rounded-lg bg-stone-50 dark:bg-stone-800/60 p-2">
                   產量變動：{{ formatPercent(activeCapacity.elasticityResult.pctChangeQ ?? 0) }}
                 </div>
               </div>
-              <p class="mt-2.5 text-xs leading-relaxed text-slate-600">
+              <p class="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-stone-400">
                 <template v-if="activeCapacityId === 'idle-capacity'">
                   工廠仍有大量閒置設備，只要價格從 $3 小漲到 $4（+29%），廠商就能立刻啟用閒置產線讓產量從 100 跳升到 200（+67%），供給<strong>富有彈性</strong>。
                 </template>

@@ -154,15 +154,15 @@ function resetDefaults() {
 <template>
   <section
     id="sec-ppp"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="primary" variant="subtle" size="sm">長期匯率理論 · PPP</UBadge>
-          <span class="text-xs font-medium text-stone-500">Purchasing-Power Parity &amp; Inflation</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">Purchasing-Power Parity &amp; Inflation</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           購買力平價（PPP）、套利與通膨效應
         </h2>
       </div>
@@ -178,8 +178,8 @@ function resetDefaults() {
       </UButton>
     </div>
 
-    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 為什麼同一張美元對馬克腰斬、對里拉卻暴漲兩倍？
       </div>
       1970 年時，1 美元可以換到 3.65 德國馬克或 627 義大利里拉；到了 1998 年，1 美元卻只剩 1.76 馬克，但能換到高達 1,737 里拉！為什麼會出現如此截然相反的長期走勢？經濟學家提出的<strong>購買力平價理論（Purchasing-Power Parity, PPP）</strong>指出：在長期，一單位貨幣在世界各國應具備相同的實質購買力（<strong>1/P = e/P*，即 e = P*/P</strong>），因此誰印鈔越多、通膨越高，誰的貨幣就會貶值。
@@ -199,25 +199,25 @@ function resetDefaults() {
     <div v-if="activeTab === 'arbitrage'" class="mt-5 space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
         <div class="lg:col-span-6 space-y-4 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-3">
-            <div class="text-xs font-bold text-stone-700">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-3">
+            <div class="text-xs font-bold text-stone-700 dark:text-stone-300">
               單一價格法則（Law of One Price）跨國稻米套利實驗
             </div>
-            <p class="text-xs text-stone-600 leading-relaxed">
+            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
               初始設定：美國米 $100／蒲式耳、日本米 16,000 日圓／蒲式耳、名目匯率 80 日圓／美元。點擊「執行一輪套利」，觀察貿易商買低賣高如何推動兩國米價收斂。
             </p>
 
             <div class="grid grid-cols-2 gap-3">
-              <div class="rounded-lg bg-white border border-stone-200 p-3">
-                <div class="text-xs text-stone-500">美國米價（P）</div>
-                <div class="text-lg font-mono font-bold text-indigo-700">${{ arbUsPrice }}</div>
+              <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3">
+                <div class="text-xs text-stone-500 dark:text-stone-400">美國米價（P）</div>
+                <div class="text-lg font-mono font-bold text-indigo-700 dark:text-indigo-300">${{ arbUsPrice }}</div>
               </div>
-              <div class="rounded-lg bg-white border border-stone-200 p-3">
-                <div class="text-xs text-stone-500">日本米折合美元（P*/e）</div>
-                <div class="text-lg font-mono font-bold text-amber-700">
+              <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3">
+                <div class="text-xs text-stone-500 dark:text-stone-400">日本米折合美元（P*/e）</div>
+                <div class="text-lg font-mono font-bold text-amber-700 dark:text-amber-300">
                   ${{ arbResult.foreignPriceInUsd }}
                 </div>
-                <div class="text-xs text-stone-500 font-mono">{{ arbJpPrice.toLocaleString() }} 日圓</div>
+                <div class="text-xs text-stone-500 dark:text-stone-400 font-mono">{{ arbJpPrice.toLocaleString() }} 日圓</div>
               </div>
             </div>
 
@@ -244,18 +244,18 @@ function resetDefaults() {
         </div>
 
         <div class="lg:col-span-6 space-y-3 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-4 space-y-3">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold text-stone-700">目前套利空間與實質匯率</span>
+              <span class="text-xs font-bold text-stone-700 dark:text-stone-300">目前套利空間與實質匯率</span>
               <UBadge :color="arbResult.direction === 'none' ? 'success' : 'warning'" variant="soft" size="sm">
                 {{ arbResult.direction === 'none' ? '無套利空間 · PPP 成立' : `每蒲式耳可套利 $${arbResult.profitPerUnitUsd}` }}
               </UBadge>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
-              <div class="rounded-lg bg-white border border-stone-200 p-3">
-                <div class="text-xs text-stone-500">套利方向</div>
-                <div class="text-xs sm:text-sm font-bold text-stone-800 mt-1">
+              <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3">
+                <div class="text-xs text-stone-500 dark:text-stone-400">套利方向</div>
+                <div class="text-xs sm:text-sm font-bold text-stone-800 dark:text-stone-200 mt-1">
                   {{
                     arbResult.direction === 'export-to-foreign'
                       ? '美國買進 → 出口至日本賣出'
@@ -265,15 +265,15 @@ function resetDefaults() {
                   }}
                 </div>
               </div>
-              <div class="rounded-lg bg-white border border-stone-200 p-3">
-                <div class="text-xs text-stone-500">實質匯率 ε = eP/P*</div>
-                <div class="text-xl font-mono font-bold text-emerald-700 mt-0.5">
+              <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3">
+                <div class="text-xs text-stone-500 dark:text-stone-400">實質匯率 ε = eP/P*</div>
+                <div class="text-xl font-mono font-bold text-emerald-700 dark:text-emerald-300 mt-0.5">
                   {{ arbResult.realExchangeRate }}
                 </div>
               </div>
             </div>
 
-            <p class="text-xs text-stone-600 leading-relaxed bg-white rounded-lg p-3 border border-stone-200">
+            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed bg-white dark:bg-stone-900 rounded-lg p-3 border border-stone-200 dark:border-stone-800">
               <strong>市場自動修復機制：</strong>大量買家在美國搶購稻米會推升美國米價（需求↑），運到日本販售則壓低日本米價（供給↑），直到兩地價格折算後完全相等（1/P = e/P*），實質匯率收斂至 1。
             </p>
           </div>
@@ -297,13 +297,13 @@ function resetDefaults() {
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
         <div class="lg:col-span-5 space-y-4 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-3.5">
-            <div class="text-xs font-bold text-indigo-700">{{ inflationPresetLabel }}</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-3.5">
+            <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300">{{ inflationPresetLabel }}</div>
 
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-1">
-                <span class="font-semibold text-stone-700">本國年通膨率（π）</span>
-                <span class="font-mono font-bold text-indigo-700">{{ domesticInflation }}%</span>
+                <span class="font-semibold text-stone-700 dark:text-stone-300">本國年通膨率（π）</span>
+                <span class="font-mono font-bold text-indigo-700 dark:text-indigo-300">{{ domesticInflation }}%</span>
               </div>
               <USlider
                 v-model="domesticInflation"
@@ -317,8 +317,8 @@ function resetDefaults() {
 
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-1">
-                <span class="font-semibold text-stone-700">外國年通膨率（π*）</span>
-                <span class="font-mono font-bold text-amber-700">{{ foreignInflation }}%</span>
+                <span class="font-semibold text-stone-700 dark:text-stone-300">外國年通膨率（π*）</span>
+                <span class="font-mono font-bold text-amber-700 dark:text-amber-300">{{ foreignInflation }}%</span>
               </div>
               <USlider
                 v-model="foreignInflation"
@@ -332,8 +332,8 @@ function resetDefaults() {
 
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-1">
-                <span class="font-semibold text-stone-700">觀察期間（年）</span>
-                <span class="font-mono font-bold text-stone-800">{{ horizonYears }} 年</span>
+                <span class="font-semibold text-stone-700 dark:text-stone-300">觀察期間（年）</span>
+                <span class="font-mono font-bold text-stone-800 dark:text-stone-200">{{ horizonYears }} 年</span>
               </div>
               <USlider
                 v-model="horizonYears"
@@ -348,9 +348,9 @@ function resetDefaults() {
         </div>
 
         <div class="lg:col-span-7 space-y-3 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
-              <span class="font-bold text-stone-700">PPP 推估名目匯率走勢（e = P* / P）</span>
+              <span class="font-bold text-stone-700 dark:text-stone-300">PPP 推估名目匯率走勢（e = P* / P）</span>
               <UBadge
                 :color="finalPoint.nominalExchangeRate > initialRate ? 'success' : finalPoint.nominalExchangeRate < initialRate ? 'error' : 'neutral'"
                 variant="soft"
@@ -361,35 +361,35 @@ function resetDefaults() {
             </div>
 
             <svg :viewBox="`0 0 ${pW} ${pH}`" class="w-full h-auto max-w-full select-none">
-              <line :x1="pPadL" :x2="pW - pPadR" :y1="yProj(initialRate)" :y2="yProj(initialRate)" stroke="#d6d3d1" stroke-dasharray="4 3" />
-              <text :x="pPadL - 6" :y="yProj(initialRate) + 4" text-anchor="end" font-size="11" fill="#78716c">
+              <line :x1="pPadL" :x2="pW - pPadR" :y1="yProj(initialRate)" :y2="yProj(initialRate)" stroke="var(--econ-svg-grid)" stroke-dasharray="4 3" />
+              <text :x="pPadL - 6" :y="yProj(initialRate) + 4" text-anchor="end" font-size="11" fill="var(--econ-svg-muted)">
                 {{ initialRate }}
               </text>
-              <text :x="pPadL - 6" :y="pPadT + 4" text-anchor="end" font-size="11" fill="#78716c">
+              <text :x="pPadL - 6" :y="pPadT + 4" text-anchor="end" font-size="11" fill="var(--econ-svg-muted)">
                 {{ maxProjRate.toFixed(1) }}
               </text>
-              <text :x="pPadL - 6" :y="pH - pPadB + 4" text-anchor="end" font-size="11" fill="#78716c">
+              <text :x="pPadL - 6" :y="pH - pPadB + 4" text-anchor="end" font-size="11" fill="var(--econ-svg-muted)">
                 {{ minProjRate.toFixed(1) }}
               </text>
-              <text :x="pPadL" :y="pH - 8" text-anchor="start" font-size="11" fill="#78716c">第 0 年</text>
-              <text :x="pW - pPadR" :y="pH - 8" text-anchor="end" font-size="11" fill="#78716c">第 {{ horizonYears }} 年</text>
+              <text :x="pPadL" :y="pH - 8" text-anchor="start" font-size="11" fill="var(--econ-svg-muted)">第 0 年</text>
+              <text :x="pW - pPadR" :y="pH - 8" text-anchor="end" font-size="11" fill="var(--econ-svg-muted)">第 {{ horizonYears }} 年</text>
 
               <path :d="projPath" fill="none" stroke="#4f46e5" stroke-width="2.6" />
               <circle :cx="xProj(horizonYears)" :cy="yProj(finalPoint.nominalExchangeRate)" r="4.5" fill="#4f46e5" />
             </svg>
 
             <div class="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-              <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-                <div class="text-stone-500">本國物價指數 P</div>
-                <div class="font-mono font-bold text-indigo-700">100 → {{ finalPoint.domesticPriceIndex }}</div>
+              <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+                <div class="text-stone-500 dark:text-stone-400">本國物價指數 P</div>
+                <div class="font-mono font-bold text-indigo-700 dark:text-indigo-300">100 → {{ finalPoint.domesticPriceIndex }}</div>
               </div>
-              <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-                <div class="text-stone-500">外國物價指數 P*</div>
-                <div class="font-mono font-bold text-amber-700">100 → {{ finalPoint.foreignPriceIndex }}</div>
+              <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+                <div class="text-stone-500 dark:text-stone-400">外國物價指數 P*</div>
+                <div class="font-mono font-bold text-amber-700 dark:text-amber-300">100 → {{ finalPoint.foreignPriceIndex }}</div>
               </div>
-              <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-                <div class="text-stone-500">實質匯率 ε</div>
-                <div class="font-mono font-bold text-emerald-700">恆等於 1.000</div>
+              <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+                <div class="text-stone-500 dark:text-stone-400">實質匯率 ε</div>
+                <div class="font-mono font-bold text-emerald-700 dark:text-emerald-300">恆等於 1.000</div>
               </div>
             </div>
           </div>
@@ -401,25 +401,25 @@ function resetDefaults() {
     <div v-else class="mt-5 space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
         <div class="lg:col-span-8 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
-              <span class="font-bold text-stone-700">1921–1924 德國惡性通膨（對數刻度，1921/01 = 100）</span>
+              <span class="font-bold text-stone-700 dark:text-stone-300">1921–1924 德國惡性通膨（對數刻度，1921/01 = 100）</span>
               <div class="flex flex-wrap items-center gap-3">
-                <span class="text-rose-700 font-semibold">— 物價水準</span>
-                <span class="text-emerald-700 font-semibold">— 貨幣供給</span>
-                <span class="text-indigo-700 font-semibold">— 匯率（美分/馬克）</span>
+                <span class="text-rose-700 dark:text-rose-300 font-semibold">— 物價水準</span>
+                <span class="text-emerald-700 dark:text-emerald-300 font-semibold">— 貨幣供給</span>
+                <span class="text-indigo-700 dark:text-indigo-300 font-semibold">— 匯率（美分/馬克）</span>
               </div>
             </div>
 
             <svg :viewBox="`0 0 ${hW} ${hH}`" class="w-full h-auto max-w-full select-none">
               <g v-for="t in [-10, -5, 0, 5, 10, 15]" :key="t">
-                <line :x1="hPadL" :x2="hW - hPadR" :y1="yHyper(t)" :y2="yHyper(t)" stroke="#e7e5e4" stroke-dasharray="3 3" />
-                <text :x="hPadL - 6" :y="yHyper(t) + 4" text-anchor="end" font-size="11" fill="#78716c">
+                <line :x1="hPadL" :x2="hW - hPadR" :y1="yHyper(t)" :y2="yHyper(t)" stroke="var(--econ-svg-grid)" stroke-dasharray="3 3" />
+                <text :x="hPadL - 6" :y="yHyper(t) + 4" text-anchor="end" font-size="11" fill="var(--econ-svg-muted)">
                   10^{{ t }}
                 </text>
               </g>
               <g v-for="yr in [1921, 1922, 1923, 1924, 1925]" :key="yr">
-                <text :x="xHyper(yr)" :y="hH - 8" text-anchor="middle" font-size="11" fill="#78716c">{{ yr }}</text>
+                <text :x="xHyper(yr)" :y="hH - 8" text-anchor="middle" font-size="11" fill="var(--econ-svg-muted)">{{ yr }}</text>
               </g>
 
               <path :d="hyperPricePath" fill="none" stroke="#e11d48" stroke-width="2.4" />
@@ -431,7 +431,7 @@ function resetDefaults() {
                 :x2="xHyper(activeHyperPoint.yearFraction)"
                 :y1="hPadT"
                 :y2="hH - hPadB"
-                stroke="#0f172a"
+                stroke="var(--econ-svg-axis)"
                 stroke-width="1.2"
                 stroke-dasharray="4 3"
               />
@@ -443,10 +443,10 @@ function resetDefaults() {
         </div>
 
         <div class="lg:col-span-4 space-y-3 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-3">
-            <div class="flex items-center justify-between text-xs font-bold text-stone-700">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-3">
+            <div class="flex items-center justify-between text-xs font-bold text-stone-700 dark:text-stone-300">
               <span>拖曳時間軸檢視各階段</span>
-              <span class="font-mono text-indigo-700">{{ activeHyperPoint.label }}</span>
+              <span class="font-mono text-indigo-700 dark:text-indigo-300">{{ activeHyperPoint.label }}</span>
             </div>
             <USlider
               v-model="hyperIndex"
@@ -458,21 +458,21 @@ function resetDefaults() {
             />
 
             <div class="space-y-2 text-xs">
-              <div class="rounded-lg bg-white border border-stone-200 p-2.5 flex justify-between">
-                <span class="text-stone-500">貨幣供給指數</span>
-                <span class="font-mono font-bold text-emerald-700">10^{{ activeHyperPoint.moneySupplyLog10.toFixed(1) }}</span>
+              <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5 flex justify-between">
+                <span class="text-stone-500 dark:text-stone-400">貨幣供給指數</span>
+                <span class="font-mono font-bold text-emerald-700 dark:text-emerald-300">10^{{ activeHyperPoint.moneySupplyLog10.toFixed(1) }}</span>
               </div>
-              <div class="rounded-lg bg-white border border-stone-200 p-2.5 flex justify-between">
-                <span class="text-stone-500">物價水準指數</span>
-                <span class="font-mono font-bold text-rose-700">10^{{ activeHyperPoint.priceLevelLog10.toFixed(1) }}</span>
+              <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5 flex justify-between">
+                <span class="text-stone-500 dark:text-stone-400">物價水準指數</span>
+                <span class="font-mono font-bold text-rose-700 dark:text-rose-300">10^{{ activeHyperPoint.priceLevelLog10.toFixed(1) }}</span>
               </div>
-              <div class="rounded-lg bg-white border border-stone-200 p-2.5 flex justify-between">
-                <span class="text-stone-500">馬克匯率指數</span>
-                <span class="font-mono font-bold text-indigo-700">10^{{ activeHyperPoint.exchangeRateLog10.toFixed(1) }}</span>
+              <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5 flex justify-between">
+                <span class="text-stone-500 dark:text-stone-400">馬克匯率指數</span>
+                <span class="font-mono font-bold text-indigo-700 dark:text-indigo-300">10^{{ activeHyperPoint.exchangeRateLog10.toFixed(1) }}</span>
               </div>
             </div>
 
-            <p class="text-xs text-stone-600 leading-relaxed">
+            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
               當德國央行狂印鈔票支應財政支出時，物價垂直飆升、馬克匯率呈完美鏡像崩跌；而當 1923 年底央行煞車穩定貨幣供給，物價與匯率便同時止穩。
             </p>
           </div>

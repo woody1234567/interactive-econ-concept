@@ -179,7 +179,7 @@ const acctBars = computed(() => {
 <template>
   <section
     id="sec-what-are-costs"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -187,7 +187,7 @@ const acctBars = computed(() => {
           <UBadge color="primary" variant="subtle">核心概念 · 機會成本與利潤</UBadge>
           <UBadge color="neutral" variant="soft">產業組織起點</UBadge>
         </div>
-        <h2 class="mt-2 text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="mt-2 text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           什麼是成本？經濟利潤 vs. 會計利潤
         </h2>
       </div>
@@ -203,8 +203,8 @@ const acctBars = computed(() => {
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         背景故事 · Caroline 的餅乾工廠帳本之謎
       </div>
       Caroline 經營一家手工餅乾工廠，目標是讓<strong>利潤（Profit = 總收益 − 總成本）</strong>最大化。她除了花錢買麵粉、奶油與雇用員工（<strong>外顯成本 Explicit Costs</strong>），本身還是一位時薪 $100 的程式設計師，且當初拿出 $300,000 存款買下工廠，放棄了原本年利率 5% 的定存利息（<strong>隱含成本 Implicit Costs</strong>）。會計師只記錄現金流出，經濟學家卻把所有<strong>機會成本（Opportunity Costs）</strong>都算進去——究竟哪一份報表才能告訴 Caroline「這家工廠值不值得繼續開」？
@@ -227,16 +227,16 @@ const acctBars = computed(() => {
     <!-- Main Split Lab -->
     <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <!-- Controls -->
-      <div class="lg:col-span-5 min-w-0 space-y-4 rounded-xl border border-stone-200 bg-stone-50/60 p-4">
-        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">
+      <div class="lg:col-span-5 min-w-0 space-y-4 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-stone-400">
           調整收支與資金結構
         </div>
 
         <div v-if="!isSmallScale" class="space-y-4">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-1">
-              <span class="font-medium text-slate-700">年總收益（Total Revenue）</span>
-              <span class="font-mono font-bold text-indigo-700">{{ formatCh13Currency(totalRevenue) }}</span>
+              <span class="font-medium text-slate-700 dark:text-stone-300">年總收益（Total Revenue）</span>
+              <span class="font-mono font-bold text-indigo-700 dark:text-indigo-300">{{ formatCh13Currency(totalRevenue) }}</span>
             </div>
             <USlider
               v-model="totalRevenue"
@@ -250,8 +250,8 @@ const acctBars = computed(() => {
 
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-1">
-              <span class="font-medium text-slate-700">原料與薪資（外顯營運成本）</span>
-              <span class="font-mono font-bold text-rose-700">{{ formatCh13Currency(explicitOperatingCost) }}</span>
+              <span class="font-medium text-slate-700 dark:text-stone-300">原料與薪資（外顯營運成本）</span>
+              <span class="font-mono font-bold text-rose-700 dark:text-rose-300">{{ formatCh13Currency(explicitOperatingCost) }}</span>
             </div>
             <USlider
               v-model="explicitOperatingCost"
@@ -265,8 +265,8 @@ const acctBars = computed(() => {
 
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-1">
-              <span class="font-medium text-slate-700">放棄的程式設計師時薪（× 1,000 小時）</span>
-              <span class="font-mono font-bold text-amber-700">${{ forgoneWagePerHour }}/hr</span>
+              <span class="font-medium text-slate-700 dark:text-stone-300">放棄的程式設計師時薪（× 1,000 小時）</span>
+              <span class="font-mono font-bold text-amber-700 dark:text-amber-300">${{ forgoneWagePerHour }}/hr</span>
             </div>
             <USlider
               v-model="forgoneWagePerHour"
@@ -278,10 +278,10 @@ const acctBars = computed(() => {
             />
           </div>
 
-          <div class="pt-2 border-t border-stone-200">
+          <div class="pt-2 border-t border-stone-200 dark:border-stone-800">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-1">
-              <span class="font-medium text-slate-700">購廠 $300,000 中向銀行貸款金額</span>
-              <span class="font-mono font-bold text-slate-800">{{ formatCh13Currency(borrowedCapital) }}</span>
+              <span class="font-medium text-slate-700 dark:text-stone-300">購廠 $300,000 中向銀行貸款金額</span>
+              <span class="font-mono font-bold text-slate-800 dark:text-stone-200">{{ formatCh13Currency(borrowedCapital) }}</span>
             </div>
             <USlider
               v-model="borrowedCapital"
@@ -291,9 +291,9 @@ const acctBars = computed(() => {
               color="neutral"
               @update:model-value="markDone"
             />
-            <div class="mt-2 flex flex-wrap justify-between gap-2 text-xs text-slate-600">
-              <span>銀行利息（外顯）：<strong class="text-rose-700">{{ formatCh13Currency(result.loanInterestExplicit) }}</strong></span>
-              <span>放棄定存息（隱含）：<strong class="text-amber-700">{{ formatCh13Currency(result.forgoneSavingsInterestImplicit) }}</strong></span>
+            <div class="mt-2 flex flex-wrap justify-between gap-2 text-xs text-slate-600 dark:text-stone-400">
+              <span>銀行利息（外顯）：<strong class="text-rose-700 dark:text-rose-300">{{ formatCh13Currency(result.loanInterestExplicit) }}</strong></span>
+              <span>放棄定存息（隱含）：<strong class="text-amber-700 dark:text-amber-300">{{ formatCh13Currency(result.forgoneSavingsInterestImplicit) }}</strong></span>
             </div>
           </div>
         </div>
@@ -301,8 +301,8 @@ const acctBars = computed(() => {
         <div v-else class="space-y-4">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-1">
-              <span class="font-medium text-slate-700">農作物總收益（TR）</span>
-              <span class="font-mono font-bold text-indigo-700">{{ formatCh13Currency(totalRevenue) }}</span>
+              <span class="font-medium text-slate-700 dark:text-stone-300">農作物總收益（TR）</span>
+              <span class="font-mono font-bold text-indigo-700 dark:text-indigo-300">{{ formatCh13Currency(totalRevenue) }}</span>
             </div>
             <USlider
               v-model="totalRevenue"
@@ -315,8 +315,8 @@ const acctBars = computed(() => {
           </div>
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-1">
-              <span class="font-medium text-slate-700">種子花費（外顯成本）</span>
-              <span class="font-mono font-bold text-rose-700">{{ formatCh13Currency(explicitOperatingCost) }}</span>
+              <span class="font-medium text-slate-700 dark:text-stone-300">種子花費（外顯成本）</span>
+              <span class="font-mono font-bold text-rose-700 dark:text-rose-300">{{ formatCh13Currency(explicitOperatingCost) }}</span>
             </div>
             <USlider
               v-model="explicitOperatingCost"
@@ -329,8 +329,8 @@ const acctBars = computed(() => {
           </div>
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-1">
-              <span class="font-medium text-slate-700">班卓琴教學時薪（× 10 小時）</span>
-              <span class="font-mono font-bold text-amber-700">${{ forgoneWagePerHour }}/hr</span>
+              <span class="font-medium text-slate-700 dark:text-stone-300">班卓琴教學時薪（× 10 小時）</span>
+              <span class="font-mono font-bold text-amber-700 dark:text-amber-300">${{ forgoneWagePerHour }}/hr</span>
             </div>
             <USlider
               v-model="forgoneWagePerHour"
@@ -360,10 +360,10 @@ const acctBars = computed(() => {
 
       <!-- SVG Comparison + KPIs -->
       <div class="lg:col-span-7 min-w-0 space-y-4">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
           <svg viewBox="0 0 420 260" class="w-full h-auto max-w-full select-none" role="img" aria-label="經濟學家與會計師利潤視角對照圖">
             <!-- Baseline -->
-            <line x1="36" :y1="svgBarBottom" x2="390" :y2="svgBarBottom" stroke="#94a3b8" stroke-width="1.5" />
+            <line x1="36" :y1="svgBarBottom" x2="390" :y2="svgBarBottom" stroke="var(--econ-svg-muted-slate)" stroke-width="1.5" />
 
             <!-- Revenue reference dashed line -->
             <line
@@ -379,7 +379,7 @@ const acctBars = computed(() => {
               x="384"
               :y="Math.max(18, econBars.yRevenueLine - 6)"
               text-anchor="end"
-              fill="#4338ca"
+              fill="var(--econ-svg-indigo-text)"
               font-size="11"
               font-weight="700"
             >
@@ -387,10 +387,10 @@ const acctBars = computed(() => {
             </text>
 
             <!-- Left Column: Economist View -->
-            <text x="128" y="236" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">
+            <text x="128" y="236" text-anchor="middle" fill="var(--econ-svg-text)" font-size="12" font-weight="700">
               經濟學家視角
             </text>
-            <text x="128" y="251" text-anchor="middle" fill="#64748b" font-size="11">
+            <text x="128" y="251" text-anchor="middle" fill="var(--econ-svg-muted-slate)" font-size="11">
               (含外顯 + 隱含成本)
             </text>
 
@@ -410,7 +410,7 @@ const acctBars = computed(() => {
               x="128"
               :y="econBars.yExplicit + econBars.hExplicit / 2 + 4"
               text-anchor="middle"
-              fill="#881337"
+              fill="var(--econ-svg-rose-text)"
               font-size="11"
               font-weight="600"
             >
@@ -433,7 +433,7 @@ const acctBars = computed(() => {
               x="128"
               :y="econBars.yImplicit + econBars.hImplicit / 2 + 4"
               text-anchor="middle"
-              fill="#78350f"
+              fill="var(--econ-svg-amber-text)"
               font-size="11"
               font-weight="600"
             >
@@ -457,7 +457,7 @@ const acctBars = computed(() => {
               x="128"
               :y="econBars.yProfit + econBars.hProfit / 2 + 4"
               text-anchor="middle"
-              fill="#064e3b"
+              fill="var(--econ-svg-emerald-text)"
               font-size="11"
               font-weight="700"
             >
@@ -490,10 +490,10 @@ const acctBars = computed(() => {
             </g>
 
             <!-- Right Column: Accountant View -->
-            <text x="292" y="236" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">
+            <text x="292" y="236" text-anchor="middle" fill="var(--econ-svg-text)" font-size="12" font-weight="700">
               會計師視角
             </text>
-            <text x="292" y="251" text-anchor="middle" fill="#64748b" font-size="11">
+            <text x="292" y="251" text-anchor="middle" fill="var(--econ-svg-muted-slate)" font-size="11">
               (僅計入現金外顯成本)
             </text>
 
@@ -513,7 +513,7 @@ const acctBars = computed(() => {
               x="292"
               :y="acctBars.yExplicit + acctBars.hExplicit / 2 + 4"
               text-anchor="middle"
-              fill="#881337"
+              fill="var(--econ-svg-rose-text)"
               font-size="11"
               font-weight="600"
             >
@@ -537,7 +537,7 @@ const acctBars = computed(() => {
               x="292"
               :y="acctBars.yProfit + acctBars.hProfit / 2 + 4"
               text-anchor="middle"
-              fill="#312e81"
+              fill="var(--econ-svg-indigo-text)"
               font-size="11"
               font-weight="700"
             >
@@ -548,12 +548,12 @@ const acctBars = computed(() => {
 
         <!-- KPI Summary Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3.5">
-            <div class="text-xs font-medium text-indigo-700">會計利潤（Accounting Profit）</div>
-            <div class="mt-1 text-xl font-bold font-mono text-indigo-900">
+          <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/50 dark:bg-indigo-950/35 p-3.5">
+            <div class="text-xs font-medium text-indigo-700 dark:text-indigo-300">會計利潤（Accounting Profit）</div>
+            <div class="mt-1 text-xl font-bold font-mono text-indigo-900 dark:text-indigo-200">
               {{ formatCh13Currency(result.accountingProfit) }}
             </div>
-            <div class="mt-1 text-xs text-slate-600">
+            <div class="mt-1 text-xs text-slate-600 dark:text-stone-400">
               總收益 − 外顯成本 {{ formatCh13Currency(result.totalExplicitCost) }}
             </div>
           </div>
@@ -562,23 +562,23 @@ const acctBars = computed(() => {
             class="rounded-xl border p-3.5"
             :class="
               result.economicProfit >= 0
-                ? 'border-emerald-200 bg-emerald-50/50'
-                : 'border-rose-200 bg-rose-50/60'
+                ? 'border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/50 dark:bg-emerald-950/30'
+                : 'border-rose-200 dark:border-rose-800/70 bg-rose-50/60 dark:bg-rose-950/35'
             "
           >
             <div
               class="text-xs font-medium"
-              :class="result.economicProfit >= 0 ? 'text-emerald-700' : 'text-rose-700'"
+              :class="result.economicProfit >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'"
             >
               經濟利潤（Economic Profit）
             </div>
             <div
               class="mt-1 text-xl font-bold font-mono"
-              :class="result.economicProfit >= 0 ? 'text-emerald-900' : 'text-rose-900'"
+              :class="result.economicProfit >= 0 ? 'text-emerald-900 dark:text-emerald-200' : 'text-rose-900 dark:text-rose-200'"
             >
               {{ formatCh13Currency(result.economicProfit) }}
             </div>
-            <div class="mt-1 text-xs text-slate-600">
+            <div class="mt-1 text-xs text-slate-600 dark:text-stone-400">
               扣除總機會成本 {{ formatCh13Currency(result.totalOpportunityCost) }}（含隱含 {{ formatCh13Currency(result.totalImplicitCost) }}）
             </div>
           </div>

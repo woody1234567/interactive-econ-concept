@@ -148,7 +148,7 @@ const techSpilloverItems = [
 <template>
   <section
     id="sec-market-lab"
-    class="bg-white border border-stone-200 rounded-2xl shadow-sm p-4 sm:p-6 space-y-5"
+    class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-sm p-4 sm:p-6 space-y-5"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -168,7 +168,7 @@ const techSpilloverItems = [
             }}
           </UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           外部性與市場無效率：私人均衡 vs. 社會最適
         </h2>
       </div>
@@ -194,8 +194,8 @@ const techSpilloverItems = [
       </div>
     </div>
 
-    <div class="rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+    <div class="rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 仁慈社會規劃者的視角
       </div>
       在沒有外部性的市場中，需求曲線代表消費者的<strong>私人價值（Private Value）</strong>，供給曲線代表廠商的<strong>私人成本（Private Cost）</strong>，市場均衡能最大化總剩餘。
@@ -210,18 +210,18 @@ const techSpilloverItems = [
       :content="false"
     />
 
-    <p class="text-xs sm:text-sm text-slate-600">
+    <p class="text-xs sm:text-sm text-slate-600 dark:text-stone-400">
       {{ preset.summary }}
     </p>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <!-- Left Controls -->
       <div class="lg:col-span-5 space-y-4 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-4">
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span class="font-semibold text-rose-700">每單位外部成本（External Cost）</span>
-              <span class="font-mono font-bold text-rose-700">+${{ externalCost }}</span>
+              <span class="font-semibold text-rose-700 dark:text-rose-300">每單位外部成本（External Cost）</span>
+              <span class="font-mono font-bold text-rose-700 dark:text-rose-300">+${{ externalCost }}</span>
             </div>
             <USlider
               v-model="externalCost"
@@ -231,15 +231,15 @@ const techSpilloverItems = [
               color="error"
               @update:model-value="onSliderChange"
             />
-            <p class="text-xs text-slate-500">
+            <p class="text-xs text-slate-500 dark:text-stone-400">
               將社會成本曲線（Social Cost）向上推高 ${{ externalCost }}。
             </p>
           </div>
 
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span class="font-semibold text-emerald-700">每單位外部效益（External Benefit）</span>
-              <span class="font-mono font-bold text-emerald-700">+${{ externalBenefit }}</span>
+              <span class="font-semibold text-emerald-700 dark:text-emerald-300">每單位外部效益（External Benefit）</span>
+              <span class="font-mono font-bold text-emerald-700 dark:text-emerald-300">+${{ externalBenefit }}</span>
             </div>
             <USlider
               v-model="externalBenefit"
@@ -249,17 +249,17 @@ const techSpilloverItems = [
               color="success"
               @update:model-value="onSliderChange"
             />
-            <p class="text-xs text-slate-500">
+            <p class="text-xs text-slate-500 dark:text-stone-400">
               將社會價值曲線（Social Value）向上推高 ${{ externalBenefit }}。
             </p>
           </div>
 
-          <div class="pt-3 border-t border-stone-200 space-y-1.5">
+          <div class="pt-3 border-t border-stone-200 dark:border-stone-800 space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span class="font-semibold text-indigo-800">
+              <span class="font-semibold text-indigo-800 dark:text-indigo-300">
                 政府政策：{{ policyTax > 0 ? '矯正稅' : policyTax < 0 ? '矯正補貼' : '無干預' }}
               </span>
-              <span class="font-mono font-bold text-indigo-700">
+              <span class="font-mono font-bold text-indigo-700 dark:text-indigo-300">
                 {{ policyTax > 0 ? `課稅 $${policyTax}` : policyTax < 0 ? `補貼 $${Math.abs(policyTax)}` : '$0' }}
               </span>
             </div>
@@ -271,9 +271,9 @@ const techSpilloverItems = [
               color="primary"
               @update:model-value="onSliderChange"
             />
-            <p class="text-xs text-slate-500">
+            <p class="text-xs text-slate-500 dark:text-stone-400">
               建議最適政策：
-              <strong class="text-slate-800">
+              <strong class="text-slate-800 dark:text-stone-200">
                 {{
                   market.optimalNetTax > 0
                     ? `每單位課稅 $${market.optimalNetTax}`
@@ -289,38 +289,38 @@ const techSpilloverItems = [
 
         <!-- KPI Metrics -->
         <div class="grid grid-cols-2 gap-3">
-          <div class="rounded-xl border border-stone-200 bg-white p-3">
-            <div class="text-xs text-slate-500">自由市場產量 Q<sub>MARKET</sub></div>
-            <div class="text-lg font-bold font-mono text-slate-800">
-              {{ market.qMarket }} <span class="text-xs font-normal text-slate-500">{{ preset.unitLabel }}</span>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+            <div class="text-xs text-slate-500 dark:text-stone-400">自由市場產量 Q<sub>MARKET</sub></div>
+            <div class="text-lg font-bold font-mono text-slate-800 dark:text-stone-200">
+              {{ market.qMarket }} <span class="text-xs font-normal text-slate-500 dark:text-stone-400">{{ preset.unitLabel }}</span>
             </div>
           </div>
-          <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3">
-            <div class="text-xs text-emerald-800">社會最適產量 Q<sub>OPT</sub></div>
-            <div class="text-lg font-bold font-mono text-emerald-700">
-              {{ market.qOptimum }} <span class="text-xs font-normal text-emerald-600">{{ preset.unitLabel }}</span>
+          <div class="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/50 dark:bg-emerald-950/30 p-3">
+            <div class="text-xs text-emerald-800 dark:text-emerald-300">社會最適產量 Q<sub>OPT</sub></div>
+            <div class="text-lg font-bold font-mono text-emerald-700 dark:text-emerald-300">
+              {{ market.qOptimum }} <span class="text-xs font-normal text-emerald-600 dark:text-emerald-400">{{ preset.unitLabel }}</span>
             </div>
           </div>
-          <div class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3">
-            <div class="text-xs text-indigo-800">目前政策產量 Q<sub>POLICY</sub></div>
-            <div class="text-lg font-bold font-mono text-indigo-700">
-              {{ market.qPolicy }} <span class="text-xs font-normal text-indigo-600">{{ preset.unitLabel }}</span>
+          <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/50 dark:bg-indigo-950/35 p-3">
+            <div class="text-xs text-indigo-800 dark:text-indigo-300">目前政策產量 Q<sub>POLICY</sub></div>
+            <div class="text-lg font-bold font-mono text-indigo-700 dark:text-indigo-300">
+              {{ market.qPolicy }} <span class="text-xs font-normal text-indigo-600 dark:text-indigo-400">{{ preset.unitLabel }}</span>
             </div>
           </div>
           <div
             class="rounded-xl border p-3"
-            :class="market.dwlPolicy === 0 ? 'border-emerald-200 bg-emerald-50/50' : 'border-rose-200 bg-rose-50/50'"
+            :class="market.dwlPolicy === 0 ? 'border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/50 dark:bg-emerald-950/30' : 'border-rose-200 dark:border-rose-800/70 bg-rose-50/50 dark:bg-rose-950/30'"
           >
-            <div class="text-xs" :class="market.dwlPolicy === 0 ? 'text-emerald-800' : 'text-rose-800'">
+            <div class="text-xs" :class="market.dwlPolicy === 0 ? 'text-emerald-800 dark:text-emerald-300' : 'text-rose-800 dark:text-rose-300'">
               目前無謂損失（DWL）
             </div>
             <div
               class="text-lg font-bold font-mono"
-              :class="market.dwlPolicy === 0 ? 'text-emerald-700' : 'text-rose-700'"
+              :class="market.dwlPolicy === 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'"
             >
               ${{ market.dwlPolicy }}
             </div>
-            <div v-if="market.dwlMarket > 0" class="text-xs text-slate-500">
+            <div v-if="market.dwlMarket > 0" class="text-xs text-slate-500 dark:text-stone-400">
               無政策時 DWL：${{ market.dwlMarket }}
             </div>
           </div>
@@ -329,7 +329,7 @@ const techSpilloverItems = [
 
       <!-- Right SVG Graph -->
       <div class="lg:col-span-7 min-w-0 space-y-3">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
           <svg
             viewBox="0 0 420 290"
             class="w-full h-auto max-w-full select-none"
@@ -337,14 +337,14 @@ const techSpilloverItems = [
             :aria-label="`${preset.goodName}市場外部性供需圖`"
           >
             <!-- Axes -->
-            <line :x1="pad.left" :y1="pad.top" :x2="pad.left" :y2="pad.top + plotH" stroke="#475569" stroke-width="1.5" />
-            <line :x1="pad.left" :y1="pad.top + plotH" :x2="pad.left + plotW" :y2="pad.top + plotH" stroke="#475569" stroke-width="1.5" />
+            <line :x1="pad.left" :y1="pad.top" :x2="pad.left" :y2="pad.top + plotH" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+            <line :x1="pad.left" :y1="pad.top + plotH" :x2="pad.left + plotW" :y2="pad.top + plotH" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
 
             <!-- Axis Labels -->
-            <text :x="pad.left - 8" :y="pad.top - 8" font-size="11" font-weight="600" fill="#334155">
+            <text :x="pad.left - 8" :y="pad.top - 8" font-size="11" font-weight="600" fill="var(--econ-svg-text)">
               價格 ({{ preset.priceUnit }})
             </text>
-            <text :x="pad.left + plotW" :y="pad.top + plotH + 34" text-anchor="end" font-size="11" font-weight="600" fill="#334155">
+            <text :x="pad.left + plotW" :y="pad.top + plotH + 34" text-anchor="end" font-size="11" font-weight="600" fill="var(--econ-svg-text)">
               {{ preset.goodName }}數量 ({{ preset.unitLabel }})
             </text>
 
@@ -394,7 +394,7 @@ const techSpilloverItems = [
               :x2="supplyLine.x2" :y2="supplyLine.y2"
               stroke="#d97706" stroke-width="2.5"
             />
-            <text :x="supplyLine.x2 - 4" :y="Math.min(pad.top + plotH - 18, supplyLine.y2 + 14)" text-anchor="end" font-size="11" font-weight="600" fill="#b45309">
+            <text :x="supplyLine.x2 - 4" :y="Math.min(pad.top + plotH - 18, supplyLine.y2 + 14)" text-anchor="end" font-size="11" font-weight="600" fill="var(--econ-svg-amber-text)">
               供給 (私人成本)
             </text>
 
@@ -429,10 +429,10 @@ const techSpilloverItems = [
             <line
               :x1="toX(market.qMarket)" :y1="toY(market.pMarket)"
               :x2="toX(market.qMarket)" :y2="pad.top + plotH"
-              stroke="#64748b" stroke-width="1" stroke-dasharray="3,3"
+              stroke="var(--econ-svg-muted-slate)" stroke-width="1" stroke-dasharray="3,3"
             />
-            <circle :cx="toX(market.qMarket)" :cy="toY(market.pMarket)" r="4.5" fill="#475569" />
-            <text :x="toX(market.qMarket)" :y="pad.top + plotH + 15" text-anchor="middle" font-size="11" fill="#475569">
+            <circle :cx="toX(market.qMarket)" :cy="toY(market.pMarket)" r="4.5" fill="var(--econ-svg-text)" />
+            <text :x="toX(market.qMarket)" :y="pad.top + plotH + 15" text-anchor="middle" font-size="11" fill="var(--econ-svg-text)">
               Q市={{ market.qMarket }}
             </text>
 
@@ -442,7 +442,7 @@ const techSpilloverItems = [
               :x2="toX(market.qOptimum)" :y2="pad.top + plotH"
               stroke="#059669" stroke-width="1.2" stroke-dasharray="4,3"
             />
-            <circle :cx="toX(market.qOptimum)" :cy="toY(market.pOptimum)" r="5.5" fill="#059669" stroke="#ffffff" stroke-width="1.5" />
+            <circle :cx="toX(market.qOptimum)" :cy="toY(market.pOptimum)" r="5.5" fill="#059669" stroke="var(--econ-svg-point-stroke)" stroke-width="1.5" />
             <text
               :x="toX(market.qOptimum)"
               :y="pad.top + plotH + 28"
@@ -456,12 +456,12 @@ const techSpilloverItems = [
 
             <!-- Policy Equilibrium Marker -->
             <g v-if="policyTax !== 0">
-              <circle :cx="toX(market.qPolicy)" :cy="toY(market.pBuyerPolicy)" r="5" fill="#4f46e5" stroke="#ffffff" stroke-width="1.5" />
+              <circle :cx="toX(market.qPolicy)" :cy="toY(market.pBuyerPolicy)" r="5" fill="#4f46e5" stroke="var(--econ-svg-point-stroke)" stroke-width="1.5" />
             </g>
           </svg>
 
           <!-- Legend -->
-          <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-600 justify-center">
+          <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-600 dark:text-stone-400 justify-center">
             <span class="inline-flex items-center gap-1.5">
               <span class="w-3 h-0.5 bg-indigo-600 inline-block" /> 需求（私人價值）
             </span>
@@ -502,9 +502,9 @@ const techSpilloverItems = [
     </div>
 
     <!-- Technology Spillovers, Industrial Policy & Patents -->
-    <div class="pt-2 border-t border-stone-100 space-y-2">
-      <h3 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
-        <UIcon name="i-lucide-lightbulb" class="size-4 text-amber-600" />
+    <div class="pt-2 border-t border-stone-100 dark:border-stone-800/80 space-y-2">
+      <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-stone-200 flex items-center gap-2">
+        <UIcon name="i-lucide-lightbulb" class="size-4 text-amber-600 dark:text-amber-400" />
         延伸專題：技術外溢、產業政策與專利保護
       </h3>
       <UAccordion :items="techSpilloverItems" />

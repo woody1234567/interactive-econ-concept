@@ -50,15 +50,15 @@ const problemAccordionItems = computed(() =>
 <template>
   <section
     id="sec-assessment"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="success" variant="subtle" size="sm">綜合評量</UBadge>
-          <span class="text-xs font-medium text-stone-500">Flashcards, Quiz &amp; Problems</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">Flashcards, Quiz &amp; Problems</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           字卡、隨堂測驗與實務應用題
         </h2>
       </div>
@@ -78,7 +78,7 @@ const problemAccordionItems = computed(() =>
 
     <!-- Flashcards -->
     <div v-if="activeTab === 'flashcards'" class="mt-5">
-      <p class="text-xs text-stone-500 mb-3">
+      <p class="text-xs text-stone-500 dark:text-stone-400 mb-3">
         點擊任一張字卡翻面檢視白話定義與生活實例，快速複習開放經濟體 15 個核心術語。
       </p>
       <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
@@ -88,26 +88,26 @@ const problemAccordionItems = computed(() =>
           type="button"
           class="text-left rounded-xl border p-4 transition-all cursor-pointer min-h-[144px] flex flex-col justify-between"
           :class="flipped[card.id]
-            ? 'border-indigo-300 bg-indigo-50/50 shadow-sm'
-            : 'border-stone-200 bg-stone-50/50 hover:border-indigo-300 hover:bg-white'"
+            ? 'border-indigo-300 dark:border-indigo-700 bg-indigo-50/50 dark:bg-indigo-950/35 shadow-sm'
+            : 'border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-white dark:hover:bg-stone-900'"
           @click="toggleCard(card.id)"
         >
           <template v-if="!flipped[card.id]">
             <div>
-              <div class="text-xs font-medium text-indigo-600 mb-1">點擊翻面</div>
-              <div class="text-base font-bold text-stone-900">{{ card.termZh }}</div>
-              <div class="text-xs font-mono text-stone-500 mt-1">{{ card.termEn }}</div>
+              <div class="text-xs font-medium text-indigo-600 dark:text-indigo-400 mb-1">點擊翻面</div>
+              <div class="text-base font-bold text-stone-900 dark:text-stone-100">{{ card.termZh }}</div>
+              <div class="text-xs font-mono text-stone-500 dark:text-stone-400 mt-1">{{ card.termEn }}</div>
             </div>
-            <div class="mt-3 text-xs text-stone-400 flex items-center gap-1">
+            <div class="mt-3 text-xs text-stone-400 dark:text-stone-500 flex items-center gap-1">
               <UIcon name="i-lucide-rotate-cw" class="size-3.5" />
               查看定義與實例
             </div>
           </template>
           <template v-else>
             <div class="space-y-2">
-              <div class="text-xs font-bold text-indigo-800">{{ card.termZh }}（{{ card.termEn }}）</div>
-              <p class="text-xs text-stone-700 leading-relaxed">{{ card.definition }}</p>
-              <p class="text-xs text-indigo-700 bg-white/80 rounded-lg p-2 border border-indigo-100 leading-relaxed">
+              <div class="text-xs font-bold text-indigo-800 dark:text-indigo-300">{{ card.termZh }}（{{ card.termEn }}）</div>
+              <p class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">{{ card.definition }}</p>
+              <p class="text-xs text-indigo-700 dark:text-indigo-300 bg-white/80 dark:bg-stone-900/80 rounded-lg p-2 border border-indigo-100 dark:border-indigo-900/60 leading-relaxed">
                 <strong>實例：</strong>{{ card.example }}
               </p>
             </div>
@@ -118,17 +118,17 @@ const problemAccordionItems = computed(() =>
 
     <!-- Quick Check Multiple Choice -->
     <div v-else-if="activeTab === 'quiz'" class="mt-5 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600 dark:text-stone-400">
         <span>已作答：{{ answeredCount }} / {{ CH31_QUIZ_QUESTIONS.length }} 題（作答紀錄自動儲存）</span>
-        <span class="font-semibold text-emerald-700">目前答對 {{ correctCount }} 題</span>
+        <span class="font-semibold text-emerald-700 dark:text-emerald-300">目前答對 {{ correctCount }} 題</span>
       </div>
 
       <div
         v-for="(q, idx) in CH31_QUIZ_QUESTIONS"
         :key="q.id"
-        class="rounded-xl border border-stone-200 bg-stone-50/40 p-4 space-y-3"
+        class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 space-y-3"
       >
-        <div class="text-sm font-bold text-stone-900 leading-relaxed">
+        <div class="text-sm font-bold text-stone-900 dark:text-stone-100 leading-relaxed">
           {{ idx + 1 }}. {{ q.prompt }}
         </div>
 
@@ -141,11 +141,11 @@ const problemAccordionItems = computed(() =>
             :class="[
               progress.quizAnswers[q.id] === opt.id
                 ? opt.id === q.correctId
-                  ? 'border-emerald-400 bg-emerald-50 text-emerald-900 font-semibold'
-                  : 'border-rose-400 bg-rose-50 text-rose-900 font-semibold'
+                  ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200 font-semibold'
+                  : 'border-rose-400 bg-rose-50 dark:bg-rose-950/35 text-rose-900 dark:text-rose-200 font-semibold'
                 : progress.quizAnswers[q.id] && opt.id === q.correctId
-                  ? 'border-emerald-300 bg-emerald-50/60 text-emerald-900'
-                  : 'border-stone-200 bg-white text-stone-700 hover:border-indigo-300'
+                  ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50/60 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200'
+                  : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 hover:border-indigo-300 dark:hover:border-indigo-700'
             ]"
             @click="chooseOption(q.id, opt.id)"
           >
@@ -167,18 +167,18 @@ const problemAccordionItems = computed(() =>
 
     <!-- Problems and Applications -->
     <div v-else class="mt-5">
-      <p class="text-xs text-stone-500 mb-3">
+      <p class="text-xs text-stone-500 dark:text-stone-400 mb-3">
         先自行推演每一題的答案，再展開逐步詳解核對邏輯。
       </p>
       <UAccordion :items="problemAccordionItems" @update:model-value="emit('complete')">
         <template #body="{ item }">
           <div class="space-y-3 pb-2 text-xs sm:text-sm">
-            <div class="rounded-lg bg-stone-50 border border-stone-200 p-3 text-stone-800 leading-relaxed">
+            <div class="rounded-lg bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-800 p-3 text-stone-800 dark:text-stone-200 leading-relaxed">
               <strong>題目：</strong>{{ item.content }}
             </div>
             <div class="space-y-1.5">
-              <div class="text-xs font-bold text-indigo-700">逐步解析：</div>
-              <ol class="space-y-1.5 list-decimal pl-5 text-stone-700 leading-relaxed">
+              <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300">逐步解析：</div>
+              <ol class="space-y-1.5 list-decimal pl-5 text-stone-700 dark:text-stone-300 leading-relaxed">
                 <li v-for="(step, sIdx) in item.steps" :key="sIdx">
                   {{ step }}
                 </li>

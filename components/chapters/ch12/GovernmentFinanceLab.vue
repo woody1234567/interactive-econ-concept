@@ -142,7 +142,7 @@ function handleInteract() {
 <template>
   <section
     id="sec-gov-finance"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -150,7 +150,7 @@ function handleInteract() {
           <UBadge color="primary" variant="soft" size="sm">單元 1 · 政府財政全貌</UBadge>
           <UBadge color="neutral" variant="subtle" size="sm">收支結構與高齡化挑戰</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           政府的錢從哪裡來、花去哪裡？與高齡化財政危機
         </h2>
       </div>
@@ -165,8 +165,8 @@ function handleInteract() {
       </UButton>
     </div>
 
-    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         背景故事 · 連黑幫老大都躲不掉的帳單
       </div>
       1920 年代臭名昭著的芝加哥黑幫老大艾爾·卡彭（Al Capone）從未因暴力罪行入獄，最後卻因「逃稅」鋃鐺入獄，正如富蘭克林名言：「世上唯有死亡與納稅不可避免。」
@@ -185,16 +185,16 @@ function handleInteract() {
 
     <!-- Tab 1: Historical Trend -->
     <div v-if="activeTab === 'trend'" class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
-      <div class="lg:col-span-8 min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+      <div class="lg:col-span-8 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="text-sm font-semibold text-slate-800">
+          <span class="text-sm font-semibold text-slate-800 dark:text-stone-200">
             政府總收入佔 GDP 百分比（1902–2011）
           </span>
           <div class="flex flex-wrap items-center gap-3 text-xs">
-            <span class="inline-flex items-center gap-1.5 text-indigo-700">
+            <span class="inline-flex items-center gap-1.5 text-indigo-700 dark:text-indigo-300">
               <span class="h-2.5 w-2.5 rounded-sm bg-indigo-400" />中央政府（Federal）
             </span>
-            <span class="inline-flex items-center gap-1.5 text-rose-700">
+            <span class="inline-flex items-center gap-1.5 text-rose-700 dark:text-rose-300">
               <span class="h-2.5 w-2.5 rounded-sm bg-rose-300" />州與地方政府（State &amp; Local）
             </span>
           </div>
@@ -213,14 +213,14 @@ function handleInteract() {
               :y1="yTrend(tick)"
               :x2="trendW - padR"
               :y2="yTrend(tick)"
-              stroke="#e7e5e4"
+              stroke="var(--econ-svg-grid)"
               stroke-width="1"
             />
             <text
               :x="padL - 6"
               :y="yTrend(tick) + 4"
               text-anchor="end"
-              class="fill-slate-500 text-[10px]"
+              class="fill-slate-500 dark:fill-stone-400 text-[10px]"
             >
               {{ tick }}%
             </text>
@@ -237,13 +237,13 @@ function handleInteract() {
               :cx="xTrend(pt.year)"
               :cy="yTrend(pt.totalPct)"
               r="3.5"
-              fill="#be123c"
+              fill="var(--econ-svg-rose-text)"
             />
             <text
               :x="xTrend(pt.year)"
               :y="yTrend(pt.totalPct) - 8"
               text-anchor="middle"
-              class="fill-rose-800 text-[10px] font-semibold"
+              class="fill-rose-800 dark:fill-rose-300 text-[10px] font-semibold"
             >
               {{ pt.totalPct.toFixed(0) }}%
             </text>
@@ -255,7 +255,7 @@ function handleInteract() {
               :x="xTrend(yr)"
               :y="trendH - 10"
               text-anchor="middle"
-              class="fill-slate-600 text-[10px]"
+              class="fill-slate-600 dark:fill-stone-300 text-[10px]"
             >
               {{ yr }}
             </text>
@@ -264,22 +264,22 @@ function handleInteract() {
       </div>
 
       <div class="lg:col-span-4 min-w-0 space-y-3">
-        <div class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-4">
-          <div class="text-xs font-bold text-indigo-700 mb-1">百年關鍵變化</div>
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/50 dark:bg-indigo-950/35 p-4">
+          <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300 mb-1">百年關鍵變化</div>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">
             1902 年政府收入僅佔全國總所得（GDP）約 <strong>7%</strong>；隨社會安全網、國防與公共服務擴張，近年已攀升至接近 <strong>30%</strong>，成長速度甚至快過經濟本身。
           </p>
         </div>
         <div class="grid grid-cols-2 gap-3">
-          <div class="rounded-xl border border-stone-200 bg-stone-50 p-3">
-            <div class="text-xs text-slate-500">中央政府佔比</div>
-            <div class="text-lg font-bold text-indigo-700 mt-0.5">約 2/3</div>
-            <div class="text-xs text-slate-600 mt-0.5">全國主要稅源</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/60 p-3">
+            <div class="text-xs text-slate-500 dark:text-stone-400">中央政府佔比</div>
+            <div class="text-lg font-bold text-indigo-700 dark:text-indigo-300 mt-0.5">約 2/3</div>
+            <div class="text-xs text-slate-600 dark:text-stone-400 mt-0.5">全國主要稅源</div>
           </div>
-          <div class="rounded-xl border border-stone-200 bg-stone-50 p-3">
-            <div class="text-xs text-slate-500">地方政府佔比</div>
-            <div class="text-lg font-bold text-rose-700 mt-0.5">約 1/3</div>
-            <div class="text-xs text-slate-600 mt-0.5">主責教育與治安</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/60 p-3">
+            <div class="text-xs text-slate-500 dark:text-stone-400">地方政府佔比</div>
+            <div class="text-lg font-bold text-rose-700 dark:text-rose-300 mt-0.5">約 1/3</div>
+            <div class="text-xs text-slate-600 dark:text-stone-400 mt-0.5">主責教育與治安</div>
           </div>
         </div>
       </div>
@@ -287,8 +287,8 @@ function handleInteract() {
 
     <!-- Tab 2: OECD International Comparison -->
     <div v-else-if="activeTab === 'oecd'" class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
-      <div class="lg:col-span-8 min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
-        <div class="text-sm font-semibold text-slate-800 mb-3">
+      <div class="lg:col-span-8 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
+        <div class="text-sm font-semibold text-slate-800 dark:text-stone-200 mb-3">
           主要國家政府稅收佔 GDP 比例（點選國家查看特色）
         </div>
         <div class="space-y-2">
@@ -299,15 +299,15 @@ function handleInteract() {
             class="w-full text-left flex items-center gap-2.5 rounded-lg px-2 py-1.5 transition"
             :class="
               selectedCountryId === country.id
-                ? 'bg-indigo-50 ring-1 ring-indigo-300'
-                : 'hover:bg-stone-100'
+                ? 'bg-indigo-50 dark:bg-indigo-950/40 ring-1 ring-indigo-300'
+                : 'hover:bg-stone-100 dark:hover:bg-stone-800'
             "
             @click="selectedCountryId = country.id; handleInteract()"
           >
-            <span class="w-20 shrink-0 text-xs font-medium text-slate-700 truncate">
+            <span class="w-20 shrink-0 text-xs font-medium text-slate-700 dark:text-stone-300 truncate">
               {{ country.nameZh }}
             </span>
-            <div class="flex-1 min-w-0 h-5 rounded-md bg-stone-200/70 overflow-hidden">
+            <div class="flex-1 min-w-0 h-5 rounded-md bg-stone-200/70 dark:bg-stone-700/70 overflow-hidden">
               <div
                 class="h-full rounded-md transition-all"
                 :class="
@@ -320,7 +320,7 @@ function handleInteract() {
                 :style="{ width: `${(country.taxPctGdp / 52) * 100}%` }"
               />
             </div>
-            <span class="w-10 shrink-0 text-right text-xs font-bold text-slate-800">
+            <span class="w-10 shrink-0 text-right text-xs font-bold text-slate-800 dark:text-stone-200">
               {{ country.taxPctGdp }}%
             </span>
           </button>
@@ -328,15 +328,15 @@ function handleInteract() {
       </div>
 
       <div class="lg:col-span-4 min-w-0 space-y-3">
-        <div class="rounded-xl border border-stone-200 bg-white p-4 shadow-xs">
-          <div class="text-xs text-slate-500">已選國家</div>
-          <div class="text-lg font-bold text-slate-900 mt-0.5">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 shadow-xs">
+          <div class="text-xs text-slate-500 dark:text-stone-400">已選國家</div>
+          <div class="text-lg font-bold text-slate-900 dark:text-stone-100 mt-0.5">
             {{ selectedCountry.nameZh }}（{{ selectedCountry.nameEn }}）
           </div>
-          <div class="mt-2 text-2xl font-extrabold text-indigo-700">
-            {{ selectedCountry.taxPctGdp }}% <span class="text-xs font-normal text-slate-500">of GDP</span>
+          <div class="mt-2 text-2xl font-extrabold text-indigo-700 dark:text-indigo-300">
+            {{ selectedCountry.taxPctGdp }}% <span class="text-xs font-normal text-slate-500 dark:text-stone-400">of GDP</span>
           </div>
-          <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-stone-400 leading-relaxed">
             <template v-if="selectedCountry.taxPctGdp >= 36">
               屬於<strong>高稅負、高福利</strong>模式。多數歐洲國家透過較高稅收支應全民公費醫療、優渥失業給付與低收入生活保障。
             </template>
@@ -392,10 +392,10 @@ function handleInteract() {
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Receipts -->
-        <div class="min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-4">
+        <div class="min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4">
           <div class="flex items-center justify-between mb-3">
-            <h3 class="text-sm font-bold text-slate-900">收入來源（Receipts）</h3>
-            <span class="text-xs font-semibold text-indigo-700">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-stone-100">收入來源（Receipts）</h3>
+            <span class="text-xs font-semibold text-indigo-700 dark:text-indigo-300">
               總計 ${{ currentBalance.receiptsBillions.toLocaleString() }}B
             </span>
           </div>
@@ -407,18 +407,18 @@ function handleInteract() {
               class="w-full text-left rounded-lg p-2 transition border"
               :class="
                 selectedLineNote.id === item.id
-                  ? 'border-indigo-300 bg-indigo-50/70'
-                  : 'border-transparent hover:bg-white'
+                  ? 'border-indigo-300 dark:border-indigo-700 bg-indigo-50/70 dark:bg-indigo-950/40'
+                  : 'border-transparent hover:bg-white dark:hover:bg-stone-900'
               "
               @click="selectedLineId = item.id; handleInteract()"
             >
               <div class="flex items-center justify-between text-xs mb-1">
-                <span class="font-semibold text-slate-800">{{ item.labelZh }}</span>
-                <span class="text-slate-600">
+                <span class="font-semibold text-slate-800 dark:text-stone-200">{{ item.labelZh }}</span>
+                <span class="text-slate-600 dark:text-stone-400">
                   {{ item.percent }}%（人均 ${{ item.amountPerPerson.toLocaleString() }}）
                 </span>
               </div>
-              <div class="h-2.5 w-full rounded-full bg-stone-200 overflow-hidden">
+              <div class="h-2.5 w-full rounded-full bg-stone-200 dark:bg-stone-700 overflow-hidden">
                 <div
                   class="h-full rounded-full bg-indigo-500"
                   :style="{ width: `${item.percent}%` }"
@@ -429,10 +429,10 @@ function handleInteract() {
         </div>
 
         <!-- Spending -->
-        <div class="min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-4">
+        <div class="min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4">
           <div class="flex items-center justify-between mb-3">
-            <h3 class="text-sm font-bold text-slate-900">支出項目（Spending）</h3>
-            <span class="text-xs font-semibold text-rose-700">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-stone-100">支出項目（Spending）</h3>
+            <span class="text-xs font-semibold text-rose-700 dark:text-rose-300">
               總計 ${{ currentBalance.spendingBillions.toLocaleString() }}B
             </span>
           </div>
@@ -444,18 +444,18 @@ function handleInteract() {
               class="w-full text-left rounded-lg p-2 transition border"
               :class="
                 selectedLineNote.id === item.id
-                  ? 'border-rose-300 bg-rose-50/70'
-                  : 'border-transparent hover:bg-white'
+                  ? 'border-rose-300 dark:border-rose-700 bg-rose-50/70 dark:bg-rose-950/35'
+                  : 'border-transparent hover:bg-white dark:hover:bg-stone-900'
               "
               @click="selectedLineId = item.id; handleInteract()"
             >
               <div class="flex items-center justify-between text-xs mb-1">
-                <span class="font-semibold text-slate-800">{{ item.labelZh }}</span>
-                <span class="text-slate-600">
+                <span class="font-semibold text-slate-800 dark:text-stone-200">{{ item.labelZh }}</span>
+                <span class="text-slate-600 dark:text-stone-400">
                   {{ item.percent }}%（人均 ${{ item.amountPerPerson.toLocaleString() }}）
                 </span>
               </div>
-              <div class="h-2.5 w-full rounded-full bg-stone-200 overflow-hidden">
+              <div class="h-2.5 w-full rounded-full bg-stone-200 dark:bg-stone-700 overflow-hidden">
                 <div
                   class="h-full rounded-full bg-rose-500"
                   :style="{ width: `${item.percent}%` }"
@@ -480,28 +480,28 @@ function handleInteract() {
       <div class="lg:col-span-7 min-w-0 space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <!-- Elderly Ratio SVG -->
-          <div class="min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3">
-            <div class="text-xs font-semibold text-slate-800 mb-1">
+          <div class="min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3">
+            <div class="text-xs font-semibold text-slate-800 dark:text-stone-200 mb-1">
               65 歲以上佔勞動人口（20–64 歲）比例
             </div>
             <svg :viewBox="`0 0 ${ageW} ${ageH}`" class="w-full h-auto max-w-full select-none">
               <g v-for="t in [10, 20, 30, 40, 50]" :key="t">
-                <line :x1="44" :y1="yElderly(t)" :x2="ageW - 16" :y2="yElderly(t)" stroke="#e7e5e4" />
-                <text x="38" :y="yElderly(t) + 4" text-anchor="end" class="fill-slate-500 text-[10px]">
+                <line :x1="44" :y1="yElderly(t)" :x2="ageW - 16" :y2="yElderly(t)" stroke="var(--econ-svg-grid)" />
+                <text x="38" :y="yElderly(t) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400 text-[10px]">
                   {{ t }}%
                 </text>
               </g>
               <path :d="elderlyLinePath" fill="none" stroke="#e11d48" stroke-width="2.8" />
               <circle :cx="xAge(1950)" :cy="yElderly(14)" r="4" fill="#e11d48" />
-              <text :x="xAge(1950) + 6" :y="yElderly(14) - 8" class="fill-rose-700 text-[10px] font-bold">
+              <text :x="xAge(1950) + 6" :y="yElderly(14) - 8" class="fill-rose-700 dark:fill-rose-300 text-[10px] font-bold">
                 1950: 14% (7人養1老)
               </text>
               <circle :cx="xAge(2050)" :cy="yElderly(40)" r="4" fill="#e11d48" />
-              <text :x="xAge(2050) - 8" :y="yElderly(40) - 10" text-anchor="end" class="fill-rose-700 text-[10px] font-bold">
+              <text :x="xAge(2050) - 8" :y="yElderly(40) - 10" text-anchor="end" class="fill-rose-700 dark:fill-rose-300 text-[10px] font-bold">
                 2050: 40% (2.5人養1老)
               </text>
               <g v-for="yr in [1950, 1990, 2030, 2070]" :key="yr">
-                <text :x="xAge(yr)" :y="ageH - 8" text-anchor="middle" class="fill-slate-600 text-[10px]">
+                <text :x="xAge(yr)" :y="ageH - 8" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[10px]">
                   {{ yr }}
                 </text>
               </g>
@@ -509,28 +509,28 @@ function handleInteract() {
           </div>
 
           <!-- Social & Health Spending SVG -->
-          <div class="min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3">
-            <div class="text-xs font-semibold text-slate-800 mb-1">
+          <div class="min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3">
+            <div class="text-xs font-semibold text-slate-800 dark:text-stone-200 mb-1">
               年金與醫療支出佔 GDP 比例（現行法推估）
             </div>
             <svg :viewBox="`0 0 ${ageW} ${ageH}`" class="w-full h-auto max-w-full select-none">
               <g v-for="t in [0, 5, 10, 15, 20, 25]" :key="t">
-                <line :x1="44" :y1="ySpend(t)" :x2="ageW - 16" :y2="ySpend(t)" stroke="#e7e5e4" />
-                <text x="38" :y="ySpend(t) + 4" text-anchor="end" class="fill-slate-500 text-[10px]">
+                <line :x1="44" :y1="ySpend(t)" :x2="ageW - 16" :y2="ySpend(t)" stroke="var(--econ-svg-grid)" />
+                <text x="38" :y="ySpend(t) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400 text-[10px]">
                   {{ t }}%
                 </text>
               </g>
               <path :d="spendLinePath" fill="none" stroke="#4f46e5" stroke-width="2.8" />
               <circle :cx="xAge(2010)" :cy="ySpend(10.2)" r="4" fill="#4f46e5" />
-              <text :x="xAge(2010) - 6" :y="ySpend(10.2) - 8" text-anchor="end" class="fill-indigo-700 text-[10px] font-bold">
+              <text :x="xAge(2010) - 6" :y="ySpend(10.2) - 8" text-anchor="end" class="fill-indigo-700 dark:fill-indigo-300 text-[10px] font-bold">
                 ~10%
               </text>
               <circle :cx="xAge(2070)" :cy="ySpend(22)" r="4" fill="#4f46e5" />
-              <text :x="xAge(2070) - 6" :y="ySpend(22) + 14" text-anchor="end" class="fill-indigo-700 text-[10px] font-bold">
+              <text :x="xAge(2070) - 6" :y="ySpend(22) + 14" text-anchor="end" class="fill-indigo-700 dark:fill-indigo-300 text-[10px] font-bold">
                 >20% GDP
               </text>
               <g v-for="yr in [1950, 1990, 2030, 2070]" :key="yr">
-                <text :x="xAge(yr)" :y="ageH - 8" text-anchor="middle" class="fill-slate-600 text-[10px]">
+                <text :x="xAge(yr)" :y="ageH - 8" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[10px]">
                   {{ yr }}
                 </text>
               </g>
@@ -539,10 +539,10 @@ function handleInteract() {
         </div>
       </div>
 
-      <div class="lg:col-span-5 min-w-0 rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-4">
+      <div class="lg:col-span-5 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-4">
         <div>
-          <div class="text-sm font-bold text-slate-900">長期財政缺口（約 10% GDP）解方實驗</div>
-          <p class="text-xs text-slate-600 mt-1">
+          <div class="text-sm font-bold text-slate-900 dark:text-stone-100">長期財政缺口（約 10% GDP）解方實驗</div>
+          <p class="text-xs text-slate-600 dark:text-stone-400 mt-1">
             長期不能無限舉債（赤字只是把帳單留給下一代）。試著調整政策組合，填補未來增加的 10 個百分點 GDP 支出缺口：
           </p>
         </div>
@@ -550,8 +550,8 @@ function handleInteract() {
         <div class="space-y-3">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-1">
-              <span class="font-medium text-slate-700">調高整體稅負（佔 GDP 百分點）</span>
-              <span class="font-bold text-indigo-700">+{{ taxIncreasePctGdp.toFixed(1) }}% GDP（稅收增幅 {{ reformResult.taxHikeRelativePct }}%）</span>
+              <span class="font-medium text-slate-700 dark:text-stone-300">調高整體稅負（佔 GDP 百分點）</span>
+              <span class="font-bold text-indigo-700 dark:text-indigo-300">+{{ taxIncreasePctGdp.toFixed(1) }}% GDP（稅收增幅 {{ reformResult.taxHikeRelativePct }}%）</span>
             </div>
             <USlider
               v-model="taxIncreasePctGdp"
@@ -565,8 +565,8 @@ function handleInteract() {
 
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-1">
-              <span class="font-medium text-slate-700">適度調降未來社福給付承諾</span>
-              <span class="font-bold text-amber-700">-{{ benefitTrimPct }}%</span>
+              <span class="font-medium text-slate-700 dark:text-stone-300">適度調降未來社福給付承諾</span>
+              <span class="font-bold text-amber-700 dark:text-amber-300">-{{ benefitTrimPct }}%</span>
             </div>
             <USlider
               v-model="benefitTrimPct"
@@ -580,8 +580,8 @@ function handleInteract() {
 
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-1">
-              <span class="font-medium text-slate-700">延後法定退休年齡（鼓勵自行儲蓄）</span>
-              <span class="font-bold text-emerald-700">+{{ retirementDelayYears }} 年</span>
+              <span class="font-medium text-slate-700 dark:text-stone-300">延後法定退休年齡（鼓勵自行儲蓄）</span>
+              <span class="font-bold text-emerald-700 dark:text-emerald-300">+{{ retirementDelayYears }} 年</span>
             </div>
             <USlider
               v-model="retirementDelayYears"
@@ -594,16 +594,16 @@ function handleInteract() {
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-stone-200">
-          <div class="rounded-lg bg-white p-2.5 border border-stone-200">
-            <div class="text-xs text-slate-500">增稅後總稅負佔 GDP</div>
-            <div class="text-base font-bold text-indigo-700">{{ reformResult.effectiveTaxRatePctGdp }}%</div>
+        <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-stone-200 dark:border-stone-800">
+          <div class="rounded-lg bg-white dark:bg-stone-900 p-2.5 border border-stone-200 dark:border-stone-800">
+            <div class="text-xs text-slate-500 dark:text-stone-400">增稅後總稅負佔 GDP</div>
+            <div class="text-base font-bold text-indigo-700 dark:text-indigo-300">{{ reformResult.effectiveTaxRatePctGdp }}%</div>
           </div>
-          <div class="rounded-lg bg-white p-2.5 border border-stone-200">
-            <div class="text-xs text-slate-500">尚餘長期財政缺口</div>
+          <div class="rounded-lg bg-white dark:bg-stone-900 p-2.5 border border-stone-200 dark:border-stone-800">
+            <div class="text-xs text-slate-500 dark:text-stone-400">尚餘長期財政缺口</div>
             <div
               class="text-base font-bold"
-              :class="reformResult.remainingGapPctGdp === 0 ? 'text-emerald-700' : 'text-rose-700'"
+              :class="reformResult.remainingGapPctGdp === 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'"
             >
               {{ reformResult.remainingGapPctGdp === 0 ? '已完全平衡！' : `${reformResult.remainingGapPctGdp}% GDP` }}
             </div>

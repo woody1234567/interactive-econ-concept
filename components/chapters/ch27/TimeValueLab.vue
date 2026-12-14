@@ -197,7 +197,7 @@ const resetAll = () => {
 <template>
   <section
     id="sec-time-value"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-6"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-6"
   >
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -206,7 +206,7 @@ const resetAll = () => {
           <UBadge color="primary" variant="subtle" size="sm">核心工具 1 · 時間價值</UBadge>
           <UBadge color="neutral" variant="soft" size="sm">現值 / 終值 / 複利</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           貨幣的時間價值：現值、終值與複利魔力
         </h2>
       </div>
@@ -222,8 +222,8 @@ const resetAll = () => {
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+    <div class="rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 今天的 $100 與 10 年後的 $200，哪一個更值錢？
       </div>
       人生中幾乎所有財務決策——存定存、申請房貸、規劃退休金或評估企業設廠——都繞不開兩個核心元素：<strong>時間（Time）</strong>與<strong>風險（Risk）</strong>。
@@ -233,21 +233,21 @@ const resetAll = () => {
 
     <!-- Formula Summary Strip -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-3.5">
-        <div class="text-xs font-semibold text-indigo-700 mb-1">終值（Future Value, FV）與複利（Compounding）</div>
-        <p class="text-xs text-slate-600 leading-relaxed">
-          今天存入本金 <span class="font-mono font-semibold text-slate-900">PV</span>，年利率為
-          <span class="font-mono font-semibold text-slate-900">r</span>，利息持續滾入生息
-          <span class="font-mono font-semibold text-slate-900">N</span> 年後：
-          <span class="font-mono font-bold text-indigo-700">FV = PV × (1 + r)<sup>N</sup></span>
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-3.5">
+        <div class="text-xs font-semibold text-indigo-700 dark:text-indigo-300 mb-1">終值（Future Value, FV）與複利（Compounding）</div>
+        <p class="text-xs text-slate-600 dark:text-stone-400 leading-relaxed">
+          今天存入本金 <span class="font-mono font-semibold text-slate-900 dark:text-stone-100">PV</span>，年利率為
+          <span class="font-mono font-semibold text-slate-900 dark:text-stone-100">r</span>，利息持續滾入生息
+          <span class="font-mono font-semibold text-slate-900 dark:text-stone-100">N</span> 年後：
+          <span class="font-mono font-bold text-indigo-700 dark:text-indigo-300">FV = PV × (1 + r)<sup>N</sup></span>
         </p>
       </div>
-      <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-3.5">
-        <div class="text-xs font-semibold text-emerald-700 mb-1">現值（Present Value, PV）與折現（Discounting）</div>
-        <p class="text-xs text-slate-600 leading-relaxed">
-          未來 <span class="font-mono font-semibold text-slate-900">N</span> 年後收到的金額
-          <span class="font-mono font-semibold text-slate-900">X</span>，換算回今日所需的本金為：
-          <span class="font-mono font-bold text-emerald-700">PV = X / (1 + r)<sup>N</sup></span>
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-3.5">
+        <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 mb-1">現值（Present Value, PV）與折現（Discounting）</div>
+        <p class="text-xs text-slate-600 dark:text-stone-400 leading-relaxed">
+          未來 <span class="font-mono font-semibold text-slate-900 dark:text-stone-100">N</span> 年後收到的金額
+          <span class="font-mono font-semibold text-slate-900 dark:text-stone-100">X</span>，換算回今日所需的本金為：
+          <span class="font-mono font-bold text-emerald-700 dark:text-emerald-300">PV = X / (1 + r)<sup>N</sup></span>
         </p>
       </div>
     </div>
@@ -255,8 +255,8 @@ const resetAll = () => {
     <!-- Interactive Lab 1: PV Decision Sandbox -->
     <div class="space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-          <UIcon name="i-lucide-calculator" class="w-4 h-4 text-indigo-600 shrink-0" />
+        <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100 flex items-center gap-2">
+          <UIcon name="i-lucide-calculator" class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
           互動實驗一：跨期決策與折現曲線
         </h3>
         <UTabs
@@ -270,12 +270,12 @@ const resetAll = () => {
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
         <!-- Controls -->
         <div class="lg:col-span-5 space-y-4 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-4">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-4">
             <!-- Interest Rate Slider -->
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-                <span class="font-semibold text-slate-700">市場年利率（r）</span>
-                <span class="font-mono font-bold text-indigo-700">{{ interestRatePct.toFixed(1) }}%</span>
+                <span class="font-semibold text-slate-700 dark:text-stone-300">市場年利率（r）</span>
+                <span class="font-mono font-bold text-indigo-700 dark:text-indigo-300">{{ interestRatePct.toFixed(1) }}%</span>
               </div>
               <USlider
                 v-model="interestRatePct"
@@ -303,10 +303,10 @@ const resetAll = () => {
             <template v-if="activeScenario !== 'lottery'">
               <div class="space-y-1.5">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-                  <span class="font-semibold text-slate-700">
+                  <span class="font-semibold text-slate-700 dark:text-stone-300">
                     {{ activeScenario === 'factory' ? '等待回收年數（N）' : '等待年數（N）' }}
                   </span>
-                  <span class="font-mono font-bold text-slate-900">{{ customYears }} 年</span>
+                  <span class="font-mono font-bold text-slate-900 dark:text-stone-100">{{ customYears }} 年</span>
                 </div>
                 <USlider
                   v-model="customYears"
@@ -320,10 +320,10 @@ const resetAll = () => {
 
               <div class="space-y-1.5">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-                  <span class="font-semibold text-slate-700">
+                  <span class="font-semibold text-slate-700 dark:text-stone-300">
                     {{ activeScenario === 'factory' ? '未來工廠收益（X）' : '未來領取金額（X）' }}
                   </span>
-                  <span class="font-mono font-bold text-slate-900">{{ customFutureAmount }}{{ unitSuffix }}</span>
+                  <span class="font-mono font-bold text-slate-900 dark:text-stone-100">{{ customFutureAmount }}{{ unitSuffix }}</span>
                 </div>
                 <USlider
                   v-model="customFutureAmount"
@@ -337,8 +337,8 @@ const resetAll = () => {
             </template>
 
             <template v-else>
-              <div class="rounded-lg bg-white border border-stone-200 p-3 text-xs text-slate-600 space-y-1">
-                <div class="font-semibold text-slate-800">百萬樂透領取方案</div>
+              <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3 text-xs text-slate-600 dark:text-stone-400 space-y-1">
+                <div class="font-semibold text-slate-800 dark:text-stone-200">百萬樂透領取方案</div>
                 <p>• 分期方案：每年領 <strong>$20,000</strong>，連領 <strong>50 年</strong>（名目總額 $1,000,000）</p>
                 <p>• 一次領取：今天立刻領 <strong>$400,000</strong> 現金</p>
               </div>
@@ -347,21 +347,21 @@ const resetAll = () => {
 
           <!-- KPI Cards -->
           <div class="grid grid-cols-2 gap-3">
-            <div class="rounded-xl border border-stone-200 bg-white p-3">
-              <div class="text-xs text-slate-500">未來方案的現值（PV）</div>
-              <div class="text-lg sm:text-xl font-bold font-mono text-indigo-700 mt-0.5">
+            <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+              <div class="text-xs text-slate-500 dark:text-stone-400">未來方案的現值（PV）</div>
+              <div class="text-lg sm:text-xl font-bold font-mono text-indigo-700 dark:text-indigo-300 mt-0.5">
                 {{ formatCurrency(currentPv) }}
               </div>
-              <div class="text-[11px] text-slate-500 mt-0.5">
+              <div class="text-[11px] text-slate-500 dark:text-stone-400 mt-0.5">
                 比較基準：{{ formatCurrency(currentTodayBenchmark) }}
               </div>
             </div>
-            <div class="rounded-xl border border-stone-200 bg-white p-3">
-              <div class="text-xs text-slate-500">損益兩平利率</div>
-              <div class="text-lg sm:text-xl font-bold font-mono text-amber-600 mt-0.5">
+            <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+              <div class="text-xs text-slate-500 dark:text-stone-400">損益兩平利率</div>
+              <div class="text-lg sm:text-xl font-bold font-mono text-amber-600 dark:text-amber-400 mt-0.5">
                 {{ breakEvenRatePct.toFixed(2) }}%
               </div>
-              <div class="text-[11px] text-slate-500 mt-0.5">
+              <div class="text-[11px] text-slate-500 dark:text-stone-400 mt-0.5">
                 高於此利率選今天更划算
               </div>
             </div>
@@ -397,10 +397,10 @@ const resetAll = () => {
 
         <!-- SVG Chart: PV vs Interest Rate -->
         <div class="lg:col-span-7 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold text-slate-700">利率越高，未來現金流的現值越低</span>
-              <span class="text-xs text-slate-500">虛線：今日比較基準（{{ formatCurrency(currentTodayBenchmark) }}）</span>
+              <span class="text-xs font-bold text-slate-700 dark:text-stone-300">利率越高，未來現金流的現值越低</span>
+              <span class="text-xs text-slate-500 dark:text-stone-400">虛線：今日比較基準（{{ formatCurrency(currentTodayBenchmark) }}）</span>
             </div>
             <svg
               :viewBox="`0 0 ${pvChart.w} ${pvChart.h}`"
@@ -415,14 +415,14 @@ const resetAll = () => {
                   :x2="pvChart.w - pvChart.padR"
                   :y1="tick.y"
                   :y2="tick.y"
-                  stroke="#e7e5e4"
+                  stroke="var(--econ-svg-grid)"
                   stroke-width="1"
                 />
                 <text
                   :x="pvChart.padL - 8"
                   :y="tick.y + 4"
                   text-anchor="end"
-                  class="fill-slate-500 text-[11px] font-mono"
+                  class="fill-slate-500 dark:fill-stone-400 text-[11px] font-mono"
                 >
                   {{ tick.label }}
                 </text>
@@ -434,7 +434,7 @@ const resetAll = () => {
                 :y1="pvChart.padT"
                 :x2="pvChart.padL"
                 :y2="pvChart.h - pvChart.padB"
-                stroke="#64748b"
+                stroke="var(--econ-svg-muted-slate)"
                 stroke-width="1.5"
               />
               <line
@@ -442,7 +442,7 @@ const resetAll = () => {
                 :y1="pvChart.h - pvChart.padB"
                 :x2="pvChart.w - pvChart.padR"
                 :y2="pvChart.h - pvChart.padB"
-                stroke="#64748b"
+                stroke="var(--econ-svg-muted-slate)"
                 stroke-width="1.5"
               />
 
@@ -453,14 +453,14 @@ const resetAll = () => {
                   :x2="pvX(rTick)"
                   :y1="pvChart.h - pvChart.padB"
                   :y2="pvChart.h - pvChart.padB + 5"
-                  stroke="#64748b"
+                  stroke="var(--econ-svg-muted-slate)"
                   stroke-width="1"
                 />
                 <text
                   :x="pvX(rTick)"
                   :y="pvChart.h - pvChart.padB + 18"
                   text-anchor="middle"
-                  class="fill-slate-600 text-[11px] font-mono"
+                  class="fill-slate-600 dark:fill-stone-300 text-[11px] font-mono"
                 >
                   {{ rTick }}%
                 </text>
@@ -471,7 +471,7 @@ const resetAll = () => {
                 :x="(pvChart.padL + pvChart.w - pvChart.padR) / 2"
                 :y="pvChart.h - 6"
                 text-anchor="middle"
-                class="fill-slate-700 text-[11px] font-semibold"
+                class="fill-slate-700 dark:fill-stone-200 text-[11px] font-semibold"
               >
                 市場年利率 r (%)
               </text>
@@ -490,7 +490,7 @@ const resetAll = () => {
                 :x="pvChart.w - pvChart.padR - 4"
                 :y="pvY(currentTodayBenchmark) - 6"
                 text-anchor="end"
-                class="fill-amber-700 text-[11px] font-semibold"
+                class="fill-amber-700 dark:fill-amber-300 text-[11px] font-semibold"
               >
                 今日基準 {{ formatCurrency(currentTodayBenchmark) }}
               </text>
@@ -520,7 +520,7 @@ const resetAll = () => {
                   :cy="pvY(currentTodayBenchmark)"
                   r="4"
                   fill="#f59e0b"
-                  stroke="#ffffff"
+                  stroke="var(--econ-svg-point-stroke)"
                   stroke-width="1.5"
                 />
               </g>
@@ -540,13 +540,13 @@ const resetAll = () => {
                 :cy="pvY(currentPv)"
                 r="6"
                 :fill="preferFutureOption ? '#10b981' : '#e11d48'"
-                stroke="#ffffff"
+                stroke="var(--econ-svg-point-stroke)"
                 stroke-width="2"
               />
               <text
                 :x="Math.min(pvChart.w - 75, Math.max(pvChart.padL + 10, pvX(interestRatePct) + 8))"
                 :y="Math.max(pvChart.padT + 14, pvY(currentPv) - 10)"
-                class="fill-slate-900 text-[11px] font-bold font-mono"
+                class="fill-slate-900 dark:fill-stone-100 text-[11px] font-bold font-mono"
               >
                 PV={{ formatCurrency(currentPv) }}
               </text>
@@ -557,16 +557,16 @@ const resetAll = () => {
     </div>
 
     <!-- Divider -->
-    <hr class="border-stone-200" />
+    <hr class="border-stone-200 dark:border-stone-800" />
 
     <!-- Interactive Lab 2: Magic of Compounding & Rule of 70 -->
     <div class="space-y-4">
       <div>
-        <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-          <UIcon name="i-lucide-trending-up" class="w-4 h-4 text-emerald-600 shrink-0" />
+        <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100 flex items-center gap-2">
+          <UIcon name="i-lucide-trending-up" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
           互動實驗二：複利的魔力與七十法則（Rule of 70）
         </h3>
-        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-stone-400 mt-1">
           兩位 22 歲的大學畢業生 Marshall 與 Lily 同時找到起薪 <strong>$30,000</strong> 的第一份工作，但所處經濟體的年所得成長率只差 2 個百分點（1% vs. 3%）。
           根據<strong>七十法則</strong>，若變數每年成長 <span class="font-mono">x%</span>，約需 <span class="font-mono font-semibold">70 / x</span> 年就會翻倍！
         </p>
@@ -574,11 +574,11 @@ const resetAll = () => {
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
         <div class="lg:col-span-5 space-y-4 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-4">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-4">
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-                <span class="font-semibold text-amber-700">Marshall 成長率（%）</span>
-                <span class="font-mono font-bold text-amber-700">
+                <span class="font-semibold text-amber-700 dark:text-amber-300">Marshall 成長率（%）</span>
+                <span class="font-mono font-bold text-amber-700 dark:text-amber-300">
                   {{ growthRateA }}%（約 {{ doublingA.toFixed(0) }} 年翻倍）
                 </span>
               </div>
@@ -594,8 +594,8 @@ const resetAll = () => {
 
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-                <span class="font-semibold text-emerald-700">Lily 成長率（%）</span>
-                <span class="font-mono font-bold text-emerald-700">
+                <span class="font-semibold text-emerald-700 dark:text-emerald-300">Lily 成長率（%）</span>
+                <span class="font-mono font-bold text-emerald-700 dark:text-emerald-300">
                   {{ growthRateB }}%（約 {{ doublingB.toFixed(1) }} 年翻倍）
                 </span>
               </div>
@@ -611,8 +611,8 @@ const resetAll = () => {
 
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-                <span class="font-semibold text-slate-700">複利累積年數</span>
-                <span class="font-mono font-bold text-slate-900">{{ growthHorizon }} 年（至 {{ 22 + growthHorizon }} 歲）</span>
+                <span class="font-semibold text-slate-700 dark:text-stone-300">複利累積年數</span>
+                <span class="font-mono font-bold text-slate-900 dark:text-stone-100">{{ growthHorizon }} 年（至 {{ 22 + growthHorizon }} 歲）</span>
               </div>
               <USlider
                 v-model="growthHorizon"
@@ -626,35 +626,35 @@ const resetAll = () => {
           </div>
 
           <div class="grid grid-cols-2 gap-3">
-            <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-3">
-              <div class="text-xs text-amber-800">Marshall 第 {{ growthHorizon }} 年年薪</div>
-              <div class="text-base sm:text-lg font-bold font-mono text-amber-900 mt-0.5">
+            <div class="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/50 dark:bg-amber-950/30 p-3">
+              <div class="text-xs text-amber-800 dark:text-amber-300">Marshall 第 {{ growthHorizon }} 年年薪</div>
+              <div class="text-base sm:text-lg font-bold font-mono text-amber-900 dark:text-amber-200 mt-0.5">
                 ${{ Math.round(finalA).toLocaleString('en-US') }}
               </div>
             </div>
-            <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3">
-              <div class="text-xs text-emerald-800">Lily 第 {{ growthHorizon }} 年年薪</div>
-              <div class="text-base sm:text-lg font-bold font-mono text-emerald-900 mt-0.5">
+            <div class="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/50 dark:bg-emerald-950/30 p-3">
+              <div class="text-xs text-emerald-800 dark:text-emerald-300">Lily 第 {{ growthHorizon }} 年年薪</div>
+              <div class="text-base sm:text-lg font-bold font-mono text-emerald-900 dark:text-emerald-200 mt-0.5">
                 ${{ Math.round(finalB).toLocaleString('en-US') }}
               </div>
             </div>
           </div>
 
-          <div class="rounded-xl border border-stone-200 bg-white p-3.5 text-xs text-slate-600 leading-relaxed">
-            <div class="font-bold text-slate-800 mb-1 flex items-center gap-1.5">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3.5 text-xs text-slate-600 dark:text-stone-400 leading-relaxed">
+            <div class="font-bold text-slate-800 dark:text-stone-200 mb-1 flex items-center gap-1.5">
               <UIcon name="i-lucide-sparkles" class="w-4 h-4 text-amber-500 shrink-0" />
               富蘭克林的 200 年複利實驗
             </div>
             1791 年班傑明·富蘭克林留下 <strong>$5,000</strong> 遺產信託投資 200 年。若每年穩定賺取 7%，依七十法則每 10 年翻倍一次、共翻倍 20 次，理論終值將高達
-            <strong class="font-mono text-indigo-700">${{ (franklinRule70 / 1e9).toFixed(2) }} 十億（約 50 億美元）</strong>！
+            <strong class="font-mono text-indigo-700 dark:text-indigo-300">${{ (franklinRule70 / 1e9).toFixed(2) }} 十億（約 50 億美元）</strong>！
           </div>
         </div>
 
         <div class="lg:col-span-7 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold text-slate-700">微小的成長率差距，經數十年複利後會大幅拉開</span>
-              <span class="text-xs font-mono text-slate-600">
+              <span class="text-xs font-bold text-slate-700 dark:text-stone-300">微小的成長率差距，經數十年複利後會大幅拉開</span>
+              <span class="text-xs font-mono text-slate-600 dark:text-stone-400">
                 差距倍數：{{ (finalB / Math.max(1, finalA)).toFixed(2) }}×
               </span>
             </div>
@@ -671,14 +671,14 @@ const resetAll = () => {
                   :x2="compChart.w - compChart.padR"
                   :y1="compY(compMaxY * frac)"
                   :y2="compY(compMaxY * frac)"
-                  stroke="#e7e5e4"
+                  stroke="var(--econ-svg-grid)"
                   stroke-width="1"
                 />
                 <text
                   :x="compChart.padL - 8"
                   :y="compY(compMaxY * frac) + 4"
                   text-anchor="end"
-                  class="fill-slate-500 text-[11px] font-mono"
+                  class="fill-slate-500 dark:fill-stone-400 text-[11px] font-mono"
                 >
                   ${{ Math.round((compMaxY * frac) / 1000) }}k
                 </text>
@@ -690,7 +690,7 @@ const resetAll = () => {
                 :y1="compChart.padT"
                 :x2="compChart.padL"
                 :y2="compChart.h - compChart.padB"
-                stroke="#64748b"
+                stroke="var(--econ-svg-muted-slate)"
                 stroke-width="1.5"
               />
               <line
@@ -698,7 +698,7 @@ const resetAll = () => {
                 :y1="compChart.h - compChart.padB"
                 :x2="compChart.w - compChart.padR"
                 :y2="compChart.h - compChart.padB"
-                stroke="#64748b"
+                stroke="var(--econ-svg-muted-slate)"
                 stroke-width="1.5"
               />
 
@@ -708,7 +708,7 @@ const resetAll = () => {
                   :x="compX(growthHorizon * frac)"
                   :y="compChart.h - compChart.padB + 16"
                   text-anchor="middle"
-                  class="fill-slate-600 text-[11px] font-mono"
+                  class="fill-slate-600 dark:fill-stone-300 text-[11px] font-mono"
                 >
                   {{ Math.round(growthHorizon * frac) }}年
                 </text>
@@ -736,14 +736,14 @@ const resetAll = () => {
                 :cy="compY(finalA)"
                 r="4.5"
                 fill="#d97706"
-                stroke="#ffffff"
+                stroke="var(--econ-svg-point-stroke)"
                 stroke-width="1.5"
               />
               <text
                 :x="compX(growthHorizon) - 6"
                 :y="compY(finalA) - 8"
                 text-anchor="end"
-                class="fill-amber-700 text-[11px] font-bold font-mono"
+                class="fill-amber-700 dark:fill-amber-300 text-[11px] font-bold font-mono"
               >
                 Marshall ${{ Math.round(finalA / 1000) }}k
               </text>
@@ -753,14 +753,14 @@ const resetAll = () => {
                 :cy="compY(finalB)"
                 r="4.5"
                 fill="#059669"
-                stroke="#ffffff"
+                stroke="var(--econ-svg-point-stroke)"
                 stroke-width="1.5"
               />
               <text
                 :x="compX(growthHorizon) - 6"
                 :y="Math.max(compChart.padT + 12, compY(finalB) - 8)"
                 text-anchor="end"
-                class="fill-emerald-700 text-[11px] font-bold font-mono"
+                class="fill-emerald-700 dark:fill-emerald-300 text-[11px] font-bold font-mono"
               >
                 Lily ${{ Math.round(finalB / 1000) }}k
               </text>

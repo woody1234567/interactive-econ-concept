@@ -92,17 +92,17 @@ function resetAll() {
 <template>
   <section id="sec-other-elasticities" class="scroll-mt-24">
     <div
-      class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8"
+      class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 shadow-sm sm:p-6 lg:p-8"
     >
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div
-            class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600"
+            class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400"
           >
             <UIcon name="i-lucide-git-compare" class="h-4 w-4" />
             <span>其他需求彈性 · 所得與交叉價格彈性</span>
           </div>
-          <h2 class="mt-1 text-2xl font-bold text-slate-900">
+          <h2 class="mt-1 text-2xl font-bold text-slate-900 dark:text-stone-100">
             所得彈性與交叉價格彈性：正負號會說話！
           </h2>
         </div>
@@ -120,10 +120,10 @@ function resetAll() {
 
       <!-- Self-contained Background Story -->
       <div
-        class="mt-3 rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700"
+        class="mt-3 rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300"
       >
         <div
-          class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1"
+          class="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1"
         >
           背景故事 · 加薪 20% 與隔壁攤漲價的連鎖反應
         </div>
@@ -135,11 +135,11 @@ function resetAll() {
       <div class="mt-6 grid gap-5 lg:grid-cols-2">
         <!-- Panel 1: Income Elasticity -->
         <div
-          class="rounded-xl border border-stone-200 bg-stone-50/60 p-5 flex flex-col justify-between"
+          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-5 flex flex-col justify-between"
         >
           <div>
             <div class="flex items-center justify-between gap-2">
-              <h3 class="text-base font-bold text-slate-900">
+              <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">
                 所得彈性（Income Elasticity）
               </h3>
               <UBadge color="primary" variant="subtle" size="xs">
@@ -163,12 +163,12 @@ function resetAll() {
               </UButton>
             </div>
 
-            <div class="mt-4 rounded-xl border border-stone-200 bg-white p-4">
+            <div class="mt-4 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4">
               <div
-                class="flex justify-between text-xs font-semibold text-slate-700"
+                class="flex justify-between text-xs font-semibold text-slate-700 dark:text-stone-300"
               >
                 <span>消費者所得變動（%ΔIncome）</span>
-                <span class="font-mono text-indigo-700">{{
+                <span class="font-mono text-indigo-700 dark:text-indigo-300">{{
                   formatPercent(incomeChangePct, 0)
                 }}</span>
               </div>
@@ -182,7 +182,7 @@ function resetAll() {
                 @input="emit('complete')"
               />
               <div
-                class="mt-1 flex justify-between text-[11px] font-mono text-slate-400"
+                class="mt-1 flex justify-between text-[11px] font-mono text-slate-400 dark:text-stone-500"
               >
                 <span>-40% (景氣衰退)</span>
                 <span>0%</span>
@@ -190,25 +190,25 @@ function resetAll() {
               </div>
 
               <div class="mt-4 grid grid-cols-2 gap-2.5">
-                <div class="rounded-lg bg-stone-50 p-2.5 text-center">
-                  <div class="text-[11px] text-slate-500">需求量變動 (%ΔQ)</div>
+                <div class="rounded-lg bg-stone-50 dark:bg-stone-800/60 p-2.5 text-center">
+                  <div class="text-[11px] text-slate-500 dark:text-stone-400">需求量變動 (%ΔQ)</div>
                   <div
                     class="mt-0.5 font-mono text-lg font-extrabold"
                     :class="
                       incomeQChangePct > 0
-                        ? 'text-emerald-700'
+                        ? 'text-emerald-700 dark:text-emerald-300'
                         : incomeQChangePct < 0
-                          ? 'text-rose-700'
-                          : 'text-slate-600'
+                          ? 'text-rose-700 dark:text-rose-300'
+                          : 'text-slate-600 dark:text-stone-400'
                     "
                   >
                     {{ formatPercent(incomeQChangePct) }}
                   </div>
                 </div>
-                <div class="rounded-lg bg-stone-50 p-2.5 text-center">
-                  <div class="text-[11px] text-slate-500">所得彈性數值</div>
+                <div class="rounded-lg bg-stone-50 dark:bg-stone-800/60 p-2.5 text-center">
+                  <div class="text-[11px] text-slate-500 dark:text-stone-400">所得彈性數值</div>
                   <div
-                    class="mt-0.5 font-mono text-lg font-extrabold text-indigo-700"
+                    class="mt-0.5 font-mono text-lg font-extrabold text-indigo-700 dark:text-indigo-300"
                   >
                     {{
                       incomeResult.elasticity !== null
@@ -241,11 +241,11 @@ function resetAll() {
 
         <!-- Panel 2: Cross-Price Elasticity -->
         <div
-          class="rounded-xl border border-stone-200 bg-stone-50/60 p-5 flex flex-col justify-between"
+          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-5 flex flex-col justify-between"
         >
           <div>
             <div class="flex items-center justify-between gap-2">
-              <h3 class="text-base font-bold text-slate-900">
+              <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">
                 交叉價格彈性（Cross-Price Elasticity）
               </h3>
               <UBadge color="warning" variant="subtle" size="xs">
@@ -269,15 +269,15 @@ function resetAll() {
               </UButton>
             </div>
 
-            <div class="mt-4 rounded-xl border border-stone-200 bg-white p-4">
+            <div class="mt-4 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4">
               <div
-                class="flex justify-between text-xs font-semibold text-slate-700"
+                class="flex justify-between text-xs font-semibold text-slate-700 dark:text-stone-300"
               >
                 <span
                   >{{ crossPresets[selectedCrossPair].good2 }}價格變動
                   (%ΔP₂)</span
                 >
-                <span class="font-mono text-amber-700">{{
+                <span class="font-mono text-amber-700 dark:text-amber-300">{{
                   formatPercent(p2ChangePct, 0)
                 }}</span>
               </div>
@@ -291,7 +291,7 @@ function resetAll() {
                 @input="emit('complete')"
               />
               <div
-                class="mt-1 flex justify-between text-[11px] font-mono text-slate-400"
+                class="mt-1 flex justify-between text-[11px] font-mono text-slate-400 dark:text-stone-500"
               >
                 <span>-40% (降價)</span>
                 <span>0%</span>
@@ -299,27 +299,27 @@ function resetAll() {
               </div>
 
               <div class="mt-4 grid grid-cols-2 gap-2.5">
-                <div class="rounded-lg bg-stone-50 p-2.5 text-center">
-                  <div class="text-[11px] text-slate-500">
+                <div class="rounded-lg bg-stone-50 dark:bg-stone-800/60 p-2.5 text-center">
+                  <div class="text-[11px] text-slate-500 dark:text-stone-400">
                     {{ crossPresets[selectedCrossPair].good1 }}需求量 (%ΔQ₁)
                   </div>
                   <div
                     class="mt-0.5 font-mono text-lg font-extrabold"
                     :class="
                       crossQ1ChangePct > 0
-                        ? 'text-emerald-700'
+                        ? 'text-emerald-700 dark:text-emerald-300'
                         : crossQ1ChangePct < 0
-                          ? 'text-rose-700'
-                          : 'text-slate-600'
+                          ? 'text-rose-700 dark:text-rose-300'
+                          : 'text-slate-600 dark:text-stone-400'
                     "
                   >
                     {{ formatPercent(crossQ1ChangePct) }}
                   </div>
                 </div>
-                <div class="rounded-lg bg-stone-50 p-2.5 text-center">
-                  <div class="text-[11px] text-slate-500">交叉價格彈性</div>
+                <div class="rounded-lg bg-stone-50 dark:bg-stone-800/60 p-2.5 text-center">
+                  <div class="text-[11px] text-slate-500 dark:text-stone-400">交叉價格彈性</div>
                   <div
-                    class="mt-0.5 font-mono text-lg font-extrabold text-amber-700"
+                    class="mt-0.5 font-mono text-lg font-extrabold text-amber-700 dark:text-amber-300"
                   >
                     {{
                       crossResult.elasticity !== null

@@ -93,15 +93,15 @@ function reset() {
 <template>
   <section
     id="sec-money-market"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="primary" variant="subtle" size="sm">核心模型 · 貨幣市場均衡</UBadge>
-          <span class="text-xs font-medium text-stone-500">Value of Money & Monetary Injection</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">Value of Money & Monetary Injection</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           貨幣供給、貨幣需求與物價水準的決定
         </h2>
       </div>
@@ -117,8 +117,8 @@ function reset() {
       </UButton>
     </div>
 
-    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-stone-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-stone-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 直升機撒錢與貨幣的購買力
       </div>
       物價水準（<span class="font-semibold">P</span>）有兩種解讀：它既是一籃商品的價格，其倒數（<span class="font-semibold">1/P</span>）更是「1 美元能買到多少商品」的<strong>貨幣價值（Value of Money）</strong>。當一支冰淇淋從 $2 漲到 $3，1 美元的價值就從半支縮水成三分之一支。試著想像央行開直升機在全國撒下新鈔讓貨幣供給翻倍，或是信用卡普及讓大家少帶現金，看看雙縱軸圖上的物價與貨幣價值如何重新達成長期均衡！
@@ -143,11 +143,11 @@ function reset() {
     <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <!-- Controls & Readouts -->
       <div class="lg:col-span-5 space-y-4 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-4">
           <div class="space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span class="font-medium text-stone-700">央行貨幣供給（MS）</span>
-              <span class="font-bold text-rose-700">{{ moneySupply }}</span>
+              <span class="font-medium text-stone-700 dark:text-stone-300">央行貨幣供給（MS）</span>
+              <span class="font-bold text-rose-700 dark:text-rose-300">{{ moneySupply }}</span>
             </div>
             <USlider
               v-model="moneySupply"
@@ -161,8 +161,8 @@ function reset() {
 
           <div class="space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span class="font-medium text-stone-700">貨幣需求強度（MD 係數）</span>
-              <span class="font-bold text-indigo-700">{{ demandFactor }}</span>
+              <span class="font-medium text-stone-700 dark:text-stone-300">貨幣需求強度（MD 係數）</span>
+              <span class="font-bold text-indigo-700 dark:text-indigo-300">{{ demandFactor }}</span>
             </div>
             <USlider
               v-model="demandFactor"
@@ -172,26 +172,26 @@ function reset() {
               color="primary"
               @update:model-value="emit('complete')"
             />
-            <p class="text-xs text-stone-500">
+            <p class="text-xs text-stone-500 dark:text-stone-400">
               當 ATM 或信用卡越普及，人們需要留在錢包的現金越少，MD 向左移。
             </p>
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
-          <div class="rounded-xl border border-indigo-200 bg-indigo-50/60 p-3">
-            <div class="text-xs text-indigo-700 font-medium">均衡貨幣價值 (1/P)</div>
-            <div class="text-lg sm:text-xl font-bold text-indigo-950 mt-0.5">
+          <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/60 dark:bg-indigo-950/40 p-3">
+            <div class="text-xs text-indigo-700 dark:text-indigo-300 font-medium">均衡貨幣價值 (1/P)</div>
+            <div class="text-lg sm:text-xl font-bold text-indigo-950 dark:text-indigo-100 mt-0.5">
               {{ currentEq.valueOfMoney.toFixed(2) }}
             </div>
-            <div class="text-xs text-stone-500 mt-0.5">每 $1 可換商品量</div>
+            <div class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">每 $1 可換商品量</div>
           </div>
-          <div class="rounded-xl border border-amber-200 bg-amber-50/60 p-3">
-            <div class="text-xs text-amber-800 font-medium">均衡物價水準 (P)</div>
-            <div class="text-lg sm:text-xl font-bold text-amber-950 mt-0.5">
+          <div class="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/60 dark:bg-amber-950/35 p-3">
+            <div class="text-xs text-amber-800 dark:text-amber-300 font-medium">均衡物價水準 (P)</div>
+            <div class="text-lg sm:text-xl font-bold text-amber-950 dark:text-amber-100 mt-0.5">
               {{ currentEq.priceLevel.toFixed(2) }}
             </div>
-            <div class="text-xs text-stone-500 mt-0.5">基準點 A 為 2.00</div>
+            <div class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">基準點 A 為 2.00</div>
           </div>
         </div>
 
@@ -208,27 +208,27 @@ function reset() {
       </div>
 
       <!-- Dual-Axis Interactive SVG -->
-      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs text-stone-600">
+      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs text-stone-600 dark:text-stone-400">
           <span class="font-semibold">長期貨幣市場均衡（注意右側物價軸為倒置！）</span>
-          <span class="text-stone-500">左軸 1/P 向上增 · 右軸 P 向下增</span>
+          <span class="text-stone-500 dark:text-stone-400">左軸 1/P 向上增 · 右軸 P 向下增</span>
         </div>
         <svg viewBox="0 0 420 260" class="w-full h-auto max-w-full select-none">
           <!-- Left Axis (1/P) -->
-          <line :x1="padL" :y1="padT" :x2="padL" :y2="padT + chartH" stroke="#57534e" stroke-width="1.5" />
+          <line :x1="padL" :y1="padT" :x2="padL" :y2="padT + chartH" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
           <!-- Right Axis (Inverted P) -->
-          <line :x1="padL + chartW" :y1="padT" :x2="padL + chartW" :y2="padT + chartH" stroke="#57534e" stroke-width="1.5" />
+          <line :x1="padL + chartW" :y1="padT" :x2="padL + chartW" :y2="padT + chartH" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
           <!-- Bottom Axis (Quantity of Money) -->
-          <line :x1="padL" :y1="padT + chartH" :x2="padL + chartW" :y2="padT + chartH" stroke="#57534e" stroke-width="1.5" />
+          <line :x1="padL" :y1="padT + chartH" :x2="padL + chartW" :y2="padT + chartH" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
 
           <!-- Axis Titles -->
-          <text :x="padL - 6" y="15" text-anchor="middle" class="fill-indigo-800 text-[11px] font-bold">
+          <text :x="padL - 6" y="15" text-anchor="middle" class="fill-indigo-800 dark:fill-indigo-300 text-[11px] font-bold">
             貨幣價值 1/P
           </text>
-          <text :x="padL + chartW + 4" y="15" text-anchor="middle" class="fill-amber-800 text-[11px] font-bold">
+          <text :x="padL + chartW + 4" y="15" text-anchor="middle" class="fill-amber-800 dark:fill-amber-300 text-[11px] font-bold">
             物價水準 P
           </text>
-          <text :x="padL + chartW / 2" y="250" text-anchor="middle" class="fill-stone-700 text-[11px] font-semibold">
+          <text :x="padL + chartW / 2" y="250" text-anchor="middle" class="fill-stone-700 dark:fill-stone-200 text-[11px] font-semibold">
             貨幣數量（Quantity of Money）
           </text>
 
@@ -239,14 +239,14 @@ function reset() {
               :y1="yOfVal(t.val)"
               :x2="padL + chartW"
               :y2="yOfVal(t.val)"
-              stroke="#e7e5e4"
+              stroke="var(--econ-svg-grid)"
               stroke-dasharray="3 3"
               stroke-width="1"
             />
-            <text :x="padL - 8" :y="yOfVal(t.val) + 4" text-anchor="end" class="fill-indigo-700 text-[11px]">
+            <text :x="padL - 8" :y="yOfVal(t.val) + 4" text-anchor="end" class="fill-indigo-700 dark:fill-indigo-300 text-[11px]">
               {{ t.valLabel }}
             </text>
-            <text :x="padL + chartW + 8" :y="yOfVal(t.val) + 4" text-anchor="start" class="fill-amber-700 text-[11px]">
+            <text :x="padL + chartW + 8" :y="yOfVal(t.val) + 4" text-anchor="start" class="fill-amber-700 dark:fill-amber-300 text-[11px]">
               {{ t.pLabel }}
             </text>
           </g>
@@ -273,7 +273,7 @@ function reset() {
             :x="padL + chartW - 12"
             :y="yOfVal(Math.max(0.18, demandFactor / 285)) - 6"
             text-anchor="end"
-            class="fill-indigo-700 text-[11px] font-bold"
+            class="fill-indigo-700 dark:fill-indigo-300 text-[11px] font-bold"
           >
             MD
           </text>
@@ -285,7 +285,7 @@ function reset() {
             :y1="padT"
             :x2="xOfM(100)"
             :y2="padT + chartH"
-            stroke="#94a3b8"
+            stroke="var(--econ-svg-muted-slate)"
             stroke-width="1.8"
             stroke-dasharray="5 4"
           />
@@ -294,7 +294,7 @@ function reset() {
             :x="xOfM(100)"
             :y="padT + chartH + 14"
             text-anchor="middle"
-            class="fill-stone-500 text-[10px]"
+            class="fill-stone-500 dark:fill-stone-400 text-[10px]"
           >
             M1=100
           </text>
@@ -312,7 +312,7 @@ function reset() {
             :x="xOfM(moneySupply)"
             :y="padT + 14"
             dx="6"
-            class="fill-rose-700 text-[11px] font-bold"
+            class="fill-rose-700 dark:fill-rose-300 text-[11px] font-bold"
           >
             MS
           </text>
@@ -320,14 +320,14 @@ function reset() {
             :x="xOfM(moneySupply)"
             :y="padT + chartH + 14"
             text-anchor="middle"
-            class="fill-rose-700 text-[10px] font-bold"
+            class="fill-rose-700 dark:fill-rose-300 text-[10px] font-bold"
           >
             M={{ moneySupply }}
           </text>
 
           <!-- Baseline Point A -->
-          <circle :cx="xOfM(100)" :cy="yOfVal(0.5)" r="4" fill="#64748b" />
-          <text :x="xOfM(100) + 7" :y="yOfVal(0.5) - 6" class="fill-stone-600 text-[11px] font-bold">A</text>
+          <circle :cx="xOfM(100)" :cy="yOfVal(0.5)" r="4" fill="var(--econ-svg-muted-slate)" />
+          <text :x="xOfM(100) + 7" :y="yOfVal(0.5) - 6" class="fill-stone-600 dark:fill-stone-300 text-[11px] font-bold">A</text>
 
           <!-- Current Equilibrium Horizontal Guide & Point -->
           <line
@@ -344,13 +344,13 @@ function reset() {
             :cy="yOfVal(currentEq.valueOfMoney)"
             r="5.5"
             fill="#10b981"
-            stroke="#ffffff"
+            stroke="var(--econ-svg-point-stroke)"
             stroke-width="1.5"
           />
           <text
             :x="xOfM(currentEq.moneySupply) + 8"
             :y="yOfVal(currentEq.valueOfMoney) + 4"
-            class="fill-emerald-800 text-[11px] font-bold"
+            class="fill-emerald-800 dark:fill-emerald-300 text-[11px] font-bold"
           >
             {{ moneySupply === 100 && demandFactor === 50 ? '均衡 A' : '新均衡 B' }}
           </text>
@@ -359,9 +359,9 @@ function reset() {
     </div>
 
     <!-- Step-by-step Adjustment Process -->
-    <div class="mt-5 rounded-xl border border-stone-200 bg-stone-50/50 p-4">
+    <div class="mt-5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <span class="text-xs sm:text-sm font-bold text-stone-800">
+        <span class="text-xs sm:text-sm font-bold text-stone-800 dark:text-stone-200">
           動態調整歷程：印鈔後如何從 A 走到 B？
         </span>
         <div class="flex flex-wrap gap-1.5">
@@ -377,11 +377,11 @@ function reset() {
           </UButton>
         </div>
       </div>
-      <div class="rounded-lg bg-white border border-stone-200 p-3">
-        <div class="text-xs sm:text-sm font-bold text-indigo-800">
+      <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3">
+        <div class="text-xs sm:text-sm font-bold text-indigo-800 dark:text-indigo-300">
           {{ adjustmentSteps[adjustmentStep].title }}
         </div>
-        <p class="text-xs sm:text-sm text-stone-700 mt-1 leading-relaxed">
+        <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 mt-1 leading-relaxed">
           {{ adjustmentSteps[adjustmentStep].desc }}
         </p>
       </div>

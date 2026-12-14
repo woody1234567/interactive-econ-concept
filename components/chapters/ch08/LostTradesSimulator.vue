@@ -98,7 +98,7 @@ const dealStatusLabel = computed(() => {
 <template>
   <section
     id="sec-lost-trades"
-    class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-5"
+    class="scroll-mt-24 rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-5"
   >
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
@@ -106,10 +106,10 @@ const dealStatusLabel = computed(() => {
         <div class="flex items-center gap-2 mb-1">
           <UBadge color="error" variant="subtle" size="sm">直覺拆解 · 貿易利得與無謂損失</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           無謂損失的本質：被消滅的雙贏交易（Deadweight Losses and the Gains from Trade）
         </h2>
-        <p class="mt-1 text-sm text-slate-600">
+        <p class="mt-1 text-sm text-slate-600 dark:text-stone-400">
           憑空蒸發的三角形究竟去哪裡了？透過一對一的家事清潔約定，親眼看見稅收如何讓雙贏交易化為烏有。
         </p>
       </div>
@@ -126,8 +126,8 @@ const dealStatusLabel = computed(() => {
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="rounded-xl border-l-4 border-rose-400 bg-rose-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 mb-1">
+    <div class="rounded-xl border-l-4 border-rose-400 bg-rose-50/50 dark:bg-rose-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300 mb-1">
         背景故事 · Joe 與 Jane 的每週清潔約定
       </div>
       家事清潔師 Joe 每週幫屋主 Jane 打掃房子，收費 $100。對 Joe 而言，花時間打掃的機會成本是 $80；對 Jane 而言，擁有乾淨房子的主觀價值是 $120。原本兩人各賺到 $20 剩餘，合計創造 <strong>$40 的貿易利得</strong>。現在，政府決定對每筆清潔服務課徵 <strong>$50 營業稅</strong>——Jane 最多只願出 $120，但扣完 $50 稅金後 Joe 實拿 $70（低於他的成本 $80）；若要讓 Joe 實拿 $80，Jane 就得付 $130（高於她的評價 $120）。結果兩人只好取消約定：Joe 少了收入、Jane 住在變髒的房子裡，而<strong>政府一毛稅金也沒收到</strong>！
@@ -136,27 +136,27 @@ const dealStatusLabel = computed(() => {
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <!-- Left: Controls & Presets -->
       <div class="lg:col-span-5 min-w-0 space-y-4">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-4">
           <div class="space-y-2">
             <div class="flex items-center justify-between text-xs sm:text-sm">
-              <span class="font-semibold text-indigo-800">Jane 對乾淨房子的評價（買方願付）</span>
-              <span class="font-mono font-bold text-indigo-700">${{ buyerValue }}</span>
+              <span class="font-semibold text-indigo-800 dark:text-indigo-300">Jane 對乾淨房子的評價（買方願付）</span>
+              <span class="font-mono font-bold text-indigo-700 dark:text-indigo-300">${{ buyerValue }}</span>
             </div>
             <USlider v-model="buyerValue" :min="60" :max="180" :step="5" color="primary" />
           </div>
 
           <div class="space-y-2">
             <div class="flex items-center justify-between text-xs sm:text-sm">
-              <span class="font-semibold text-amber-800">Joe 的時間機會成本（賣方底線）</span>
-              <span class="font-mono font-bold text-amber-700">${{ sellerCost }}</span>
+              <span class="font-semibold text-amber-800 dark:text-amber-300">Joe 的時間機會成本（賣方底線）</span>
+              <span class="font-mono font-bold text-amber-700 dark:text-amber-300">${{ sellerCost }}</span>
             </div>
             <USlider v-model="sellerCost" :min="40" :max="140" :step="5" color="warning" />
           </div>
 
           <div class="space-y-2">
             <div class="flex items-center justify-between text-xs sm:text-sm">
-              <span class="font-semibold text-rose-800">政府對清潔服務課徵稅額（T）</span>
-              <span class="font-mono font-bold text-rose-700">${{ cleaningTax }}</span>
+              <span class="font-semibold text-rose-800 dark:text-rose-300">政府對清潔服務課徵稅額（T）</span>
+              <span class="font-mono font-bold text-rose-700 dark:text-rose-300">${{ cleaningTax }}</span>
             </div>
             <USlider v-model="cleaningTax" :min="0" :max="80" :step="5" color="error" />
           </div>
@@ -205,39 +205,39 @@ const dealStatusLabel = computed(() => {
       <div class="lg:col-span-7 min-w-0 space-y-4">
         <!-- Outcome Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="rounded-xl border border-stone-200 bg-white p-3.5">
-            <div class="text-xs text-slate-500">無課稅總利得</div>
-            <div class="text-xl font-bold text-slate-900 mt-0.5">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3.5">
+            <div class="text-xs text-slate-500 dark:text-stone-400">無課稅總利得</div>
+            <div class="text-xl font-bold text-slate-900 dark:text-stone-100 mt-0.5">
               {{ formatCh08Currency(trade.potentialGainsFromTrade) }}
             </div>
-            <div class="text-[11px] text-slate-500 mt-1">
+            <div class="text-[11px] text-slate-500 dark:text-stone-400 mt-1">
               買家 {{ formatCh08Currency(trade.buyerSurplusWithoutTax) }} + 賣家 {{ formatCh08Currency(trade.sellerSurplusWithoutTax) }}
             </div>
           </div>
-          <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5">
-            <div class="text-xs text-emerald-700 font-medium">政府實際稅收</div>
-            <div class="text-xl font-bold text-emerald-900 mt-0.5">
+          <div class="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/60 dark:bg-emerald-950/35 p-3.5">
+            <div class="text-xs text-emerald-700 dark:text-emerald-300 font-medium">政府實際稅收</div>
+            <div class="text-xl font-bold text-emerald-900 dark:text-emerald-200 mt-0.5">
               {{ formatCh08Currency(trade.taxRevenue) }}
             </div>
-            <div class="text-[11px] text-emerald-700/80 mt-1">
+            <div class="text-[11px] text-emerald-700/80 dark:text-emerald-300/80 mt-1">
               {{ trade.tradeOccurs ? '交易存活，國庫進帳' : '交易消失，國庫歸零' }}
             </div>
           </div>
-          <div class="rounded-xl border border-rose-200 bg-rose-50/60 p-3.5">
-            <div class="text-xs text-rose-700 font-medium">純無謂損失（DWL）</div>
-            <div class="text-xl font-bold text-rose-900 mt-0.5">
+          <div class="rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/60 dark:bg-rose-950/35 p-3.5">
+            <div class="text-xs text-rose-700 dark:text-rose-300 font-medium">純無謂損失（DWL）</div>
+            <div class="text-xl font-bold text-rose-900 dark:text-rose-200 mt-0.5">
               {{ formatCh08Currency(trade.deadweightLoss) }}
             </div>
-            <div class="text-[11px] text-rose-700/80 mt-1">
+            <div class="text-[11px] text-rose-700/80 dark:text-rose-300/80 mt-1">
               {{ trade.deadweightLoss > 0 ? '雙贏機會白白蒸發' : '沒有損失潛在交易' }}
             </div>
           </div>
         </div>
 
         <!-- Reactive SVG: Left = Joe & Jane Deal Breakdown, Right = Market DWL Triangle -->
-        <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-3 sm:p-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-3 sm:p-4">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="text-xs font-semibold text-slate-700">
+            <span class="text-xs font-semibold text-slate-700 dark:text-stone-300">
               即時連動圖解：單筆交易拆解 vs 市場無謂損失三角形（Q₂～Q₁）
             </span>
             <UBadge
@@ -256,18 +256,18 @@ const dealStatusLabel = computed(() => {
             aria-label="Joe 與 Jane 單筆交易與市場無謂損失即時連動圖"
           >
             <!-- Divider between Left & Right panels -->
-            <line x1="176" y1="14" x2="176" y2="232" stroke="#e7e5e4" stroke-dasharray="4 4" stroke-width="1.2" />
+            <line x1="176" y1="14" x2="176" y2="232" stroke="var(--econ-svg-grid)" stroke-dasharray="4 4" stroke-width="1.2" />
 
             <!-- ===== LEFT PANEL: Joe & Jane Price & Surplus Stack ===== -->
-            <text x="90" y="14" text-anchor="middle" class="fill-slate-700 text-[10px] font-bold">
+            <text x="90" y="14" text-anchor="middle" class="fill-slate-700 dark:fill-stone-200 text-[10px] font-bold">
               單筆交易：利得 vs 稅額
             </text>
 
             <!-- Price axis (left) -->
-            <line x1="38" y1="22" x2="38" y2="205" stroke="#64748b" stroke-width="1.2" />
+            <line x1="38" y1="22" x2="38" y2="205" stroke="var(--econ-svg-muted-slate)" stroke-width="1.2" />
             <g v-for="tick in [40, 80, 120, 160]" :key="'lt-' + tick">
-              <line x1="34" :y1="py(tick)" x2="38" :y2="py(tick)" stroke="#64748b" stroke-width="1" />
-              <text x="31" :y="py(tick) + 3" text-anchor="end" class="fill-slate-500 text-[9px]">${{ tick }}</text>
+              <line x1="34" :y1="py(tick)" x2="38" :y2="py(tick)" stroke="var(--econ-svg-muted-slate)" stroke-width="1" />
+              <text x="31" :y="py(tick) + 3" text-anchor="end" class="fill-slate-500 dark:fill-stone-400 text-[9px]">${{ tick }}</text>
             </g>
 
             <!-- Case A: Trade Occurs -> Stacked Surplus + Tax -->
@@ -335,7 +335,7 @@ const dealStatusLabel = computed(() => {
                 x="73"
                 :y="(buyerY + sellerY) / 2 + 3"
                 text-anchor="middle"
-                class="fill-rose-900 text-[9px] font-bold"
+                class="fill-rose-900 dark:fill-rose-200 text-[9px] font-bold"
               >
                 DWL
               </text>
@@ -354,7 +354,7 @@ const dealStatusLabel = computed(() => {
               <text
                 x="122"
                 :y="taxBarTopY + taxBarHeight / 2 + 3"
-                class="fill-rose-700 text-[9px] font-bold"
+                class="fill-rose-700 dark:fill-rose-300 text-[9px] font-bold"
               >
                 稅 ${{ cleaningTax }}
               </text>
@@ -367,11 +367,11 @@ const dealStatusLabel = computed(() => {
                 :y1="Math.min(buyerY, sellerY)"
                 x2="75"
                 :y2="Math.max(buyerY, sellerY)"
-                stroke="#94a3b8"
+                stroke="var(--econ-svg-muted-slate)"
                 stroke-dasharray="3 2"
                 stroke-width="2"
               />
-              <text x="90" y="222" text-anchor="middle" class="fill-slate-500 text-[9px] font-semibold">
+              <text x="90" y="222" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400 text-[9px] font-semibold">
                 成本 ≥ 願付，無交易空間
               </text>
             </g>
@@ -379,13 +379,13 @@ const dealStatusLabel = computed(() => {
             <!-- Live Marker Lines for Jane (Buyer) and Joe (Seller) -->
             <line x1="38" :y1="buyerY" x2="104" :y2="buyerY" stroke="#4f46e5" stroke-width="1.6" class="transition-all duration-200" />
             <circle cx="48" :cy="buyerY" r="3.5" fill="#4f46e5" class="transition-all duration-200" />
-            <text x="108" :y="buyerY + 3" class="fill-indigo-700 text-[9px] font-bold transition-all duration-200">
+            <text x="108" :y="buyerY + 3" class="fill-indigo-700 dark:fill-indigo-300 text-[9px] font-bold transition-all duration-200">
               願付 ${{ buyerValue }}
             </text>
 
             <line x1="38" :y1="sellerY" x2="104" :y2="sellerY" stroke="#d97706" stroke-width="1.6" class="transition-all duration-200" />
             <circle cx="48" :cy="sellerY" r="3.5" fill="#d97706" class="transition-all duration-200" />
-            <text x="108" :y="sellerY + 3" class="fill-amber-700 text-[9px] font-bold transition-all duration-200">
+            <text x="108" :y="sellerY + 3" class="fill-amber-700 dark:fill-amber-300 text-[9px] font-bold transition-all duration-200">
               成本 ${{ sellerCost }}
             </text>
 
@@ -395,13 +395,13 @@ const dealStatusLabel = computed(() => {
               y="224"
               text-anchor="middle"
               class="text-[9px] font-semibold"
-              :class="trade.tradeOccurs ? 'fill-emerald-700' : 'fill-rose-700'"
+              :class="trade.tradeOccurs ? 'fill-emerald-700 dark:fill-emerald-300' : 'fill-rose-700 dark:fill-rose-300'"
             >
               {{ trade.tradeOccurs ? `利得 $${trade.potentialGainsFromTrade} ≥ 稅 $${cleaningTax}` : `利得 $${trade.potentialGainsFromTrade} < 稅 $${cleaningTax}` }}
             </text>
 
             <!-- ===== RIGHT PANEL: Live Market Wedge & DWL Triangle ===== -->
-            <text x="328" y="14" text-anchor="middle" class="fill-slate-700 text-[10px] font-bold">
+            <text x="328" y="14" text-anchor="middle" class="fill-slate-700 dark:fill-stone-200 text-[10px] font-bold">
               市場縮影：Joe &amp; Jane 落在哪一區？
             </text>
 
@@ -422,18 +422,18 @@ const dealStatusLabel = computed(() => {
             />
 
             <!-- Axes -->
-            <line :x1="mLeft" :y1="plotTop" :x2="mLeft" :y2="plotBottom" stroke="#475569" stroke-width="1.4" />
-            <line :x1="mLeft" :y1="plotBottom" :x2="mRight" :y2="plotBottom" stroke="#475569" stroke-width="1.4" />
+            <line :x1="mLeft" :y1="plotTop" :x2="mLeft" :y2="plotBottom" stroke="var(--econ-svg-axis)" stroke-width="1.4" />
+            <line :x1="mLeft" :y1="plotBottom" :x2="mRight" :y2="plotBottom" stroke="var(--econ-svg-axis)" stroke-width="1.4" />
 
             <!-- Demand & Supply Curves -->
             <line :x1="mx(0)" :y1="py(190)" :x2="mx(80)" :y2="py(70)" stroke="#4f46e5" stroke-width="2.2" />
             <line :x1="mx(0)" :y1="py(10)" :x2="mx(80)" :y2="py(130)" stroke="#d97706" stroke-width="2.2" />
-            <text :x="mx(75)" :y="py(72)" class="fill-indigo-700 text-[10px] font-bold">D</text>
-            <text :x="mx(75)" :y="py(134)" class="fill-amber-700 text-[10px] font-bold">S</text>
+            <text :x="mx(75)" :y="py(72)" class="fill-indigo-700 dark:fill-indigo-300 text-[10px] font-bold">D</text>
+            <text :x="mx(75)" :y="py(134)" class="fill-amber-700 dark:fill-amber-300 text-[10px] font-bold">S</text>
 
             <!-- Equilibrium Q1 guide -->
-            <line :x1="mx(mQ1)" :y1="py(mP1)" :x2="mx(mQ1)" :y2="plotBottom" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1.1" />
-            <circle :cx="mx(mQ1)" :cy="py(mP1)" r="3.5" fill="#0f172a" />
+            <line :x1="mx(mQ1)" :y1="py(mP1)" :x2="mx(mQ1)" :y2="plotBottom" stroke="var(--econ-svg-muted-slate)" stroke-dasharray="3 3" stroke-width="1.1" />
+            <circle :cx="mx(mQ1)" :cy="py(mP1)" r="3.5" fill="var(--econ-svg-text)" />
 
             <!-- Live Tax Wedge at Q2 -->
             <g v-if="cleaningTax > 0">
@@ -442,7 +442,7 @@ const dealStatusLabel = computed(() => {
                 :y1="py(mPB)"
                 :x2="mx(mQ2)"
                 :y2="py(mPS)"
-                stroke="#0f172a"
+                stroke="var(--econ-svg-axis)"
                 stroke-width="2.5"
                 class="transition-all duration-200"
               />
@@ -451,7 +451,7 @@ const dealStatusLabel = computed(() => {
                 :y1="py(mPS)"
                 :x2="mx(mQ2)"
                 :y2="plotBottom"
-                stroke="#475569"
+                stroke="var(--econ-svg-axis)"
                 stroke-dasharray="3 3"
                 stroke-width="1.1"
                 class="transition-all duration-200"
@@ -460,7 +460,7 @@ const dealStatusLabel = computed(() => {
                 :x="mx(mQ2) - 5"
                 :y="py(mP1) + 3"
                 text-anchor="end"
-                class="fill-slate-800 text-[9px] font-bold transition-all duration-200"
+                class="fill-slate-800 dark:fill-stone-200 text-[9px] font-bold transition-all duration-200"
               >
                 T=${{ cleaningTax }}
               </text>
@@ -476,8 +476,8 @@ const dealStatusLabel = computed(() => {
               stroke-width="2.8"
               class="transition-all duration-200"
             />
-            <circle :cx="mx(dealQ)" :cy="py(dealDemandP)" r="3.8" fill="#4f46e5" stroke="#fff" stroke-width="1.2" class="transition-all duration-200" />
-            <circle :cx="mx(dealQ)" :cy="py(dealSupplyP)" r="3.8" fill="#d97706" stroke="#fff" stroke-width="1.2" class="transition-all duration-200" />
+            <circle :cx="mx(dealQ)" :cy="py(dealDemandP)" r="3.8" fill="#4f46e5" stroke="var(--econ-svg-point-stroke)" stroke-width="1.2" class="transition-all duration-200" />
+            <circle :cx="mx(dealQ)" :cy="py(dealSupplyP)" r="3.8" fill="#d97706" stroke="var(--econ-svg-point-stroke)" stroke-width="1.2" class="transition-all duration-200" />
 
             <!-- Floating label for Joe & Jane -->
             <text
@@ -491,13 +491,13 @@ const dealStatusLabel = computed(() => {
             </text>
 
             <!-- X-axis Labels -->
-            <text v-if="cleaningTax > 0" :x="mx(mQ2)" :y="plotBottom + 13" text-anchor="middle" class="fill-slate-800 text-[9.5px] font-bold transition-all duration-200">
+            <text v-if="cleaningTax > 0" :x="mx(mQ2)" :y="plotBottom + 13" text-anchor="middle" class="fill-slate-800 dark:fill-stone-200 text-[9.5px] font-bold transition-all duration-200">
               Q₂
             </text>
-            <text :x="mx(mQ1)" :y="plotBottom + 13" text-anchor="middle" class="fill-slate-600 text-[9.5px] font-semibold">
+            <text :x="mx(mQ1)" :y="plotBottom + 13" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[9.5px] font-semibold">
               Q₁
             </text>
-            <text x="330" y="234" text-anchor="middle" class="fill-slate-500 text-[9.5px]">
+            <text x="330" y="234" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400 text-[9.5px]">
               拖曳左側滑桿，觀察「稅額楔子 Q₂」與「Joe &amp; Jane 交易位置」即時移動
             </text>
           </svg>

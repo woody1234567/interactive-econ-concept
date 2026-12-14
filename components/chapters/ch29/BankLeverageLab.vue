@@ -45,15 +45,15 @@ function reset() {
 <template>
   <section
     id="sec-bank-leverage"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="error" variant="subtle" size="sm">進階實務 · 槓桿與金融危機</UBadge>
-          <span class="text-xs font-medium text-stone-500">Bank Capital, Leverage & Solvency</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">Bank Capital, Leverage & Solvency</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           銀行資本、槓桿倍數與金融危機放大器
         </h2>
       </div>
@@ -69,8 +69,8 @@ function reset() {
       </UButton>
     </div>
 
-    <div class="mt-4 rounded-xl border-l-4 border-rose-400 bg-rose-50/50 p-4 text-xs sm:text-sm leading-relaxed text-stone-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 mb-1">
+    <div class="mt-4 rounded-xl border-l-4 border-rose-400 bg-rose-50/50 dark:bg-rose-950/30 p-4 text-xs sm:text-sm leading-relaxed text-stone-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300 mb-1">
         背景故事 · 為什麼資產只跌 5%，銀行就可能倒閉？
       </div>
       現實中的銀行資金來源不只有存款（$800），還有發行債券舉債（$150）與股東投入的<strong>銀行資本（Bank Capital，$50）</strong>。總資產 $1,000（準備金 $200、放款 $700、證券 $100）除以資本 $50，<strong>槓桿率（Leverage Ratio）</strong>高達 <strong>20 倍</strong>。槓桿就像槓桿原理的撬棒：資產價值只要稍微變動，對股東權益的衝擊就會被放大 20 倍。這正是 2008–2009 年房貸違約潮演變成全球信用緊縮的核心機制。
@@ -79,11 +79,11 @@ function reset() {
     <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
       <!-- Controls -->
       <div class="lg:col-span-5 min-w-0 space-y-4">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-4">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <label class="text-xs sm:text-sm font-bold text-stone-800">槓桿率（Assets / Capital）</label>
-              <span class="text-sm font-extrabold text-indigo-700">{{ leverageRatio }}x</span>
+              <label class="text-xs sm:text-sm font-bold text-stone-800 dark:text-stone-200">槓桿率（Assets / Capital）</label>
+              <span class="text-sm font-extrabold text-indigo-700 dark:text-indigo-300">{{ leverageRatio }}x</span>
             </div>
             <USlider
               v-model="leverageRatio"
@@ -97,10 +97,10 @@ function reset() {
 
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <label class="text-xs sm:text-sm font-bold text-stone-800">資產價值變動幅度</label>
+              <label class="text-xs sm:text-sm font-bold text-stone-800 dark:text-stone-200">資產價值變動幅度</label>
               <span
                 class="text-sm font-extrabold"
-                :class="assetChangePct > 0 ? 'text-emerald-700' : assetChangePct < 0 ? 'text-rose-700' : 'text-stone-700'"
+                :class="assetChangePct > 0 ? 'text-emerald-700 dark:text-emerald-300' : assetChangePct < 0 ? 'text-rose-700 dark:text-rose-300' : 'text-stone-700 dark:text-stone-300'"
               >
                 {{ assetChangePct > 0 ? '+' : '' }}{{ assetChangePct }}%
               </span>
@@ -135,36 +135,36 @@ function reset() {
       <!-- Visual balance sheet -->
       <div class="lg:col-span-7 min-w-0 space-y-4">
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-3">
-            <div class="text-xs text-stone-500">新總資產</div>
-            <div class="text-lg font-extrabold text-stone-900">${{ result.newAssets.toFixed(0) }}</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-3">
+            <div class="text-xs text-stone-500 dark:text-stone-400">新總資產</div>
+            <div class="text-lg font-extrabold text-stone-900 dark:text-stone-100">${{ result.newAssets.toFixed(0) }}</div>
           </div>
-          <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-3">
-            <div class="text-xs text-stone-500">固定負債</div>
-            <div class="text-lg font-extrabold text-stone-900">${{ result.newLiabilities.toFixed(0) }}</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-3">
+            <div class="text-xs text-stone-500 dark:text-stone-400">固定負債</div>
+            <div class="text-lg font-extrabold text-stone-900 dark:text-stone-100">${{ result.newLiabilities.toFixed(0) }}</div>
           </div>
-          <div class="rounded-xl border border-indigo-100 bg-indigo-50/50 p-3">
-            <div class="text-xs text-indigo-700">新銀行資本</div>
+          <div class="rounded-xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/35 p-3">
+            <div class="text-xs text-indigo-700 dark:text-indigo-300">新銀行資本</div>
             <div
               class="text-lg font-extrabold"
-              :class="result.newCapital <= 0 ? 'text-rose-700' : 'text-indigo-900'"
+              :class="result.newCapital <= 0 ? 'text-rose-700 dark:text-rose-300' : 'text-indigo-900 dark:text-indigo-200'"
             >
               ${{ result.newCapital.toFixed(0) }}
             </div>
           </div>
-          <div class="rounded-xl border border-amber-100 bg-amber-50/50 p-3">
-            <div class="text-xs text-amber-700">資本變動率</div>
+          <div class="rounded-xl border border-amber-100 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/30 p-3">
+            <div class="text-xs text-amber-700 dark:text-amber-300">資本變動率</div>
             <div
               class="text-lg font-extrabold"
-              :class="result.capitalChangePercent > 0 ? 'text-emerald-700' : result.capitalChangePercent < 0 ? 'text-rose-700' : 'text-stone-700'"
+              :class="result.capitalChangePercent > 0 ? 'text-emerald-700 dark:text-emerald-300' : result.capitalChangePercent < 0 ? 'text-rose-700 dark:text-rose-300' : 'text-stone-700 dark:text-stone-300'"
             >
               {{ result.capitalChangePercent > 0 ? '+' : '' }}{{ result.capitalChangePercent.toFixed(0) }}%
             </div>
           </div>
         </div>
 
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
-          <div class="text-xs font-bold text-stone-700 mb-2">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
+          <div class="text-xs font-bold text-stone-700 dark:text-stone-300 mb-2">
             資產負債表視覺對照（單位：美元，初始總資產 $1,000）
           </div>
           <svg
@@ -174,7 +174,7 @@ function reset() {
             aria-label="銀行資產與負債加資本長條圖"
           >
             <!-- Assets bar -->
-            <text x="110" y="20" text-anchor="middle" fill="#44403c" font-size="12" font-weight="700">資產（Assets）</text>
+            <text x="110" y="20" text-anchor="middle" fill="var(--econ-svg-text)" font-size="12" font-weight="700">資產（Assets）</text>
             <rect
               x="45"
               :y="150 - Math.min(120, Math.max(10, (result.newAssets / 1200) * 120))"
@@ -183,19 +183,19 @@ function reset() {
               fill="#6366f1"
               rx="6"
             />
-            <text x="110" y="168" text-anchor="middle" fill="#312e81" font-size="12" font-weight="700">
+            <text x="110" y="168" text-anchor="middle" fill="var(--econ-svg-indigo-text)" font-size="12" font-weight="700">
               ${{ result.newAssets.toFixed(0) }}
             </text>
 
             <!-- Liabilities + Capital bar -->
-            <text x="310" y="20" text-anchor="middle" fill="#44403c" font-size="12" font-weight="700">負債 + 資本</text>
+            <text x="310" y="20" text-anchor="middle" fill="var(--econ-svg-text)" font-size="12" font-weight="700">負債 + 資本</text>
             <!-- Liabilities -->
             <rect
               x="245"
               :y="150 - Math.min(120, (result.newLiabilities / 1200) * 120)"
               width="130"
               :height="Math.min(120, (result.newLiabilities / 1200) * 120)"
-              fill="#a8a29e"
+              fill="var(--econ-svg-muted)"
               rx="4"
             />
             <!-- Capital on top (if positive) -->
@@ -218,7 +218,7 @@ function reset() {
               fill="#e11d48"
               rx="4"
             />
-            <text x="310" y="168" text-anchor="middle" fill="#44403c" font-size="11" font-weight="600">
+            <text x="310" y="168" text-anchor="middle" fill="var(--econ-svg-text)" font-size="11" font-weight="600">
               {{ result.newCapital >= 0
                 ? `負債 $${result.newLiabilities.toFixed(0)} + 資本 $${result.newCapital.toFixed(0)}`
                 : `缺口 $${Math.abs(result.newCapital).toFixed(0)}（破產）`
@@ -227,7 +227,7 @@ function reset() {
           </svg>
         </div>
 
-        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+        <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
           為確保銀行有足夠緩衝保護存戶，監理機關訂有<strong>資本適足率規定（Capital Requirement）</strong>：持有高風險放款越多，必須保留越多自有資本。2008–2009 年危機期間，許多銀行因房貸資產減損而資本不足，政府因而注資重整銀行體系以恢復放款功能。
         </p>
       </div>

@@ -93,15 +93,15 @@ const stageSummary = computed(() => {
 <template>
   <section
     id="sec-expectations-shift"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="warning" variant="subtle" size="sm">自然率假說 · 預期移動</UBadge>
-          <span class="text-xs font-medium text-stone-500">Expectations & Shifting SRPC</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">Expectations & Shifting SRPC</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           通膨預期與短期菲利浦曲線的移動
         </h2>
       </div>
@@ -118,8 +118,8 @@ const stageSummary = computed(() => {
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 為什麼「拉高通膨換低失業」只能騙到一次？
       </div>
       想像央行突然加大印鈔力度刺激景氣。第一年物價從 2% 跳升到 6%，但勞工的薪資合約仍是去年以「2% 通膨」談定的，企業覺得請人變便宜了，於是大舉徵才、失業率漂亮下滑。
@@ -127,9 +127,9 @@ const stageSummary = computed(() => {
     </div>
 
     <!-- Formula Ribbon -->
-    <div class="mt-4 rounded-xl border border-indigo-200 bg-indigo-50/40 px-4 py-3 text-center">
-      <div class="text-xs font-semibold text-indigo-700 mb-1">預期附加菲利浦曲線核心方程式</div>
-      <div class="text-sm sm:text-base font-mono font-bold text-stone-900">
+    <div class="mt-4 rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/30 px-4 py-3 text-center">
+      <div class="text-xs font-semibold text-indigo-700 dark:text-indigo-300 mb-1">預期附加菲利浦曲線核心方程式</div>
+      <div class="text-sm sm:text-base font-mono font-bold text-stone-900 dark:text-stone-100">
         失業率 ({{ currentUnemployment.toFixed(1) }}%) = 自然失業率 ({{ naturalRate.toFixed(1) }}%) − {{ sensitivityA.toFixed(2) }} × (實際通膨 {{ actualInflation.toFixed(1) }}% − 預期通膨 {{ expectedInflation.toFixed(1) }}%)
       </div>
     </div>
@@ -164,11 +164,11 @@ const stageSummary = computed(() => {
 
     <!-- Controls + SVG -->
     <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
-      <div class="lg:col-span-5 min-w-0 rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-4">
+      <div class="lg:col-span-5 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-4">
         <div class="space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-            <span class="font-semibold text-stone-800">實際通膨率（π）</span>
-            <span class="font-bold text-indigo-700">{{ actualInflation.toFixed(1) }}%</span>
+            <span class="font-semibold text-stone-800 dark:text-stone-200">實際通膨率（π）</span>
+            <span class="font-bold text-indigo-700 dark:text-indigo-300">{{ actualInflation.toFixed(1) }}%</span>
           </div>
           <USlider
             v-model="actualInflation"
@@ -182,8 +182,8 @@ const stageSummary = computed(() => {
 
         <div class="space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-            <span class="font-semibold text-stone-800">預期通膨率（πᵉ）— 決定曲線位置</span>
-            <span class="font-bold text-rose-700">{{ expectedInflation.toFixed(1) }}%</span>
+            <span class="font-semibold text-stone-800 dark:text-stone-200">預期通膨率（πᵉ）— 決定曲線位置</span>
+            <span class="font-bold text-rose-700 dark:text-rose-300">{{ expectedInflation.toFixed(1) }}%</span>
           </div>
           <USlider
             v-model="expectedInflation"
@@ -197,8 +197,8 @@ const stageSummary = computed(() => {
 
         <div class="space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-            <span class="font-semibold text-stone-800">自然失業率（uₙ）</span>
-            <span class="font-bold text-emerald-700">{{ naturalRate.toFixed(1) }}%</span>
+            <span class="font-semibold text-stone-800 dark:text-stone-200">自然失業率（uₙ）</span>
+            <span class="font-bold text-emerald-700 dark:text-emerald-300">{{ naturalRate.toFixed(1) }}%</span>
           </div>
           <USlider
             v-model="naturalRate"
@@ -218,29 +218,29 @@ const stageSummary = computed(() => {
         />
       </div>
 
-      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
-        <div class="text-xs sm:text-sm font-bold text-stone-800 mb-2">
+      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
+        <div class="text-xs sm:text-sm font-bold text-stone-800 dark:text-stone-200 mb-2">
           短期菲利浦曲線移動模擬（交點永遠在 π = πᵉ）
         </div>
         <svg viewBox="0 0 420 270" class="w-full h-auto max-w-full select-none">
           <!-- Axes -->
-          <line x1="56" y1="228" x2="396" y2="228" stroke="#78716c" stroke-width="1.5" />
-          <line x1="56" y1="228" x2="56" y2="22" stroke="#78716c" stroke-width="1.5" />
-          <text x="226" y="260" text-anchor="middle" font-size="11" fill="#57534e" font-weight="600">
+          <line x1="56" y1="228" x2="396" y2="228" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
+          <line x1="56" y1="228" x2="56" y2="22" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
+          <text x="226" y="260" text-anchor="middle" font-size="11" fill="var(--econ-svg-muted)" font-weight="600">
             失業率（Unemployment Rate, %）
           </text>
-          <text x="16" y="125" text-anchor="middle" font-size="11" fill="#57534e" font-weight="600" transform="rotate(-90 16 125)">
+          <text x="16" y="125" text-anchor="middle" font-size="11" fill="var(--econ-svg-muted)" font-weight="600" transform="rotate(-90 16 125)">
             通貨膨脹率（%）
           </text>
 
           <!-- Ticks -->
           <g v-for="uTick in [2, 4, 5, 6, 8]" :key="`eu-${uTick}`">
-            <line :x1="xU(uTick)" y1="228" :x2="xU(uTick)" y2="233" stroke="#78716c" />
-            <text :x="xU(uTick)" y="245" text-anchor="middle" font-size="10.5" fill="#78716c">{{ uTick }}%</text>
+            <line :x1="xU(uTick)" y1="228" :x2="xU(uTick)" y2="233" stroke="var(--econ-svg-muted)" />
+            <text :x="xU(uTick)" y="245" text-anchor="middle" font-size="10.5" fill="var(--econ-svg-muted)">{{ uTick }}%</text>
           </g>
           <g v-for="pTick in [2, 4, 6, 8, 10]" :key="`ep-${pTick}`">
-            <line x1="51" :y1="yPi(pTick)" x2="56" :y2="yPi(pTick)" stroke="#78716c" />
-            <text x="47" :y="yPi(pTick) + 4" text-anchor="end" font-size="10.5" fill="#78716c">{{ pTick }}%</text>
+            <line x1="51" :y1="yPi(pTick)" x2="56" :y2="yPi(pTick)" stroke="var(--econ-svg-muted)" />
+            <text x="47" :y="yPi(pTick) + 4" text-anchor="end" font-size="10.5" fill="var(--econ-svg-muted)">{{ pTick }}%</text>
           </g>
 
           <!-- LRPC -->
@@ -252,7 +252,7 @@ const stageSummary = computed(() => {
             stroke="#059669"
             stroke-width="2.6"
           />
-          <text :x="xU(naturalRate)" y="20" text-anchor="middle" font-size="11" fill="#047857" font-weight="700">
+          <text :x="xU(naturalRate)" y="20" text-anchor="middle" font-size="11" fill="var(--econ-svg-emerald-text)" font-weight="700">
             LRPC ({{ naturalRate.toFixed(1) }}%)
           </text>
 
@@ -284,7 +284,7 @@ const stageSummary = computed(() => {
             :x="xU(naturalRate) + 8"
             :y="yPi(expectedInflation) + 4"
             font-size="10.5"
-            fill="#047857"
+            fill="var(--econ-svg-emerald-text)"
             font-weight="700"
           >
             預期 πᵉ = {{ expectedInflation.toFixed(1) }}%
@@ -292,10 +292,10 @@ const stageSummary = computed(() => {
 
           <!-- A -> B -> C reference arrow hints when in stage B or C -->
           <g v-if="activeStage === 'B' || activeStage === 'C'">
-            <circle :cx="xU(5)" :cy="yPi(2)" r="4" fill="#78716c" />
-            <text :x="xU(5) + 8" :y="yPi(2) + 12" font-size="11" fill="#57534e" font-weight="700">A</text>
+            <circle :cx="xU(5)" :cy="yPi(2)" r="4" fill="var(--econ-svg-muted)" />
+            <text :x="xU(5) + 8" :y="yPi(2) + 12" font-size="11" fill="var(--econ-svg-muted)" font-weight="700">A</text>
             <circle :cx="xU(2)" :cy="yPi(6)" r="4" fill="#4f46e5" />
-            <text :x="xU(2) - 12" :y="yPi(6) - 6" font-size="11" fill="#4338ca" font-weight="700">B</text>
+            <text :x="xU(2) - 12" :y="yPi(6) - 6" font-size="11" fill="var(--econ-svg-indigo-text)" font-weight="700">B</text>
             <line
               v-if="activeStage === 'C'"
               :x1="xU(2.3)"
@@ -334,11 +334,11 @@ const stageSummary = computed(() => {
             :cy="yPi(actualInflation)"
             r="6.5"
             fill="#4f46e5"
-            stroke="#ffffff"
+            stroke="var(--econ-svg-point-stroke)"
             stroke-width="2"
           />
         </svg>
-        <p class="mt-2 text-xs text-stone-600">
+        <p class="mt-2 text-xs text-stone-600 dark:text-stone-400">
           關鍵洞察：「<strong>上升中的通膨</strong>」能在短期壓低失業率，但「<strong>維持在高檔的通膨</strong>」一旦被大家習慣並納入預期，就無法降低失業率。
         </p>
       </div>

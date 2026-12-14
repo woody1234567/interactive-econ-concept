@@ -119,7 +119,7 @@ const maxBarTons = 5.5
 <template>
   <section
     id="sec-intro"
-    class="bg-white border border-stone-200 rounded-2xl shadow-sm p-4 sm:p-6 space-y-5"
+    class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-sm p-4 sm:p-6 space-y-5"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -129,7 +129,7 @@ const maxBarTons = 5.5
             已完成 {{ answeredCount }} / {{ cases.length }} 題
           </UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           什麼是外部性（Externality）？為什麼「看不見的手」會失靈？
         </h2>
       </div>
@@ -145,8 +145,8 @@ const maxBarTons = 5.5
       </UButton>
     </div>
 
-    <div class="rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+    <div class="rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         背景故事 · 河流上游的造紙廠
       </div>
       想像河邊有一家造紙廠，每天賣出大量白紙滿足辦公與印刷需求。表面上，買賣雙方你情我願，價格由市場供需決定；
@@ -155,21 +155,21 @@ const maxBarTons = 5.5
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <div class="rounded-xl border border-rose-200 bg-rose-50/50 p-4">
-        <div class="flex items-center gap-2 text-sm font-bold text-rose-800 mb-1">
+      <div class="rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/50 dark:bg-rose-950/30 p-4">
+        <div class="flex items-center gap-2 text-sm font-bold text-rose-800 dark:text-rose-300 mb-1">
           <UIcon name="i-lucide-trending-down" class="size-4 shrink-0" />
           負向外部性（Negative Externality）
         </div>
-        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">
           一個人的行為對旁觀者造成<strong>不利影響</strong>卻未支付補償。由於決策者只看私人成本，市場往往會<strong>過度生產或過度消費</strong>。
         </p>
       </div>
-      <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
-        <div class="flex items-center gap-2 text-sm font-bold text-emerald-800 mb-1">
+      <div class="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/50 dark:bg-emerald-950/30 p-4">
+        <div class="flex items-center gap-2 text-sm font-bold text-emerald-800 dark:text-emerald-300 mb-1">
           <UIcon name="i-lucide-sparkles" class="size-4 shrink-0" />
           正向外部性（Positive Externality）
         </div>
-        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">
           一個人的行為對旁觀者帶來<strong>額外好處</strong>卻未獲得報酬。由於決策者無法獨享全部效益，市場往往會<strong>生產不足或投入過少</strong>。
         </p>
       </div>
@@ -178,12 +178,12 @@ const maxBarTons = 5.5
     <!-- Interactive Classification Challenge -->
     <div class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
-          <UIcon name="i-lucide-clipboard-check" class="size-4 text-indigo-600" />
+        <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-stone-200 flex items-center gap-2">
+          <UIcon name="i-lucide-clipboard-check" class="size-4 text-indigo-600 dark:text-indigo-400" />
           互動挑戰：辨識 6 個真實生活中的外部性
         </h3>
-        <span v-if="answeredCount > 0" class="text-xs font-medium text-slate-600">
-          目前答對 <strong class="text-emerald-700">{{ correctCount }}</strong> / {{ answeredCount }} 題
+        <span v-if="answeredCount > 0" class="text-xs font-medium text-slate-600 dark:text-stone-400">
+          目前答對 <strong class="text-emerald-700 dark:text-emerald-300">{{ correctCount }}</strong> / {{ answeredCount }} 題
         </span>
       </div>
 
@@ -194,16 +194,16 @@ const maxBarTons = 5.5
           class="rounded-xl border p-4 transition-colors flex flex-col justify-between gap-3"
           :class="
             !answers[item.id]
-              ? 'border-stone-200 bg-stone-50/40'
+              ? 'border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40'
               : answers[item.id] === item.correctType
-                ? 'border-emerald-300 bg-emerald-50/40'
-                : 'border-rose-300 bg-rose-50/40'
+                ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50/40 dark:bg-emerald-950/30'
+                : 'border-rose-300 dark:border-rose-700 bg-rose-50/40 dark:bg-rose-950/30'
           "
         >
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 font-bold text-sm text-slate-900">
-                <UIcon :name="item.icon" class="size-4 text-indigo-600 shrink-0" />
+              <div class="flex items-center gap-2 font-bold text-sm text-slate-900 dark:text-stone-100">
+                <UIcon :name="item.icon" class="size-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 <span>{{ item.title }}</span>
               </div>
               <UBadge
@@ -215,12 +215,12 @@ const maxBarTons = 5.5
                 {{ answers[item.id] === item.correctType ? '判斷正確' : '再想一下' }}
               </UBadge>
             </div>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-stone-400 leading-relaxed">
               {{ item.story }}
             </p>
-            <div class="text-xs text-slate-500 space-y-0.5">
-              <div><span class="font-semibold text-slate-700">行為者：</span>{{ item.actor }}</div>
-              <div><span class="font-semibold text-slate-700">旁觀者：</span>{{ item.bystander }}</div>
+            <div class="text-xs text-slate-500 dark:text-stone-400 space-y-0.5">
+              <div><span class="font-semibold text-slate-700 dark:text-stone-300">行為者：</span>{{ item.actor }}</div>
+              <div><span class="font-semibold text-slate-700 dark:text-stone-300">旁觀者：</span>{{ item.bystander }}</div>
             </div>
           </div>
 
@@ -248,12 +248,12 @@ const maxBarTons = 5.5
 
             <div
               v-if="answers[item.id]"
-              class="rounded-lg bg-white/90 border border-stone-200 p-3 text-xs space-y-1.5 text-slate-700"
+              class="rounded-lg bg-white/90 dark:bg-stone-900/90 border border-stone-200 dark:border-stone-800 p-3 text-xs space-y-1.5 text-slate-700 dark:text-stone-300"
             >
               <p class="leading-relaxed">{{ item.explanation }}</p>
-              <div class="pt-1 border-t border-stone-100 flex flex-col gap-0.5">
-                <div><strong class="text-slate-900">市場偏差：</strong>{{ item.marketOutcome }}</div>
-                <div><strong class="text-indigo-700">常見對策：</strong>{{ item.policyResponse }}</div>
+              <div class="pt-1 border-t border-stone-100 dark:border-stone-800/80 flex flex-col gap-0.5">
+                <div><strong class="text-slate-900 dark:text-stone-100">市場偏差：</strong>{{ item.marketOutcome }}</div>
+                <div><strong class="text-indigo-700 dark:text-indigo-300">常見對策：</strong>{{ item.policyResponse }}</div>
               </div>
             </div>
           </div>
@@ -262,52 +262,52 @@ const maxBarTons = 5.5
     </div>
 
     <!-- Counterintuitive Insight: Skyscrapers Are Green -->
-    <div class="rounded-xl border border-indigo-200 bg-indigo-50/40 p-4 space-y-3">
+    <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/30 p-4 space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div class="flex items-center gap-2">
-          <UIcon name="i-lucide-building-2" class="size-4 text-indigo-700 shrink-0" />
-          <h3 class="text-sm font-bold text-indigo-950">
+          <UIcon name="i-lucide-building-2" class="size-4 text-indigo-700 dark:text-indigo-300 shrink-0" />
+          <h3 class="text-sm font-bold text-indigo-950 dark:text-indigo-100">
             反直覺思考：住在高樓林立的市中心，反而比住在森林郊區更環保？
           </h3>
         </div>
         <UBadge color="primary" variant="soft" size="xs">每戶每年差距約 7 噸碳排</UBadge>
       </div>
-      <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">
         許多人直覺認為「森林小屋最環保、都市水泥叢林最污染」，但經濟學家比較美國大都會（如紐約曼哈頓 vs. 郊區威斯特徹斯特郡）相同所得與人數的家庭後發現：
         市中心因人口高密度、通勤距離短、公寓共享牆面保溫且空間較精簡，<strong>平均每戶每年比郊區家庭少排放約 7 噸二氧化碳</strong>。
       </p>
 
-      <div class="space-y-2.5 bg-white rounded-xl border border-indigo-100 p-3 sm:p-4">
+      <div class="space-y-2.5 bg-white dark:bg-stone-900 rounded-xl border border-indigo-100 dark:border-indigo-900/60 p-3 sm:p-4">
         <div
           v-for="row in carbonBreakdown"
           :key="row.label"
           class="space-y-1"
         >
           <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
-            <span class="font-semibold text-slate-800">{{ row.label }}</span>
-            <span class="text-emerald-700 font-semibold">市中心少排約 {{ row.gap }} 噸 / 年</span>
+            <span class="font-semibold text-slate-800 dark:text-stone-200">{{ row.label }}</span>
+            <span class="text-emerald-700 dark:text-emerald-300 font-semibold">市中心少排約 {{ row.gap }} 噸 / 年</span>
           </div>
           <div class="space-y-1">
             <div class="flex items-center gap-2 text-xs">
-              <span class="w-16 shrink-0 text-slate-500">市中心</span>
-              <div class="flex-1 h-2.5 bg-stone-100 rounded-full overflow-hidden">
+              <span class="w-16 shrink-0 text-slate-500 dark:text-stone-400">市中心</span>
+              <div class="flex-1 h-2.5 bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden">
                 <div
                   class="h-full rounded-full bg-emerald-500 transition-all"
                   :style="{ width: `${(row.city / maxBarTons) * 100}%` }"
                 />
               </div>
-              <span class="w-12 text-right font-mono text-slate-700">{{ row.city }}t</span>
+              <span class="w-12 text-right font-mono text-slate-700 dark:text-stone-300">{{ row.city }}t</span>
             </div>
             <div class="flex items-center gap-2 text-xs">
-              <span class="w-16 shrink-0 text-slate-500">郊區獨棟</span>
-              <div class="flex-1 h-2.5 bg-stone-100 rounded-full overflow-hidden">
+              <span class="w-16 shrink-0 text-slate-500 dark:text-stone-400">郊區獨棟</span>
+              <div class="flex-1 h-2.5 bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden">
                 <div
                   class="h-full rounded-full transition-all"
                   :class="row.color"
                   :style="{ width: `${(row.suburb / maxBarTons) * 100}%` }"
                 />
               </div>
-              <span class="w-12 text-right font-mono text-slate-700">{{ row.suburb }}t</span>
+              <span class="w-12 text-right font-mono text-slate-700 dark:text-stone-300">{{ row.suburb }}t</span>
             </div>
           </div>
         </div>

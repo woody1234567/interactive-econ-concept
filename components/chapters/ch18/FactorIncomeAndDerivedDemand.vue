@@ -91,14 +91,14 @@ function resetLab() {
 </script>
 
 <template>
-  <section id="sec-derived-demand" class="bg-white border border-stone-200 rounded-2xl shadow-sm p-4 sm:p-6">
+  <section id="sec-derived-demand" class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-sm p-4 sm:p-6">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div class="min-w-0">
         <div class="flex flex-wrap items-center gap-2 mb-1">
           <UBadge color="primary" variant="subtle" size="sm">核心概念 · 生產要素與衍生需求</UBadge>
           <UBadge color="neutral" variant="soft" size="sm">雙市場連動</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           所得如何分配？從商品市場到衍生需求
         </h2>
       </div>
@@ -114,17 +114,17 @@ function resetLab() {
       </UButton>
     </div>
 
-    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         背景故事 · 為什麼工程師薪水比加油員高？
       </div>
       畢業後踏入職場，你很快會發現一個現象：軟體工程師的收入遠高於加油站員工。世上並沒有法律強制規定工程師必須領高薪，也沒有道德準則宣稱哪一份工作更值得回報。在現代經濟體中，全國總所得約有<strong>三分之二（約 70%）</strong>以薪資與福利形式流向勞動者，其餘則以地租、利潤與利息流向土地與資本擁有者。這一切分配的秘密，都藏在「<strong>生產要素市場（Markets for the Factors of Production）</strong>」的供給與需求之中。
     </div>
 
     <!-- Three factors breakdown -->
-    <div class="mt-5 rounded-xl border border-stone-200 bg-stone-50/50 p-4">
+    <div class="mt-5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-        <h3 class="text-sm font-bold text-slate-800">
+        <h3 class="text-sm font-bold text-slate-800 dark:text-stone-200">
           三大生產要素拆解：勞動（Labor）、土地（Land）、資本（Capital）
         </h3>
         <UTabs
@@ -137,31 +137,31 @@ function resetLab() {
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div class="rounded-xl bg-white border border-indigo-200/80 p-3 min-w-0">
-          <div class="flex items-center gap-1.5 text-xs font-bold text-indigo-700 mb-1">
+        <div class="rounded-xl bg-white dark:bg-stone-900 border border-indigo-200/80 dark:border-indigo-800/60 p-3 min-w-0">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-300 mb-1">
             <UIcon name="i-lucide-users" class="w-4 h-4 shrink-0" />
             勞動（Labor）
           </div>
-          <p class="text-xs text-slate-600 leading-relaxed">{{ industryDetails[activeIndustry].labor }}</p>
+          <p class="text-xs text-slate-600 dark:text-stone-400 leading-relaxed">{{ industryDetails[activeIndustry].labor }}</p>
         </div>
-        <div class="rounded-xl bg-white border border-emerald-200/80 p-3 min-w-0">
-          <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-700 mb-1">
+        <div class="rounded-xl bg-white dark:bg-stone-900 border border-emerald-200/80 dark:border-emerald-800/60 p-3 min-w-0">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 mb-1">
             <UIcon name="i-lucide-map-pin" class="w-4 h-4 shrink-0" />
             土地（Land）
           </div>
-          <p class="text-xs text-slate-600 leading-relaxed">{{ industryDetails[activeIndustry].land }}</p>
+          <p class="text-xs text-slate-600 dark:text-stone-400 leading-relaxed">{{ industryDetails[activeIndustry].land }}</p>
         </div>
-        <div class="rounded-xl bg-white border border-amber-200/80 p-3 min-w-0">
-          <div class="flex items-center gap-1.5 text-xs font-bold text-amber-700 mb-1">
+        <div class="rounded-xl bg-white dark:bg-stone-900 border border-amber-200/80 dark:border-amber-800/60 p-3 min-w-0">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-300 mb-1">
             <UIcon name="i-lucide-wrench" class="w-4 h-4 shrink-0" />
             資本（Capital）
           </div>
-          <p class="text-xs text-slate-600 leading-relaxed">{{ industryDetails[activeIndustry].capital }}</p>
+          <p class="text-xs text-slate-600 dark:text-stone-400 leading-relaxed">{{ industryDetails[activeIndustry].capital }}</p>
         </div>
       </div>
 
-      <p class="mt-3 text-xs text-slate-600 leading-relaxed">
-        <strong class="text-slate-800">產出市場連結（{{ industryDetails[activeIndustry].outputName }}）：</strong>
+      <p class="mt-3 text-xs text-slate-600 dark:text-stone-400 leading-relaxed">
+        <strong class="text-slate-800 dark:text-stone-200">產出市場連結（{{ industryDetails[activeIndustry].outputName }}）：</strong>
         {{ industryDetails[activeIndustry].marketValueNote }}
       </p>
     </div>
@@ -170,10 +170,10 @@ function resetLab() {
     <div class="mt-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
         <div>
-          <h3 class="text-sm sm:text-base font-bold text-slate-900">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100">
             互動實驗 · 衍生需求（Derived Demand）雙市場傳導
           </h3>
-          <p class="text-xs text-slate-600 mt-0.5">
+          <p class="text-xs text-slate-600 dark:text-stone-400 mt-0.5">
             廠商對採果工人的需求，並非為了「消費工人」，而是衍生自「在另一個市場販售蘋果」的決策。調整左方蘋果市場需求，觀察右方勞動市場如何連動。
           </p>
         </div>
@@ -192,9 +192,9 @@ function resetLab() {
         </UButton>
       </div>
 
-      <div class="mb-4 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+      <div class="mb-4 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="text-xs font-semibold text-slate-700">
+          <span class="text-xs font-semibold text-slate-700 dark:text-stone-300">
             蘋果市場需求衝擊（Δ 需求截距）
           </span>
           <UBadge :color="goodsShift > 0 ? 'success' : goodsShift < 0 ? 'error' : 'neutral'" variant="subtle" size="sm">
@@ -213,23 +213,23 @@ function resetLab() {
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Panel A: Market for Apples -->
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4 min-w-0">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4 min-w-0">
           <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-xs sm:text-sm font-bold text-slate-800">(a) 蘋果商品市場</span>
+            <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-stone-200">(a) 蘋果商品市場</span>
             <UBadge color="primary" variant="soft" size="xs">
               P* = {{ formatCh18Currency(sim.goodsShifted.price) }} · Q* = {{ sim.goodsShifted.quantity }}
             </UBadge>
           </div>
           <svg viewBox="0 0 320 235" class="w-full h-auto max-w-full select-none" role="img" aria-label="蘋果商品市場供需圖">
             <!-- Axes -->
-            <line x1="46" y1="24" x2="46" y2="204" stroke="#64748b" stroke-width="1.5" />
-            <line x1="46" y1="204" x2="300" y2="204" stroke="#64748b" stroke-width="1.5" />
-            <text x="12" y="20" font-size="11" font-weight="600" fill="#475569">價格 P ($)</text>
-            <text x="218" y="226" font-size="11" font-weight="600" fill="#475569">蘋果數量 Q</text>
+            <line x1="46" y1="24" x2="46" y2="204" stroke="var(--econ-svg-muted-slate)" stroke-width="1.5" />
+            <line x1="46" y1="204" x2="300" y2="204" stroke="var(--econ-svg-muted-slate)" stroke-width="1.5" />
+            <text x="12" y="20" font-size="11" font-weight="600" fill="var(--econ-svg-text)">價格 P ($)</text>
+            <text x="218" y="226" font-size="11" font-weight="600" fill="var(--econ-svg-text)">蘋果數量 Q</text>
 
             <!-- Supply S -->
             <line :x1="gx(0)" :y1="gy(2)" :x2="gx(200)" :y2="gy(18)" stroke="#d97706" stroke-width="2.5" />
-            <text :x="gx(176)" :y="gy(19.2)" font-size="11" font-weight="700" fill="#b45309">供給 S</text>
+            <text :x="gx(176)" :y="gy(19.2)" font-size="11" font-weight="700" fill="var(--econ-svg-amber-text)">供給 S</text>
 
             <!-- Base Demand D1 -->
             <line
@@ -260,7 +260,7 @@ function resetLab() {
               :y="Math.max(38, gy(Math.max(2, sim.goodsShifted.price - 3.5)))"
               font-size="11"
               font-weight="700"
-              fill="#4338ca"
+              fill="var(--econ-svg-indigo-text)"
             >
               D₂
             </text>
@@ -271,11 +271,11 @@ function resetLab() {
               :y1="gy(sim.goodsBase.price)"
               :x2="gx(sim.goodsBase.quantity)"
               :y2="gy(sim.goodsBase.price)"
-              stroke="#94a3b8"
+              stroke="var(--econ-svg-muted-slate)"
               stroke-width="1"
               stroke-dasharray="3 3"
             />
-            <circle :cx="gx(sim.goodsBase.quantity)" :cy="gy(sim.goodsBase.price)" r="4" fill="#94a3b8" />
+            <circle :cx="gx(sim.goodsBase.quantity)" :cy="gy(sim.goodsBase.price)" r="4" fill="var(--econ-svg-muted-slate)" />
 
             <!-- Current Equilibrium -->
             <line
@@ -297,30 +297,30 @@ function resetLab() {
               stroke-dasharray="4 3"
             />
             <circle :cx="gx(sim.goodsShifted.quantity)" :cy="gy(sim.goodsShifted.price)" r="5.5" fill="#059669" />
-            <text x="6" :y="gy(sim.goodsShifted.price) + 4" font-size="11" font-weight="700" fill="#047857">
+            <text x="6" :y="gy(sim.goodsShifted.price) + 4" font-size="11" font-weight="700" fill="var(--econ-svg-emerald-text)">
               ${{ sim.goodsShifted.price.toFixed(1) }}
             </text>
           </svg>
         </div>
 
         <!-- Panel B: Market for Apple Pickers -->
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4 min-w-0">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4 min-w-0">
           <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-xs sm:text-sm font-bold text-slate-800">(b) 採果工人勞動市場</span>
+            <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-stone-200">(b) 採果工人勞動市場</span>
             <UBadge color="success" variant="soft" size="xs">
               W* = {{ formatCh18Currency(sim.laborShifted.price) }} · L* = {{ sim.laborShifted.quantity }}
             </UBadge>
           </div>
           <svg viewBox="0 0 320 235" class="w-full h-auto max-w-full select-none" role="img" aria-label="採果工人勞動市場供需圖">
             <!-- Axes -->
-            <line x1="46" y1="24" x2="46" y2="204" stroke="#64748b" stroke-width="1.5" />
-            <line x1="46" y1="204" x2="300" y2="204" stroke="#64748b" stroke-width="1.5" />
-            <text x="10" y="20" font-size="11" font-weight="600" fill="#475569">工資 W ($)</text>
-            <text x="206" y="226" font-size="11" font-weight="600" fill="#475569">採果工人數 L</text>
+            <line x1="46" y1="24" x2="46" y2="204" stroke="var(--econ-svg-muted-slate)" stroke-width="1.5" />
+            <line x1="46" y1="204" x2="300" y2="204" stroke="var(--econ-svg-muted-slate)" stroke-width="1.5" />
+            <text x="10" y="20" font-size="11" font-weight="600" fill="var(--econ-svg-text)">工資 W ($)</text>
+            <text x="206" y="226" font-size="11" font-weight="600" fill="var(--econ-svg-text)">採果工人數 L</text>
 
             <!-- Labor Supply S_L -->
             <line :x1="lx(0)" :y1="ly(100)" :x2="lx(200)" :y2="ly(900)" stroke="#d97706" stroke-width="2.5" />
-            <text :x="lx(162)" :y="ly(935)" font-size="11" font-weight="700" fill="#b45309">勞動供給 S</text>
+            <text :x="lx(162)" :y="ly(935)" font-size="11" font-weight="700" fill="var(--econ-svg-amber-text)">勞動供給 S</text>
 
             <!-- Base Labor Demand D_L1 -->
             <line
@@ -351,13 +351,13 @@ function resetLab() {
               :y="Math.max(38, ly(Math.max(100, sim.laborShifted.price - 180)))"
               font-size="11"
               font-weight="700"
-              fill="#4338ca"
+              fill="var(--econ-svg-indigo-text)"
             >
               D₂
             </text>
 
             <!-- Base Eq -->
-            <circle :cx="lx(sim.laborBase.quantity)" :cy="ly(sim.laborBase.price)" r="4" fill="#94a3b8" />
+            <circle :cx="lx(sim.laborBase.quantity)" :cy="ly(sim.laborBase.price)" r="4" fill="var(--econ-svg-muted-slate)" />
 
             <!-- Current Eq -->
             <line
@@ -379,7 +379,7 @@ function resetLab() {
               stroke-dasharray="4 3"
             />
             <circle :cx="lx(sim.laborShifted.quantity)" :cy="ly(sim.laborShifted.price)" r="5.5" fill="#059669" />
-            <text x="4" :y="ly(sim.laborShifted.price) + 4" font-size="11" font-weight="700" fill="#047857">
+            <text x="4" :y="ly(sim.laborShifted.price) + 4" font-size="11" font-weight="700" fill="var(--econ-svg-emerald-text)">
               ${{ Math.round(sim.laborShifted.price) }}
             </text>
           </svg>

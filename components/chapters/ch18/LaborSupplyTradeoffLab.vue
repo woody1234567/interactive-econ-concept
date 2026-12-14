@@ -62,14 +62,14 @@ function resetLab() {
 </script>
 
 <template>
-  <section id="sec-labor-supply" class="bg-white border border-stone-200 rounded-2xl shadow-sm p-4 sm:p-6">
+  <section id="sec-labor-supply" class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-sm p-4 sm:p-6">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div class="min-w-0">
         <div class="flex flex-wrap items-center gap-2 mb-1">
           <UBadge color="warning" variant="subtle" size="sm">互動實驗 · 勞動供給</UBadge>
           <UBadge color="neutral" variant="soft" size="sm">工作與休閒權衡</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           勞動供給：休閒的機會成本與三大移線因素
         </h2>
       </div>
@@ -85,8 +85,8 @@ function resetLab() {
       </UButton>
     </div>
 
-    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         背景故事 · 休假一小時到底有多貴？
       </div>
       人生中最日常卻也最關鍵的取捨，就是「工作」與「休閒」的權衡。扣除每天 8 小時睡眠，你剩下 16 小時可自由支配：多上一小時班，就少一小時追劇、聚餐或培養興趣。反過來說，<strong>享受一小時休閒的機會成本，正是你放棄的一小時工資</strong>。這也解釋了為什麼時薪極高的腦外科醫師，往往比一般職業更捨不得休長假、工時特別長。
@@ -94,8 +94,8 @@ function resetLab() {
 
     <!-- Opportunity Cost Calculator -->
     <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
-      <div class="lg:col-span-7 rounded-xl border border-stone-200 bg-stone-50/50 p-4 min-w-0">
-        <h3 class="text-sm font-bold text-slate-800 mb-2">休閒機會成本計算器（每日 16 小時可支配時間）</h3>
+      <div class="lg:col-span-7 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 min-w-0">
+        <h3 class="text-sm font-bold text-slate-800 dark:text-stone-200 mb-2">休閒機會成本計算器（每日 16 小時可支配時間）</h3>
         <div class="flex flex-wrap gap-2 mb-4">
           <UButton
             v-for="occ in occupationPresets"
@@ -112,7 +112,7 @@ function resetLab() {
         <div class="space-y-4">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <span class="text-xs font-semibold text-slate-700">每小時工資（W）</span>
+              <span class="text-xs font-semibold text-slate-700 dark:text-stone-300">每小時工資（W）</span>
               <UBadge color="primary" variant="subtle" size="sm">{{ formatCh18Currency(hourlyWage) }} / 小時</UBadge>
             </div>
             <USlider
@@ -127,7 +127,7 @@ function resetLab() {
 
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <span class="text-xs font-semibold text-slate-700">每日工作時數 vs. 休閒時數</span>
+              <span class="text-xs font-semibold text-slate-700 dark:text-stone-300">每日工作時數 vs. 休閒時數</span>
               <UBadge color="warning" variant="subtle" size="sm">
                 工作 {{ tradeoff.workHoursPerDay }} hr · 休閒 {{ tradeoff.leisureHoursPerDay }} hr
               </UBadge>
@@ -145,7 +145,7 @@ function resetLab() {
 
         <!-- Visual 16-hour allocation bar -->
         <div class="mt-4">
-          <div class="flex h-7 w-full overflow-hidden rounded-lg border border-stone-200 text-xs font-bold">
+          <div class="flex h-7 w-full overflow-hidden rounded-lg border border-stone-200 dark:border-stone-800 text-xs font-bold">
             <div
               class="bg-indigo-500 text-white flex items-center justify-center transition-all"
               :style="{ width: `${(tradeoff.workHoursPerDay / 16) * 100}%` }"
@@ -153,7 +153,7 @@ function resetLab() {
               工作 {{ tradeoff.workHoursPerDay }}h
             </div>
             <div
-              class="bg-amber-300 text-amber-950 flex items-center justify-center transition-all"
+              class="bg-amber-300 text-amber-950 dark:text-amber-100 flex items-center justify-center transition-all"
               :style="{ width: `${(tradeoff.leisureHoursPerDay / 16) * 100}%` }"
             >
               休閒 {{ tradeoff.leisureHoursPerDay }}h
@@ -162,50 +162,50 @@ function resetLab() {
         </div>
 
         <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-          <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-            <div class="text-xs text-slate-500">1 小時休閒代價</div>
-            <div class="text-base font-extrabold text-rose-600">{{ formatCh18Currency(tradeoff.hourlyOpportunityCost) }}</div>
+          <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+            <div class="text-xs text-slate-500 dark:text-stone-400">1 小時休閒代價</div>
+            <div class="text-base font-extrabold text-rose-600 dark:text-rose-400">{{ formatCh18Currency(tradeoff.hourlyOpportunityCost) }}</div>
           </div>
-          <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-            <div class="text-xs text-slate-500">今日休閒總機會成本</div>
-            <div class="text-base font-extrabold text-amber-700">{{ formatCh18Currency(tradeoff.dailyLeisureCost) }}</div>
+          <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+            <div class="text-xs text-slate-500 dark:text-stone-400">今日休閒總機會成本</div>
+            <div class="text-base font-extrabold text-amber-700 dark:text-amber-300">{{ formatCh18Currency(tradeoff.dailyLeisureCost) }}</div>
           </div>
-          <div class="rounded-lg bg-white border border-stone-200 p-2.5 col-span-2 sm:col-span-1">
-            <div class="text-xs text-slate-500">每週工作收入（5日）</div>
-            <div class="text-base font-extrabold text-emerald-700">{{ formatCh18Currency(tradeoff.weeklyEarnings) }}</div>
+          <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5 col-span-2 sm:col-span-1">
+            <div class="text-xs text-slate-500 dark:text-stone-400">每週工作收入（5日）</div>
+            <div class="text-base font-extrabold text-emerald-700 dark:text-emerald-300">{{ formatCh18Currency(tradeoff.weeklyEarnings) }}</div>
           </div>
         </div>
       </div>
 
       <!-- Upward vs Backward-bending explanation -->
-      <div class="lg:col-span-5 rounded-xl border border-stone-200 bg-stone-50/40 p-4 min-w-0 flex flex-col justify-between">
+      <div class="lg:col-span-5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 min-w-0 flex flex-col justify-between">
         <div>
-          <h3 class="text-sm font-bold text-slate-800 mb-2">工資變高一定會多工作嗎？</h3>
+          <h3 class="text-sm font-bold text-slate-800 dark:text-stone-200 mb-2">工資變高一定會多工作嗎？</h3>
           <svg viewBox="0 0 280 185" class="w-full h-auto max-w-[260px] mx-auto lg:max-w-none select-none" role="img" aria-label="正斜率與後彎勞動供給曲線示意圖">
-            <line x1="40" y1="18" x2="40" y2="158" stroke="#64748b" stroke-width="1.5" />
-            <line x1="40" y1="158" x2="260" y2="158" stroke="#64748b" stroke-width="1.5" />
-            <text x="10" y="15" font-size="11" font-weight="600" fill="#475569">工資 W</text>
-            <text x="186" y="176" font-size="11" font-weight="600" fill="#475569">勞動供給量 L</text>
+            <line x1="40" y1="18" x2="40" y2="158" stroke="var(--econ-svg-muted-slate)" stroke-width="1.5" />
+            <line x1="40" y1="158" x2="260" y2="158" stroke="var(--econ-svg-muted-slate)" stroke-width="1.5" />
+            <text x="10" y="15" font-size="11" font-weight="600" fill="var(--econ-svg-text)">工資 W</text>
+            <text x="186" y="176" font-size="11" font-weight="600" fill="var(--econ-svg-text)">勞動供給量 L</text>
 
             <!-- Standard upward-sloping supply -->
             <line x1="65" y1="145" x2="225" y2="38" stroke="#d97706" stroke-width="2.6" />
-            <text x="168" y="34" font-size="11" font-weight="700" fill="#b45309">一般假設：正斜率 S</text>
+            <text x="168" y="34" font-size="11" font-weight="700" fill="var(--econ-svg-amber-text)">一般假設：正斜率 S</text>
 
             <!-- Backward-bending dotted curve -->
             <path d="M 65 145 Q 195 100 135 28" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="5 4" />
-            <text x="58" y="34" font-size="10" font-weight="600" fill="#4338ca">極高薪可能後彎</text>
+            <text x="58" y="34" font-size="10" font-weight="600" fill="var(--econ-svg-indigo-text)">極高薪可能後彎</text>
           </svg>
         </div>
 
-        <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+        <p class="mt-2 text-xs text-slate-600 dark:text-stone-400 leading-relaxed">
           加薪會產生兩股拉扯：一方面休閒變貴了，促使你<strong>少休息、多工作</strong>（替代效果，正斜率）；另一方面你變有錢了，可能想花錢買更多休假（所得效果，可能使曲線後彎）。本章先假設多數市場呈現<strong>正斜率勞動供給曲線</strong>。
         </p>
       </div>
     </div>
 
     <!-- Three Shifters of Labor Supply -->
-    <div class="mt-5 rounded-xl border border-stone-200 bg-stone-50/40 p-4">
-      <h3 class="text-sm font-bold text-slate-800 mb-3">什麼會讓整條勞動供給曲線移動？</h3>
+    <div class="mt-5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4">
+      <h3 class="text-sm font-bold text-slate-800 dark:text-stone-200 mb-3">什麼會讓整條勞動供給曲線移動？</h3>
       <div class="flex flex-wrap gap-2 mb-4">
         <UButton
           size="xs"
@@ -236,25 +236,25 @@ function resetLab() {
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
         <div class="md:col-span-7 min-w-0 space-y-2">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-sm font-bold text-slate-900">{{ currentShifter.title }}</span>
+            <span class="text-sm font-bold text-slate-900 dark:text-stone-100">{{ currentShifter.title }}</span>
             <UBadge :color="currentShifter.direction === 'right' ? 'success' : 'error'" variant="subtle" size="xs">
               {{ currentShifter.badge }}
             </UBadge>
           </div>
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">{{ currentShifter.story }}</p>
-          <p class="text-xs text-slate-600 font-medium">→ {{ currentShifter.impact }}</p>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">{{ currentShifter.story }}</p>
+          <p class="text-xs text-slate-600 dark:text-stone-400 font-medium">→ {{ currentShifter.impact }}</p>
         </div>
 
         <div class="md:col-span-5 min-w-0">
           <svg viewBox="0 0 260 160" class="w-full h-auto max-w-[240px] mx-auto md:max-w-none select-none" role="img" aria-label="勞動供給曲線移動示意圖">
-            <line x1="36" y1="16" x2="36" y2="136" stroke="#64748b" stroke-width="1.5" />
-            <line x1="36" y1="136" x2="244" y2="136" stroke="#64748b" stroke-width="1.5" />
-            <text x="12" y="14" font-size="11" font-weight="600" fill="#475569">W</text>
-            <text x="218" y="152" font-size="11" font-weight="600" fill="#475569">L</text>
+            <line x1="36" y1="16" x2="36" y2="136" stroke="var(--econ-svg-muted-slate)" stroke-width="1.5" />
+            <line x1="36" y1="136" x2="244" y2="136" stroke="var(--econ-svg-muted-slate)" stroke-width="1.5" />
+            <text x="12" y="14" font-size="11" font-weight="600" fill="var(--econ-svg-text)">W</text>
+            <text x="218" y="152" font-size="11" font-weight="600" fill="var(--econ-svg-text)">L</text>
 
             <!-- Base S1 -->
-            <line x1="90" y1="126" x2="180" y2="30" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4" />
-            <text x="182" y="28" font-size="11" font-weight="700" fill="#64748b">S₁</text>
+            <line x1="90" y1="126" x2="180" y2="30" stroke="var(--econ-svg-muted-slate)" stroke-width="2" stroke-dasharray="4 4" />
+            <text x="182" y="28" font-size="11" font-weight="700" fill="var(--econ-svg-muted-slate)">S₁</text>
 
             <!-- Shifted S2 -->
             <line

@@ -61,7 +61,7 @@ const resetAll = () => {
 <template>
   <section
     id="sec-portfolio"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-6"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-6"
   >
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -70,7 +70,7 @@ const resetAll = () => {
           <UBadge color="primary" variant="subtle" size="sm">核心工具 3 · 投資組合</UBadge>
           <UBadge color="neutral" variant="soft" size="sm">分散風險 / 風險報酬權衡</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           分散投資與風險報酬權衡
         </h2>
       </div>
@@ -86,8 +86,8 @@ const resetAll = () => {
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="rounded-xl border-l-4 border-rose-400 bg-rose-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 mb-1">
+    <div class="rounded-xl border-l-4 border-rose-400 bg-rose-50/50 dark:bg-rose-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300 mb-1">
         背景故事 · 安隆（Enron）破產的血淚教訓：為什麼不要把雞蛋放在同一個籃子？
       </div>
       2002 年，曾備受推崇的能源巨頭安隆公司因會計醜聞破產。最令人心碎的是數千名基層員工——他們不僅丟了工作，還因為把將近三分之二的退休金全數押在安隆股票上，畢生積蓄一夕歸零。
@@ -96,17 +96,17 @@ const resetAll = () => {
 
     <!-- Part 1: Diversification Lab -->
     <div class="space-y-4">
-      <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-        <UIcon name="i-lucide-layers" class="w-4 h-4 text-indigo-600 shrink-0" />
+      <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100 flex items-center gap-2">
+        <UIcon name="i-lucide-layers" class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
         互動實驗一：持股檔數如何消除個別企業風險？
       </h3>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
         <div class="lg:col-span-5 space-y-4 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-3">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span class="font-semibold text-slate-700">投資組合持股家數（等權重）</span>
-              <span class="font-mono font-bold text-indigo-700">{{ numStocks }} 檔股票</span>
+              <span class="font-semibold text-slate-700 dark:text-stone-300">投資組合持股家數（等權重）</span>
+              <span class="font-mono font-bold text-indigo-700 dark:text-indigo-300">{{ numStocks }} 檔股票</span>
             </div>
             <USlider
               v-model="numStocks"
@@ -131,15 +131,15 @@ const resetAll = () => {
           </div>
 
           <div class="grid grid-cols-2 gap-3">
-            <div class="rounded-xl border border-stone-200 bg-white p-3">
-              <div class="text-xs text-slate-500">總風險（年報酬標準差）</div>
-              <div class="text-lg sm:text-xl font-bold font-mono text-indigo-700 mt-0.5">
+            <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+              <div class="text-xs text-slate-500 dark:text-stone-400">總風險（年報酬標準差）</div>
+              <div class="text-lg sm:text-xl font-bold font-mono text-indigo-700 dark:text-indigo-300 mt-0.5">
                 {{ currentDiv.totalRisk.toFixed(1) }}%
               </div>
             </div>
-            <div class="rounded-xl border border-stone-200 bg-white p-3">
-              <div class="text-xs text-slate-500">殘餘個別企業風險</div>
-              <div class="text-lg sm:text-xl font-bold font-mono text-amber-600 mt-0.5">
+            <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+              <div class="text-xs text-slate-500 dark:text-stone-400">殘餘個別企業風險</div>
+              <div class="text-lg sm:text-xl font-bold font-mono text-amber-600 dark:text-amber-400 mt-0.5">
                 +{{ currentDiv.firmSpecificRisk.toFixed(1) }}%
               </div>
             </div>
@@ -159,10 +159,10 @@ const resetAll = () => {
         </div>
 
         <div class="lg:col-span-7 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold text-slate-700">持股家數越多，標準差快速下降並收斂至 20% 市場風險下限</span>
-              <span class="text-xs text-slate-500">統計指標：標準差（Standard Deviation）</span>
+              <span class="text-xs font-bold text-slate-700 dark:text-stone-300">持股家數越多，標準差快速下降並收斂至 20% 市場風險下限</span>
+              <span class="text-xs text-slate-500 dark:text-stone-400">統計指標：標準差（Standard Deviation）</span>
             </div>
             <svg
               :viewBox="`0 0 ${divChart.w} ${divChart.h}`"
@@ -171,7 +171,7 @@ const resetAll = () => {
               aria-label="分散投資降低投資組合標準差曲線圖"
             >
               <!-- Market Risk Shaded Floor -->
-              <path :d="divMarketAreaPath" fill="#fef3c7" fill-opacity="0.65" />
+              <path :d="divMarketAreaPath" fill="var(--econ-svg-area-amber)" fill-opacity="0.65" />
 
               <!-- Gridlines -->
               <g v-for="rTick in [0, 10, 20, 30, 40, 49]" :key="rTick">
@@ -189,7 +189,7 @@ const resetAll = () => {
                   :y="dy(rTick) + 4"
                   text-anchor="end"
                   class="text-[11px] font-mono"
-                  :class="rTick === 20 ? 'fill-amber-700 font-bold' : 'fill-slate-500'"
+                  :class="rTick === 20 ? 'fill-amber-700 dark:fill-amber-300 font-bold' : 'fill-slate-500 dark:fill-stone-400'"
                 >
                   {{ rTick }}%
                 </text>
@@ -201,7 +201,7 @@ const resetAll = () => {
                 :y1="divChart.padT"
                 :x2="divChart.padL"
                 :y2="divChart.h - divChart.padB"
-                stroke="#64748b"
+                stroke="var(--econ-svg-muted-slate)"
                 stroke-width="1.5"
               />
               <line
@@ -209,7 +209,7 @@ const resetAll = () => {
                 :y1="divChart.h - divChart.padB"
                 :x2="divChart.w - divChart.padR"
                 :y2="divChart.h - divChart.padB"
-                stroke="#64748b"
+                stroke="var(--econ-svg-muted-slate)"
                 stroke-width="1.5"
               />
 
@@ -219,7 +219,7 @@ const resetAll = () => {
                   :x="dx(nTick)"
                   :y="divChart.h - divChart.padB + 17"
                   text-anchor="middle"
-                  class="fill-slate-600 text-[11px] font-mono"
+                  class="fill-slate-600 dark:fill-stone-300 text-[11px] font-mono"
                 >
                   {{ nTick }}
                 </text>
@@ -228,7 +228,7 @@ const resetAll = () => {
                 :x="(divChart.padL + divChart.w - divChart.padR) / 2"
                 :y="divChart.h - 6"
                 text-anchor="middle"
-                class="fill-slate-700 text-[11px] font-semibold"
+                class="fill-slate-700 dark:fill-stone-200 text-[11px] font-semibold"
               >
                 投資組合中的股票家數（N）
               </text>
@@ -238,7 +238,7 @@ const resetAll = () => {
                 :x="dx(27)"
                 :y="dy(10) + 4"
                 text-anchor="middle"
-                class="fill-amber-800 text-[11px] font-bold"
+                class="fill-amber-800 dark:fill-amber-300 text-[11px] font-bold"
               >
                 無法消除的市場風險（約 20%）
               </text>
@@ -246,7 +246,7 @@ const resetAll = () => {
                 :x="dx(22)"
                 :y="dy(38)"
                 text-anchor="middle"
-                class="fill-indigo-700 text-[11px] font-semibold"
+                class="fill-indigo-700 dark:fill-indigo-300 text-[11px] font-semibold"
               >
                 可透過分散消除的個別企業風險
               </text>
@@ -275,13 +275,13 @@ const resetAll = () => {
                 :cy="dy(currentDiv.totalRisk)"
                 r="6"
                 fill="#4f46e5"
-                stroke="#ffffff"
+                stroke="var(--econ-svg-point-stroke)"
                 stroke-width="2"
               />
               <text
                 :x="Math.min(divChart.w - 72, dx(numStocks) + 10)"
                 :y="Math.max(divChart.padT + 14, dy(currentDiv.totalRisk) - 8)"
-                class="fill-slate-900 text-[11px] font-bold font-mono"
+                class="fill-slate-900 dark:fill-stone-100 text-[11px] font-bold font-mono"
               >
                 {{ currentDiv.totalRisk.toFixed(1) }}%
               </text>
@@ -291,26 +291,26 @@ const resetAll = () => {
       </div>
     </div>
 
-    <hr class="border-stone-200" />
+    <hr class="border-stone-200 dark:border-stone-800" />
 
     <!-- Part 2: Risk-Return Trade-off -->
     <div class="space-y-4">
       <div>
-        <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-          <UIcon name="i-lucide-scale" class="w-4 h-4 text-emerald-600 shrink-0" />
+        <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100 flex items-center gap-2">
+          <UIcon name="i-lucide-scale" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
           互動實驗二：風險與報酬的權衡（Risk-Return Trade-off）
         </h3>
-        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-stone-400 mt-1 leading-relaxed">
           過去兩百年的長期歷史顯示，分散後的股票組合平均每年提供約 <strong>8%</strong> 實質報酬率（標準差 <strong>20%</strong>），而短期政府公債或銀行定存等安全資產約提供 <strong>3%</strong> 實質報酬率（標準差 <strong>0%</strong>）。拖曳下方比例，打造屬於你的股債配置：
         </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
         <div class="lg:col-span-5 space-y-4 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-3">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span class="font-semibold text-slate-700">股票配置比例</span>
-              <span class="font-mono font-bold text-emerald-700">
+              <span class="font-semibold text-slate-700 dark:text-stone-300">股票配置比例</span>
+              <span class="font-mono font-bold text-emerald-700 dark:text-emerald-300">
                 股票 {{ alloc.stockSharePercent }}% / 安全資產 {{ alloc.safeSharePercent }}%
               </span>
             </div>
@@ -337,37 +337,37 @@ const resetAll = () => {
           </div>
 
           <div class="grid grid-cols-2 gap-3">
-            <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3">
-              <div class="text-xs text-emerald-800">預期年實質報酬率</div>
-              <div class="text-lg sm:text-xl font-bold font-mono text-emerald-900 mt-0.5">
+            <div class="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/50 dark:bg-emerald-950/30 p-3">
+              <div class="text-xs text-emerald-800 dark:text-emerald-300">預期年實質報酬率</div>
+              <div class="text-lg sm:text-xl font-bold font-mono text-emerald-900 dark:text-emerald-200 mt-0.5">
                 {{ alloc.expectedReturn.toFixed(2) }}%
               </div>
             </div>
-            <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-3">
-              <div class="text-xs text-amber-800">投資組合風險（標準差）</div>
-              <div class="text-lg sm:text-xl font-bold font-mono text-amber-900 mt-0.5">
+            <div class="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/50 dark:bg-amber-950/30 p-3">
+              <div class="text-xs text-amber-800 dark:text-amber-300">投資組合風險（標準差）</div>
+              <div class="text-lg sm:text-xl font-bold font-mono text-amber-900 dark:text-amber-200 mt-0.5">
                 {{ alloc.stdDev.toFixed(1) }}%
               </div>
             </div>
           </div>
 
-          <div class="rounded-xl border border-stone-200 bg-white p-3.5 text-xs text-slate-700 space-y-1.5">
-            <div class="font-bold text-slate-900">單年報酬率的 95% 波動區間（平均 ± 2 個標準差）</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3.5 text-xs text-slate-700 dark:text-stone-300 space-y-1.5">
+            <div class="font-bold text-slate-900 dark:text-stone-100">單年報酬率的 95% 波動區間（平均 ± 2 個標準差）</div>
             <div class="flex items-center justify-between font-mono text-sm font-bold pt-1">
-              <span class="text-rose-600">{{ alloc.range95Low.toFixed(1) }}%（偏空年）</span>
-              <span class="text-slate-400">↔</span>
-              <span class="text-emerald-600">+{{ alloc.range95High.toFixed(1) }}%（偏多年）</span>
+              <span class="text-rose-600 dark:text-rose-400">{{ alloc.range95Low.toFixed(1) }}%（偏空年）</span>
+              <span class="text-slate-400 dark:text-stone-500">↔</span>
+              <span class="text-emerald-600 dark:text-emerald-400">+{{ alloc.range95High.toFixed(1) }}%（偏多年）</span>
             </div>
-            <p class="text-[11px] text-slate-500 leading-relaxed">
+            <p class="text-[11px] text-slate-500 dark:text-stone-400 leading-relaxed">
               這項權衡本身並未規定「唯一正確答案」——最佳配置取決於個人對風險的厭惡程度與投資年期，但高預期報酬必然伴隨更大的短線震盪。
             </p>
           </div>
         </div>
 
         <div class="lg:col-span-7 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold text-slate-700">股債配置線性前緣：提高股票比重會同時拉高報酬與風險</span>
+              <span class="text-xs font-bold text-slate-700 dark:text-stone-300">股債配置線性前緣：提高股票比重會同時拉高報酬與風險</span>
             </div>
             <svg
               :viewBox="`0 0 ${rrChart.w} ${rrChart.h}`"
@@ -382,14 +382,14 @@ const resetAll = () => {
                   :x2="rrChart.w - rrChart.padR"
                   :y1="ry(retTick)"
                   :y2="ry(retTick)"
-                  stroke="#e7e5e4"
+                  stroke="var(--econ-svg-grid)"
                   stroke-width="1"
                 />
                 <text
                   :x="rrChart.padL - 8"
                   :y="ry(retTick) + 4"
                   text-anchor="end"
-                  class="fill-slate-500 text-[11px] font-mono"
+                  class="fill-slate-500 dark:fill-stone-400 text-[11px] font-mono"
                 >
                   {{ retTick }}%
                 </text>
@@ -401,7 +401,7 @@ const resetAll = () => {
                 :y1="rrChart.padT"
                 :x2="rrChart.padL"
                 :y2="rrChart.h - rrChart.padB"
-                stroke="#64748b"
+                stroke="var(--econ-svg-muted-slate)"
                 stroke-width="1.5"
               />
               <line
@@ -409,7 +409,7 @@ const resetAll = () => {
                 :y1="rrChart.h - rrChart.padB"
                 :x2="rrChart.w - rrChart.padR"
                 :y2="rrChart.h - rrChart.padB"
-                stroke="#64748b"
+                stroke="var(--econ-svg-muted-slate)"
                 stroke-width="1.5"
               />
 
@@ -419,7 +419,7 @@ const resetAll = () => {
                   :x="rx(stdTick)"
                   :y="rrChart.h - rrChart.padB + 17"
                   text-anchor="middle"
-                  class="fill-slate-600 text-[11px] font-mono"
+                  class="fill-slate-600 dark:fill-stone-300 text-[11px] font-mono"
                 >
                   {{ stdTick }}%
                 </text>
@@ -428,7 +428,7 @@ const resetAll = () => {
                 :x="(rrChart.padL + rrChart.w - rrChart.padR) / 2"
                 :y="rrChart.h - 6"
                 text-anchor="middle"
-                class="fill-slate-700 text-[11px] font-semibold"
+                class="fill-slate-700 dark:fill-stone-200 text-[11px] font-semibold"
               >
                 風險（投資組合報酬標準差 %）
               </text>
@@ -450,7 +450,7 @@ const resetAll = () => {
                   :cx="rx(m.stdDev)"
                   :cy="ry(m.expectedReturn)"
                   r="4"
-                  fill="#ffffff"
+                  fill="var(--econ-svg-surface)"
                   stroke="#059669"
                   stroke-width="2"
                 />
@@ -458,7 +458,7 @@ const resetAll = () => {
                   :x="rx(m.stdDev)"
                   :y="ry(m.expectedReturn) - 10"
                   text-anchor="middle"
-                  class="fill-slate-600 text-[10px] font-semibold"
+                  class="fill-slate-600 dark:fill-stone-300 text-[10px] font-semibold"
                 >
                   {{ m.pct === 0 ? '無股票' : `${m.pct}%` }}
                 </text>
@@ -479,7 +479,7 @@ const resetAll = () => {
                 :cy="ry(alloc.expectedReturn)"
                 r="6.5"
                 fill="#4f46e5"
-                stroke="#ffffff"
+                stroke="var(--econ-svg-point-stroke)"
                 stroke-width="2"
               />
             </svg>

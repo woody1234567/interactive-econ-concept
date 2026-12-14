@@ -115,14 +115,14 @@ const resetDefaults = () => {
 <template>
   <section
     id="sec-public-policy"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-5"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-5"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
-        <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">
           公共政策 · 管制兩難與市場結構總整理
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           5. 政府面對獨佔的四大政策與完全競爭總比較
         </h2>
       </div>
@@ -138,8 +138,8 @@ const resetDefaults = () => {
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+    <div class="rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         背景故事 · 當政府想幫水電公司「訂出最公平的價格」
       </div>
       既然獨佔會少賣又賣貴，那政府直接規定自來水公司「照邊際成本定價（P = MC）」不就完美了嗎？試著點擊下方自然獨佔管制模擬器，你會發現一件出乎意料的事：在平均總成本持續下降的自然獨佔裡，強迫 P = MC 竟然會讓公司天天虧大錢！
@@ -148,8 +148,8 @@ const resetDefaults = () => {
     <!-- Interactive 1: Natural Monopoly Regulation SVG -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <div class="lg:col-span-5 space-y-4 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-3.5 space-y-2.5">
-          <div class="text-xs font-bold text-slate-700">選擇政府對自然獨佔的管制方案</div>
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-3.5 space-y-2.5">
+          <div class="text-xs font-bold text-slate-700 dark:text-stone-300">選擇政府對自然獨佔的管制方案</div>
           <div class="flex flex-wrap gap-2">
             <UButton
               size="xs"
@@ -179,28 +179,28 @@ const resetDefaults = () => {
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
-          <div class="rounded-xl border border-stone-200 bg-white p-3">
-            <div class="text-xs text-slate-500">管制售價 / 產量</div>
-            <div class="text-base font-bold text-indigo-700 mt-0.5">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+            <div class="text-xs text-slate-500 dark:text-stone-400">管制售價 / 產量</div>
+            <div class="text-base font-bold text-indigo-700 dark:text-indigo-300 mt-0.5">
               {{ formatCh15Currency(regResult.price, 1) }} / {{ regResult.quantity }} 單位
             </div>
           </div>
-          <div class="rounded-xl border border-stone-200 bg-white p-3">
-            <div class="text-xs text-slate-500">廠商盈虧（ATC={{ formatCh15Currency(regResult.atc, 1) }}）</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+            <div class="text-xs text-slate-500 dark:text-stone-400">廠商盈虧（ATC={{ formatCh15Currency(regResult.atc, 1) }}）</div>
             <div
               class="text-base font-bold mt-0.5"
-              :class="regResult.profit > 0 ? 'text-emerald-700' : regResult.profit < 0 ? 'text-rose-600' : 'text-slate-800'"
+              :class="regResult.profit > 0 ? 'text-emerald-700 dark:text-emerald-300' : regResult.profit < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-800 dark:text-stone-200'"
             >
               {{ formatCh15Currency(regResult.profit) }}
             </div>
           </div>
-          <div class="rounded-xl border border-stone-200 bg-white p-3">
-            <div class="text-xs text-slate-500">無謂損失 DWL</div>
-            <div class="text-base font-bold text-rose-600 mt-0.5">{{ formatCh15Currency(regResult.deadweightLoss, 1) }}</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+            <div class="text-xs text-slate-500 dark:text-stone-400">無謂損失 DWL</div>
+            <div class="text-base font-bold text-rose-600 dark:text-rose-400 mt-0.5">{{ formatCh15Currency(regResult.deadweightLoss, 1) }}</div>
           </div>
-          <div class="rounded-xl border border-stone-200 bg-white p-3">
-            <div class="text-xs text-slate-500">所需政府補貼</div>
-            <div class="text-base font-bold text-amber-700 mt-0.5">{{ formatCh15Currency(regResult.subsidyNeeded) }}</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+            <div class="text-xs text-slate-500 dark:text-stone-400">所需政府補貼</div>
+            <div class="text-base font-bold text-amber-700 dark:text-amber-300 mt-0.5">{{ formatCh15Currency(regResult.subsidyNeeded) }}</div>
           </div>
         </div>
 
@@ -213,7 +213,7 @@ const resetDefaults = () => {
         />
       </div>
 
-      <div class="lg:col-span-7 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4 min-w-0">
+      <div class="lg:col-span-7 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4 min-w-0">
         <svg viewBox="0 0 420 255" class="w-full h-auto max-w-full select-none" role="img" aria-label="自然獨佔價格管制兩難圖">
           <!-- Loss box when P = MC -->
           <rect
@@ -242,9 +242,9 @@ const resetDefaults = () => {
           />
 
           <!-- Axes -->
-          <line :x1="rBox.left" :y1="rBox.top" :x2="rBox.left" :y2="rBox.bottom" stroke="#475569" stroke-width="1.5" />
-          <line :x1="rBox.left" :y1="rBox.bottom" :x2="rBox.right" :y2="rBox.bottom" stroke="#475569" stroke-width="1.5" />
-          <text :x="(rBox.left + rBox.right) / 2" y="246" text-anchor="middle" class="fill-slate-600 text-[11px] font-semibold">產量 Q</text>
+          <line :x1="rBox.left" :y1="rBox.top" :x2="rBox.left" :y2="rBox.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+          <line :x1="rBox.left" :y1="rBox.bottom" :x2="rBox.right" :y2="rBox.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+          <text :x="(rBox.left + rBox.right) / 2" y="246" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[11px] font-semibold">產量 Q</text>
 
           <!-- Demand, MR, MC, ATC -->
           <line :x1="mapRX(0)" :y1="mapRY(100)" :x2="mapRX(100)" :y2="mapRY(0)" stroke="#2563eb" stroke-width="2.4" />
@@ -255,15 +255,15 @@ const resetDefaults = () => {
           <!-- Active point guides -->
           <line :x1="rBox.left" :y1="mapRY(regResult.price)" :x2="mapRX(regResult.quantity)" :y2="mapRY(regResult.price)" stroke="#4f46e5" stroke-dasharray="4 3" />
           <line :x1="mapRX(regResult.quantity)" :y1="mapRY(Math.max(regResult.price, regResult.atc))" :x2="mapRX(regResult.quantity)" :y2="rBox.bottom" stroke="#4f46e5" stroke-dasharray="4 3" />
-          <circle :cx="mapRX(regResult.quantity)" :cy="mapRY(regResult.price)" r="5.5" fill="#4f46e5" stroke="#fff" stroke-width="2" />
+          <circle :cx="mapRX(regResult.quantity)" :cy="mapRY(regResult.price)" r="5.5" fill="#4f46e5" stroke="var(--econ-svg-point-stroke)" stroke-width="2" />
 
-          <text v-if="regMode === 'mc-pricing'" :x="mapRX(38)" :y="mapRY(16.5)" class="fill-rose-800 text-[11px] font-bold">
+          <text v-if="regMode === 'mc-pricing'" :x="mapRX(38)" :y="mapRY(16.5)" class="fill-rose-800 dark:fill-rose-300 text-[11px] font-bold">
             虧損面積 (-$1,200)
           </text>
-          <text :x="rBox.right - 6" :y="mapRY(25)" text-anchor="end" class="fill-teal-700 text-[11px] font-bold">ATC</text>
-          <text :x="rBox.right - 6" :y="mapRY(12)" text-anchor="end" class="fill-red-600 text-[11px] font-bold">MC=$10</text>
-          <text :x="mapRX(92)" :y="mapRY(14)" class="fill-blue-700 text-[11px] font-bold">D</text>
-          <text :x="rBox.left - 6" :y="mapRY(regResult.price) + 4" text-anchor="end" class="fill-indigo-700 text-[10px] font-bold">
+          <text :x="rBox.right - 6" :y="mapRY(25)" text-anchor="end" class="fill-teal-700 dark:fill-teal-300 text-[11px] font-bold">ATC</text>
+          <text :x="rBox.right - 6" :y="mapRY(12)" text-anchor="end" class="fill-red-600 dark:fill-red-400 text-[11px] font-bold">MC=$10</text>
+          <text :x="mapRX(92)" :y="mapRY(14)" class="fill-blue-700 dark:fill-blue-300 text-[11px] font-bold">D</text>
+          <text :x="rBox.left - 6" :y="mapRY(regResult.price) + 4" text-anchor="end" class="fill-indigo-700 dark:fill-indigo-300 text-[10px] font-bold">
             ${{ Math.round(regResult.price) }}
           </text>
         </svg>
@@ -271,20 +271,20 @@ const resetDefaults = () => {
     </div>
 
     <!-- Interactive 2: Four Public Policies -->
-    <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-4 space-y-3">
-      <div class="text-sm font-bold text-slate-900">
+    <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 space-y-3">
+      <div class="text-sm font-bold text-slate-900 dark:text-stone-100">
         政策工具箱：政府應對獨佔的四種路徑與利弊權衡
       </div>
       <UTabs v-model="policyTab" :items="policyTabs" color="primary" @update:model-value="markDone">
         <template #content>
           <div class="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-3.5">
-              <div class="text-xs font-bold text-emerald-800 mb-1">核心機制與優點（{{ currentPolicy.title }}）</div>
-              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">{{ currentPolicy.pros }}</p>
+            <div class="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/30 p-3.5">
+              <div class="text-xs font-bold text-emerald-800 dark:text-emerald-300 mb-1">核心機制與優點（{{ currentPolicy.title }}）</div>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">{{ currentPolicy.pros }}</p>
             </div>
-            <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-3.5">
-              <div class="text-xs font-bold text-rose-800 mb-1">現實挑戰與副作用</div>
-              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">{{ currentPolicy.cons }}</p>
+            <div class="rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/40 dark:bg-rose-950/30 p-3.5">
+              <div class="text-xs font-bold text-rose-800 dark:text-rose-300 mb-1">現實挑戰與副作用</div>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">{{ currentPolicy.cons }}</p>
             </div>
           </div>
         </template>
@@ -293,30 +293,30 @@ const resetDefaults = () => {
 
     <!-- Summary Comparison Table: Competition vs Monopoly -->
     <div class="space-y-2.5">
-      <div class="text-sm font-bold text-slate-900">
+      <div class="text-sm font-bold text-slate-900 dark:text-stone-100">
         總整理：完全競爭市場 vs. 獨佔市場完整對照
       </div>
-      <div class="w-full overflow-x-auto rounded-xl border border-stone-200 bg-white">
+      <div class="w-full overflow-x-auto rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900">
         <table class="w-full text-xs sm:text-sm text-left border-collapse">
-          <thead class="bg-stone-100 text-slate-700">
+          <thead class="bg-stone-100 dark:bg-stone-800 text-slate-700 dark:text-stone-300">
             <tr>
               <th class="px-3 py-2.5 font-semibold">比較項目</th>
               <th class="px-3 py-2.5 font-semibold">完全競爭（Competition）</th>
               <th class="px-3 py-2.5 font-semibold">獨佔（Monopoly）</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-stone-100">
+          <tbody class="divide-y divide-stone-100 dark:divide-stone-800">
             <tr
               v-for="row in comparisonRows"
               :key="row.metric"
-              :class="row.same ? 'bg-indigo-50/30' : 'bg-white'"
+              :class="row.same ? 'bg-indigo-50/30 dark:bg-indigo-950/30' : 'bg-white dark:bg-stone-900'"
             >
-              <td class="px-3 py-2 font-semibold text-slate-800">
+              <td class="px-3 py-2 font-semibold text-slate-800 dark:text-stone-200">
                 {{ row.metric }}
                 <UBadge v-if="row.same" color="primary" variant="soft" size="xs" class="ml-1">相同</UBadge>
               </td>
-              <td class="px-3 py-2 text-slate-700">{{ row.comp }}</td>
-              <td class="px-3 py-2 text-slate-700">{{ row.mono }}</td>
+              <td class="px-3 py-2 text-slate-700 dark:text-stone-300">{{ row.comp }}</td>
+              <td class="px-3 py-2 text-slate-700 dark:text-stone-300">{{ row.mono }}</td>
             </tr>
           </tbody>
         </table>

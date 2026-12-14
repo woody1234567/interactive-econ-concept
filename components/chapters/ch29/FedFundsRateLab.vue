@@ -69,15 +69,15 @@ const qaItems = [
 <template>
   <section
     id="sec-fed-funds-rate"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="success" variant="subtle" size="sm">市場機制 · 政策利率</UBadge>
-          <span class="text-xs font-medium text-stone-500">The Federal Funds Rate</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">The Federal Funds Rate</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           聯邦資金利率互動模擬
         </h2>
       </div>
@@ -93,8 +93,8 @@ const qaItems = [
       </UButton>
     </div>
 
-    <div class="mt-4 rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 p-4 text-xs sm:text-sm leading-relaxed text-stone-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+    <div class="mt-4 rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30 p-4 text-xs sm:text-sm leading-relaxed text-stone-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
         背景故事 · 銀行之間每天晚上也在「互相週轉」
       </div>
       每天營業結束時，有些銀行剛好缺準備金，另一些銀行則有剩餘的超額準備。於是後者會把錢短期（通常是隔夜）借給前者，這個市場的利率就稱為<strong>聯邦資金利率（Federal Funds Rate）</strong>。當新聞說「央行宣布升息或降息」時，背後真正發生的事，就是央行透過公開市場操作增減準備金供給！
@@ -102,8 +102,8 @@ const qaItems = [
 
     <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
       <!-- Interactive SVG supply/demand -->
-      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
-        <div class="text-xs font-bold text-stone-700 mb-2">
+      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
+        <div class="text-xs font-bold text-stone-700 dark:text-stone-300 mb-2">
           銀行間準備金借貸市場（Reserves Market）
         </div>
         <svg
@@ -113,14 +113,14 @@ const qaItems = [
           aria-label="聯邦資金市場準備金供需圖"
         >
           <!-- Axes -->
-          <line x1="55" y1="20" x2="55" y2="185" stroke="#57534e" stroke-width="1.5" />
-          <line x1="55" y1="185" x2="395" y2="185" stroke="#57534e" stroke-width="1.5" />
-          <text x="50" y="16" text-anchor="end" fill="#44403c" font-size="11" font-weight="600">利率 r</text>
-          <text x="395" y="205" text-anchor="end" fill="#44403c" font-size="11" font-weight="600">準備金總量 (十億美元)</text>
+          <line x1="55" y1="20" x2="55" y2="185" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
+          <line x1="55" y1="185" x2="395" y2="185" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
+          <text x="50" y="16" text-anchor="end" fill="var(--econ-svg-text)" font-size="11" font-weight="600">利率 r</text>
+          <text x="395" y="205" text-anchor="end" fill="var(--econ-svg-text)" font-size="11" font-weight="600">準備金總量 (十億美元)</text>
 
           <!-- Baseline guide -->
-          <line :x1="xForQ(50)" y1="25" :x2="xForQ(50)" y2="185" stroke="#d6d3d1" stroke-dasharray="4 4" stroke-width="1.5" />
-          <text :x="xForQ(50)" y="198" text-anchor="middle" fill="#a8a29e" font-size="10">初始 $50B</text>
+          <line :x1="xForQ(50)" y1="25" :x2="xForQ(50)" y2="185" stroke="var(--econ-svg-grid)" stroke-dasharray="4 4" stroke-width="1.5" />
+          <text :x="xForQ(50)" y="198" text-anchor="middle" fill="var(--econ-svg-muted)" font-size="10">初始 $50B</text>
 
           <!-- Demand curve: r = 9 - 0.08 Q -->
           <line
@@ -131,7 +131,7 @@ const qaItems = [
             stroke="#4f46e5"
             stroke-width="2.5"
           />
-          <text :x="xForQ(102)" :y="yForR(1.1)" text-anchor="end" fill="#3730a3" font-size="11" font-weight="700">準備金需求 D</text>
+          <text :x="xForQ(102)" :y="yForR(1.1)" text-anchor="end" fill="var(--econ-svg-indigo-text)" font-size="11" font-weight="700">準備金需求 D</text>
 
           <!-- Current Supply curve (vertical) -->
           <line
@@ -142,7 +142,7 @@ const qaItems = [
             stroke="#d97706"
             stroke-width="2.5"
           />
-          <text :x="xForQ(reservesQ)" y="18" text-anchor="middle" fill="#b45309" font-size="11" font-weight="700">供給 S</text>
+          <text :x="xForQ(reservesQ)" y="18" text-anchor="middle" fill="var(--econ-svg-amber-text)" font-size="11" font-weight="700">供給 S</text>
 
           <!-- Dashed horizontal line to equilibrium rate -->
           <line
@@ -159,14 +159,14 @@ const qaItems = [
             :cy="yForR(currentRate)"
             r="6"
             fill="#059669"
-            stroke="#ffffff"
+            stroke="var(--econ-svg-point-stroke)"
             stroke-width="2"
           />
           <text
             x="48"
             :y="yForR(currentRate) + 4"
             text-anchor="end"
-            fill="#065f46"
+            fill="var(--econ-svg-emerald-text)"
             font-size="11"
             font-weight="700"
           >
@@ -177,11 +177,11 @@ const qaItems = [
 
       <!-- Controls & Q&A -->
       <div class="lg:col-span-5 min-w-0 space-y-4">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-3.5">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-3.5">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <label class="text-xs sm:text-sm font-bold text-stone-800">調整準備金供給（公開市場操作）</label>
-              <span class="text-sm font-extrabold text-amber-700">${{ reservesQ }}B</span>
+              <label class="text-xs sm:text-sm font-bold text-stone-800 dark:text-stone-200">調整準備金供給（公開市場操作）</label>
+              <span class="text-sm font-extrabold text-amber-700 dark:text-amber-300">${{ reservesQ }}B</span>
             </div>
             <USlider
               v-model="reservesQ"
@@ -194,7 +194,7 @@ const qaItems = [
           </div>
 
           <div>
-            <div class="text-xs font-bold text-stone-600 mb-2">模擬 FOMC 宣布目標利率：</div>
+            <div class="text-xs font-bold text-stone-600 dark:text-stone-400 mb-2">模擬 FOMC 宣布目標利率：</div>
             <div class="flex flex-wrap gap-2">
               <UButton size="xs" color="success" variant="soft" @click="setTargetRate(3)">降息至 3.0%</UButton>
               <UButton size="xs" color="neutral" variant="soft" @click="setTargetRate(5)">維持 5.0%</UButton>

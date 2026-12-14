@@ -66,7 +66,7 @@ const scenarioItems = [
 <template>
   <section
     id="sec-moral-hazard"
-    class="bg-white border border-stone-200 rounded-2xl shadow-sm p-4 sm:p-6 lg:p-8 space-y-6"
+    class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-sm p-4 sm:p-6 lg:p-8 space-y-6"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -74,10 +74,10 @@ const scenarioItems = [
           <UBadge color="primary" variant="subtle" size="sm">不對稱資訊 · 隱藏行動</UBadge>
           <UBadge color="neutral" variant="soft" size="sm">互動模擬</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           1. 隱藏行動：委託人、代理人與道德風險
         </h2>
-        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-stone-400 mt-0.5">
           Hidden Actions: Principals, Agents, and Moral Hazard
         </p>
       </div>
@@ -94,9 +94,9 @@ const scenarioItems = [
 
     <!-- Self-contained Background Story -->
     <div
-      class="rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700"
+      class="rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300"
     >
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         背景故事 · 老闆不在店裡的時候
       </div>
       想像你開了一家連鎖咖啡店，雇用了一位門市店長幫你顧店。你沒辦法 24 小時盯著他看，所以店長對自己「到底有多認真工作」的了解遠遠多過你——這就是<strong>不對稱資訊（Information Asymmetry）</strong>。在經濟學中，請人辦事的雇主稱為<strong>委託人（Principal）</strong>，替人辦事的員工稱為<strong>代理人（Agent）</strong>。當監控不完美時，代理人容易產生偷懶或做出不利於委託人行為的傾向，這就是<strong>道德風險（Moral Hazard）</strong>。你該如何透過制度設計，讓店長自願認真工作？
@@ -106,9 +106,9 @@ const scenarioItems = [
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <!-- Controls -->
       <div class="lg:col-span-5 space-y-4 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-sm font-semibold text-slate-800">雇主的三大防偷懶工具</span>
+            <span class="text-sm font-semibold text-slate-800 dark:text-stone-200">雇主的三大防偷懶工具</span>
             <div class="flex flex-wrap gap-1.5">
               <UButton size="xs" variant="soft" color="error" @click="applyPreset('lax')">
                 放任管理
@@ -125,11 +125,11 @@ const scenarioItems = [
           <!-- Slider 1: Monitoring -->
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span class="font-medium text-slate-700">1. 監控抓包機率（監視器／稽核）</span>
-              <span class="font-mono font-bold text-indigo-700">{{ monitoringPct }}%</span>
+              <span class="font-medium text-slate-700 dark:text-stone-300">1. 監控抓包機率（監視器／稽核）</span>
+              <span class="font-mono font-bold text-indigo-700 dark:text-indigo-300">{{ monitoringPct }}%</span>
             </div>
             <USlider v-model="monitoringPct" :min="5" :max="80" :step="5" color="primary" />
-            <p class="text-xs text-slate-500">
+            <p class="text-xs text-slate-500 dark:text-stone-400">
               監控越嚴密，偷懶被開除的機率越高，但企業的監控成本（設備與稽核人力）也會以平方快速上升。
             </p>
           </div>
@@ -137,11 +137,11 @@ const scenarioItems = [
           <!-- Slider 2: Efficiency Wage -->
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span class="font-medium text-slate-700">2. 效率工資溢酬（高於市場均薪 $2,000）</span>
-              <span class="font-mono font-bold text-amber-700">+${{ efficiencyPremium }}</span>
+              <span class="font-medium text-slate-700 dark:text-stone-300">2. 效率工資溢酬（高於市場均薪 $2,000）</span>
+              <span class="font-mono font-bold text-amber-700 dark:text-amber-300">+${{ efficiencyPremium }}</span>
             </div>
             <USlider v-model="efficiencyPremium" :min="0" :max="700" :step="50" color="secondary" />
-            <p class="text-xs text-slate-500">
+            <p class="text-xs text-slate-500 dark:text-stone-400">
               薪水高於市場水準時，員工一旦被抓包解僱就找不到同樣高薪的工作，偷懶的代價變大。
             </p>
           </div>
@@ -149,11 +149,11 @@ const scenarioItems = [
           <!-- Slider 3: Delayed Bonus -->
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span class="font-medium text-slate-700">3. 遞延報酬（年終獎金／年資加薪）</span>
-              <span class="font-mono font-bold text-emerald-700">+${{ delayedBonus }}</span>
+              <span class="font-medium text-slate-700 dark:text-stone-300">3. 遞延報酬（年終獎金／年資加薪）</span>
+              <span class="font-mono font-bold text-emerald-700 dark:text-emerald-300">+${{ delayedBonus }}</span>
             </div>
             <USlider v-model="delayedBonus" :min="0" :max="800" :step="50" color="success" />
-            <p class="text-xs text-slate-500">
+            <p class="text-xs text-slate-500 dark:text-stone-400">
               將部分薪資延後發放，若中途偷懶被開除就會全數喪失這筆獎金。
             </p>
           </div>
@@ -161,22 +161,22 @@ const scenarioItems = [
 
         <!-- KPI Summary -->
         <div class="grid grid-cols-2 gap-3">
-          <div class="rounded-xl border border-stone-200 bg-white p-3">
-            <div class="text-xs text-slate-500">偷懶被抓預期損失</div>
-            <div class="text-lg font-bold font-mono text-indigo-700 mt-0.5">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+            <div class="text-xs text-slate-500 dark:text-stone-400">偷懶被抓預期損失</div>
+            <div class="text-lg font-bold font-mono text-indigo-700 dark:text-indigo-300 mt-0.5">
               ${{ result.expectedPenalty }}
             </div>
-            <div class="text-[11px] text-slate-500">需 ≥ 努力成本 $300</div>
+            <div class="text-[11px] text-slate-500 dark:text-stone-400">需 ≥ 努力成本 $300</div>
           </div>
-          <div class="rounded-xl border border-stone-200 bg-white p-3">
-            <div class="text-xs text-slate-500">雇主預期淨利</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+            <div class="text-xs text-slate-500 dark:text-stone-400">雇主預期淨利</div>
             <div
               class="text-lg font-bold font-mono mt-0.5"
-              :class="result.firmExpectedProfit >= 0 ? 'text-emerald-700' : 'text-rose-600'"
+              :class="result.firmExpectedProfit >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-400'"
             >
               ${{ result.firmExpectedProfit }}
             </div>
-            <div class="text-[11px] text-slate-500">
+            <div class="text-[11px] text-slate-500 dark:text-stone-400">
               含監控成本 ${{ result.monitoringCost }}
             </div>
           </div>
@@ -185,9 +185,9 @@ const scenarioItems = [
 
       <!-- SVG Chart & Diagnosis -->
       <div class="lg:col-span-7 space-y-4 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="text-xs sm:text-sm font-semibold text-slate-800">
+            <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-stone-200">
               代理人預期效用對照（認真工作 vs. 偷懶摸魚）
             </span>
             <UBadge
@@ -206,17 +206,17 @@ const scenarioItems = [
             aria-label="代理人認真工作與偷懶的預期效用長條圖"
           >
             <!-- Grid lines -->
-            <line x1="56" y1="30" x2="396" y2="30" stroke="#e7e5e4" stroke-dasharray="4 4" />
-            <line x1="56" y1="80" x2="396" y2="80" stroke="#e7e5e4" stroke-dasharray="4 4" />
-            <line x1="56" y1="130" x2="396" y2="130" stroke="#e7e5e4" stroke-dasharray="4 4" />
-            <line x1="56" y1="180" x2="396" y2="180" stroke="#78716c" stroke-width="1.5" />
-            <line x1="56" y1="22" x2="56" y2="180" stroke="#78716c" stroke-width="1.5" />
+            <line x1="56" y1="30" x2="396" y2="30" stroke="var(--econ-svg-grid)" stroke-dasharray="4 4" />
+            <line x1="56" y1="80" x2="396" y2="80" stroke="var(--econ-svg-grid)" stroke-dasharray="4 4" />
+            <line x1="56" y1="130" x2="396" y2="130" stroke="var(--econ-svg-grid)" stroke-dasharray="4 4" />
+            <line x1="56" y1="180" x2="396" y2="180" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
+            <line x1="56" y1="22" x2="56" y2="180" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
 
             <!-- Y-axis labels -->
-            <text x="48" y="34" text-anchor="end" class="fill-slate-500 text-[11px]">$3,600</text>
-            <text x="48" y="84" text-anchor="end" class="fill-slate-500 text-[11px]">$2,400</text>
-            <text x="48" y="134" text-anchor="end" class="fill-slate-500 text-[11px]">$1,200</text>
-            <text x="48" y="183" text-anchor="end" class="fill-slate-500 text-[11px]">$0</text>
+            <text x="48" y="34" text-anchor="end" class="fill-slate-500 dark:fill-stone-400 text-[11px]">$3,600</text>
+            <text x="48" y="84" text-anchor="end" class="fill-slate-500 dark:fill-stone-400 text-[11px]">$2,400</text>
+            <text x="48" y="134" text-anchor="end" class="fill-slate-500 dark:fill-stone-400 text-[11px]">$1,200</text>
+            <text x="48" y="183" text-anchor="end" class="fill-slate-500 dark:fill-stone-400 text-[11px]">$0</text>
 
             <!-- Bar 1: Work Hard -->
             <rect
@@ -231,14 +231,14 @@ const scenarioItems = [
               x="151"
               :y="172 - barHeight(result.workUtility)"
               text-anchor="middle"
-              class="fill-slate-800 text-[12px] font-bold"
+              class="fill-slate-800 dark:fill-stone-200 text-[12px] font-bold"
             >
               ${{ result.workUtility }}
             </text>
-            <text x="151" y="199" text-anchor="middle" class="fill-slate-700 text-[12px] font-semibold">
+            <text x="151" y="199" text-anchor="middle" class="fill-slate-700 dark:fill-stone-200 text-[12px] font-semibold">
               認真工作效用
             </text>
-            <text x="151" y="213" text-anchor="middle" class="fill-slate-500 text-[11px]">
+            <text x="151" y="213" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400 text-[11px]">
               (總薪資 − 努力成本)
             </text>
 
@@ -255,14 +255,14 @@ const scenarioItems = [
               x="295"
               :y="172 - barHeight(result.shirkExpectedUtility)"
               text-anchor="middle"
-              class="fill-slate-800 text-[12px] font-bold"
+              class="fill-slate-800 dark:fill-stone-200 text-[12px] font-bold"
             >
               ${{ result.shirkExpectedUtility }}
             </text>
-            <text x="295" y="199" text-anchor="middle" class="fill-slate-700 text-[12px] font-semibold">
+            <text x="295" y="199" text-anchor="middle" class="fill-slate-700 dark:fill-stone-200 text-[12px] font-semibold">
               偷懶預期效用
             </text>
-            <text x="295" y="213" text-anchor="middle" class="fill-slate-500 text-[11px]">
+            <text x="295" y="213" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400 text-[11px]">
               (省力但有 {{ monitoringPct }}% 風險)
             </text>
           </svg>
@@ -287,13 +287,13 @@ const scenarioItems = [
     </div>
 
     <!-- Real-world & Corporate Governance Tabs -->
-    <div class="pt-2 border-t border-stone-200 space-y-3">
-      <div class="text-sm font-semibold text-slate-800">
+    <div class="pt-2 border-t border-stone-200 dark:border-stone-800 space-y-3">
+      <div class="text-sm font-semibold text-slate-800 dark:text-stone-200">
         走出咖啡店：道德風險如何出現在保險、公共政策與現代企業？
       </div>
       <UTabs v-model="scenarioTab" :items="scenarioItems" color="primary" variant="pill">
         <template #content="{ item }">
-          <div class="mt-3 rounded-xl border border-stone-200 bg-stone-50/50 p-4 text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed">
+          <div class="mt-3 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 text-xs sm:text-sm text-slate-700 dark:text-stone-300 space-y-2 leading-relaxed">
             <template v-if="item.value === 'workplace'">
               <p>
                 <strong>雇主與員工：</strong>除了裝設監視器與績效考核，許多公司會刻意支付「高於市場均衡的效率工資」，並設計年終獎金或隨年資遞增的薪資結構。員工年紀越長薪水越高，不只反映經驗累積，也是企業降低道德風險的策略。

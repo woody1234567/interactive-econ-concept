@@ -62,14 +62,14 @@ function resetApplications() {
 
 <template>
   <section id="sec-applications" class="scroll-mt-24">
-    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
+    <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
             <UIcon name="i-lucide-globe" class="h-4 w-4" />
             <span>彈性實戰應用 · 三大真實市場謎題</span>
           </div>
-          <h2 class="mt-1 text-2xl font-bold text-slate-900">
+          <h2 class="mt-1 text-2xl font-bold text-slate-900 dark:text-stone-100">
             三大經典謎題：農業悖論、OPEC 石油危機與反毒政策
           </h2>
         </div>
@@ -86,8 +86,8 @@ function resetApplications() {
       </div>
 
       <!-- Self-contained Background Story -->
-      <div class="mt-3 rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-        <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+      <div class="mt-3 rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+        <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
           背景故事 · 三個看似無關的社會難題，竟有同一把鑰匙
         </div>
         為什麼大學研發出「增產 20% 的超級小麥」反而讓農民總收入暴跌？為什麼 1970 年代稱霸全球的石油輸出國組織（OPEC）減產後油價翻倍，十幾年後卻撐不住而崩盤？為什麼加強查緝毒品走私，短期內竟可能讓「毒品相關搶劫犯罪」不減反增？這三個問題都只需要把第 4 章的<strong>供需三步驟</strong>加上第 5 章的<strong>彈性</strong>，就能看透背後的反直覺真相！
@@ -125,13 +125,13 @@ function resetApplications() {
       </div>
 
       <!-- TAB 1: WHEAT MARKET (Figure 7) -->
-      <div v-if="activeTab === 'wheat'" class="mt-5 rounded-xl border border-stone-200 bg-stone-50/60 p-5">
+      <div v-if="activeTab === 'wheat'" class="mt-5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 class="text-base font-bold text-slate-900">
+            <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">
               堪薩斯小麥市場：增產 20% 新品種帶來的「豐收悖論」
             </h3>
-            <p class="text-xs text-slate-500 mt-0.5">
+            <p class="text-xs text-slate-500 dark:text-stone-400 mt-0.5">
               堪薩斯州立大學農藝系研發出每英畝增產 20% 的雜交小麥，使小麥供給曲線右移（S₁ → S₂）。
             </p>
           </div>
@@ -156,12 +156,12 @@ function resetApplications() {
         </div>
 
         <div class="mt-4 grid gap-4 lg:grid-cols-[1.2fr_1fr] items-center">
-          <div class="rounded-xl border border-stone-200 bg-white p-4">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4">
             <svg viewBox="0 0 360 220" class="w-full h-auto select-none">
-              <line x1="54" y1="18" x2="54" y2="188" stroke="#475569" stroke-width="1.8" />
-              <line x1="54" y1="188" x2="342" y2="188" stroke="#475569" stroke-width="1.8" />
-              <text x="12" y="24" class="fill-slate-700 text-[10px] font-bold">小麥價格 P</text>
-              <text x="278" y="210" class="fill-slate-700 text-[10px] font-bold">小麥數量 Q</text>
+              <line x1="54" y1="18" x2="54" y2="188" stroke="var(--econ-svg-axis)" stroke-width="1.8" />
+              <line x1="54" y1="188" x2="342" y2="188" stroke="var(--econ-svg-axis)" stroke-width="1.8" />
+              <text x="12" y="24" class="fill-slate-700 dark:fill-stone-200 text-[10px] font-bold">小麥價格 P</text>
+              <text x="278" y="210" class="fill-slate-700 dark:fill-stone-200 text-[10px] font-bold">小麥數量 Q</text>
 
               <!-- Demand Curve -->
               <line
@@ -184,8 +184,8 @@ function resetApplications() {
               />
 
               <!-- S1 (original) -->
-              <line :x1="wX(70)" :y1="wY(1.5)" :x2="wX(125)" :y2="wY(4.25)" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 3" />
-              <text :x="wX(118)" :y="wY(4.15)" class="fill-slate-500 text-[10px] font-bold">S₁</text>
+              <line :x1="wX(70)" :y1="wY(1.5)" :x2="wX(125)" :y2="wY(4.25)" stroke="var(--econ-svg-muted-slate)" stroke-width="2" stroke-dasharray="5 3" />
+              <text :x="wX(118)" :y="wY(4.15)" class="fill-slate-500 dark:fill-stone-400 text-[10px] font-bold">S₁</text>
 
               <!-- S2 (shifted right) -->
               <line
@@ -196,30 +196,30 @@ function resetApplications() {
                 stroke="#d97706"
                 stroke-width="2.8"
               />
-              <text :x="wX(118 + 30 * wheatShift)" :y="wY(4.15)" class="fill-amber-700 text-[10px] font-bold">S₂</text>
+              <text :x="wX(118 + 30 * wheatShift)" :y="wY(4.15)" class="fill-amber-700 dark:fill-amber-300 text-[10px] font-bold">S₂</text>
 
               <!-- Guides & Points -->
-              <line x1="54" :y1="wY(wheatRes.p1)" :x2="wX(wheatRes.q1)" :y2="wY(wheatRes.p1)" stroke="#94a3b8" stroke-dasharray="3 3" />
-              <line :x1="wX(wheatRes.q1)" :y1="wY(wheatRes.p1)" :x2="wX(wheatRes.q1)" y2="188" stroke="#94a3b8" stroke-dasharray="3 3" />
+              <line x1="54" :y1="wY(wheatRes.p1)" :x2="wX(wheatRes.q1)" :y2="wY(wheatRes.p1)" stroke="var(--econ-svg-muted-slate)" stroke-dasharray="3 3" />
+              <line :x1="wX(wheatRes.q1)" :y1="wY(wheatRes.p1)" :x2="wX(wheatRes.q1)" y2="188" stroke="var(--econ-svg-muted-slate)" stroke-dasharray="3 3" />
 
               <line x1="54" :y1="wY(wheatRes.p2)" :x2="wX(wheatRes.q2)" :y2="wY(wheatRes.p2)" stroke="#e11d48" stroke-dasharray="3 3" />
               <line :x1="wX(wheatRes.q2)" :y1="wY(wheatRes.p2)" :x2="wX(wheatRes.q2)" y2="188" stroke="#e11d48" stroke-dasharray="3 3" />
 
-              <circle :cx="wX(wheatRes.q1)" :cy="wY(wheatRes.p1)" r="4.5" fill="#0f172a" />
-              <circle :cx="wX(wheatRes.q2)" :cy="wY(wheatRes.p2)" r="5.5" fill="#e11d48" stroke="#fff" stroke-width="1.5" />
+              <circle :cx="wX(wheatRes.q1)" :cy="wY(wheatRes.p1)" r="4.5" fill="var(--econ-svg-text)" />
+              <circle :cx="wX(wheatRes.q2)" :cy="wY(wheatRes.p2)" r="5.5" fill="#e11d48" stroke="var(--econ-svg-point-stroke)" stroke-width="1.5" />
 
-              <text x="24" :y="wY(wheatRes.p1) + 4" class="fill-slate-700 text-[10px] font-mono font-bold">${{ wheatRes.p1 }}</text>
-              <text x="20" :y="wY(wheatRes.p2) + 4" class="fill-rose-700 text-[10px] font-mono font-bold">${{ wheatRes.p2.toFixed(2) }}</text>
-              <text :x="wX(wheatRes.q1) - 10" y="203" class="fill-slate-700 text-[10px] font-mono">{{ wheatRes.q1 }}</text>
-              <text :x="wX(wheatRes.q2) - 8" y="203" class="fill-rose-700 text-[10px] font-mono font-bold">{{ wheatRes.q2.toFixed(0) }}</text>
+              <text x="24" :y="wY(wheatRes.p1) + 4" class="fill-slate-700 dark:fill-stone-200 text-[10px] font-mono font-bold">${{ wheatRes.p1 }}</text>
+              <text x="20" :y="wY(wheatRes.p2) + 4" class="fill-rose-700 dark:fill-rose-300 text-[10px] font-mono font-bold">${{ wheatRes.p2.toFixed(2) }}</text>
+              <text :x="wX(wheatRes.q1) - 10" y="203" class="fill-slate-700 dark:fill-stone-200 text-[10px] font-mono">{{ wheatRes.q1 }}</text>
+              <text :x="wX(wheatRes.q2) - 8" y="203" class="fill-rose-700 dark:fill-rose-300 text-[10px] font-mono font-bold">{{ wheatRes.q2.toFixed(0) }}</text>
             </svg>
           </div>
 
           <div class="space-y-3">
-            <div class="rounded-xl border border-stone-200 bg-white p-3.5">
-              <div class="flex justify-between text-xs font-semibold text-slate-700">
+            <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3.5">
+              <div class="flex justify-between text-xs font-semibold text-slate-700 dark:text-stone-300">
                 <span>技術進步幅度（供給右移）</span>
-                <span class="font-mono text-amber-700">{{ Math.round(wheatShift * 20) }}% 增產</span>
+                <span class="font-mono text-amber-700 dark:text-amber-300">{{ Math.round(wheatShift * 20) }}% 增產</span>
               </div>
               <input
                 v-model.number="wheatShift"
@@ -233,18 +233,18 @@ function resetApplications() {
             </div>
 
             <div class="grid grid-cols-2 gap-2.5">
-              <div class="rounded-xl border border-stone-200 bg-white p-3">
-                <div class="text-[11px] text-slate-500">原總收益 ($3 × 100)</div>
-                <div class="font-mono text-lg font-bold text-slate-800">${{ wheatRes.tr1 }}</div>
+              <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+                <div class="text-[11px] text-slate-500 dark:text-stone-400">原總收益 ($3 × 100)</div>
+                <div class="font-mono text-lg font-bold text-slate-800 dark:text-stone-200">${{ wheatRes.tr1 }}</div>
               </div>
               <div
                 class="rounded-xl border p-3"
-                :class="wheatRes.farmersBetterOff ? 'border-emerald-200 bg-emerald-50/60' : 'border-rose-200 bg-rose-50/60'"
+                :class="wheatRes.farmersBetterOff ? 'border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/60 dark:bg-emerald-950/35' : 'border-rose-200 dark:border-rose-800/70 bg-rose-50/60 dark:bg-rose-950/35'"
               >
-                <div class="text-[11px] text-slate-600">新總收益</div>
+                <div class="text-[11px] text-slate-600 dark:text-stone-400">新總收益</div>
                 <div
                   class="font-mono text-lg font-extrabold"
-                  :class="wheatRes.farmersBetterOff ? 'text-emerald-700' : 'text-rose-700'"
+                  :class="wheatRes.farmersBetterOff ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'"
                 >
                   ${{ wheatRes.tr2.toFixed(0) }}
                   <span class="text-xs">({{ wheatRes.deltaTR >= 0 ? '+' : '' }}${{ wheatRes.deltaTR.toFixed(0) }})</span>
@@ -268,13 +268,13 @@ function resetApplications() {
       </div>
 
       <!-- TAB 2: OPEC OIL MARKET (Figure 8) -->
-      <div v-else-if="activeTab === 'opec'" class="mt-5 rounded-xl border border-stone-200 bg-stone-50/60 p-5">
+      <div v-else-if="activeTab === 'opec'" class="mt-5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 class="text-base font-bold text-slate-900">
+            <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">
               1970–1986 石油危機：OPEC 聯合減產在「短期 vs. 長期」的命運
             </h3>
-            <p class="text-xs text-slate-500 mt-0.5">
+            <p class="text-xs text-slate-500 dark:text-stone-400 mt-0.5">
               1973–74 油價飆漲逾 50%、1979–81 翻倍，但 1986 年卻暴跌 45%。切換時間軸，觀察「相同幅度的減產」在短期與長期的差異：
             </p>
           </div>
@@ -299,12 +299,12 @@ function resetApplications() {
         </div>
 
         <div class="mt-4 grid gap-4 lg:grid-cols-[1.2fr_1fr] items-center">
-          <div class="rounded-xl border border-stone-200 bg-white p-4">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4">
             <svg viewBox="0 0 360 220" class="w-full h-auto select-none">
-              <line x1="54" y1="18" x2="54" y2="188" stroke="#475569" stroke-width="1.8" />
-              <line x1="54" y1="188" x2="342" y2="188" stroke="#475569" stroke-width="1.8" />
-              <text x="12" y="24" class="fill-slate-700 text-[10px] font-bold">油價 P</text>
-              <text x="278" y="210" class="fill-slate-700 text-[10px] font-bold">石油數量 Q</text>
+              <line x1="54" y1="18" x2="54" y2="188" stroke="var(--econ-svg-axis)" stroke-width="1.8" />
+              <line x1="54" y1="188" x2="342" y2="188" stroke="var(--econ-svg-axis)" stroke-width="1.8" />
+              <text x="12" y="24" class="fill-slate-700 dark:fill-stone-200 text-[10px] font-bold">油價 P</text>
+              <text x="278" y="210" class="fill-slate-700 dark:fill-stone-200 text-[10px] font-bold">石油數量 Q</text>
 
               <!-- Demand -->
               <line
@@ -333,7 +333,7 @@ function resetApplications() {
                 :y1="oY(21)"
                 :x2="oX(124)"
                 :y2="oY(79)"
-                stroke="#94a3b8"
+                stroke="var(--econ-svg-muted-slate)"
                 stroke-width="2"
                 stroke-dasharray="5 3"
               />
@@ -343,7 +343,7 @@ function resetApplications() {
                 :y1="oY(38.75)"
                 :x2="oX(135)"
                 :y2="oY(58.75)"
-                stroke="#94a3b8"
+                stroke="var(--econ-svg-muted-slate)"
                 stroke-width="2"
                 stroke-dasharray="5 3"
               />
@@ -369,22 +369,22 @@ function resetApplications() {
               />
 
               <!-- Guides -->
-              <line x1="54" :y1="oY(opecRes.p1)" :x2="oX(opecRes.q1)" :y2="oY(opecRes.p1)" stroke="#94a3b8" stroke-dasharray="3 3" />
+              <line x1="54" :y1="oY(opecRes.p1)" :x2="oX(opecRes.q1)" :y2="oY(opecRes.p1)" stroke="var(--econ-svg-muted-slate)" stroke-dasharray="3 3" />
               <line x1="54" :y1="oY(opecRes.p2)" :x2="oX(opecRes.q2)" :y2="oY(opecRes.p2)" stroke="#d97706" stroke-dasharray="3 3" />
 
-              <circle :cx="oX(opecRes.q1)" :cy="oY(opecRes.p1)" r="4.5" fill="#0f172a" />
-              <circle :cx="oX(opecRes.q2)" :cy="oY(opecRes.p2)" r="5.5" fill="#d97706" stroke="#fff" stroke-width="1.5" />
+              <circle :cx="oX(opecRes.q1)" :cy="oY(opecRes.p1)" r="4.5" fill="var(--econ-svg-text)" />
+              <circle :cx="oX(opecRes.q2)" :cy="oY(opecRes.p2)" r="5.5" fill="#d97706" stroke="var(--econ-svg-point-stroke)" stroke-width="1.5" />
 
-              <text x="18" :y="oY(opecRes.p1) + 4" class="fill-slate-700 text-[10px] font-mono">P₁=${{ opecRes.p1 }}</text>
-              <text x="14" :y="oY(opecRes.p2) + 4" class="fill-amber-700 text-[10px] font-mono font-bold">P₂=${{ opecRes.p2.toFixed(0) }}</text>
+              <text x="18" :y="oY(opecRes.p1) + 4" class="fill-slate-700 dark:fill-stone-200 text-[10px] font-mono">P₁=${{ opecRes.p1 }}</text>
+              <text x="14" :y="oY(opecRes.p2) + 4" class="fill-amber-700 dark:fill-amber-300 text-[10px] font-mono font-bold">P₂=${{ opecRes.p2.toFixed(0) }}</text>
             </svg>
           </div>
 
           <div class="space-y-3">
-            <div class="rounded-xl border border-stone-200 bg-white p-3.5">
-              <div class="flex justify-between text-xs font-semibold text-slate-700">
+            <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3.5">
+              <div class="flex justify-between text-xs font-semibold text-slate-700 dark:text-stone-300">
                 <span>OPEC 聯合減產幅度（供給左移）</span>
-                <span class="font-mono text-amber-700">−{{ opecCut }} 單位</span>
+                <span class="font-mono text-amber-700 dark:text-amber-300">−{{ opecCut }} 單位</span>
               </div>
               <input
                 v-model.number="opecCut"
@@ -398,17 +398,17 @@ function resetApplications() {
             </div>
 
             <div class="grid grid-cols-2 gap-2.5">
-              <div class="rounded-xl border border-stone-200 bg-white p-3">
-                <div class="text-[11px] text-slate-500">油價漲幅</div>
-                <div class="font-mono text-lg font-extrabold text-amber-700">
+              <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+                <div class="text-[11px] text-slate-500 dark:text-stone-400">油價漲幅</div>
+                <div class="font-mono text-lg font-extrabold text-amber-700 dark:text-amber-300">
                   {{ formatPercent(opecRes.priceChangePct) }}
                 </div>
               </div>
-              <div class="rounded-xl border border-stone-200 bg-white p-3">
-                <div class="text-[11px] text-slate-500">OPEC 總收益變動</div>
+              <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+                <div class="text-[11px] text-slate-500 dark:text-stone-400">OPEC 總收益變動</div>
                 <div
                   class="font-mono text-lg font-extrabold"
-                  :class="opecRes.revenueChangePct >= 0 ? 'text-emerald-700' : 'text-rose-700'"
+                  :class="opecRes.revenueChangePct >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'"
                 >
                   {{ formatPercent(opecRes.revenueChangePct) }}
                 </div>
@@ -431,13 +431,13 @@ function resetApplications() {
       </div>
 
       <!-- TAB 3: ILLEGAL DRUGS (Figure 9) -->
-      <div v-else class="mt-5 rounded-xl border border-stone-200 bg-stone-50/60 p-5">
+      <div v-else class="mt-5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 class="text-base font-bold text-slate-900">
+            <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">
               反毒政策兩難：加強查緝（供給面）vs. 反毒教育（需求面）
             </h3>
-            <p class="text-xs text-slate-500 mt-0.5">
+            <p class="text-xs text-slate-500 dark:text-stone-400 mt-0.5">
               吸毒者為籌措毒資常犯下搶劫等罪行，因此「毒品市場總支出 P × Q」直接牽動毒品相關犯罪壓力！
             </p>
           </div>
@@ -470,15 +470,15 @@ function resetApplications() {
         </div>
 
         <div class="mt-4 grid gap-4 lg:grid-cols-[1.2fr_1fr] items-center">
-          <div class="rounded-xl border border-stone-200 bg-white p-4">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4">
             <svg viewBox="0 0 360 220" class="w-full h-auto select-none">
-              <line x1="54" y1="18" x2="54" y2="188" stroke="#475569" stroke-width="1.8" />
-              <line x1="54" y1="188" x2="342" y2="188" stroke="#475569" stroke-width="1.8" />
-              <text x="12" y="24" class="fill-slate-700 text-[10px] font-bold">毒品價格 P</text>
-              <text x="278" y="210" class="fill-slate-700 text-[10px] font-bold">毒品數量 Q</text>
+              <line x1="54" y1="18" x2="54" y2="188" stroke="var(--econ-svg-axis)" stroke-width="1.8" />
+              <line x1="54" y1="188" x2="342" y2="188" stroke="var(--econ-svg-axis)" stroke-width="1.8" />
+              <text x="12" y="24" class="fill-slate-700 dark:fill-stone-200 text-[10px] font-bold">毒品價格 P</text>
+              <text x="278" y="210" class="fill-slate-700 dark:fill-stone-200 text-[10px] font-bold">毒品數量 Q</text>
 
               <!-- Base Supply S1 -->
-              <line :x1="drX(48)" :y1="drY(24)" :x2="drX(132)" :y2="drY(66)" stroke="#94a3b8" stroke-width="2" :stroke-dasharray="drugPolicy === 'interdiction' ? '5 3' : undefined" />
+              <line :x1="drX(48)" :y1="drY(24)" :x2="drX(132)" :y2="drY(66)" stroke="var(--econ-svg-muted-slate)" stroke-width="2" :stroke-dasharray="drugPolicy === 'interdiction' ? '5 3' : undefined" />
 
               <!-- Shifted Supply S2 if interdiction -->
               <line
@@ -534,37 +534,37 @@ function resetApplications() {
               />
 
               <!-- Points -->
-              <circle :cx="drX(drugRes.q1)" :cy="drY(drugRes.p1)" r="4.5" fill="#0f172a" />
+              <circle :cx="drX(drugRes.q1)" :cy="drY(drugRes.p1)" r="4.5" fill="var(--econ-svg-text)" />
               <circle
                 :cx="drX(drugRes.q2)"
                 :cy="drY(drugRes.p2)"
                 r="5.5"
                 :fill="drugRes.crimePressure === 'increase' ? '#e11d48' : '#10b981'"
-                stroke="#fff"
+                stroke="var(--econ-svg-point-stroke)"
                 stroke-width="1.5"
               />
 
-              <text x="16" :y="drY(drugRes.p1) + 4" class="fill-slate-600 text-[10px] font-mono">P₁=${{ drugRes.p1 }}</text>
-              <text x="14" :y="drY(drugRes.p2) + 4" class="fill-slate-900 text-[10px] font-mono font-bold">P₂=${{ drugRes.p2.toFixed(0) }}</text>
+              <text x="16" :y="drY(drugRes.p1) + 4" class="fill-slate-600 dark:fill-stone-300 text-[10px] font-mono">P₁=${{ drugRes.p1 }}</text>
+              <text x="14" :y="drY(drugRes.p2) + 4" class="fill-slate-900 dark:fill-stone-100 text-[10px] font-mono font-bold">P₂=${{ drugRes.p2.toFixed(0) }}</text>
             </svg>
           </div>
 
           <div class="space-y-3">
             <div class="grid grid-cols-2 gap-2.5">
-              <div class="rounded-xl border border-stone-200 bg-white p-3">
-                <div class="text-[11px] text-slate-500">毒品成交量</div>
-                <div class="font-mono text-lg font-bold text-emerald-700">
+              <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+                <div class="text-[11px] text-slate-500 dark:text-stone-400">毒品成交量</div>
+                <div class="font-mono text-lg font-bold text-emerald-700 dark:text-emerald-300">
                   {{ drugRes.q1 }} → {{ drugRes.q2.toFixed(1) }}（下降）
                 </div>
               </div>
               <div
                 class="rounded-xl border p-3"
-                :class="drugRes.crimePressure === 'increase' ? 'border-rose-200 bg-rose-50/60' : 'border-emerald-200 bg-emerald-50/60'"
+                :class="drugRes.crimePressure === 'increase' ? 'border-rose-200 dark:border-rose-800/70 bg-rose-50/60 dark:bg-rose-950/35' : 'border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/60 dark:bg-emerald-950/35'"
               >
-                <div class="text-[11px] text-slate-600">吸毒總支出 (P × Q)</div>
+                <div class="text-[11px] text-slate-600 dark:text-stone-400">吸毒總支出 (P × Q)</div>
                 <div
                   class="font-mono text-lg font-extrabold"
-                  :class="drugRes.crimePressure === 'increase' ? 'text-rose-700' : 'text-emerald-700'"
+                  :class="drugRes.crimePressure === 'increase' ? 'text-rose-700 dark:text-rose-300' : 'text-emerald-700 dark:text-emerald-300'"
                 >
                   {{ formatCh05Dollar(drugRes.spending2, 0) }}
                   <span class="text-xs">({{ drugRes.spendingDelta >= 0 ? '+' : '' }}${{ drugRes.spendingDelta.toFixed(0) }})</span>

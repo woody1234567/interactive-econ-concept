@@ -282,7 +282,7 @@ const practiceProblems = [
 <template>
   <section
     id="sec-assessment"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-8"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-8"
   >
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -291,11 +291,11 @@ const practiceProblems = [
           <UBadge color="success" variant="subtle" size="sm">總結與評量</UBadge>
           <UBadge color="neutral" variant="soft" size="sm">12 張字卡 · 6 題測驗 · 7 題實戰</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           核心概念字卡、隨堂測驗與實戰習題
         </h2>
       </div>
-      <div class="text-xs font-semibold text-slate-600 bg-stone-100 rounded-lg px-3 py-1.5 self-start sm:self-auto">
+      <div class="text-xs font-semibold text-slate-600 dark:text-stone-400 bg-stone-100 dark:bg-stone-800 rounded-lg px-3 py-1.5 self-start sm:self-auto">
         測驗進度：已答 {{ answeredCount }} / {{ quizQuestions.length }} 題（答對 {{ correctCount }} 題）
       </div>
     </div>
@@ -303,8 +303,8 @@ const practiceProblems = [
     <!-- 1. Key Concepts Flashcards -->
     <div class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-          <UIcon name="i-lucide-layers-3" class="w-4 h-4 text-indigo-600 shrink-0" />
+        <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100 flex items-center gap-2">
+          <UIcon name="i-lucide-layers-3" class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
           一、核心概念翻轉字卡（點擊卡片查看白話定義與實例）
         </h3>
       </div>
@@ -317,17 +317,17 @@ const practiceProblems = [
           class="text-left rounded-xl border p-4 transition-all cursor-pointer min-h-[132px] flex flex-col justify-between"
           :class="
             flippedIds[card.id]
-              ? 'border-indigo-300 bg-indigo-50/50 shadow-sm'
-              : 'border-stone-200 bg-stone-50/60 hover:border-indigo-300 hover:bg-white'
+              ? 'border-indigo-300 dark:border-indigo-700 bg-indigo-50/50 dark:bg-indigo-950/35 shadow-sm'
+              : 'border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-white dark:hover:bg-stone-900'
           "
           @click="toggleCard(card.id)"
         >
           <template v-if="!flippedIds[card.id]">
             <div>
-              <div class="text-xs font-mono text-indigo-600 font-semibold">{{ card.termEn }}</div>
-              <div class="text-base font-bold text-slate-900 mt-1">{{ card.termZh }}</div>
+              <div class="text-xs font-mono text-indigo-600 dark:text-indigo-400 font-semibold">{{ card.termEn }}</div>
+              <div class="text-base font-bold text-slate-900 dark:text-stone-100 mt-1">{{ card.termZh }}</div>
             </div>
-            <div class="text-[11px] text-slate-400 flex items-center gap-1 mt-3">
+            <div class="text-[11px] text-slate-400 dark:text-stone-500 flex items-center gap-1 mt-3">
               <UIcon name="i-lucide-rotate-cw" class="w-3.5 h-3.5" />
               點擊翻面查看定義
             </div>
@@ -335,11 +335,11 @@ const practiceProblems = [
           <template v-else>
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-indigo-900">{{ card.termZh }}</span>
-                <span class="text-[11px] font-mono text-indigo-600">{{ card.termEn }}</span>
+                <span class="text-xs font-bold text-indigo-900 dark:text-indigo-200">{{ card.termZh }}</span>
+                <span class="text-[11px] font-mono text-indigo-600 dark:text-indigo-400">{{ card.termEn }}</span>
               </div>
-              <p class="text-xs text-slate-700 leading-relaxed">{{ card.definition }}</p>
-              <p class="text-[11px] text-slate-600 bg-white/80 rounded-lg p-2 border border-indigo-100 leading-relaxed">
+              <p class="text-xs text-slate-700 dark:text-stone-300 leading-relaxed">{{ card.definition }}</p>
+              <p class="text-[11px] text-slate-600 dark:text-stone-400 bg-white/80 dark:bg-stone-900/80 rounded-lg p-2 border border-indigo-100 dark:border-indigo-900/60 leading-relaxed">
                 {{ card.example }}
               </p>
             </div>
@@ -348,12 +348,12 @@ const practiceProblems = [
       </div>
     </div>
 
-    <hr class="border-stone-200" />
+    <hr class="border-stone-200 dark:border-stone-800" />
 
     <!-- 2. Quick Check Multiple Choice -->
     <div class="space-y-4">
-      <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-        <UIcon name="i-lucide-check-square" class="w-4 h-4 text-emerald-600 shrink-0" />
+      <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100 flex items-center gap-2">
+        <UIcon name="i-lucide-check-square" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
         二、隨堂單選測驗（即時批改並自動儲存進度）
       </h3>
 
@@ -361,9 +361,9 @@ const practiceProblems = [
         <div
           v-for="q in quizQuestions"
           :key="q.id"
-          class="rounded-xl border border-stone-200 bg-stone-50/40 p-4 space-y-3"
+          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 space-y-3"
         >
-          <p class="text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">{{ q.question }}</p>
+          <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-stone-100 leading-relaxed">{{ q.question }}</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button
               v-for="opt in q.options"
@@ -373,9 +373,9 @@ const practiceProblems = [
               :class="
                 progress.quizAnswers[q.id] === opt.id
                   ? opt.id === q.correctId
-                    ? 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold'
-                    : 'border-rose-500 bg-rose-50 text-rose-950 font-semibold'
-                  : 'border-stone-200 bg-white hover:border-indigo-300 text-slate-700'
+                    ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-950 dark:text-emerald-100 font-semibold'
+                    : 'border-rose-500 bg-rose-50 dark:bg-rose-950/35 text-rose-950 dark:text-rose-100 font-semibold'
+                  : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 hover:border-indigo-300 dark:hover:border-indigo-700 text-slate-700 dark:text-stone-300'
               "
               @click="selectAnswer(q, opt.id)"
             >
@@ -389,8 +389,8 @@ const practiceProblems = [
             class="rounded-lg p-3 text-xs leading-relaxed border"
             :class="
               progress.quizAnswers[q.id] === q.correctId
-                ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                : 'bg-rose-50 border-rose-200 text-rose-900'
+                ? 'bg-emerald-50 dark:bg-emerald-950/35 border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200'
+                : 'bg-rose-50 dark:bg-rose-950/35 border-rose-200 dark:border-rose-800/70 text-rose-900 dark:text-rose-200'
             "
           >
             <strong>{{ progress.quizAnswers[q.id] === q.correctId ? '答對了！' : `再檢視一下（正解為 ${q.correctId.toUpperCase()}）：` }}</strong>
@@ -400,19 +400,19 @@ const practiceProblems = [
       </div>
     </div>
 
-    <hr class="border-stone-200" />
+    <hr class="border-stone-200 dark:border-stone-800" />
 
     <!-- 3. Problems and Applications -->
     <div class="space-y-3">
-      <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-        <UIcon name="i-lucide-book-open-check" class="w-4 h-4 text-amber-600 shrink-0" />
+      <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100 flex items-center gap-2">
+        <UIcon name="i-lucide-book-open-check" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
         三、精選實戰應用題（展開查看逐步詳解）
       </h3>
       <UAccordion
         :items="practiceProblems"
         type="multiple"
         :ui="{
-          body: 'whitespace-pre-line text-xs sm:text-sm text-slate-700 leading-relaxed bg-stone-50/70 rounded-lg p-3.5'
+          body: 'whitespace-pre-line text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed bg-stone-50/70 dark:bg-stone-800/60 rounded-lg p-3.5'
         }"
       />
     </div>

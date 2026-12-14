@@ -98,7 +98,7 @@ const correctCount = computed(() =>
 <template>
   <section
     id="sec-market-spectrum"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-6"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-6"
   >
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -107,7 +107,7 @@ const correctCount = computed(() =>
           <UBadge color="primary" variant="subtle" size="sm">核心概念 · 市場結構光譜</UBadge>
           <UBadge color="neutral" variant="soft" size="sm">不完全競爭</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           介於獨占與完全競爭之間：獨占性競爭（Monopolistic Competition）
         </h2>
       </div>
@@ -124,22 +124,22 @@ const correctCount = computed(() =>
 
     <!-- Self-Contained Background Story -->
     <div
-      class="rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700"
+      class="rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300"
     >
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         背景故事 · 假期前走進書店的經濟謎題
       </div>
       想像你在放長假前走進一間書店，想挑一本書陪伴旅程。書架上擺滿懸疑推理、驚悚小說、歷史傳記與奇幻愛情，成千上萬位作者與出版社都在爭奪你的目光，任何人都可以寫書出版，因此這個行業多數人並不好賺——這聽起來很像「競爭市場」。但翻到書背看定價，一本精裝小說竟然要賣
-      <strong class="text-slate-900">$25</strong>，而印刷廠多印一本的邊際成本不到
-      <strong class="text-slate-900">$5</strong>！因為每本書的故事都是獨一無二的，出版社握有一定的定價權——這又有點像「獨占」。這種同時混合「獨占」與「競爭」特質的市場，經濟學稱之為<strong class="text-indigo-700">獨占性競爭（Monopolistic Competition）</strong>。
+      <strong class="text-slate-900 dark:text-stone-100">$25</strong>，而印刷廠多印一本的邊際成本不到
+      <strong class="text-slate-900 dark:text-stone-100">$5</strong>！因為每本書的故事都是獨一無二的，出版社握有一定的定價權——這又有點像「獨占」。這種同時混合「獨占」與「競爭」特質的市場，經濟學稱之為<strong class="text-indigo-700 dark:text-indigo-300">獨占性競爭（Monopolistic Competition）</strong>。
     </div>
 
     <!-- Interactive 4-Market Structure Decision Tree SVG + Inspector -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
-      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="text-xs font-semibold text-slate-700">點擊下方四種市場節點，查看分類邏輯</span>
-          <span class="text-xs text-slate-500">兩道判斷問題 → 四大市場結構</span>
+          <span class="text-xs font-semibold text-slate-700 dark:text-stone-300">點擊下方四種市場節點，查看分類邏輯</span>
+          <span class="text-xs text-slate-500 dark:text-stone-400">兩道判斷問題 → 四大市場結構</span>
         </div>
 
         <svg
@@ -155,7 +155,7 @@ const correctCount = computed(() =>
             width="170"
             height="34"
             rx="8"
-            fill="#0f766e"
+            fill="var(--econ-svg-teal-text)"
           />
           <text
             x="230"
@@ -203,13 +203,13 @@ const correctCount = computed(() =>
           />
 
           <!-- Branch Labels Q1 -->
-          <text x="104" y="102" text-anchor="middle" class="fill-slate-600 text-[11px] font-semibold">
+          <text x="104" y="102" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[11px] font-semibold">
             僅 1 家
           </text>
-          <text x="184" y="102" text-anchor="middle" class="fill-slate-600 text-[11px] font-semibold">
+          <text x="184" y="102" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[11px] font-semibold">
             少數幾家
           </text>
-          <text x="328" y="70" text-anchor="middle" class="fill-slate-600 text-[11px] font-semibold">
+          <text x="328" y="70" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[11px] font-semibold">
             眾多廠商
           </text>
 
@@ -249,10 +249,10 @@ const correctCount = computed(() =>
             :stroke-width="selectedStructure === 'perfect-competition' ? 3 : 1.5"
           />
 
-          <text x="275" y="150" text-anchor="middle" class="fill-indigo-700 text-[11px] font-semibold">
+          <text x="275" y="150" text-anchor="middle" class="fill-indigo-700 dark:fill-indigo-300 text-[11px] font-semibold">
             差異化產品
           </text>
-          <text x="412" y="150" text-anchor="middle" class="fill-emerald-700 text-[11px] font-semibold">
+          <text x="412" y="150" text-anchor="middle" class="fill-emerald-700 dark:fill-emerald-300 text-[11px] font-semibold">
             同質產品
           </text>
 
@@ -268,16 +268,16 @@ const correctCount = computed(() =>
               :stroke="selectedStructure === 'monopoly' ? '#e11d48' : '#cbd5e1'"
               :stroke-width="selectedStructure === 'monopoly' ? 2.5 : 1.5"
             />
-            <text x="58" y="188" text-anchor="middle" class="fill-rose-700 text-[12px] font-bold">
+            <text x="58" y="188" text-anchor="middle" class="fill-rose-700 dark:fill-rose-300 text-[12px] font-bold">
               獨占
             </text>
-            <text x="58" y="204" text-anchor="middle" class="fill-slate-500 text-[10px]">
+            <text x="58" y="204" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400 text-[10px]">
               Monopoly
             </text>
-            <text x="58" y="226" text-anchor="middle" class="fill-slate-600 text-[11px]">
+            <text x="58" y="226" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[11px]">
               • 自來水
             </text>
-            <text x="58" y="244" text-anchor="middle" class="fill-slate-600 text-[11px]">
+            <text x="58" y="244" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[11px]">
               • 地方電力
             </text>
           </g>
@@ -294,16 +294,16 @@ const correctCount = computed(() =>
               :stroke="selectedStructure === 'oligopoly' ? '#d97706' : '#cbd5e1'"
               :stroke-width="selectedStructure === 'oligopoly' ? 2.5 : 1.5"
             />
-            <text x="170" y="188" text-anchor="middle" class="fill-amber-700 text-[12px] font-bold">
+            <text x="170" y="188" text-anchor="middle" class="fill-amber-700 dark:fill-amber-300 text-[12px] font-bold">
               寡占
             </text>
-            <text x="170" y="204" text-anchor="middle" class="fill-slate-500 text-[10px]">
+            <text x="170" y="204" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400 text-[10px]">
               Oligopoly
             </text>
-            <text x="170" y="226" text-anchor="middle" class="fill-slate-600 text-[11px]">
+            <text x="170" y="226" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[11px]">
               • 香菸
             </text>
-            <text x="170" y="244" text-anchor="middle" class="fill-slate-600 text-[11px]">
+            <text x="170" y="244" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[11px]">
               • 飛機製造
             </text>
           </g>
@@ -320,16 +320,16 @@ const correctCount = computed(() =>
               :stroke="selectedStructure === 'monopolistic-competition' ? '#4f46e5' : '#cbd5e1'"
               :stroke-width="selectedStructure === 'monopolistic-competition' ? 2.5 : 1.5"
             />
-            <text x="286" y="188" text-anchor="middle" class="fill-indigo-700 text-[12px] font-bold">
+            <text x="286" y="188" text-anchor="middle" class="fill-indigo-700 dark:fill-indigo-300 text-[12px] font-bold">
               獨占性競爭
             </text>
-            <text x="286" y="204" text-anchor="middle" class="fill-slate-500 text-[10px]">
+            <text x="286" y="204" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400 text-[10px]">
               Monop. Comp.
             </text>
-            <text x="286" y="226" text-anchor="middle" class="fill-slate-600 text-[11px]">
+            <text x="286" y="226" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[11px]">
               • 小說與電影
             </text>
-            <text x="286" y="244" text-anchor="middle" class="fill-slate-600 text-[11px]">
+            <text x="286" y="244" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[11px]">
               • 餐廳與咖啡
             </text>
           </g>
@@ -346,16 +346,16 @@ const correctCount = computed(() =>
               :stroke="selectedStructure === 'perfect-competition' ? '#059669' : '#cbd5e1'"
               :stroke-width="selectedStructure === 'perfect-competition' ? 2.5 : 1.5"
             />
-            <text x="401" y="188" text-anchor="middle" class="fill-emerald-700 text-[12px] font-bold">
+            <text x="401" y="188" text-anchor="middle" class="fill-emerald-700 dark:fill-emerald-300 text-[12px] font-bold">
               完全競爭
             </text>
-            <text x="401" y="204" text-anchor="middle" class="fill-slate-500 text-[10px]">
+            <text x="401" y="204" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400 text-[10px]">
               Perfect Comp.
             </text>
-            <text x="401" y="226" text-anchor="middle" class="fill-slate-600 text-[11px]">
+            <text x="401" y="226" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[11px]">
               • 小麥
             </text>
-            <text x="401" y="244" text-anchor="middle" class="fill-slate-600 text-[11px]">
+            <text x="401" y="244" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[11px]">
               • 精煉銅
             </text>
           </g>
@@ -364,11 +364,11 @@ const correctCount = computed(() =>
 
       <!-- Selected Structure Detail Card -->
       <div class="lg:col-span-5 min-w-0 space-y-4">
-        <div class="rounded-xl border border-stone-200 bg-white p-4 space-y-3">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-base font-bold text-slate-900">
+            <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">
               {{ structureMeta[selectedStructure].labelZh }}
-              <span class="text-xs font-normal text-slate-500">
+              <span class="text-xs font-normal text-slate-500 dark:text-stone-400">
                 ({{ structureMeta[selectedStructure].labelEn }})
               </span>
             </h3>
@@ -376,21 +376,21 @@ const correctCount = computed(() =>
               目前檢視
             </UBadge>
           </div>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-stone-400 leading-relaxed">
             {{ structureMeta[selectedStructure].summary }}
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-            <div class="rounded-lg bg-stone-50 p-2.5 border border-stone-100">
-              <div class="text-slate-500 mb-0.5">廠商數量</div>
-              <div class="font-semibold text-slate-800">{{ structureMeta[selectedStructure].firmCount }}</div>
+            <div class="rounded-lg bg-stone-50 dark:bg-stone-800/60 p-2.5 border border-stone-100 dark:border-stone-800/80">
+              <div class="text-slate-500 dark:text-stone-400 mb-0.5">廠商數量</div>
+              <div class="font-semibold text-slate-800 dark:text-stone-200">{{ structureMeta[selectedStructure].firmCount }}</div>
             </div>
-            <div class="rounded-lg bg-stone-50 p-2.5 border border-stone-100">
-              <div class="text-slate-500 mb-0.5">產品特質</div>
-              <div class="font-semibold text-slate-800">{{ structureMeta[selectedStructure].productType }}</div>
+            <div class="rounded-lg bg-stone-50 dark:bg-stone-800/60 p-2.5 border border-stone-100 dark:border-stone-800/80">
+              <div class="text-slate-500 dark:text-stone-400 mb-0.5">產品特質</div>
+              <div class="font-semibold text-slate-800 dark:text-stone-200">{{ structureMeta[selectedStructure].productType }}</div>
             </div>
-            <div class="rounded-lg bg-stone-50 p-2.5 border border-stone-100 sm:col-span-2">
-              <div class="text-slate-500 mb-0.5">定價能力與常見例子</div>
-              <div class="font-semibold text-slate-800">
+            <div class="rounded-lg bg-stone-50 dark:bg-stone-800/60 p-2.5 border border-stone-100 dark:border-stone-800/80 sm:col-span-2">
+              <div class="text-slate-500 dark:text-stone-400 mb-0.5">定價能力與常見例子</div>
+              <div class="font-semibold text-slate-800 dark:text-stone-200">
                 {{ structureMeta[selectedStructure].pricingPower }} · {{ structureMeta[selectedStructure].examples }}
               </div>
             </div>
@@ -398,12 +398,12 @@ const correctCount = computed(() =>
         </div>
 
         <!-- 3 Core Attributes of Monopolistic Competition -->
-        <div class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-4 space-y-2">
-          <div class="text-xs font-bold text-indigo-800 flex items-center gap-1.5">
+        <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 space-y-2">
+          <div class="text-xs font-bold text-indigo-800 dark:text-indigo-300 flex items-center gap-1.5">
             <UIcon name="i-lucide-sparkles" class="w-4 h-4" />
             獨占性競爭的三大核心特徵
           </div>
-          <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-4">
+          <ul class="text-xs sm:text-sm text-slate-700 dark:text-stone-300 space-y-1.5 list-disc pl-4">
             <li>
               <strong>眾多賣家（Many Sellers）</strong>：許多廠商同時爭奪同一群顧客，個別廠商規模相對市場很小。
             </li>
@@ -419,13 +419,13 @@ const correctCount = computed(() =>
     </div>
 
     <!-- Four-Firm Concentration Ratio Bar Chart -->
-    <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-3">
+    <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <h3 class="text-sm sm:text-base font-bold text-slate-900">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100">
             怎麼區分「寡占」與「獨占性競爭」？看四大廠商集中度（Concentration Ratio）
           </h3>
-          <p class="text-xs text-slate-600 mt-0.5">
+          <p class="text-xs text-slate-600 dark:text-stone-400 mt-0.5">
             衡量市場上最大的四家廠商合計佔總產量的百分比。多數產業低於 50%；高度集中者（如 75%～98%）屬於典型寡占。
           </p>
         </div>
@@ -445,12 +445,12 @@ const correctCount = computed(() =>
             (i) => showAllConcentration || i.structure === 'oligopoly'
           )"
           :key="ind.id"
-          class="rounded-lg bg-white border border-stone-200 p-3 space-y-1.5"
+          class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3 space-y-1.5"
         >
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-            <span class="font-semibold text-slate-800">
+            <span class="font-semibold text-slate-800 dark:text-stone-200">
               {{ ind.nameZh }}
-              <span class="text-xs font-normal text-slate-500">({{ ind.nameEn }})</span>
+              <span class="text-xs font-normal text-slate-500 dark:text-stone-400">({{ ind.nameEn }})</span>
             </span>
             <div class="flex items-center gap-2">
               <UBadge
@@ -460,19 +460,19 @@ const correctCount = computed(() =>
               >
                 {{ ind.structure === 'oligopoly' ? '寡占' : '多數競爭產業' }}
               </UBadge>
-              <span class="font-mono font-bold text-slate-900">
+              <span class="font-mono font-bold text-slate-900 dark:text-stone-100">
                 {{ ind.id === 'typical-mc' ? '< 50%' : `${ind.ratio}%` }}
               </span>
             </div>
           </div>
-          <div class="h-2.5 w-full rounded-full bg-stone-100 overflow-hidden">
+          <div class="h-2.5 w-full rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
             <div
               class="h-full rounded-full transition-all duration-300"
               :class="ind.structure === 'oligopoly' ? 'bg-amber-500' : 'bg-indigo-500'"
               :style="{ width: `${ind.ratio}%` }"
             />
           </div>
-          <p class="text-xs text-slate-500">{{ ind.note }}</p>
+          <p class="text-xs text-slate-500 dark:text-stone-400">{{ ind.note }}</p>
         </div>
       </div>
     </div>
@@ -481,10 +481,10 @@ const correctCount = computed(() =>
     <div class="space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <h3 class="text-sm sm:text-base font-bold text-slate-900">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100">
             實戰分類挑戰：幫 10 種日常商品找到對應的市場結構
           </h3>
-          <p class="text-xs text-slate-600">
+          <p class="text-xs text-slate-600 dark:text-stone-400">
             現實世界的界線有時並不絕對，試著依照「賣家數量」與「產品差異化程度」做出最佳判斷。
           </p>
         </div>
@@ -500,19 +500,19 @@ const correctCount = computed(() =>
           class="rounded-xl border p-3.5 space-y-2.5 transition-colors"
           :class="
             !userAnswers[item.id]
-              ? 'border-stone-200 bg-white'
+              ? 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900'
               : userAnswers[item.id] === item.answer
-                ? 'border-emerald-300 bg-emerald-50/40'
-                : 'border-rose-300 bg-rose-50/40'
+                ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50/40 dark:bg-emerald-950/30'
+                : 'border-rose-300 dark:border-rose-700 bg-rose-50/40 dark:bg-rose-950/30'
           "
         >
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="font-bold text-sm text-slate-900">
+              <div class="font-bold text-sm text-slate-900 dark:text-stone-100">
                 {{ item.nameZh }}
-                <span class="text-xs font-normal text-slate-500">({{ item.nameEn }})</span>
+                <span class="text-xs font-normal text-slate-500 dark:text-stone-400">({{ item.nameEn }})</span>
               </div>
-              <div class="text-xs text-slate-500 mt-0.5">
+              <div class="text-xs text-slate-500 dark:text-stone-400 mt-0.5">
                 提示：{{ item.firmCountHint }} · {{ item.productHint }}
               </div>
             </div>
@@ -547,8 +547,8 @@ const correctCount = computed(() =>
 
           <p
             v-if="userAnswers[item.id]"
-            class="text-xs leading-relaxed pt-1 border-t border-stone-200/70"
-            :class="userAnswers[item.id] === item.answer ? 'text-emerald-800' : 'text-rose-800'"
+            class="text-xs leading-relaxed pt-1 border-t border-stone-200/70 dark:border-stone-800/70"
+            :class="userAnswers[item.id] === item.answer ? 'text-emerald-800 dark:text-emerald-300' : 'text-rose-800 dark:text-rose-300'"
           >
             {{ item.explanation }}
           </p>

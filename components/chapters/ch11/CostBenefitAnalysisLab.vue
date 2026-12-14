@@ -91,7 +91,7 @@ const valuationMethods = [
 <template>
   <section
     id="sec-cost-benefit"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-5"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-5"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -99,7 +99,7 @@ const valuationMethods = [
           <UBadge color="primary" variant="subtle" size="sm">公共決策 · 成本效益分析</UBadge>
           <UBadge color="neutral" variant="soft" size="sm">Cost–Benefit Analysis</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           一條人命值多少錢？沒有市場價格時，政府怎麼算帳？
         </h2>
       </div>
@@ -115,8 +115,8 @@ const valuationMethods = [
     </div>
 
     <!-- Self-contained narrative hook -->
-    <div class="rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+    <div class="rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 鎮議員的紅綠燈預算審查
       </div>
       想像你剛當選小鎮鎮議員，鎮上的交通工程師帶著一份提案來找你：某個目前只有停車標誌的路口，只要花 <strong>$10,000</strong> 裝設並維護一座紅綠燈，就能把號誌使用壽命內發生致命車禍的風險從 <strong>1.6%</strong> 降到 <strong>1.1%</strong>（降低 0.5 個百分點）。工程成本是用「美元」衡量，但效益卻是「拯救生命的可能性」——要做出理性決策，我們必須進行<strong>成本效益分析（Cost–Benefit Analysis）</strong>，將兩者換算成同一種單位。
@@ -125,27 +125,27 @@ const valuationMethods = [
     <!-- Interactive Calculator + SVG -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <!-- Sliders -->
-      <div class="lg:col-span-5 space-y-4 min-w-0 rounded-xl border border-stone-200 bg-stone-50/50 p-4">
+      <div class="lg:col-span-5 space-y-4 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4">
         <div class="space-y-1.5">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700 dark:text-stone-300">
             <span>紅綠燈建設與維護總成本</span>
-            <span class="font-bold text-amber-700">{{ formatCh11Currency(projectCost) }}</span>
+            <span class="font-bold text-amber-700 dark:text-amber-300">{{ formatCh11Currency(projectCost) }}</span>
           </div>
           <USlider v-model="projectCost" :min="5000" :max="100000" :step="5000" color="secondary" @update:model-value="onInteract" />
         </div>
 
         <div class="space-y-1.5">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700 dark:text-stone-300">
             <span>安裝前致命車禍風險</span>
-            <span class="font-bold text-rose-700">{{ baselineRiskPct.toFixed(1) }}%</span>
+            <span class="font-bold text-rose-700 dark:text-rose-300">{{ baselineRiskPct.toFixed(1) }}%</span>
           </div>
           <USlider v-model="baselineRiskPct" :min="0.5" :max="2.5" :step="0.1" color="error" @update:model-value="onInteract" />
         </div>
 
         <div class="space-y-1.5">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700 dark:text-stone-300">
             <span>安裝後致命車禍風險</span>
-            <span class="font-bold text-emerald-700">{{ postRiskPct.toFixed(1) }}%</span>
+            <span class="font-bold text-emerald-700 dark:text-emerald-300">{{ postRiskPct.toFixed(1) }}%</span>
           </div>
           <USlider
             v-model="postRiskPct"
@@ -158,27 +158,27 @@ const valuationMethods = [
         </div>
 
         <div class="space-y-1.5">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700 dark:text-stone-300">
             <span>統計生命價值（VSL）</span>
-            <span class="font-bold text-indigo-700">${{ vslMillions }} 百萬美元</span>
+            <span class="font-bold text-indigo-700 dark:text-indigo-300">${{ vslMillions }} 百萬美元</span>
           </div>
           <USlider v-model="vslMillions" :min="2" :max="15" :step="1" color="primary" @update:model-value="onInteract" />
         </div>
 
-        <div class="rounded-lg bg-white border border-stone-200 p-3 text-xs text-slate-600 space-y-1">
+        <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3 text-xs text-slate-600 dark:text-stone-400 space-y-1">
           <div>
-            預期效益 = 風險降幅 <strong class="text-slate-900">{{ cba.riskReductionPct.toFixed(1) }}%</strong> ×
-            <strong class="text-indigo-700">${{ vslMillions }}M</strong>
+            預期效益 = 風險降幅 <strong class="text-slate-900 dark:text-stone-100">{{ cba.riskReductionPct.toFixed(1) }}%</strong> ×
+            <strong class="text-indigo-700 dark:text-indigo-300">${{ vslMillions }}M</strong>
           </div>
           <div>
-            損益兩平所需最低風險降幅：<strong class="text-slate-900">{{ cba.breakEvenRiskReductionPct.toFixed(2) }}%</strong>
+            損益兩平所需最低風險降幅：<strong class="text-slate-900 dark:text-stone-100">{{ cba.breakEvenRiskReductionPct.toFixed(2) }}%</strong>
           </div>
         </div>
       </div>
 
       <!-- SVG Chart + Verdict -->
       <div class="lg:col-span-7 space-y-4 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
           <svg
             viewBox="0 0 410 220"
             class="w-full h-auto max-w-full select-none"
@@ -186,21 +186,21 @@ const valuationMethods = [
             aria-label="紅綠燈成本效益分析與損益兩平邊界圖"
           >
             <!-- Grid lines -->
-            <line x1="56" y1="36" x2="56" y2="184" stroke="#64748b" stroke-width="1.5" />
-            <line x1="56" y1="184" x2="386" y2="184" stroke="#64748b" stroke-width="1.5" />
+            <line x1="56" y1="36" x2="56" y2="184" stroke="var(--econ-svg-muted-slate)" stroke-width="1.5" />
+            <line x1="56" y1="184" x2="386" y2="184" stroke="var(--econ-svg-muted-slate)" stroke-width="1.5" />
 
             <!-- Y axis ticks -->
-            <text x="50" y="188" text-anchor="end" class="fill-slate-500" font-size="10">$0</text>
-            <text x="50" y="139" text-anchor="end" class="fill-slate-500" font-size="10">$40k</text>
-            <text x="50" y="90" text-anchor="end" class="fill-slate-500" font-size="10">$80k</text>
-            <text x="50" y="42" text-anchor="end" class="fill-slate-500" font-size="10">$120k</text>
+            <text x="50" y="188" text-anchor="end" class="fill-slate-500 dark:fill-stone-400" font-size="10">$0</text>
+            <text x="50" y="139" text-anchor="end" class="fill-slate-500 dark:fill-stone-400" font-size="10">$40k</text>
+            <text x="50" y="90" text-anchor="end" class="fill-slate-500 dark:fill-stone-400" font-size="10">$80k</text>
+            <text x="50" y="42" text-anchor="end" class="fill-slate-500 dark:fill-stone-400" font-size="10">$120k</text>
 
             <!-- X axis ticks -->
-            <text x="56" y="200" text-anchor="middle" class="fill-slate-500" font-size="10">0%</text>
-            <text x="163" y="200" text-anchor="middle" class="fill-slate-500" font-size="10">0.5%</text>
-            <text x="269" y="200" text-anchor="middle" class="fill-slate-500" font-size="10">1.0%</text>
-            <text x="376" y="200" text-anchor="middle" class="fill-slate-500" font-size="10">1.5%</text>
-            <text x="220" y="216" text-anchor="middle" class="fill-slate-700 font-semibold" font-size="11">
+            <text x="56" y="200" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400" font-size="10">0%</text>
+            <text x="163" y="200" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400" font-size="10">0.5%</text>
+            <text x="269" y="200" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400" font-size="10">1.0%</text>
+            <text x="376" y="200" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400" font-size="10">1.5%</text>
+            <text x="220" y="216" text-anchor="middle" class="fill-slate-700 dark:fill-stone-200 font-semibold" font-size="11">
               致命事故風險降幅（百分點）
             </text>
 
@@ -218,7 +218,7 @@ const valuationMethods = [
               x="378"
               :y="Math.max(46, yToSvg(projectCost) - 6)"
               text-anchor="end"
-              class="fill-amber-700 font-bold"
+              class="fill-amber-700 dark:fill-amber-300 font-bold"
               font-size="11"
             >
               成本 {{ formatCh11Currency(projectCost) }}
@@ -237,7 +237,7 @@ const valuationMethods = [
               :x="Math.min(370, benefitLineEnd.x - 4)"
               :y="Math.max(48, benefitLineEnd.y + 14)"
               text-anchor="end"
-              class="fill-indigo-700 font-bold"
+              class="fill-indigo-700 dark:fill-indigo-300 font-bold"
               font-size="11"
             >
               預期效益線
@@ -249,7 +249,7 @@ const valuationMethods = [
               y1="184"
               :x2="xToSvg(cba.riskReductionPct)"
               :y2="yToSvg(cba.expectedBenefit)"
-              stroke="#94a3b8"
+              stroke="var(--econ-svg-muted-slate)"
               stroke-width="1.2"
               stroke-dasharray="3 3"
             />
@@ -258,7 +258,7 @@ const valuationMethods = [
               :cy="yToSvg(cba.expectedBenefit)"
               r="6"
               :fill="cba.approved ? '#10b981' : '#e11d48'"
-              stroke="#ffffff"
+              stroke="var(--econ-svg-point-stroke)"
               stroke-width="2"
             />
           </svg>
@@ -266,23 +266,23 @@ const valuationMethods = [
 
         <!-- KPI Summary -->
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <div class="rounded-xl border border-stone-200 bg-white p-3">
-            <div class="text-xs text-slate-500">預期社會效益</div>
-            <div class="text-base sm:text-lg font-bold text-indigo-700 mt-0.5">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+            <div class="text-xs text-slate-500 dark:text-stone-400">預期社會效益</div>
+            <div class="text-base sm:text-lg font-bold text-indigo-700 dark:text-indigo-300 mt-0.5">
               {{ formatCh11Currency(cba.expectedBenefit) }}
             </div>
           </div>
-          <div class="rounded-xl border border-stone-200 bg-white p-3">
-            <div class="text-xs text-slate-500">社會淨效益（效益 − 成本）</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+            <div class="text-xs text-slate-500 dark:text-stone-400">社會淨效益（效益 − 成本）</div>
             <div
               class="text-base sm:text-lg font-bold mt-0.5"
-              :class="cba.netBenefit >= 0 ? 'text-emerald-700' : 'text-rose-700'"
+              :class="cba.netBenefit >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'"
             >
               {{ formatCh11Currency(cba.netBenefit) }}
             </div>
           </div>
-          <div class="col-span-2 sm:col-span-1 rounded-xl border border-stone-200 bg-white p-3">
-            <div class="text-xs text-slate-500">建議決策</div>
+          <div class="col-span-2 sm:col-span-1 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+            <div class="text-xs text-slate-500 dark:text-stone-400">建議決策</div>
             <div class="mt-1">
               <UBadge :color="cba.approved ? 'success' : 'error'" variant="solid" size="sm">
                 {{ cba.approved ? '核准興建（效益 ≥ 成本）' : '暫緩／駁回（成本過高）' }}
@@ -295,18 +295,18 @@ const valuationMethods = [
 
     <!-- Three Valuation Methods Comparison -->
     <div class="space-y-3">
-      <h3 class="text-sm sm:text-base font-bold text-slate-900">
+      <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100">
         經濟學家如何估算「生命的隱含價值」？
       </h3>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div
           v-for="m in valuationMethods"
           :key="m.id"
-          class="rounded-xl border border-stone-200 bg-stone-50/40 p-4 space-y-2"
+          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 space-y-2"
         >
           <UBadge :color="m.badgeColor" variant="subtle" size="xs">{{ m.badge }}</UBadge>
-          <div class="text-sm font-bold text-slate-900">{{ m.title }}</div>
-          <p class="text-xs text-slate-600 leading-relaxed">{{ m.summary }}</p>
+          <div class="text-sm font-bold text-slate-900 dark:text-stone-100">{{ m.title }}</div>
+          <p class="text-xs text-slate-600 dark:text-stone-400 leading-relaxed">{{ m.summary }}</p>
         </div>
       </div>
     </div>

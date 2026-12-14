@@ -97,7 +97,7 @@ const optionLabel: Record<VotingOption, string> = {
 <template>
   <section
     id="sec-voting-paradox"
-    class="bg-white border border-stone-200 rounded-2xl shadow-sm p-4 sm:p-6 lg:p-8 space-y-6"
+    class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-sm p-4 sm:p-6 lg:p-8 space-y-6"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -105,10 +105,10 @@ const optionLabel: Record<VotingOption, string> = {
           <UBadge color="primary" variant="subtle" size="sm">政治經濟學 · 社會選擇</UBadge>
           <UBadge color="error" variant="soft" size="sm">投票制度限制</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           3. 孔多塞投票悖論與阿羅不可能定理
         </h2>
-        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-stone-400 mt-0.5">
           The Condorcet Voting Paradox &amp; Arrow's Impossibility Theorem
         </p>
       </div>
@@ -125,9 +125,9 @@ const optionLabel: Record<VotingOption, string> = {
 
     <!-- Self-contained Background Story -->
     <div
-      class="rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700"
+      class="rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300"
     >
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 蓋在哪裡才算「多數民意」？
       </div>
       市場失靈時，我們常期待政府介入；但<strong>政治經濟學（Political Economy，又稱公共選擇理論）</strong>提醒我們：政府本身也是不完美的制度。假設小鎮要興建一座新公園，有 <strong>A（河濱）、B（市中心）、C（山丘）</strong>三個候選地點，鎮民剛好分成三派。如果鎮長用「兩兩多數決」投票，會發生什麼令人震驚的現象？
@@ -136,36 +136,36 @@ const optionLabel: Record<VotingOption, string> = {
     <!-- Voter Distribution Table & Sliders -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <div class="lg:col-span-5 space-y-4 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-4">
-          <div class="text-sm font-semibold text-slate-800">調整三大選民陣營的人數比例</div>
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-4">
+          <div class="text-sm font-semibold text-slate-800 dark:text-stone-200">調整三大選民陣營的人數比例</div>
 
           <div class="space-y-3">
             <div class="space-y-1">
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span class="font-medium text-slate-700">第一類（偏好：A &gt; B &gt; C）</span>
-                <span class="font-mono font-bold text-indigo-700">{{ share1 }}%</span>
+                <span class="font-medium text-slate-700 dark:text-stone-300">第一類（偏好：A &gt; B &gt; C）</span>
+                <span class="font-mono font-bold text-indigo-700 dark:text-indigo-300">{{ share1 }}%</span>
               </div>
               <USlider v-model="share1" :min="5" :max="70" :step="5" color="primary" />
             </div>
 
             <div class="space-y-1">
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span class="font-medium text-slate-700">第二類（偏好：B &gt; C &gt; A）</span>
-                <span class="font-mono font-bold text-amber-700">{{ share2 }}%</span>
+                <span class="font-medium text-slate-700 dark:text-stone-300">第二類（偏好：B &gt; C &gt; A）</span>
+                <span class="font-mono font-bold text-amber-700 dark:text-amber-300">{{ share2 }}%</span>
               </div>
               <USlider v-model="share2" :min="5" :max="70" :step="5" color="secondary" />
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs pt-1 border-t border-stone-200">
-              <span class="font-medium text-slate-700">第三類（偏好：C &gt; A &gt; B）</span>
-              <span class="font-mono font-bold text-emerald-700">{{ share3 }}%（自動補滿 100%）</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs pt-1 border-t border-stone-200 dark:border-stone-800">
+              <span class="font-medium text-slate-700 dark:text-stone-300">第三類（偏好：C &gt; A &gt; B）</span>
+              <span class="font-mono font-bold text-emerald-700 dark:text-emerald-300">{{ share3 }}%（自動補滿 100%）</span>
             </div>
           </div>
 
           <div class="w-full overflow-x-auto">
             <table class="w-full text-xs text-center border-collapse">
               <thead>
-                <tr class="border-b border-stone-200 text-slate-500">
+                <tr class="border-b border-stone-200 dark:border-stone-800 text-slate-500 dark:text-stone-400">
                   <th class="py-1.5 text-left">偏好順位</th>
                   <th class="py-1.5">第一類 ({{ share1 }}%)</th>
                   <th class="py-1.5">第二類 ({{ share2 }}%)</th>
@@ -173,23 +173,23 @@ const optionLabel: Record<VotingOption, string> = {
                 </tr>
               </thead>
               <tbody>
-                <tr class="border-b border-stone-100">
-                  <td class="py-1.5 text-left font-medium text-slate-700">第一選擇</td>
-                  <td class="py-1.5 font-bold text-indigo-700">A</td>
-                  <td class="py-1.5 font-bold text-amber-700">B</td>
-                  <td class="py-1.5 font-bold text-emerald-700">C</td>
+                <tr class="border-b border-stone-100 dark:border-stone-800/80">
+                  <td class="py-1.5 text-left font-medium text-slate-700 dark:text-stone-300">第一選擇</td>
+                  <td class="py-1.5 font-bold text-indigo-700 dark:text-indigo-300">A</td>
+                  <td class="py-1.5 font-bold text-amber-700 dark:text-amber-300">B</td>
+                  <td class="py-1.5 font-bold text-emerald-700 dark:text-emerald-300">C</td>
                 </tr>
-                <tr class="border-b border-stone-100">
-                  <td class="py-1.5 text-left font-medium text-slate-700">第二選擇</td>
-                  <td class="py-1.5 text-slate-700">B</td>
-                  <td class="py-1.5 text-slate-700">C</td>
-                  <td class="py-1.5 text-slate-700">A</td>
+                <tr class="border-b border-stone-100 dark:border-stone-800/80">
+                  <td class="py-1.5 text-left font-medium text-slate-700 dark:text-stone-300">第二選擇</td>
+                  <td class="py-1.5 text-slate-700 dark:text-stone-300">B</td>
+                  <td class="py-1.5 text-slate-700 dark:text-stone-300">C</td>
+                  <td class="py-1.5 text-slate-700 dark:text-stone-300">A</td>
                 </tr>
                 <tr>
-                  <td class="py-1.5 text-left font-medium text-slate-700">第三選擇</td>
-                  <td class="py-1.5 text-slate-500">C</td>
-                  <td class="py-1.5 text-slate-500">A</td>
-                  <td class="py-1.5 text-slate-500">B</td>
+                  <td class="py-1.5 text-left font-medium text-slate-700 dark:text-stone-300">第三選擇</td>
+                  <td class="py-1.5 text-slate-500 dark:text-stone-400">C</td>
+                  <td class="py-1.5 text-slate-500 dark:text-stone-400">A</td>
+                  <td class="py-1.5 text-slate-500 dark:text-stone-400">B</td>
                 </tr>
               </tbody>
             </table>
@@ -199,9 +199,9 @@ const optionLabel: Record<VotingOption, string> = {
 
       <!-- Condorcet Triangle SVG + Agenda Manipulation -->
       <div class="lg:col-span-7 space-y-4 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="text-xs sm:text-sm font-semibold text-slate-800">
+            <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-stone-200">
               兩兩對決結果（Pairwise Majority Voting）
             </span>
             <UBadge :color="condorcet.hasCycle ? 'error' : 'success'" variant="subtle" size="sm">
@@ -230,44 +230,44 @@ const optionLabel: Record<VotingOption, string> = {
             <line x1="324" y1="162" x2="210" y2="42" stroke="#10b981" stroke-width="2.5" />
 
             <!-- Edge Labels -->
-            <rect x="64" y="84" width="102" height="26" rx="6" fill="#ffffff" stroke="#c7d2fe" />
-            <text x="115" y="101" text-anchor="middle" class="fill-indigo-800 text-[11px] font-bold">
+            <rect x="64" y="84" width="102" height="26" rx="6" fill="var(--econ-svg-surface)" stroke="#c7d2fe" />
+            <text x="115" y="101" text-anchor="middle" class="fill-indigo-800 dark:fill-indigo-300 text-[11px] font-bold">
               {{ condorcet.ab.winner === 'A' ? 'A 勝 B' : condorcet.ab.winner === 'B' ? 'B 勝 A' : 'A B 平手' }}
               ({{ condorcet.ab.votes1 }}:{{ condorcet.ab.votes2 }})
             </text>
 
-            <rect x="159" y="168" width="102" height="26" rx="6" fill="#ffffff" stroke="#fde68a" />
-            <text x="210" y="185" text-anchor="middle" class="fill-amber-800 text-[11px] font-bold">
+            <rect x="159" y="168" width="102" height="26" rx="6" fill="var(--econ-svg-surface)" stroke="#fde68a" />
+            <text x="210" y="185" text-anchor="middle" class="fill-amber-800 dark:fill-amber-300 text-[11px] font-bold">
               {{ condorcet.bc.winner === 'B' ? 'B 勝 C' : condorcet.bc.winner === 'C' ? 'C 勝 B' : 'B C 平手' }}
               ({{ condorcet.bc.votes1 }}:{{ condorcet.bc.votes2 }})
             </text>
 
-            <rect x="254" y="84" width="102" height="26" rx="6" fill="#ffffff" stroke="#a7f3d0" />
-            <text x="305" y="101" text-anchor="middle" class="fill-emerald-800 text-[11px] font-bold">
+            <rect x="254" y="84" width="102" height="26" rx="6" fill="var(--econ-svg-surface)" stroke="#a7f3d0" />
+            <text x="305" y="101" text-anchor="middle" class="fill-emerald-800 dark:fill-emerald-300 text-[11px] font-bold">
               {{ condorcet.ca.winner === 'C' ? 'C 勝 A' : condorcet.ca.winner === 'A' ? 'A 勝 C' : 'C A 平手' }}
               ({{ condorcet.ca.votes1 }}:{{ condorcet.ca.votes2 }})
             </text>
 
             <!-- Nodes -->
-            <circle cx="210" cy="36" r="24" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5" />
-            <text x="210" y="41" text-anchor="middle" class="fill-indigo-900 text-[14px] font-bold">A</text>
+            <circle cx="210" cy="36" r="24" fill="var(--econ-svg-area-indigo)" stroke="#4f46e5" stroke-width="2.5" />
+            <text x="210" y="41" text-anchor="middle" class="fill-indigo-900 dark:fill-indigo-200 text-[14px] font-bold">A</text>
 
-            <circle cx="96" cy="162" r="24" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
-            <text x="96" y="167" text-anchor="middle" class="fill-amber-900 text-[14px] font-bold">B</text>
+            <circle cx="96" cy="162" r="24" fill="var(--econ-svg-area-amber)" stroke="#d97706" stroke-width="2.5" />
+            <text x="96" y="167" text-anchor="middle" class="fill-amber-900 dark:fill-amber-200 text-[14px] font-bold">B</text>
 
-            <circle cx="324" cy="162" r="24" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
-            <text x="324" y="167" text-anchor="middle" class="fill-emerald-900 text-[14px] font-bold">C</text>
+            <circle cx="324" cy="162" r="24" fill="var(--econ-svg-area-emerald)" stroke="#059669" stroke-width="2.5" />
+            <text x="324" y="167" text-anchor="middle" class="fill-emerald-900 dark:fill-emerald-200 text-[14px] font-bold">C</text>
 
             <!-- Center badge -->
-            <text x="210" y="124" text-anchor="middle" class="fill-rose-700 text-[12px] font-bold">
+            <text x="210" y="124" text-anchor="middle" class="fill-rose-700 dark:fill-rose-300 text-[12px] font-bold">
               {{ condorcet.hasCycle ? 'A ≻ B ≻ C ≻ A' : '無循環' }}
             </text>
           </svg>
         </div>
 
         <!-- Agenda Setter Panel -->
-        <div class="rounded-xl border border-stone-200 bg-white p-4 space-y-3">
-          <div class="text-xs sm:text-sm font-semibold text-slate-800">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 space-y-3">
+          <div class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-stone-200">
             議程操縱實驗：試著改變投票順序，看誰能當最終贏家！
           </div>
           <div class="flex flex-wrap gap-2">
@@ -297,7 +297,7 @@ const optionLabel: Record<VotingOption, string> = {
             </UButton>
           </div>
 
-          <div class="rounded-lg bg-stone-50 border border-stone-200 p-3 text-xs sm:text-sm text-slate-700 flex flex-wrap items-center justify-between gap-2">
+          <div class="rounded-lg bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-800 p-3 text-xs sm:text-sm text-slate-700 dark:text-stone-300 flex flex-wrap items-center justify-between gap-2">
             <div>
               第一輪（{{ agendaResult.round1Pair[0] }} vs {{ agendaResult.round1Pair[1] }}）：
               <strong>{{ agendaResult.round1Winner }} 勝出</strong>
@@ -311,7 +311,7 @@ const optionLabel: Record<VotingOption, string> = {
               }}
             </UBadge>
           </div>
-          <p class="text-xs text-slate-500">
+          <p class="text-xs text-slate-500 dark:text-stone-400">
             <strong>核心啟示：</strong>在預設比例（35% / 45% / 20%）下，<strong>只要掌握「決定投票順序（議程設定）」的權力，就能操縱出 A、B、C 任意一個贏家！</strong>單靠多數決本身，無法保證社會偏好具備遞移性（Transitivity）。
           </p>
         </div>
@@ -319,13 +319,13 @@ const optionLabel: Record<VotingOption, string> = {
     </div>
 
     <!-- Part B: Borda Count & Arrow's Impossibility Theorem -->
-    <div class="pt-4 border-t border-stone-200 space-y-4">
+    <div class="pt-4 border-t border-stone-200 dark:border-stone-800 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h3 class="text-base sm:text-lg font-bold text-slate-900">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-stone-100">
             換成積分制（波達計數法）就完美了嗎？——阿羅不可能定理
           </h3>
-          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-stone-400 mt-0.5">
             改用<strong>波達計數法（Borda Count）</strong>：最後一名得 1 分、倒數第二得 2 分、第一名得 3 分，總分最高者勝出。
           </p>
         </div>
@@ -347,18 +347,18 @@ const optionLabel: Record<VotingOption, string> = {
           class="rounded-xl border p-3.5 transition-colors"
           :class="
             item.option === bordaActive.winner
-              ? 'border-emerald-300 bg-emerald-50/60'
-              : 'border-stone-200 bg-stone-50/40'
+              ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50/60 dark:bg-emerald-950/35'
+              : 'border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40'
           "
         >
           <div class="flex items-center justify-between gap-2">
-            <span class="text-sm font-bold text-slate-900">{{ optionLabel[item.option] }}</span>
+            <span class="text-sm font-bold text-slate-900 dark:text-stone-100">{{ optionLabel[item.option] }}</span>
             <UBadge v-if="item.option === bordaActive.winner" color="success" variant="solid" size="xs">
               波達冠軍
             </UBadge>
           </div>
-          <div class="text-2xl font-bold font-mono text-indigo-700 mt-1">
-            {{ item.score }} <span class="text-xs font-normal text-slate-500">分</span>
+          <div class="text-2xl font-bold font-mono text-indigo-700 dark:text-indigo-300 mt-1">
+            {{ item.score }} <span class="text-xs font-normal text-slate-500 dark:text-stone-400">分</span>
           </div>
         </div>
       </div>

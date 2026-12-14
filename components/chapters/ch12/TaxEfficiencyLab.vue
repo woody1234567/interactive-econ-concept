@@ -82,7 +82,7 @@ function handleInteract() {
 <template>
   <section
     id="sec-tax-efficiency"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -90,7 +90,7 @@ function handleInteract() {
           <UBadge color="primary" variant="soft" size="sm">單元 2 · 稅制與效率</UBadge>
           <UBadge color="warning" variant="subtle" size="sm">無謂損失與行政負擔</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           課稅的效率代價：無謂損失、儲蓄扭曲與行政負擔
         </h2>
       </div>
@@ -105,8 +105,8 @@ function handleInteract() {
       </UButton>
     </div>
 
-    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 為什麼「沒繳稅的人」反而製造了效率損失？
       </div>
       政府抽稅時，納稅人付給政府的錢只是資源移轉；但一個沒有效率的稅制還會額外造成兩種隱形成本：
@@ -115,11 +115,11 @@ function handleInteract() {
     </div>
 
     <!-- Lab A: Joe & Jane Pizza DWL -->
-    <div class="mt-5 rounded-xl border border-stone-200 bg-stone-50/40 p-4">
-      <h3 class="text-base font-bold text-slate-900 mb-1">
+    <div class="mt-5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4">
+      <h3 class="text-base font-bold text-slate-900 dark:text-stone-100 mb-1">
         實驗 A：Joe 與 Jane 的披薩課稅沙盒
       </h3>
-      <p class="text-xs sm:text-sm text-slate-600 mb-4">
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-stone-400 mb-4">
         假設製作一份披薩的成本固定為 <strong>$5</strong>（完全彈性供給）。Joe 願付 ${{ joeWtp }}，Jane 願付 ${{ janeWtp }}。現在政府對每份披薩課稅 <strong>${{ pizzaTax }}</strong>，使售價漲到 <strong>${{ pizzaResult.withTaxPrice }}</strong>：
       </p>
 
@@ -127,8 +127,8 @@ function handleInteract() {
         <div class="lg:col-span-5 min-w-0 space-y-3">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-1">
-              <span class="font-medium text-slate-700">政府每份披薩課稅額（Tax）</span>
-              <span class="font-bold text-rose-700">${{ pizzaTax }}（售價 ${{ pizzaResult.withTaxPrice }}）</span>
+              <span class="font-medium text-slate-700 dark:text-stone-300">政府每份披薩課稅額（Tax）</span>
+              <span class="font-bold text-rose-700 dark:text-rose-300">${{ pizzaTax }}（售價 ${{ pizzaResult.withTaxPrice }}）</span>
             </div>
             <USlider
               v-model="pizzaTax"
@@ -143,8 +143,8 @@ function handleInteract() {
           <div class="grid grid-cols-2 gap-3">
             <div>
               <div class="flex items-center justify-between text-xs mb-1">
-                <span class="text-slate-600">Joe 願付價</span>
-                <span class="font-bold text-indigo-700">${{ joeWtp }}</span>
+                <span class="text-slate-600 dark:text-stone-400">Joe 願付價</span>
+                <span class="font-bold text-indigo-700 dark:text-indigo-300">${{ joeWtp }}</span>
               </div>
               <USlider
                 v-model="joeWtp"
@@ -157,8 +157,8 @@ function handleInteract() {
             </div>
             <div>
               <div class="flex items-center justify-between text-xs mb-1">
-                <span class="text-slate-600">Jane 願付價</span>
-                <span class="font-bold text-amber-700">${{ janeWtp }}</span>
+                <span class="text-slate-600 dark:text-stone-400">Jane 願付價</span>
+                <span class="font-bold text-amber-700 dark:text-amber-300">${{ janeWtp }}</span>
               </div>
               <USlider
                 v-model="janeWtp"
@@ -172,13 +172,13 @@ function handleInteract() {
           </div>
 
           <div class="grid grid-cols-2 gap-2.5">
-            <div class="rounded-lg border border-stone-200 bg-white p-2.5">
-              <div class="text-xs text-slate-500">政府稅收</div>
-              <div class="text-lg font-bold text-indigo-700">${{ pizzaResult.taxRevenue.toFixed(1) }}</div>
+            <div class="rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-2.5">
+              <div class="text-xs text-slate-500 dark:text-stone-400">政府稅收</div>
+              <div class="text-lg font-bold text-indigo-700 dark:text-indigo-300">${{ pizzaResult.taxRevenue.toFixed(1) }}</div>
             </div>
-            <div class="rounded-lg border border-rose-200 bg-rose-50/70 p-2.5">
-              <div class="text-xs text-rose-700">無謂損失（DWL）</div>
-              <div class="text-lg font-bold text-rose-700">${{ pizzaResult.deadweightLoss.toFixed(1) }}</div>
+            <div class="rounded-lg border border-rose-200 dark:border-rose-800/70 bg-rose-50/70 dark:bg-rose-950/35 p-2.5">
+              <div class="text-xs text-rose-700 dark:text-rose-300">無謂損失（DWL）</div>
+              <div class="text-lg font-bold text-rose-700 dark:text-rose-300">${{ pizzaResult.deadweightLoss.toFixed(1) }}</div>
             </div>
           </div>
         </div>
@@ -190,20 +190,20 @@ function handleInteract() {
             class="rounded-xl border p-3.5 transition"
             :class="
               pizzaResult.joeBuysAfter
-                ? 'border-indigo-200 bg-white'
-                : 'border-rose-300 bg-rose-50/50'
+                ? 'border-indigo-200 dark:border-indigo-800/70 bg-white dark:bg-stone-900'
+                : 'border-rose-300 dark:border-rose-700 bg-rose-50/50 dark:bg-rose-950/30'
             "
           >
             <div class="flex items-center justify-between mb-2">
-              <span class="font-bold text-sm text-slate-900">買家 1：Joe</span>
+              <span class="font-bold text-sm text-slate-900 dark:text-stone-100">買家 1：Joe</span>
               <UBadge :color="pizzaResult.joeBuysAfter ? 'success' : 'error'" variant="soft" size="xs">
                 {{ pizzaResult.joeBuysAfter ? '照樣購買（有繳稅）' : '放棄購買（未繳稅）' }}
               </UBadge>
             </div>
-            <div class="text-xs space-y-1 text-slate-600">
+            <div class="text-xs space-y-1 text-slate-600 dark:text-stone-400">
               <div>願付價格：<strong>${{ joeWtp }}</strong></div>
               <div>稅前剩餘：${{ pizzaResult.joeCsBefore.toFixed(1) }} → 稅後剩餘：<strong>${{ pizzaResult.joeCsAfter.toFixed(1) }}</strong></div>
-              <div class="pt-1 text-indigo-700 font-medium">
+              <div class="pt-1 text-indigo-700 dark:text-indigo-300 font-medium">
                 <template v-if="pizzaResult.joeBuysAfter">
                   剩餘減少的 ${{ pizzaTax.toFixed(1) }} 完整變成政府稅收，沒有製造無謂損失。
                 </template>
@@ -219,20 +219,20 @@ function handleInteract() {
             class="rounded-xl border p-3.5 transition"
             :class="
               pizzaResult.janeBuysAfter
-                ? 'border-amber-200 bg-white'
-                : 'border-rose-300 bg-rose-50/50'
+                ? 'border-amber-200 dark:border-amber-800/70 bg-white dark:bg-stone-900'
+                : 'border-rose-300 dark:border-rose-700 bg-rose-50/50 dark:bg-rose-950/30'
             "
           >
             <div class="flex items-center justify-between mb-2">
-              <span class="font-bold text-sm text-slate-900">買家 2：Jane</span>
+              <span class="font-bold text-sm text-slate-900 dark:text-stone-100">買家 2：Jane</span>
               <UBadge :color="pizzaResult.janeBuysAfter ? 'success' : 'error'" variant="soft" size="xs">
                 {{ pizzaResult.janeBuysAfter ? '照樣購買（有繳稅）' : '放棄購買（未繳稅）' }}
               </UBadge>
             </div>
-            <div class="text-xs space-y-1 text-slate-600">
+            <div class="text-xs space-y-1 text-slate-600 dark:text-stone-400">
               <div>願付價格：<strong>${{ janeWtp }}</strong></div>
               <div>稅前剩餘：${{ pizzaResult.janeCsBefore.toFixed(1) }} → 稅後剩餘：<strong>${{ pizzaResult.janeCsAfter.toFixed(1) }}</strong></div>
-              <div class="pt-1 text-rose-700 font-medium">
+              <div class="pt-1 text-rose-700 dark:text-rose-300 font-medium">
                 <template v-if="!pizzaResult.janeBuysAfter">
                   Jane 一毛稅也沒繳，卻因改買其他食物而失去 ${{ pizzaResult.janeCsBefore.toFixed(1) }} 福利——這正是無謂損失的來源！
                 </template>
@@ -248,16 +248,16 @@ function handleInteract() {
 
     <!-- Lab B: Income Tax vs Consumption Tax Compounding -->
     <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
-      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="text-sm font-bold text-slate-900">
+          <span class="text-sm font-bold text-slate-900 dark:text-stone-100">
             實驗 B：所得稅 vs. 消費稅（{{ years }} 年退休複利對照）
           </span>
           <div class="flex flex-wrap items-center gap-3 text-xs">
-            <span class="inline-flex items-center gap-1.5 text-emerald-700 font-medium">
+            <span class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300 font-medium">
               <span class="h-2.5 w-2.5 rounded-full bg-emerald-600" />消費稅／免稅帳戶（{{ nominalRate }}%）
             </span>
-            <span class="inline-flex items-center gap-1.5 text-rose-700 font-medium">
+            <span class="inline-flex items-center gap-1.5 text-rose-700 dark:text-rose-300 font-medium">
               <span class="h-2.5 w-2.5 rounded-full bg-rose-600" />課徵利息所得稅（實質 {{ savingResult.effectiveRatePct }}%）
             </span>
           </div>
@@ -275,13 +275,13 @@ function handleInteract() {
               :y1="yVal(maxBalance * frac)"
               :x2="svgW - pR"
               :y2="yVal(maxBalance * frac)"
-              stroke="#e7e5e4"
+              stroke="var(--econ-svg-grid)"
             />
             <text
               :x="pL - 6"
               :y="yVal(maxBalance * frac) + 4"
               text-anchor="end"
-              class="fill-slate-500 text-[10px]"
+              class="fill-slate-500 dark:fill-stone-400 text-[10px]"
             >
               ${{ Math.round(maxBalance * frac / 1000) }}k
             </text>
@@ -296,7 +296,7 @@ function handleInteract() {
             :x="xYear(years) - 8"
             :y="yVal(savingResult.untaxedFinal) - 8"
             text-anchor="end"
-            class="fill-emerald-800 text-[11px] font-bold"
+            class="fill-emerald-800 dark:fill-emerald-300 text-[11px] font-bold"
           >
             ${{ Math.round(savingResult.untaxedFinal).toLocaleString() }}
           </text>
@@ -306,13 +306,13 @@ function handleInteract() {
             :x="xYear(years) - 8"
             :y="yVal(savingResult.taxedFinal) + 14"
             text-anchor="end"
-            class="fill-rose-800 text-[11px] font-bold"
+            class="fill-rose-800 dark:fill-rose-300 text-[11px] font-bold"
           >
             ${{ Math.round(savingResult.taxedFinal).toLocaleString() }}
           </text>
 
           <g v-for="yMark in [0, Math.round(years / 2), years]" :key="yMark">
-            <text :x="xYear(yMark)" :y="svgH - 8" text-anchor="middle" class="fill-slate-600 text-[10px]">
+            <text :x="xYear(yMark)" :y="svgH - 8" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[10px]">
               第 {{ yMark }} 年
             </text>
           </g>
@@ -320,39 +320,39 @@ function handleInteract() {
       </div>
 
       <div class="lg:col-span-5 min-w-0 space-y-3">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-3">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-3">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-1">
-              <span class="text-slate-700 font-medium">25 歲存入本金</span>
-              <span class="font-bold text-slate-900">${{ principal.toLocaleString() }}</span>
+              <span class="text-slate-700 dark:text-stone-300 font-medium">25 歲存入本金</span>
+              <span class="font-bold text-slate-900 dark:text-stone-100">${{ principal.toLocaleString() }}</span>
             </div>
             <USlider v-model="principal" :min="500" :max="5000" :step="500" color="primary" @update:model-value="handleInteract" />
           </div>
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-1">
-              <span class="text-slate-700 font-medium">稅前年化報酬率</span>
-              <span class="font-bold text-emerald-700">{{ nominalRate }}%</span>
+              <span class="text-slate-700 dark:text-stone-300 font-medium">稅前年化報酬率</span>
+              <span class="font-bold text-emerald-700 dark:text-emerald-300">{{ nominalRate }}%</span>
             </div>
             <USlider v-model="nominalRate" :min="3" :max="12" :step="1" color="success" @update:model-value="handleInteract" />
           </div>
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-1">
-              <span class="text-slate-700 font-medium">利息所得稅率</span>
-              <span class="font-bold text-rose-700">{{ interestTaxRate }}%（實質報酬 {{ savingResult.effectiveRatePct }}%）</span>
+              <span class="text-slate-700 dark:text-stone-300 font-medium">利息所得稅率</span>
+              <span class="font-bold text-rose-700 dark:text-rose-300">{{ interestTaxRate }}%（實質報酬 {{ savingResult.effectiveRatePct }}%）</span>
             </div>
             <USlider v-model="interestTaxRate" :min="0" :max="40" :step="5" color="error" @update:model-value="handleInteract" />
           </div>
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-1">
-              <span class="text-slate-700 font-medium">複利累積年數</span>
-              <span class="font-bold text-indigo-700">{{ years }} 年</span>
+              <span class="text-slate-700 dark:text-stone-300 font-medium">複利累積年數</span>
+              <span class="font-bold text-indigo-700 dark:text-indigo-300">{{ years }} 年</span>
             </div>
             <USlider v-model="years" :min="10" :max="45" :step="5" color="primary" @update:model-value="handleInteract" />
           </div>
         </div>
 
-        <div class="rounded-xl border border-amber-200 bg-amber-50/60 p-3.5 text-xs leading-relaxed text-slate-700">
-          <div class="font-bold text-amber-900 mb-1">改採「消費稅（Consumption Tax）」的構想</div>
+        <div class="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/60 dark:bg-amber-950/35 p-3.5 text-xs leading-relaxed text-slate-700 dark:text-stone-300">
+          <div class="font-bold text-amber-900 dark:text-amber-200 mb-1">改採「消費稅（Consumption Tax）」的構想</div>
           只對「花掉的錢」課稅（如歐洲常見的<strong>加值型營業稅 VAT</strong>，在生產鏈各階段依附加價值課徵），而讓儲蓄透過退休專戶（如 IRA、401(k)）免稅複利，就能大幅降低對儲蓄的扭曲。
         </div>
       </div>
@@ -360,30 +360,30 @@ function handleInteract() {
 
     <!-- Administrative Burden Summary -->
     <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
-      <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-3.5">
-        <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900 mb-1">
-          <UIcon name="i-lucide-file-spreadsheet" class="text-indigo-600" />
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-3.5">
+        <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-stone-100 mb-1">
+          <UIcon name="i-lucide-file-spreadsheet" class="text-indigo-600 dark:text-indigo-400" />
           行政負擔也是無謂損失
         </div>
-        <p class="text-xs text-slate-600 leading-relaxed">
+        <p class="text-xs text-slate-600 dark:text-stone-400 leading-relaxed">
           納稅人花在記帳、報稅與聘請律師會計師的時間和金錢，並沒有進到國庫，屬於純粹的社會資源消耗。
         </p>
       </div>
-      <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-3.5">
-        <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900 mb-1">
-          <UIcon name="i-lucide-shield-check" class="text-emerald-600" />
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-3.5">
+        <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-stone-100 mb-1">
+          <UIcon name="i-lucide-shield-check" class="text-emerald-600 dark:text-emerald-400" />
           合法避稅 vs. 非法逃稅
         </div>
-        <p class="text-xs text-slate-600 leading-relaxed">
+        <p class="text-xs text-slate-600 dark:text-stone-400 leading-relaxed">
           利用稅法扣除額與免稅規定（如市政債券優惠）節稅稱為<strong>合法避稅（Tax Avoidance）</strong>；隱匿所得不報才是<strong>非法逃稅（Tax Evasion）</strong>。
         </p>
       </div>
-      <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-3.5">
-        <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900 mb-1">
-          <UIcon name="i-lucide-landmark" class="text-amber-600" />
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-3.5">
+        <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-stone-100 mb-1">
+          <UIcon name="i-lucide-landmark" class="text-amber-600 dark:text-amber-400" />
           為什麼簡化稅法這麼難？
         </div>
-        <p class="text-xs text-slate-600 leading-relaxed">
+        <p class="text-xs text-slate-600 dark:text-stone-400 leading-relaxed">
           每個人都贊成堵住「別人受惠的稅法漏洞」，卻極力捍衛「自己享有的合理扣除額」，使稅法在政治遊說下日趨複雜。
         </p>
       </div>

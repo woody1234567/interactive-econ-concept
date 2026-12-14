@@ -118,14 +118,14 @@ const selectedHistPoint = computed(
 </script>
 
 <template>
-  <section id="sec-cpi-vs-gdp" class="bg-white border border-stone-200 rounded-2xl shadow-sm p-4 sm:p-6">
+  <section id="sec-cpi-vs-gdp" class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-sm p-4 sm:p-6">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1">
           <UBadge color="primary" variant="subtle" size="sm">指標比較 · 兩把物價尺</UBadge>
           <UBadge color="neutral" variant="soft" size="sm">CPI vs. GDP 平減指數</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           三、CPI 與 GDP 平減指數：為何兩把通膨尺有時會分道揚鑣？
         </h2>
       </div>
@@ -141,16 +141,16 @@ const selectedHistPoint = computed(
     </div>
 
     <!-- Self-Contained Narrative Story -->
-    <div class="mt-4 rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+    <div class="mt-4 rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
         背景故事 · 國內生產與家庭消費的兩道鏡頭
       </div>
-      除了 CPI 之外，經濟學家還常使用<strong class="text-slate-900">GDP 平減指數（GDP Deflator）</strong>，它等於「名目 GDP ÷ 實質 GDP × 100」，用來衡量一國境內「所有生產出來的商品與服務」的整體物價水準。大多數時候，這兩把尺走勢幾乎同步，但有兩個關鍵差異——<strong>「國內生產 vs. 家庭消費」</strong>以及<strong>「變動產出 vs. 固定籃子」</strong>——會讓它們在特定事件下出現顯著分歧。
+      除了 CPI 之外，經濟學家還常使用<strong class="text-slate-900 dark:text-stone-100">GDP 平減指數（GDP Deflator）</strong>，它等於「名目 GDP ÷ 實質 GDP × 100」，用來衡量一國境內「所有生產出來的商品與服務」的整體物價水準。大多數時候，這兩把尺走勢幾乎同步，但有兩個關鍵差異——<strong>「國內生產 vs. 家庭消費」</strong>以及<strong>「變動產出 vs. 固定籃子」</strong>——會讓它們在特定事件下出現顯著分歧。
     </div>
 
     <!-- Part A: Scope Difference Tester -->
     <div class="mt-6 space-y-4">
-      <h3 class="text-base font-bold text-slate-900">
+      <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">
         差異一：涵蓋商品範圍不同（點擊情境觀察哪一把尺會跳動）
       </h3>
 
@@ -167,18 +167,18 @@ const selectedHistPoint = computed(
         </UButton>
       </div>
 
-      <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 space-y-3">
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="text-sm font-bold text-slate-900">{{ selectedCase.title }}</div>
+          <div class="text-sm font-bold text-slate-900 dark:text-stone-100">{{ selectedCase.title }}</div>
           <UBadge color="neutral" variant="soft" size="sm">{{ selectedCase.badge }}</UBadge>
         </div>
-        <p class="text-xs sm:text-sm text-slate-600">{{ selectedCase.description }}</p>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-stone-400">{{ selectedCase.description }}</p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="rounded-lg bg-white border border-stone-200 p-3 flex items-center justify-between">
+          <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3 flex items-center justify-between">
             <div>
-              <div class="text-xs text-slate-500">消費者物價指數（CPI）</div>
-              <div class="text-xs text-slate-400">衡量家庭購買的消費品</div>
+              <div class="text-xs text-slate-500 dark:text-stone-400">消費者物價指數（CPI）</div>
+              <div class="text-xs text-slate-400 dark:text-stone-500">衡量家庭購買的消費品</div>
             </div>
             <UBadge
               :color="selectedCase.affectsCpi === 'no' ? 'neutral' : selectedCase.affectsCpi === 'strong' ? 'error' : 'primary'"
@@ -188,10 +188,10 @@ const selectedHistPoint = computed(
               {{ selectedCase.cpiLabel }}
             </UBadge>
           </div>
-          <div class="rounded-lg bg-white border border-stone-200 p-3 flex items-center justify-between">
+          <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3 flex items-center justify-between">
             <div>
-              <div class="text-xs text-slate-500">GDP 平減指數</div>
-              <div class="text-xs text-slate-400">衡量國內生產的所有最終財</div>
+              <div class="text-xs text-slate-500 dark:text-stone-400">GDP 平減指數</div>
+              <div class="text-xs text-slate-400 dark:text-stone-500">衡量國內生產的所有最終財</div>
             </div>
             <UBadge
               :color="selectedCase.affectsGdp === 'no' ? 'neutral' : selectedCase.affectsGdp === 'mild' ? 'warning' : 'secondary'"
@@ -203,28 +203,28 @@ const selectedHistPoint = computed(
           </div>
         </div>
 
-        <p class="text-xs text-slate-700 leading-relaxed bg-white rounded-lg border border-stone-200 p-3">
+        <p class="text-xs text-slate-700 dark:text-stone-300 leading-relaxed bg-white dark:bg-stone-900 rounded-lg border border-stone-200 dark:border-stone-800 p-3">
           <strong>原理解析：</strong>{{ selectedCase.reason }}
         </p>
       </div>
     </div>
 
     <!-- Part B: Fixed Basket vs. Automatically Changing Basket -->
-    <div class="mt-6 pt-6 border-t border-stone-200 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
-      <div class="lg:col-span-5 rounded-xl border border-stone-200 bg-stone-50/70 p-4 space-y-3 min-w-0">
-        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-          <UIcon name="i-lucide-sliders-horizontal" class="w-4 h-4 text-indigo-600" />
+    <div class="mt-6 pt-6 border-t border-stone-200 dark:border-stone-800 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
+      <div class="lg:col-span-5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-4 space-y-3 min-w-0">
+        <h3 class="text-sm font-bold text-slate-900 dark:text-stone-100 flex items-center gap-1.5">
+          <UIcon name="i-lucide-sliders-horizontal" class="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
           差異二：固定購物籃 vs. 當期產出權重
         </h3>
-        <p class="text-xs text-slate-600 leading-relaxed">
+        <p class="text-xs text-slate-600 dark:text-stone-400 leading-relaxed">
           假設一個熱愛歌唱選秀的小國只生產並消費<strong>卡拉 OK 機</strong>與<strong>音樂 CD</strong>。2014 年（基期）產量為 10 台卡拉 OK（$40）與 30 張 CD（$10）。2015 年卡拉 OK 增產至 12 台，拖動下方滑桿觀察兩種通膨率為何不同：
         </p>
 
         <div class="space-y-3">
           <div>
-            <div class="flex justify-between text-xs text-slate-700 mb-1">
+            <div class="flex justify-between text-xs text-slate-700 dark:text-stone-300 mb-1">
               <span>2015 年卡拉 OK 價格（原 $40）</span>
-              <span class="font-bold text-indigo-700">${{ karaokePrice2015 }}</span>
+              <span class="font-bold text-indigo-700 dark:text-indigo-300">${{ karaokePrice2015 }}</span>
             </div>
             <USlider
               v-model="karaokePrice2015"
@@ -237,9 +237,9 @@ const selectedHistPoint = computed(
           </div>
 
           <div>
-            <div class="flex justify-between text-xs text-slate-700 mb-1">
+            <div class="flex justify-between text-xs text-slate-700 dark:text-stone-300 mb-1">
               <span>2015 年 CD 價格（原 $10）</span>
-              <span class="font-bold text-amber-700">${{ cdPrice2015 }}</span>
+              <span class="font-bold text-amber-700 dark:text-amber-300">${{ cdPrice2015 }}</span>
             </div>
             <USlider
               v-model="cdPrice2015"
@@ -252,9 +252,9 @@ const selectedHistPoint = computed(
           </div>
 
           <div>
-            <div class="flex justify-between text-xs text-slate-700 mb-1">
+            <div class="flex justify-between text-xs text-slate-700 dark:text-stone-300 mb-1">
               <span>2015 年 CD 產量（原 30 張）</span>
-              <span class="font-bold text-emerald-700">{{ cdQty2015 }} 張</span>
+              <span class="font-bold text-emerald-700 dark:text-emerald-300">{{ cdQty2015 }} 張</span>
             </div>
             <USlider
               v-model="cdQty2015"
@@ -267,36 +267,36 @@ const selectedHistPoint = computed(
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-200 text-xs">
-          <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-            <div class="text-slate-500">CPI 通膨率（固定籃子）</div>
-            <div class="text-base font-extrabold text-indigo-700 mt-0.5">
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-200 dark:border-stone-800 text-xs">
+          <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+            <div class="text-slate-500 dark:text-stone-400">CPI 通膨率（固定籃子）</div>
+            <div class="text-base font-extrabold text-indigo-700 dark:text-indigo-300 mt-0.5">
               +{{ twoGoodResult.cpiInflationPct.toFixed(1) }}%
             </div>
-            <div class="text-[11px] text-slate-400">依 2014 固定數量加權</div>
+            <div class="text-[11px] text-slate-400 dark:text-stone-500">依 2014 固定數量加權</div>
           </div>
-          <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-            <div class="text-slate-500">GDP 平減指數通膨率</div>
-            <div class="text-base font-extrabold text-amber-700 mt-0.5">
+          <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+            <div class="text-slate-500 dark:text-stone-400">GDP 平減指數通膨率</div>
+            <div class="text-base font-extrabold text-amber-700 dark:text-amber-300 mt-0.5">
               +{{ twoGoodResult.gdpDeflatorInflationPct.toFixed(1) }}%
             </div>
-            <div class="text-[11px] text-slate-400">依 2015 當期產量加權</div>
+            <div class="text-[11px] text-slate-400 dark:text-stone-500">依 2015 當期產量加權</div>
           </div>
         </div>
       </div>
 
       <!-- Historical 1965-2012 SVG Line Chart -->
       <div class="lg:col-span-7 space-y-3 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <h3 class="text-sm font-bold text-slate-900">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-stone-100">
               1965–2012 年美國雙軌通膨率歷史走勢
             </h3>
             <div class="flex items-center gap-3 text-xs">
-              <span class="flex items-center gap-1 font-semibold text-indigo-700">
+              <span class="flex items-center gap-1 font-semibold text-indigo-700 dark:text-indigo-300">
                 <span class="inline-block w-3 h-0.5 bg-indigo-600" /> CPI
               </span>
-              <span class="flex items-center gap-1 font-semibold text-amber-700">
+              <span class="flex items-center gap-1 font-semibold text-amber-700 dark:text-amber-300">
                 <span class="inline-block w-3 h-0.5 bg-amber-600" /> GDP 平減指數
               </span>
             </div>
@@ -322,7 +322,7 @@ const selectedHistPoint = computed(
                 x="44"
                 :y="yForRate(rate) + 4"
                 text-anchor="end"
-                class="fill-slate-500 text-[11px]"
+                class="fill-slate-500 dark:fill-stone-400 text-[11px]"
               >
                 {{ rate }}%
               </text>
@@ -334,7 +334,7 @@ const selectedHistPoint = computed(
                 :x="xForYear(yr)"
                 y="218"
                 text-anchor="middle"
-                class="fill-slate-500 text-[11px]"
+                class="fill-slate-500 dark:fill-stone-400 text-[11px]"
               >
                 {{ yr }}
               </text>
@@ -346,7 +346,7 @@ const selectedHistPoint = computed(
               y1="24"
               :x2="xForYear(selectedHistPoint.year)"
               y2="196"
-              stroke="#94a3b8"
+              stroke="var(--econ-svg-muted-slate)"
               stroke-dasharray="3 3"
             />
 
@@ -376,12 +376,12 @@ const selectedHistPoint = computed(
           </svg>
 
           <!-- Year scrubber -->
-          <div class="mt-2 pt-2 border-t border-stone-200 space-y-2">
+          <div class="mt-2 pt-2 border-t border-stone-200 dark:border-stone-800 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span class="font-bold text-slate-900">檢視年份：{{ selectedHistPoint.year }} 年</span>
+              <span class="font-bold text-slate-900 dark:text-stone-100">檢視年份：{{ selectedHistPoint.year }} 年</span>
               <div class="flex flex-wrap gap-3">
-                <span class="font-bold text-indigo-700">CPI：{{ selectedHistPoint.cpiInflation.toFixed(1) }}%</span>
-                <span class="font-bold text-amber-700">GDP 平減：{{ selectedHistPoint.gdpDeflatorInflation.toFixed(1) }}%</span>
+                <span class="font-bold text-indigo-700 dark:text-indigo-300">CPI：{{ selectedHistPoint.cpiInflation.toFixed(1) }}%</span>
+                <span class="font-bold text-amber-700 dark:text-amber-300">GDP 平減：{{ selectedHistPoint.gdpDeflatorInflation.toFixed(1) }}%</span>
               </div>
             </div>
             <USlider
@@ -392,10 +392,10 @@ const selectedHistPoint = computed(
               color="primary"
               @update:model-value="markInteracted"
             />
-            <p v-if="selectedHistPoint.note" class="text-xs text-indigo-800 bg-indigo-50 rounded-lg px-3 py-2 border border-indigo-200">
+            <p v-if="selectedHistPoint.note" class="text-xs text-indigo-800 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/40 rounded-lg px-3 py-2 border border-indigo-200 dark:border-indigo-800/70">
               <strong>歷史註記：</strong>{{ selectedHistPoint.note }}
             </p>
-            <p v-else class="text-xs text-slate-500">
+            <p v-else class="text-xs text-slate-500 dark:text-stone-400">
               拖動滑桿或點擊圖上圓點，特別留意 1974、1979–1980 石油危機與 2009 年金融海嘯時期的兩線分歧。
             </p>
           </div>

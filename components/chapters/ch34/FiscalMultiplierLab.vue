@@ -44,15 +44,15 @@ const totalShiftPx = computed(() => {
 <template>
   <section
     id="sec-fiscal-multiplier"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="primary" variant="subtle" size="sm">互動實驗 · 財政乘數</UBadge>
-          <span class="text-xs font-medium text-stone-500">The Spending Multiplier Effect</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">The Spending Multiplier Effect</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           財政政策與支出乘數實驗室
         </h2>
       </div>
@@ -68,8 +68,8 @@ const totalShiftPx = computed(() => {
       </UButton>
     </div>
 
-    <div class="mt-4 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+    <div class="mt-4 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 一筆 200 億美元的航太訂單，如何滾出 800 億需求？
       </div>
       除了央行調整貨幣供給，政府也能動用<strong>財政政策（Fiscal Policy）</strong>——直接改變政府採購或稅賦。
@@ -96,10 +96,10 @@ const totalShiftPx = computed(() => {
     <!-- Sliders + Formula KPI -->
     <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <div class="lg:col-span-5 min-w-0 space-y-4">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-4">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <label class="text-xs sm:text-sm font-semibold text-stone-800">
+              <label class="text-xs sm:text-sm font-semibold text-stone-800 dark:text-stone-200">
                 初始支出變動（ΔG / ΔC / ΔNX）
               </label>
               <UBadge :color="initialChange >= 0 ? 'primary' : 'error'" variant="solid" size="sm">
@@ -118,7 +118,7 @@ const totalShiftPx = computed(() => {
 
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <label class="text-xs sm:text-sm font-semibold text-stone-800">
+              <label class="text-xs sm:text-sm font-semibold text-stone-800 dark:text-stone-200">
                 邊際消費傾向（MPC）
               </label>
               <UBadge color="secondary" variant="solid" size="sm">
@@ -135,18 +135,18 @@ const totalShiftPx = computed(() => {
             />
           </div>
 
-          <div class="grid grid-cols-2 gap-3 pt-2 border-t border-stone-200">
-            <div class="rounded-lg bg-white border border-stone-200 p-3">
-              <div class="text-xs text-stone-500">支出乘數 1 / (1 − MPC)</div>
-              <div class="text-xl font-bold text-indigo-700 mt-0.5">
+          <div class="grid grid-cols-2 gap-3 pt-2 border-t border-stone-200 dark:border-stone-800">
+            <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3">
+              <div class="text-xs text-stone-500 dark:text-stone-400">支出乘數 1 / (1 − MPC)</div>
+              <div class="text-xl font-bold text-indigo-700 dark:text-indigo-300 mt-0.5">
                 {{ result.multiplier.toFixed(2) }}×
               </div>
             </div>
-            <div class="rounded-lg bg-white border border-stone-200 p-3">
-              <div class="text-xs text-stone-500">總合需求總平移</div>
+            <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3">
+              <div class="text-xs text-stone-500 dark:text-stone-400">總合需求總平移</div>
               <div
                 class="text-xl font-bold mt-0.5"
-                :class="result.totalShift >= 0 ? 'text-emerald-600' : 'text-rose-600'"
+                :class="result.totalShift >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'"
               >
                 {{ result.totalShift >= 0 ? '+' : '-' }}${{ Math.abs(result.totalShift) }}B
               </div>
@@ -154,8 +154,8 @@ const totalShiftPx = computed(() => {
           </div>
         </div>
 
-        <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-3.5 text-xs text-stone-700 leading-relaxed">
-          <strong class="text-amber-900">投資加速因子（Investment Accelerator）：</strong>
+        <div class="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/50 dark:bg-amber-950/30 p-3.5 text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
+          <strong class="text-amber-900 dark:text-amber-200">投資加速因子（Investment Accelerator）：</strong>
           乘數效果不僅來自家庭消費！若波音接到訂單後決定增購新機器、擴建廠房，企業投資跟著加碼，會讓總合需求的放大效果更加顯著。同時，乘數也適用於任何 GDP 組成（如海外衰退使淨出口減少 $10B，在 MPC=0.75 時也會放大為 -$40B 的緊縮）。
         </div>
       </div>
@@ -163,10 +163,10 @@ const totalShiftPx = computed(() => {
       <!-- Right Column: Round-by-Round Cascade + AD Shift SVG -->
       <div class="lg:col-span-7 min-w-0 space-y-4">
         <!-- Round-by-round cascade bars -->
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="text-xs font-bold text-stone-800">無窮等比級數逐輪擴散（1 + MPC + MPC² + ...）</span>
-            <span class="text-xs text-stone-500">單位：十億美元 ($B)</span>
+            <span class="text-xs font-bold text-stone-800 dark:text-stone-200">無窮等比級數逐輪擴散（1 + MPC + MPC² + ...）</span>
+            <span class="text-xs text-stone-500 dark:text-stone-400">單位：十億美元 ($B)</span>
           </div>
 
           <div class="space-y-2">
@@ -175,10 +175,10 @@ const totalShiftPx = computed(() => {
               :key="item.round"
               class="flex items-center gap-2.5 text-xs"
             >
-              <div class="w-28 shrink-0 text-stone-600 font-medium truncate">
+              <div class="w-28 shrink-0 text-stone-600 dark:text-stone-400 font-medium truncate">
                 {{ item.label }}
               </div>
-              <div class="flex-1 min-w-0 h-5 rounded-md bg-stone-200/70 overflow-hidden">
+              <div class="flex-1 min-w-0 h-5 rounded-md bg-stone-200/70 dark:bg-stone-700/70 overflow-hidden">
                 <div
                   class="h-full rounded-md transition-all duration-300"
                   :class="item.round === 0
@@ -187,11 +187,11 @@ const totalShiftPx = computed(() => {
                   :style="{ width: `${Math.min(100, (Math.abs(item.delta) / maxBarAbs) * 100)}%` }"
                 />
               </div>
-              <div class="w-16 shrink-0 text-right font-mono font-bold text-stone-800">
+              <div class="w-16 shrink-0 text-right font-mono font-bold text-stone-800 dark:text-stone-200">
                 {{ item.delta >= 0 ? '+' : '-' }}${{ Math.abs(item.delta).toFixed(1) }}
               </div>
             </div>
-            <div class="flex items-center justify-between pt-2 border-t border-stone-200 text-xs text-stone-600">
+            <div class="flex items-center justify-between pt-2 border-t border-stone-200 dark:border-stone-800 text-xs text-stone-600 dark:text-stone-400">
               <span>第 6 輪以後的剩餘加總</span>
               <span class="font-mono font-semibold">
                 {{ result.remainingTail >= 0 ? '+' : '-' }}${{ Math.abs(result.remainingTail).toFixed(1) }}B
@@ -201,22 +201,22 @@ const totalShiftPx = computed(() => {
         </div>
 
         <!-- AD Shift SVG -->
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
-          <div class="text-xs font-bold text-stone-800 mb-2">總合需求曲線的兩階段放大（AD1 → AD2 → AD3）</div>
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
+          <div class="text-xs font-bold text-stone-800 dark:text-stone-200 mb-2">總合需求曲線的兩階段放大（AD1 → AD2 → AD3）</div>
           <svg
             viewBox="0 0 360 230"
             class="w-full h-auto max-w-full select-none"
             role="img"
             aria-label="乘數效果放大總合需求平移圖"
           >
-            <line :x1="adPlot.left" :y1="adPlot.top" :x2="adPlot.left" :y2="adPlot.bottom" stroke="#44403c" stroke-width="2" />
-            <line :x1="adPlot.left" :y1="adPlot.bottom" :x2="adPlot.right" :y2="adPlot.bottom" stroke="#44403c" stroke-width="2" />
-            <text :x="adPlot.left - 4" :y="adPlot.top - 5" text-anchor="middle" font-size="11" font-weight="700" fill="#44403c">物價 P</text>
-            <text :x="adPlot.right" :y="adPlot.bottom + 26" text-anchor="end" font-size="11" font-weight="700" fill="#44403c">產出量 Y</text>
+            <line :x1="adPlot.left" :y1="adPlot.top" :x2="adPlot.left" :y2="adPlot.bottom" stroke="var(--econ-svg-axis)" stroke-width="2" />
+            <line :x1="adPlot.left" :y1="adPlot.bottom" :x2="adPlot.right" :y2="adPlot.bottom" stroke="var(--econ-svg-axis)" stroke-width="2" />
+            <text :x="adPlot.left - 4" :y="adPlot.top - 5" text-anchor="middle" font-size="11" font-weight="700" fill="var(--econ-svg-text)">物價 P</text>
+            <text :x="adPlot.right" :y="adPlot.bottom + 26" text-anchor="end" font-size="11" font-weight="700" fill="var(--econ-svg-text)">產出量 Y</text>
 
             <!-- AD1 (Baseline) -->
             <line x1="115" y1="42" x2="215" y2="178" stroke="#4f46e5" stroke-width="2.5" />
-            <text x="215" y="190" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">AD1</text>
+            <text x="215" y="190" text-anchor="middle" font-size="11" font-weight="700" fill="var(--econ-svg-indigo-text)">AD1</text>
 
             <!-- AD2 (Initial shift) -->
             <line
@@ -234,7 +234,7 @@ const totalShiftPx = computed(() => {
               text-anchor="middle"
               font-size="11"
               font-weight="700"
-              fill="#b45309"
+              fill="var(--econ-svg-amber-text)"
             >
               AD2
             </text>

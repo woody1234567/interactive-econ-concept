@@ -197,7 +197,7 @@ const problems = [
 </script>
 
 <template>
-  <section id="sec-assessment" class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-8">
+  <section id="sec-assessment" class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-8">
     <!-- Header -->
     <div>
       <div class="flex flex-wrap items-center gap-2 mb-1">
@@ -206,15 +206,15 @@ const problems = [
           隨堂測驗答對 {{ correctCount }} / {{ quizQuestions.length }}
         </UBadge>
       </div>
-      <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+      <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
         核心概念字卡、隨堂測驗與應用習題
       </h2>
     </div>
 
     <!-- 1. Key Concepts Flashcards -->
     <div>
-      <h3 class="text-sm sm:text-base font-bold text-slate-800 mb-3 flex items-center gap-2">
-        <UIcon name="i-lucide-layers" class="w-4 h-4 text-indigo-600" />
+      <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-stone-200 mb-3 flex items-center gap-2">
+        <UIcon name="i-lucide-layers" class="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
         核心概念翻轉字卡（點擊卡片翻面查看定義與生活案例）
       </h3>
       <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
@@ -225,30 +225,30 @@ const problems = [
           class="text-left rounded-xl border p-4 transition-all cursor-pointer min-h-[144px] flex flex-col justify-between"
           :class="
             flippedCards[card.id]
-              ? 'border-indigo-300 bg-indigo-50/60 shadow-xs'
-              : 'border-stone-200 bg-stone-50/60 hover:border-indigo-300 hover:bg-white'
+              ? 'border-indigo-300 dark:border-indigo-700 bg-indigo-50/60 dark:bg-indigo-950/40 shadow-xs'
+              : 'border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-white dark:hover:bg-stone-900'
           "
           @click="toggleCard(card.id)"
         >
           <template v-if="!flippedCards[card.id]">
             <div>
-              <div class="text-xs font-semibold uppercase tracking-wide text-indigo-600">
+              <div class="text-xs font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
                 {{ card.termEn }}
               </div>
-              <div class="mt-1.5 text-base font-bold text-slate-900">
+              <div class="mt-1.5 text-base font-bold text-slate-900 dark:text-stone-100">
                 {{ card.termZh }}
               </div>
             </div>
-            <div class="mt-4 flex items-center gap-1 text-xs text-slate-500">
+            <div class="mt-4 flex items-center gap-1 text-xs text-slate-500 dark:text-stone-400">
               <UIcon name="i-lucide-refresh-cw" class="w-3.5 h-3.5" />
               點擊翻看定義與範例
             </div>
           </template>
           <template v-else>
             <div class="space-y-2">
-              <div class="text-xs font-bold text-indigo-800">{{ card.termZh }}</div>
-              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">{{ card.definition }}</p>
-              <p class="text-xs text-emerald-800 bg-white/80 rounded-lg px-2.5 py-1.5 border border-emerald-100">
+              <div class="text-xs font-bold text-indigo-800 dark:text-indigo-300">{{ card.termZh }}</div>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">{{ card.definition }}</p>
+              <p class="text-xs text-emerald-800 dark:text-emerald-300 bg-white/80 dark:bg-stone-900/80 rounded-lg px-2.5 py-1.5 border border-emerald-100 dark:border-emerald-900/60">
                 {{ card.example }}
               </p>
             </div>
@@ -259,17 +259,17 @@ const problems = [
 
     <!-- 2. Quick Check Multiple Choice -->
     <div>
-      <h3 class="text-sm sm:text-base font-bold text-slate-800 mb-3 flex items-center gap-2">
-        <UIcon name="i-lucide-check-circle-2" class="w-4 h-4 text-emerald-600" />
+      <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-stone-200 mb-3 flex items-center gap-2">
+        <UIcon name="i-lucide-check-circle-2" class="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
         隨堂選擇題（即時回饋並自動儲存作答紀錄）
       </h3>
       <div class="space-y-4">
         <div
           v-for="q in quizQuestions"
           :key="q.id"
-          class="rounded-xl border border-stone-200 bg-stone-50/40 p-4 space-y-3"
+          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 space-y-3"
         >
-          <div class="text-sm font-semibold text-slate-900 leading-relaxed">
+          <div class="text-sm font-semibold text-slate-900 dark:text-stone-100 leading-relaxed">
             {{ q.question }}
           </div>
           <div class="grid grid-cols-1 gap-2">
@@ -281,9 +281,9 @@ const problems = [
               :class="[
                 progress.quizAnswers[q.id] === opt.id
                   ? opt.id === q.correctId
-                    ? 'border-emerald-400 bg-emerald-50 text-emerald-900 font-semibold'
-                    : 'border-rose-400 bg-rose-50 text-rose-900 font-semibold'
-                  : 'border-stone-200 bg-white text-slate-700 hover:border-indigo-300'
+                    ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200 font-semibold'
+                    : 'border-rose-400 bg-rose-50 dark:bg-rose-950/35 text-rose-900 dark:text-rose-200 font-semibold'
+                  : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-slate-700 dark:text-stone-300 hover:border-indigo-300 dark:hover:border-indigo-700'
               ]"
               @click="selectQuizOption(q, opt.id)"
             >
@@ -295,8 +295,8 @@ const problems = [
             class="rounded-lg p-3 text-xs sm:text-sm leading-relaxed"
             :class="
               progress.quizAnswers[q.id] === q.correctId
-                ? 'bg-emerald-50 border border-emerald-200 text-emerald-900'
-                : 'bg-rose-50 border border-rose-200 text-rose-900'
+                ? 'bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200'
+                : 'bg-rose-50 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/70 text-rose-900 dark:text-rose-200'
             "
           >
             <strong>{{ progress.quizAnswers[q.id] === q.correctId ? '答對了！' : '再檢視一下：' }}</strong>
@@ -308,15 +308,15 @@ const problems = [
 
     <!-- 3. Problems and Applications -->
     <div>
-      <h3 class="text-sm sm:text-base font-bold text-slate-800 mb-3 flex items-center gap-2">
-        <UIcon name="i-lucide-calculator" class="w-4 h-4 text-amber-600" />
+      <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-stone-200 mb-3 flex items-center gap-2">
+        <UIcon name="i-lucide-calculator" class="w-4 h-4 text-amber-600 dark:text-amber-400" />
         精選應用習題（點擊展開完整數值與政策詳解）
       </h3>
       <UAccordion
         :items="problems"
         type="multiple"
         :ui="{
-          body: 'whitespace-pre-line text-xs sm:text-sm leading-relaxed text-slate-700 bg-stone-50/60 rounded-b-xl px-4 py-3'
+          body: 'whitespace-pre-line text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300 bg-stone-50/60 dark:bg-stone-800/60 rounded-b-xl px-4 py-3'
         }"
         @update:model-value="emit('complete')"
       />

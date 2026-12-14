@@ -59,15 +59,15 @@ const polylinePoints = computed(() =>
 <template>
   <section
     id="sec-historical-eras"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="primary" variant="subtle" size="sm">歷史實證 · 半世紀巡禮</UBadge>
-          <span class="text-xs font-medium text-stone-500">U.S. Economy 1961–2012</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">U.S. Economy 1961–2012</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           美國半世紀真實軌跡：從 1960 年代到金融海嘯
         </h2>
       </div>
@@ -77,8 +77,8 @@ const polylinePoints = computed(() =>
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 當經濟學理論遇上真實歷史的殘酷考驗
       </div>
       關於通膨與失業的思想演變，幾乎完全與美國 1960 年代以來的真實經濟史同步。
@@ -98,30 +98,30 @@ const polylinePoints = computed(() =>
 
     <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
       <!-- Interactive Historical Trajectory SVG -->
-      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="text-xs sm:text-sm font-bold text-stone-800">{{ currentEra.title }}</span>
-          <span class="text-xs text-stone-500">點擊圓點或拖動下方年份</span>
+          <span class="text-xs sm:text-sm font-bold text-stone-800 dark:text-stone-200">{{ currentEra.title }}</span>
+          <span class="text-xs text-stone-500 dark:text-stone-400">點擊圓點或拖動下方年份</span>
         </div>
 
         <svg viewBox="0 0 460 280" class="w-full h-auto max-w-full select-none">
           <!-- Grid lines -->
           <g v-for="pTick in [2, 4, 6, 8, 10]" :key="`hp-${pTick}`">
-            <line x1="56" :y1="yPi(pTick)" x2="434" :y2="yPi(pTick)" stroke="#e7e5e4" stroke-width="1" />
-            <text x="48" :y="yPi(pTick) + 4" text-anchor="end" font-size="11" fill="#78716c">{{ pTick }}%</text>
+            <line x1="56" :y1="yPi(pTick)" x2="434" :y2="yPi(pTick)" stroke="var(--econ-svg-grid)" stroke-width="1" />
+            <text x="48" :y="yPi(pTick) + 4" text-anchor="end" font-size="11" fill="var(--econ-svg-muted)">{{ pTick }}%</text>
           </g>
           <g v-for="uTick in [2, 4, 6, 8, 10]" :key="`hu-${uTick}`">
-            <line :x1="xU(uTick)" y1="30" :x2="xU(uTick)" y2="236" stroke="#e7e5e4" stroke-width="1" />
-            <text :x="xU(uTick)" y="253" text-anchor="middle" font-size="11" fill="#78716c">{{ uTick }}%</text>
+            <line :x1="xU(uTick)" y1="30" :x2="xU(uTick)" y2="236" stroke="var(--econ-svg-grid)" stroke-width="1" />
+            <text :x="xU(uTick)" y="253" text-anchor="middle" font-size="11" fill="var(--econ-svg-muted)">{{ uTick }}%</text>
           </g>
 
           <!-- Axes -->
-          <line x1="56" y1="236" x2="438" y2="236" stroke="#78716c" stroke-width="1.5" />
-          <line x1="56" y1="236" x2="56" y2="26" stroke="#78716c" stroke-width="1.5" />
-          <text x="247" y="272" text-anchor="middle" font-size="11" fill="#57534e" font-weight="600">
+          <line x1="56" y1="236" x2="438" y2="236" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
+          <line x1="56" y1="236" x2="56" y2="26" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
+          <text x="247" y="272" text-anchor="middle" font-size="11" fill="var(--econ-svg-muted)" font-weight="600">
             失業率（Unemployment Rate, %）
           </text>
-          <text x="16" y="132" text-anchor="middle" font-size="11" fill="#57534e" font-weight="600" transform="rotate(-90 16 132)">
+          <text x="16" y="132" text-anchor="middle" font-size="11" fill="var(--econ-svg-muted)" font-weight="600" transform="rotate(-90 16 132)">
             年通貨膨脹率（%）
           </text>
 
@@ -147,7 +147,7 @@ const polylinePoints = computed(() =>
               :cy="yPi(pt.inflation)"
               :r="idx === selectedIndex ? 7 : 4.5"
               :fill="idx === selectedIndex ? '#4f46e5' : pt.marker ? '#d97706' : '#e11d48'"
-              stroke="#ffffff"
+              stroke="var(--econ-svg-point-stroke)"
               stroke-width="1.5"
             />
             <text
@@ -166,8 +166,8 @@ const polylinePoints = computed(() =>
         <!-- Timeline Slider -->
         <div class="mt-3 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="font-semibold text-stone-700">時間軸回放（逐年觀察軌跡）</span>
-            <span class="font-bold text-indigo-700">目前年份：{{ activePoint.year }} 年</span>
+            <span class="font-semibold text-stone-700 dark:text-stone-300">時間軸回放（逐年觀察軌跡）</span>
+            <span class="font-bold text-indigo-700 dark:text-indigo-300">目前年份：{{ activePoint.year }} 年</span>
           </div>
           <USlider
             v-model="selectedIndex"
@@ -182,9 +182,9 @@ const polylinePoints = computed(() =>
 
       <!-- Right: Year Detail Card & Era Takeaway -->
       <div class="lg:col-span-5 min-w-0 flex flex-col justify-between gap-4">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-3">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-base font-bold text-stone-900">
+            <div class="text-base font-bold text-stone-900 dark:text-stone-100">
               {{ activePoint.year }} 年經濟快照
             </div>
             <UBadge v-if="activePoint.marker" color="secondary" variant="solid" size="xs">
@@ -193,21 +193,21 @@ const polylinePoints = computed(() =>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <div class="rounded-lg border border-stone-200 bg-white p-2.5 text-center">
-              <div class="text-[11px] text-stone-500">失業率</div>
-              <div class="text-base font-bold text-amber-700">{{ activePoint.unemployment.toFixed(1) }}%</div>
+            <div class="rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-2.5 text-center">
+              <div class="text-[11px] text-stone-500 dark:text-stone-400">失業率</div>
+              <div class="text-base font-bold text-amber-700 dark:text-amber-300">{{ activePoint.unemployment.toFixed(1) }}%</div>
             </div>
-            <div class="rounded-lg border border-stone-200 bg-white p-2.5 text-center">
-              <div class="text-[11px] text-stone-500">通膨率</div>
-              <div class="text-base font-bold text-rose-700">{{ activePoint.inflation.toFixed(1) }}%</div>
+            <div class="rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-2.5 text-center">
+              <div class="text-[11px] text-stone-500 dark:text-stone-400">通膨率</div>
+              <div class="text-base font-bold text-rose-700 dark:text-rose-300">{{ activePoint.inflation.toFixed(1) }}%</div>
             </div>
-            <div class="rounded-lg border border-stone-200 bg-white p-2.5 text-center">
-              <div class="text-[11px] text-stone-500">痛苦指數</div>
-              <div class="text-base font-bold text-stone-900">{{ activeMisery.toFixed(1) }}</div>
+            <div class="rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-2.5 text-center">
+              <div class="text-[11px] text-stone-500 dark:text-stone-400">痛苦指數</div>
+              <div class="text-base font-bold text-stone-900 dark:text-stone-100">{{ activeMisery.toFixed(1) }}</div>
             </div>
           </div>
 
-          <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+          <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
             {{ activePoint.note }}
           </p>
         </div>
@@ -221,8 +221,8 @@ const polylinePoints = computed(() =>
         />
 
         <!-- Quick Year Pills -->
-        <div class="rounded-xl border border-stone-200 bg-white p-3.5">
-          <div class="text-xs font-semibold text-stone-500 mb-2">快速跳至年份</div>
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3.5">
+          <div class="text-xs font-semibold text-stone-500 dark:text-stone-400 mb-2">快速跳至年份</div>
           <div class="flex flex-wrap gap-1.5">
             <UButton
               v-for="(pt, idx) in currentEra.points"

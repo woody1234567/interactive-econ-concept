@@ -130,19 +130,19 @@ function toggleRebuttal(id: string) {
 </script>
 
 <template>
-  <section id="sec-trade-arguments" class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm">
+  <section id="sec-trade-arguments" class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm">
     <div>
       <div class="flex flex-wrap items-center gap-2 mb-1">
         <UBadge color="secondary" variant="subtle" size="sm">深度思辨 · 自由貿易攻防戰</UBadge>
         <UBadge color="neutral" variant="soft" size="sm">四大額外紅利 × 五大保護論點</UBadge>
       </div>
-      <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+      <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
         限制貿易的五大論點攻防與四大額外紅利
       </h2>
     </div>
 
-    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         背景故事 · 國會公聽會上的激烈交鋒
       </div>
       孤島國總統看完經濟顧問團的報告後，開始傾向開放紡織品貿易，但決定先召開公聽會聽取國內紡織業者的意見。果不其然，產業遊說團一口氣端出五個看似極具說服力的「限制貿易理由」。與此同時，經濟顧問團除了逐一拆解這五大論點，還補充了標準供需圖中沒畫出來的四項自由貿易紅利。
@@ -150,27 +150,27 @@ function toggleRebuttal(id: string) {
 
     <!-- Part A: 4 Additional Benefits -->
     <div class="mt-5">
-      <h3 class="text-sm sm:text-base font-bold text-slate-800 mb-3 flex items-center gap-2">
-        <UIcon name="i-lucide-plus-circle" class="w-4 h-4 text-emerald-600" />
+      <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-stone-200 mb-3 flex items-center gap-2">
+        <UIcon name="i-lucide-plus-circle" class="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
         標準剩餘模型之外：自由貿易的四大額外紅利
       </h3>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div
           v-for="item in extraBenefits"
           :key="item.id"
-          class="rounded-xl border border-stone-200 bg-stone-50/50 p-3.5 hover:border-emerald-300 transition-colors"
+          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-3.5 hover:border-emerald-300 dark:hover:border-emerald-700 transition-colors"
         >
           <div class="flex items-center gap-2 mb-1.5">
-            <div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <div class="w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
               <UIcon :name="item.icon" class="w-4 h-4" />
             </div>
             <div>
-              <div class="text-sm font-bold text-slate-900">{{ item.titleZh }}</div>
-              <div class="text-xs text-slate-500">{{ item.titleEn }}</div>
+              <div class="text-sm font-bold text-slate-900 dark:text-stone-100">{{ item.titleZh }}</div>
+              <div class="text-xs text-slate-500 dark:text-stone-400">{{ item.titleEn }}</div>
             </div>
           </div>
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">{{ item.summary }}</p>
-          <p class="mt-1.5 text-xs text-emerald-800 bg-emerald-50/70 rounded-lg px-2.5 py-1.5">
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">{{ item.summary }}</p>
+          <p class="mt-1.5 text-xs text-emerald-800 dark:text-emerald-300 bg-emerald-50/70 dark:bg-emerald-950/35 rounded-lg px-2.5 py-1.5">
             {{ item.example }}
           </p>
         </div>
@@ -179,11 +179,11 @@ function toggleRebuttal(id: string) {
 
     <!-- Part B: 5 Arguments Public Hearing Simulator -->
     <div class="mt-6">
-      <h3 class="text-sm sm:text-base font-bold text-slate-800 mb-2 flex items-center gap-2">
-        <UIcon name="i-lucide-gavel" class="w-4 h-4 text-indigo-600" />
+      <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-stone-200 mb-2 flex items-center gap-2">
+        <UIcon name="i-lucide-gavel" class="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
         公聽會五大論點攻防模擬器
       </h3>
-      <p class="text-xs sm:text-sm text-slate-600 mb-3">
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-stone-400 mb-3">
         點選下方任一項保護主義論點，先閱讀產業遊說團的主張，思考看看漏洞在哪裡，再點擊展開經濟學家的反駁！
       </p>
 
@@ -201,10 +201,10 @@ function toggleRebuttal(id: string) {
         </UButton>
       </div>
 
-      <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-4 space-y-4">
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <div class="text-base font-bold text-slate-900">
+            <div class="text-base font-bold text-slate-900 dark:text-stone-100">
               {{ selectedArg.titleZh }}（{{ selectedArg.titleEn }}）
             </div>
           </div>
@@ -214,12 +214,12 @@ function toggleRebuttal(id: string) {
         </div>
 
         <!-- Lobbyist Claim -->
-        <div class="rounded-xl border border-rose-200 bg-rose-50/60 p-3.5">
-          <div class="text-xs font-bold text-rose-800 mb-1 flex items-center gap-1.5">
+        <div class="rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/60 dark:bg-rose-950/35 p-3.5">
+          <div class="text-xs font-bold text-rose-800 dark:text-rose-300 mb-1 flex items-center gap-1.5">
             <UIcon name="i-lucide-megaphone" class="w-3.5 h-3.5" />
             產業遊說團主張（反對開放貿易）
           </div>
-          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+          <p class="text-xs sm:text-sm text-slate-800 dark:text-stone-200 leading-relaxed">
             {{ selectedArg.lobbyistClaim }}
           </p>
         </div>
@@ -235,7 +235,7 @@ function toggleRebuttal(id: string) {
           >
             {{ revealedRebuttals[selectedArg.id] ? '收起經濟學家回應' : '查看經濟學家如何反駁' }}
           </UButton>
-          <span class="text-xs text-slate-500">
+          <span class="text-xs text-slate-500 dark:text-stone-400">
             已探索 {{ Object.values(revealedRebuttals).filter(Boolean).length }} / {{ tradeArguments.length }} 項論點
           </span>
         </div>
@@ -243,16 +243,16 @@ function toggleRebuttal(id: string) {
         <!-- Economist Rebuttal -->
         <div
           v-if="revealedRebuttals[selectedArg.id]"
-          class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5 space-y-2"
+          class="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/60 dark:bg-emerald-950/35 p-3.5 space-y-2"
         >
-          <div class="text-xs font-bold text-emerald-800 flex items-center gap-1.5">
+          <div class="text-xs font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
             <UIcon name="i-lucide-graduation-cap" class="w-4 h-4" />
             經濟顧問團反駁與核心拆解
           </div>
-          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+          <p class="text-xs sm:text-sm text-slate-800 dark:text-stone-200 leading-relaxed">
             {{ selectedArg.economistRebuttal }}
           </p>
-          <div class="text-xs text-emerald-900 bg-white/80 rounded-lg px-3 py-2 border border-emerald-100">
+          <div class="text-xs text-emerald-900 dark:text-emerald-200 bg-white/80 dark:bg-stone-900/80 rounded-lg px-3 py-2 border border-emerald-100 dark:border-emerald-900/60">
             <strong>現實評估重點：</strong>{{ selectedArg.nuance }}
           </div>
         </div>

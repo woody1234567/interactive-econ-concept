@@ -128,15 +128,15 @@ const debtPath = computed(() =>
 <template>
   <section
     id="sec-balanced-budget"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="secondary" variant="subtle" size="sm">辯論五 · 政府債務與赤字</UBadge>
-          <span class="text-xs font-medium text-stone-500">Balanced Budget vs. Sustainable Deficits</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">Balanced Budget vs. Sustainable Deficits</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           政府應該將「平衡預算」列為首要目標嗎？
         </h2>
       </div>
@@ -153,8 +153,8 @@ const debtPath = computed(() =>
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         背景故事 · 剛出生的嬰兒一落地就背負 $36,000 國債，這筆帳會壓垮未來嗎？
       </div>
       當政府支出大於稅收時，必須發行公債彌補預算赤字。支持平衡預算者指出：龐大國債不只讓下一代面臨加稅，還會減少國民儲蓄、推高實質利率、排擠民間投資，讓未來勞工生在資本更少、薪資更低的經濟體。但反對者提醒：若以一位工作 40 年、年薪 $50,000 的上班族來看，終身所得達 <strong>$2,000,000</strong>，$36,000 國債只佔不到 <strong>{{ lifetimeShare.sharePct }}%</strong>；而且只要國債成長慢於名目 GDP 成長，政府其實可以永遠維持適度赤字而不必歸零！
@@ -176,32 +176,32 @@ const debtPath = computed(() =>
     <!-- Main Debt Sustainability Simulator -->
     <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <div class="lg:col-span-5 min-w-0 space-y-4">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-4">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-1.5">
-              <span class="font-semibold text-stone-800">年度預算赤字佔 GDP 比例</span>
-              <span class="font-bold text-rose-700">{{ deficitPct.toFixed(1) }}%</span>
+              <span class="font-semibold text-stone-800 dark:text-stone-200">年度預算赤字佔 GDP 比例</span>
+              <span class="font-bold text-rose-700 dark:text-rose-300">{{ deficitPct.toFixed(1) }}%</span>
             </div>
             <USlider v-model="deficitPct" :min="0" :max="14" :step="0.5" color="error" @update:model-value="emit('complete')" />
-            <p class="mt-1 text-xs text-stone-500">
+            <p class="mt-1 text-xs text-stone-500 dark:text-stone-400">
               維持債務比例不上升的門檻：{{ debtSim.stableDeficitToGdpPct }}% GDP
             </p>
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <div class="text-xs font-medium text-stone-700 mb-1">實質成長 ({{ realGrowthPct }}%)</div>
+              <div class="text-xs font-medium text-stone-700 dark:text-stone-300 mb-1">實質成長 ({{ realGrowthPct }}%)</div>
               <USlider v-model="realGrowthPct" :min="0" :max="5" :step="0.5" color="success" @update:model-value="emit('complete')" />
             </div>
             <div>
-              <div class="text-xs font-medium text-stone-700 mb-1">通膨率 ({{ inflationPct }}%)</div>
+              <div class="text-xs font-medium text-stone-700 dark:text-stone-300 mb-1">通膨率 ({{ inflationPct }}%)</div>
               <USlider v-model="inflationPct" :min="0" :max="5" :step="0.5" color="secondary" @update:model-value="emit('complete')" />
             </div>
           </div>
 
-          <div class="rounded-lg bg-white border border-stone-200 p-3 text-xs text-stone-700">
+          <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3 text-xs text-stone-700 dark:text-stone-300">
             名目 GDP 年成長率 = <strong>{{ debtSim.nominalGrowthPct }}%</strong>。<br>
-            以 $11.3 兆國債規模換算，每年赤字只要不超過 <strong class="text-indigo-700">${{ sustainableDollarDeficit }}B</strong>，債務／GDP 比例就不會上升。
+            以 $11.3 兆國債規模換算，每年赤字只要不超過 <strong class="text-indigo-700 dark:text-indigo-300">${{ sustainableDollarDeficit }}B</strong>，債務／GDP 比例就不會上升。
           </div>
         </div>
 
@@ -232,10 +232,10 @@ const debtPath = computed(() =>
       </div>
 
       <!-- SVG Chart -->
-      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="text-xs font-semibold text-stone-700">未來 20 年「國債 / GDP 比率」走勢模擬</span>
-          <span class="text-xs text-stone-500">起始國債 = {{ initialDebtPct }}% GDP</span>
+          <span class="text-xs font-semibold text-stone-700 dark:text-stone-300">未來 20 年「國債 / GDP 比率」走勢模擬</span>
+          <span class="text-xs text-stone-500 dark:text-stone-400">起始國債 = {{ initialDebtPct }}% GDP</span>
         </div>
 
         <svg
@@ -245,18 +245,18 @@ const debtPath = computed(() =>
           aria-label="未來 20 年國債佔 GDP 比例走勢圖"
         >
           <!-- Danger Zone (> 130%) -->
-          <rect :x="padL" :y="padT" :width="plotW" :height="yDebt(130) - padT" fill="#ffe4e6" opacity="0.5" />
-          <text :x="W - padR - 4" :y="padT + 14" text-anchor="end" font-size="11" fill="#be123c">
+          <rect :x="padL" :y="padT" :width="plotW" :height="yDebt(130) - padT" fill="var(--econ-svg-area-rose)" opacity="0.5" />
+          <text :x="W - padR - 4" :y="padT + 14" text-anchor="end" font-size="11" fill="var(--econ-svg-rose-text)">
             債市信心警戒區 (&gt;130%)
           </text>
 
           <!-- Gridlines -->
           <g v-for="v in [0, 50, 100, 150, 200]" :key="v">
-            <line :x1="padL" :y1="yDebt(v)" :x2="W - padR" :y2="yDebt(v)" stroke="#e7e5e4" stroke-width="1" />
-            <text :x="padL - 6" :y="yDebt(v) + 4" text-anchor="end" font-size="11" fill="#57534e">{{ v }}%</text>
+            <line :x1="padL" :y1="yDebt(v)" :x2="W - padR" :y2="yDebt(v)" stroke="var(--econ-svg-grid)" stroke-width="1" />
+            <text :x="padL - 6" :y="yDebt(v) + 4" text-anchor="end" font-size="11" fill="var(--econ-svg-muted)">{{ v }}%</text>
           </g>
           <g v-for="yr in [0, 5, 10, 15, 20]" :key="yr">
-            <text :x="xYr(yr)" :y="H - 10" text-anchor="middle" font-size="11" fill="#57534e">第{{ yr }}年</text>
+            <text :x="xYr(yr)" :y="H - 10" text-anchor="middle" font-size="11" fill="var(--econ-svg-muted)">第{{ yr }}年</text>
           </g>
 
           <!-- Baseline 70% reference -->
@@ -265,7 +265,7 @@ const debtPath = computed(() =>
             :y1="yDebt(initialDebtPct)"
             :x2="W - padR"
             :y2="yDebt(initialDebtPct)"
-            stroke="#a8a29e"
+            stroke="var(--econ-svg-muted)"
             stroke-width="1.5"
             stroke-dasharray="4 4"
           />
@@ -287,27 +287,27 @@ const debtPath = computed(() =>
           />
         </svg>
 
-        <div class="mt-2 rounded-lg bg-white border border-stone-200 p-3 text-xs text-stone-600 leading-relaxed">
+        <div class="mt-2 rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3 text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
           <strong>兩大公認合理的赤字例外：</strong>① <strong>戰爭</strong>（歷史上國債暴增最主要原因，舉債可避免戰時稅率暴漲造成巨大扭曲與不公）；② <strong>景氣衰退</strong>（衰退期稅收自動下滑，若硬要加稅或砍支出平衡預算，反而會把衰退推入深淵）。
         </div>
       </div>
     </div>
 
     <!-- Intergenerational Ledger Mini-Challenge -->
-    <div class="mt-5 rounded-xl border border-stone-200 bg-stone-50/50 p-4">
-      <div class="text-sm font-bold text-stone-900 mb-1">
+    <div class="mt-5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4">
+      <div class="text-sm font-bold text-stone-900 dark:text-stone-100 mb-1">
         互動檢驗：跨世代所得重分配（別只盯著赤字看！）
       </div>
-      <p class="text-xs text-stone-600 mb-3">
+      <p class="text-xs text-stone-600 dark:text-stone-400 mb-3">
         判斷以下四項財政政策分別是把資源從「年輕 → 年長」，還是「年長 → 年輕」移轉？
       </p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div
           v-for="item in genPolicies"
           :key="item.id"
-          class="rounded-xl border border-stone-200 bg-white p-3.5 space-y-2.5"
+          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3.5 space-y-2.5"
         >
-          <div class="text-sm font-bold text-stone-800">{{ item.title }}</div>
+          <div class="text-sm font-bold text-stone-800 dark:text-stone-200">{{ item.title }}</div>
           <div class="flex flex-wrap gap-2">
             <UButton
               size="xs"
@@ -326,7 +326,7 @@ const debtPath = computed(() =>
               年長 → 年輕
             </UButton>
           </div>
-          <p v-if="genSelections[item.id]" class="text-xs text-stone-600 leading-relaxed border-t border-stone-100 pt-2">
+          <p v-if="genSelections[item.id]" class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed border-t border-stone-100 dark:border-stone-800/80 pt-2">
             {{ genSelections[item.id] === item.correct ? '✓ 答對！' : '✕ 再想想：' }}{{ item.explain }}
           </p>
         </div>

@@ -16,7 +16,7 @@ const growthData = [
   { label: '美國 1950–1980（最高邊際稅率 ≥ 70%）', value: 2.23, widthPct: 89, color: 'bg-indigo-500' },
   { label: '美國 1980–2010（最高邊際稅率較低）', value: 1.68, widthPct: 67, color: 'bg-indigo-300' },
   { label: '德國 1970–2010（維持高邊際稅率）', value: 1.89, widthPct: 76, color: 'bg-emerald-500' },
-  { label: '美國 1970–2010（大幅調降最高稅率）', value: 1.80, widthPct: 72, color: 'bg-slate-400' }
+  { label: '美國 1970–2010（大幅調降最高稅率）', value: 1.80, widthPct: 72, color: 'bg-slate-400 dark:bg-stone-600' }
 ]
 
 const workHoursData = [
@@ -30,24 +30,24 @@ const workHoursData = [
 <template>
   <section
     id="sec-tax-policy-debate"
-    class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-5"
+    class="scroll-mt-24 rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-5"
   >
     <!-- Header -->
     <div>
       <div class="flex items-center gap-2 mb-1">
         <UBadge color="primary" variant="subtle" size="sm">真實政策大論戰 · 稅率、工時與成長</UBadge>
       </div>
-      <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+      <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
         高稅率會拖累經濟成長嗎？兩組頂尖經濟學家的交鋒
       </h2>
-      <p class="mt-1 text-sm text-slate-600">
+      <p class="mt-1 text-sm text-slate-600 dark:text-stone-400">
         當政府面對財政赤字與貧富差距，該調高高所得族群的稅率，還是減稅來保護工作誘因與創業動能？
       </p>
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+    <div class="rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 面對財政赤字的十字路口
       </div>
       現實世界的租稅辯論從來不是單純的數學題。2012 年美國就「是否該對高所得者加稅」展開全國激辯，兩組包含諾貝爾經濟學獎得主在內的頂尖學者公開交鋒：一方認為美國最高稅率仍遠低於拉弗曲線峰值、加稅不會拖垮成長；另一方則警告把所得稅、薪資稅與消費稅加總後，實際邊際稅率早已高到足以壓抑工時與創業精神。切換下方頁籤，看看雙方各自端出什麼實證數據。
@@ -57,9 +57,9 @@ const workHoursData = [
 
     <!-- Side 1: Diamond & Saez -->
     <div v-if="activeSide === 'diamond-saez'" class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
-      <div class="lg:col-span-6 min-w-0 space-y-3 text-xs sm:text-sm text-slate-700">
-        <div class="rounded-xl border border-indigo-200 bg-indigo-50/40 p-4 space-y-2.5">
-          <div class="font-bold text-indigo-900 text-sm sm:text-base">
+      <div class="lg:col-span-6 min-w-0 space-y-3 text-xs sm:text-sm text-slate-700 dark:text-stone-300">
+        <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/30 p-4 space-y-2.5">
+          <div class="font-bold text-indigo-900 dark:text-indigo-200 text-sm sm:text-base">
             Peter Diamond（MIT 諾貝爾獎得主）&amp; Emmanuel Saez（UC Berkeley）
           </div>
           <ul class="space-y-2 list-disc list-inside leading-relaxed">
@@ -76,22 +76,22 @@ const workHoursData = [
         </div>
       </div>
 
-      <div class="lg:col-span-6 min-w-0 rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-3">
-        <div class="text-xs font-bold text-slate-800">
+      <div class="lg:col-span-6 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-3">
+        <div class="text-xs font-bold text-slate-800 dark:text-stone-200">
           實證數據對比：戰後與 OECD 人均實質 GDP 年均成長率（%）
         </div>
         <div class="space-y-3">
           <div v-for="item in growthData" :key="item.label" class="space-y-1">
             <div class="flex items-center justify-between text-xs">
-              <span class="text-slate-700 font-medium">{{ item.label }}</span>
-              <span class="font-mono font-bold text-slate-900">{{ item.value.toFixed(2) }}%</span>
+              <span class="text-slate-700 dark:text-stone-300 font-medium">{{ item.label }}</span>
+              <span class="font-mono font-bold text-slate-900 dark:text-stone-100">{{ item.value.toFixed(2) }}%</span>
             </div>
-            <div class="h-2.5 w-full rounded-full bg-stone-200 overflow-hidden">
+            <div class="h-2.5 w-full rounded-full bg-stone-200 dark:bg-stone-700 overflow-hidden">
               <div class="h-full rounded-full transition-all duration-300" :class="item.color" :style="{ width: `${item.widthPct}%` }" />
             </div>
           </div>
         </div>
-        <p class="text-[11px] text-slate-500 leading-relaxed">
+        <p class="text-[11px] text-slate-500 dark:text-stone-400 leading-relaxed">
           兩人指出：總體數據並未顯示「最高邊際稅率越高，人均 GDP 成長率就越低」的明確關聯。
         </p>
       </div>
@@ -99,9 +99,9 @@ const workHoursData = [
 
     <!-- Side 2: Prescott & Ohanian -->
     <div v-else class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
-      <div class="lg:col-span-6 min-w-0 space-y-3 text-xs sm:text-sm text-slate-700">
-        <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-4 space-y-2.5">
-          <div class="font-bold text-rose-900 text-sm sm:text-base">
+      <div class="lg:col-span-6 min-w-0 space-y-3 text-xs sm:text-sm text-slate-700 dark:text-stone-300">
+        <div class="rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/40 dark:bg-rose-950/30 p-4 space-y-2.5">
+          <div class="font-bold text-rose-900 dark:text-rose-200 text-sm sm:text-base">
             Edward Prescott（諾貝爾獎得主）&amp; Lee Ohanian（UCLA）
           </div>
           <ul class="space-y-2 list-disc list-inside leading-relaxed">
@@ -118,22 +118,22 @@ const workHoursData = [
         </div>
       </div>
 
-      <div class="lg:col-span-6 min-w-0 rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-3">
-        <div class="text-xs font-bold text-slate-800">
+      <div class="lg:col-span-6 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-3">
+        <div class="text-xs font-bold text-slate-800 dark:text-stone-200">
           跨國工時對比：成年人年平均工作時數（小時／年）
         </div>
         <div class="space-y-3">
           <div v-for="item in workHoursData" :key="item.label" class="space-y-1">
             <div class="flex items-center justify-between text-xs">
-              <span class="text-slate-700 font-medium">{{ item.label }}</span>
-              <span class="font-mono font-bold text-slate-900">{{ item.hours.toLocaleString() }} 小時</span>
+              <span class="text-slate-700 dark:text-stone-300 font-medium">{{ item.label }}</span>
+              <span class="font-mono font-bold text-slate-900 dark:text-stone-100">{{ item.hours.toLocaleString() }} 小時</span>
             </div>
-            <div class="h-2.5 w-full rounded-full bg-stone-200 overflow-hidden">
+            <div class="h-2.5 w-full rounded-full bg-stone-200 dark:bg-stone-700 overflow-hidden">
               <div class="h-full rounded-full transition-all duration-300" :class="item.color" :style="{ width: `${item.widthPct}%` }" />
             </div>
           </div>
         </div>
-        <p class="text-[11px] text-slate-500 leading-relaxed">
+        <p class="text-[11px] text-slate-500 dark:text-stone-400 leading-relaxed">
           兩人強調：1950 年代低稅時期，法國與德國人均工時曾高於美國；隨著稅率攀升，西歐年工時才從約 1,400 小時降至約 1,000 小時。
         </p>
       </div>

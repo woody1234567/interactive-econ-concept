@@ -86,7 +86,7 @@ const debateTabs = [
 <template>
   <section
     id="sec-public-policy"
-    class="bg-white border border-stone-200 rounded-2xl shadow-sm p-4 sm:p-6 space-y-6"
+    class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-sm p-4 sm:p-6 space-y-6"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -96,7 +96,7 @@ const debateTabs = [
             市場化省下 {{ tradingResult.savingsPercent }}% 減排成本
           </UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           公共政策大對決：齊頭管制 vs. 矯正稅 vs. 可交易污染許可證
         </h2>
       </div>
@@ -111,8 +111,8 @@ const debateTabs = [
       </UButton>
     </div>
 
-    <div class="rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+    <div class="rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         背景故事 · 環保署的減排難題
       </div>
       假設河谷裡有多家工廠正在排放廢水，環保署決定將總排污量大幅削減。
@@ -124,8 +124,8 @@ const debateTabs = [
     <!-- PART 1: Firm Abatement Sandbox -->
     <div class="space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <h3 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
-          <UIcon name="i-lucide-arrow-left-right" class="size-4 text-amber-600" />
+        <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-stone-200 flex items-center gap-2">
+          <UIcon name="i-lucide-arrow-left-right" class="size-4 text-amber-600 dark:text-amber-400" />
           實驗一：工廠減排成本與許可證交易沙盒
         </h3>
         <UTabs
@@ -138,12 +138,12 @@ const debateTabs = [
         />
       </div>
 
-      <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-3">
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-          <span class="font-semibold text-slate-800">
+          <span class="font-semibold text-slate-800 dark:text-stone-200">
             政府設定的總污染上限（Target Pollution Cap）
           </span>
-          <span class="font-mono font-bold text-indigo-700">
+          <span class="font-mono font-bold text-indigo-700 dark:text-indigo-300">
             {{ tradingResult.targetTotalPollution }} {{ capSliderConfig.unit }}
             （需減排 {{ tradingResult.requiredTotalAbatement }} {{ capSliderConfig.unit }}）
           </span>
@@ -158,21 +158,21 @@ const debateTabs = [
         />
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-          <div class="rounded-lg border border-rose-200 bg-white p-3">
-            <div class="text-xs text-slate-500">齊頭管制（不可交易）總成本</div>
-            <div class="text-lg font-bold font-mono text-rose-700">
+          <div class="rounded-lg border border-rose-200 dark:border-rose-800/70 bg-white dark:bg-stone-900 p-3">
+            <div class="text-xs text-slate-500 dark:text-stone-400">齊頭管制（不可交易）總成本</div>
+            <div class="text-lg font-bold font-mono text-rose-700 dark:text-rose-300">
               {{ capSliderConfig.costUnit }}{{ tradingResult.totalNoTradeCost.toLocaleString() }}
             </div>
           </div>
-          <div class="rounded-lg border border-emerald-200 bg-white p-3">
-            <div class="text-xs text-slate-500">許可證交易／矯正稅總成本</div>
-            <div class="text-lg font-bold font-mono text-emerald-700">
+          <div class="rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-white dark:bg-stone-900 p-3">
+            <div class="text-xs text-slate-500 dark:text-stone-400">許可證交易／矯正稅總成本</div>
+            <div class="text-lg font-bold font-mono text-emerald-700 dark:text-emerald-300">
               {{ capSliderConfig.costUnit }}{{ tradingResult.totalMarketCost.toLocaleString() }}
             </div>
           </div>
-          <div class="rounded-lg border border-indigo-200 bg-indigo-50/60 p-3">
-            <div class="text-xs text-indigo-800">社會節省的減排成本</div>
-            <div class="text-lg font-bold font-mono text-indigo-700">
+          <div class="rounded-lg border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/60 dark:bg-indigo-950/40 p-3">
+            <div class="text-xs text-indigo-800 dark:text-indigo-300">社會節省的減排成本</div>
+            <div class="text-lg font-bold font-mono text-indigo-700 dark:text-indigo-300">
               {{ capSliderConfig.costUnit }}{{ tradingResult.costSavings.toLocaleString() }}
               <span class="text-xs font-normal">(-{{ tradingResult.savingsPercent }}%)</span>
             </div>
@@ -180,9 +180,9 @@ const debateTabs = [
         </div>
       </div>
 
-      <div class="w-full overflow-x-auto rounded-xl border border-stone-200">
+      <div class="w-full overflow-x-auto rounded-xl border border-stone-200 dark:border-stone-800">
         <table class="w-full text-xs sm:text-sm text-left border-collapse">
-          <thead class="bg-stone-100 text-slate-700">
+          <thead class="bg-stone-100 dark:bg-stone-800 text-slate-700 dark:text-stone-300">
             <tr>
               <th class="px-3 py-2.5 font-semibold whitespace-nowrap">工廠</th>
               <th class="px-3 py-2.5 font-semibold whitespace-nowrap">原始排污</th>
@@ -193,18 +193,18 @@ const debateTabs = [
               <th class="px-3 py-2.5 font-semibold whitespace-nowrap">許可證買賣</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-stone-200 bg-white">
+          <tbody class="divide-y divide-stone-200 dark:divide-stone-800 bg-white dark:bg-stone-900">
             <tr v-for="firm in tradingResult.firms" :key="firm.id">
-              <td class="px-3 py-2.5 font-bold text-slate-900 whitespace-nowrap">{{ firm.name }}</td>
-              <td class="px-3 py-2.5 font-mono text-slate-700 whitespace-nowrap">{{ firm.initialPollution }}</td>
-              <td class="px-3 py-2.5 font-mono font-semibold text-amber-700 whitespace-nowrap">
+              <td class="px-3 py-2.5 font-bold text-slate-900 dark:text-stone-100 whitespace-nowrap">{{ firm.name }}</td>
+              <td class="px-3 py-2.5 font-mono text-slate-700 dark:text-stone-300 whitespace-nowrap">{{ firm.initialPollution }}</td>
+              <td class="px-3 py-2.5 font-mono font-semibold text-amber-700 dark:text-amber-300 whitespace-nowrap">
                 {{ capSliderConfig.costUnit }}{{ firm.abatementCostPerUnit }}
               </td>
-              <td class="px-3 py-2.5 font-mono text-slate-600 whitespace-nowrap">{{ firm.initialPermits }}</td>
-              <td class="px-3 py-2.5 font-mono text-rose-700 whitespace-nowrap">
+              <td class="px-3 py-2.5 font-mono text-slate-600 dark:text-stone-400 whitespace-nowrap">{{ firm.initialPermits }}</td>
+              <td class="px-3 py-2.5 font-mono text-rose-700 dark:text-rose-300 whitespace-nowrap">
                 {{ capSliderConfig.costUnit }}{{ firm.noTradeCost.toLocaleString() }}
               </td>
-              <td class="px-3 py-2.5 font-mono text-slate-700 whitespace-nowrap">
+              <td class="px-3 py-2.5 font-mono text-slate-700 dark:text-stone-300 whitespace-nowrap">
                 減 {{ firm.marketAbatement }} / 排 {{ firm.marketEmissions }}
               </td>
               <td class="px-3 py-2.5 whitespace-nowrap">
@@ -233,20 +233,20 @@ const debateTabs = [
         </table>
       </div>
 
-      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-stone-400 leading-relaxed">
         <strong>核心洞見：</strong>只要允許自由交易，不論政府一開始怎麼分配許可證，減排成本最低的工廠都會多減排並把許可證賣給減排昂貴的工廠，最後必然以<strong>最低的社會總成本</strong>達成同樣的環保目標！且矯正稅與許可證還能持續鼓勵企業研發更乾淨的技術以省下稅金或賣出許可證。
       </p>
     </div>
 
     <!-- PART 2: Equivalence of Corrective Taxes and Pollution Permits -->
-    <div class="pt-4 border-t border-stone-200 space-y-4">
+    <div class="pt-4 border-t border-stone-200 dark:border-stone-800 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h3 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
-            <UIcon name="i-lucide-columns-2" class="size-4 text-indigo-600" />
+          <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-stone-200 flex items-center gap-2">
+            <UIcon name="i-lucide-columns-2" class="size-4 text-indigo-600 dark:text-indigo-400" />
             實驗二：矯正稅與污染許可證的等價性（及技術突破時的差異）
           </h3>
-          <p class="text-xs text-slate-500 mt-0.5">
+          <p class="text-xs text-slate-500 dark:text-stone-400 mt-0.5">
             左圖以稅「定價求量」（水平供給），右圖以許可證「定量求價」（垂直供給）。
           </p>
         </div>
@@ -273,15 +273,15 @@ const debateTabs = [
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Panel (a) Corrective Tax -->
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4 space-y-3 min-w-0">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4 space-y-3 min-w-0">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs sm:text-sm font-bold text-rose-800">(a) 矯正稅（設定污染價格）</span>
-            <span class="text-xs font-mono font-bold text-rose-700">
+            <span class="text-xs sm:text-sm font-bold text-rose-800 dark:text-rose-300">(a) 矯正稅（設定污染價格）</span>
+            <span class="text-xs font-mono font-bold text-rose-700 dark:text-rose-300">
               P = ${{ rightsMarket.taxPrice }} ｜ Q = {{ rightsMarket.taxQuantity }}
             </span>
           </div>
           <div class="space-y-1">
-            <div class="flex items-center justify-between text-xs text-slate-600">
+            <div class="flex items-center justify-between text-xs text-slate-600 dark:text-stone-400">
               <span>矯正稅率（每單位污染）</span>
               <span class="font-mono font-semibold">${{ taxRate }}</span>
             </div>
@@ -295,10 +295,10 @@ const debateTabs = [
             />
           </div>
           <svg viewBox="0 0 260 210" class="w-full h-auto max-w-full select-none">
-            <line :x1="pPad.left" :y1="pPad.top" :x2="pPad.left" :y2="pPad.top + pH" stroke="#475569" stroke-width="1.5" />
-            <line :x1="pPad.left" :y1="pPad.top + pH" :x2="pPad.left + pW" :y2="pPad.top + pH" stroke="#475569" stroke-width="1.5" />
-            <text :x="pPad.left - 4" :y="pPad.top - 6" font-size="11" fill="#334155">污染價格</text>
-            <text :x="pPad.left + pW" :y="pPad.top + pH + 26" text-anchor="end" font-size="11" fill="#334155">污染量</text>
+            <line :x1="pPad.left" :y1="pPad.top" :x2="pPad.left" :y2="pPad.top + pH" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+            <line :x1="pPad.left" :y1="pPad.top + pH" :x2="pPad.left + pW" :y2="pPad.top + pH" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+            <text :x="pPad.left - 4" :y="pPad.top - 6" font-size="11" fill="var(--econ-svg-text)">污染價格</text>
+            <text :x="pPad.left + pW" :y="pPad.top + pH + 26" text-anchor="end" font-size="11" fill="var(--econ-svg-text)">污染量</text>
 
             <!-- Original Demand (dashed if tech shifted) -->
             <line
@@ -327,25 +327,25 @@ const debateTabs = [
             <line
               :x1="toPX(rightsMarket.taxQuantity)" :y1="toPY(taxRate)"
               :x2="toPX(rightsMarket.taxQuantity)" :y2="pPad.top + pH"
-              stroke="#475569" stroke-width="1.2" stroke-dasharray="3,3"
+              stroke="var(--econ-svg-axis)" stroke-width="1.2" stroke-dasharray="3,3"
             />
-            <circle :cx="toPX(rightsMarket.taxQuantity)" :cy="toPY(taxRate)" r="4.5" fill="#e11d48" stroke="#fff" stroke-width="1.5" />
-            <text :x="toPX(rightsMarket.taxQuantity)" :y="pPad.top + pH + 13" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">
+            <circle :cx="toPX(rightsMarket.taxQuantity)" :cy="toPY(taxRate)" r="4.5" fill="#e11d48" stroke="var(--econ-svg-point-stroke)" stroke-width="1.5" />
+            <text :x="toPX(rightsMarket.taxQuantity)" :y="pPad.top + pH + 13" text-anchor="middle" font-size="11" font-weight="700" fill="var(--econ-svg-text)">
               Q={{ rightsMarket.taxQuantity }}
             </text>
           </svg>
         </div>
 
         <!-- Panel (b) Tradable Permits -->
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4 space-y-3 min-w-0">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4 space-y-3 min-w-0">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs sm:text-sm font-bold text-amber-800">(b) 污染許可證（設定污染總量）</span>
-            <span class="text-xs font-mono font-bold text-amber-700">
+            <span class="text-xs sm:text-sm font-bold text-amber-800 dark:text-amber-300">(b) 污染許可證（設定污染總量）</span>
+            <span class="text-xs font-mono font-bold text-amber-700 dark:text-amber-300">
               Q = {{ rightsMarket.permitQuantity }} ｜ P = ${{ rightsMarket.permitPrice }}
             </span>
           </div>
           <div class="space-y-1">
-            <div class="flex items-center justify-between text-xs text-slate-600">
+            <div class="flex items-center justify-between text-xs text-slate-600 dark:text-stone-400">
               <span>許可證發行總量（上限）</span>
               <span class="font-mono font-semibold">{{ permitCap }} 單位</span>
             </div>
@@ -359,10 +359,10 @@ const debateTabs = [
             />
           </div>
           <svg viewBox="0 0 260 210" class="w-full h-auto max-w-full select-none">
-            <line :x1="pPad.left" :y1="pPad.top" :x2="pPad.left" :y2="pPad.top + pH" stroke="#475569" stroke-width="1.5" />
-            <line :x1="pPad.left" :y1="pPad.top + pH" :x2="pPad.left + pW" :y2="pPad.top + pH" stroke="#475569" stroke-width="1.5" />
-            <text :x="pPad.left - 4" :y="pPad.top - 6" font-size="11" fill="#334155">污染價格</text>
-            <text :x="pPad.left + pW" :y="pPad.top + pH + 26" text-anchor="end" font-size="11" fill="#334155">污染量</text>
+            <line :x1="pPad.left" :y1="pPad.top" :x2="pPad.left" :y2="pPad.top + pH" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+            <line :x1="pPad.left" :y1="pPad.top + pH" :x2="pPad.left + pW" :y2="pPad.top + pH" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+            <text :x="pPad.left - 4" :y="pPad.top - 6" font-size="11" fill="var(--econ-svg-text)">污染價格</text>
+            <text :x="pPad.left + pW" :y="pPad.top + pH + 26" text-anchor="end" font-size="11" fill="var(--econ-svg-text)">污染量</text>
 
             <!-- Original Demand -->
             <line
@@ -383,7 +383,7 @@ const debateTabs = [
               :x1="toPX(permitCap)" :y1="pPad.top" :x2="toPX(permitCap)" :y2="pPad.top + pH"
               stroke="#d97706" stroke-width="2.5"
             />
-            <text :x="toPX(permitCap)" :y="pPad.top + 12" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">
+            <text :x="toPX(permitCap)" :y="pPad.top + 12" text-anchor="middle" font-size="11" font-weight="600" fill="var(--econ-svg-amber-text)">
               許可證供給
             </text>
 
@@ -391,10 +391,10 @@ const debateTabs = [
             <line
               :x1="pPad.left" :y1="toPY(rightsMarket.permitPrice)"
               :x2="toPX(rightsMarket.permitQuantity)" :y2="toPY(rightsMarket.permitPrice)"
-              stroke="#475569" stroke-width="1.2" stroke-dasharray="3,3"
+              stroke="var(--econ-svg-axis)" stroke-width="1.2" stroke-dasharray="3,3"
             />
-            <circle :cx="toPX(rightsMarket.permitQuantity)" :cy="toPY(rightsMarket.permitPrice)" r="4.5" fill="#d97706" stroke="#fff" stroke-width="1.5" />
-            <text :x="pPad.left - 4" :y="toPY(rightsMarket.permitPrice) + 4" text-anchor="end" font-size="11" font-weight="700" fill="#b45309">
+            <circle :cx="toPX(rightsMarket.permitQuantity)" :cy="toPY(rightsMarket.permitPrice)" r="4.5" fill="#d97706" stroke="var(--econ-svg-point-stroke)" stroke-width="1.5" />
+            <text :x="pPad.left - 4" :y="toPY(rightsMarket.permitPrice) + 4" text-anchor="end" font-size="11" font-weight="700" fill="var(--econ-svg-amber-text)">
               ${{ rightsMarket.permitPrice }}
             </text>
           </svg>
@@ -412,9 +412,9 @@ const debateTabs = [
     </div>
 
     <!-- PART 3: Real-world Policy Spotlights -->
-    <div class="pt-4 border-t border-stone-200 space-y-3">
-      <h3 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
-        <UIcon name="i-lucide-globe" class="size-4 text-emerald-600" />
+    <div class="pt-4 border-t border-stone-200 dark:border-stone-800 space-y-3">
+      <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-stone-200 flex items-center gap-2">
+        <UIcon name="i-lucide-globe" class="size-4 text-emerald-600 dark:text-emerald-400" />
         真實世界政策焦點
       </h3>
       <UTabs
@@ -426,8 +426,8 @@ const debateTabs = [
         :content="false"
       />
 
-      <div v-if="debateTab === 'gas-tax'" class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-        <p class="font-bold text-slate-900">為什麼各國普遍對汽油課徵重稅？</p>
+      <div v-if="debateTab === 'gas-tax'" class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">
+        <p class="font-bold text-slate-900 dark:text-stone-100">為什麼各國普遍對汽油課徵重稅？</p>
         <p>
           不同於一般會造成無謂損失的所得稅或消費稅，汽油稅是一種<strong>既能籌措財源、又能提高社會效率</strong>的矯正稅，一口氣對應開車帶來的三大負向外部性：
         </p>
@@ -436,13 +436,13 @@ const debateTabs = [
           <li><strong>交通事故風險（Accidents）</strong>：大型休旅車（SUV）雖然保護車主自己，但統計顯示一般轎車若遭 SUV 撞擊，死亡機率高出 5 倍；高油稅讓高油耗重型車主間接為外部風險付費。</li>
           <li><strong>空氣污染與氣候變遷（Pollution）</strong>：減少化石燃料燃燒所排放的霧霾與溫室氣體。</li>
         </ul>
-        <p class="text-xs text-slate-500">
+        <p class="text-xs text-slate-500 dark:text-stone-400">
           經濟研究估計美國汽油的最適矯正稅率約為每加侖 $2.70（經通膨調整），遠高於實際稅率約 $0.50；但因為政治上不受選民歡迎，提高油稅往往難以推動。
         </p>
       </div>
 
-      <div v-else-if="debateTab === 'carbon-swap'" class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-        <p class="font-bold text-emerald-950">加拿大卑詩省的「稅收中立碳稅置換（Revenue-Neutral Carbon Tax Swap）」</p>
+      <div v-else-if="debateTab === 'carbon-swap'" class="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/30 p-4 space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">
+        <p class="font-bold text-emerald-950 dark:text-emerald-100">加拿大卑詩省的「稅收中立碳稅置換（Revenue-Neutral Carbon Tax Swap）」</p>
         <p>
           面對全球暖化，許多橫跨左右派的經濟學家都支持「碳稅置換」：對每公噸二氧化碳排放課稅（如卑詩省從 $25 調升至 $30），但<strong>把全部稅收用來調降所得稅與企業稅</strong>，並提供低收入與偏鄉家庭退稅補貼。
         </p>
@@ -451,8 +451,8 @@ const debateTabs = [
         </p>
       </div>
 
-      <div v-else class="rounded-xl border border-amber-200 bg-amber-50/40 p-4 space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-        <p class="font-bold text-amber-950">「不能讓任何人付費買污染權！」——道德反對 vs. 經濟學回應</p>
+      <div v-else class="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/40 dark:bg-amber-950/30 p-4 space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">
+        <p class="font-bold text-amber-950 dark:text-amber-100">「不能讓任何人付費買污染權！」——道德反對 vs. 經濟學回應</p>
         <p>
           部分環保人士主張潔淨的空氣與水源是基本人權，不該被貼上價格標籤。但經濟學家提醒，我們必須正視<strong>取捨（Trade-offs）</strong>：徹底消滅所有污染在現實上不可能（就連馬車都會產生污染），硬要歸零將摧毀現代醫療、糧食與生活水準。
         </p>

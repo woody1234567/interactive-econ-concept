@@ -83,15 +83,15 @@ const fxDemandPts = computed(() => {
 <template>
   <section
     id="sec-open-markets"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="primary" variant="subtle" size="sm">核心模型 · 雙市場基礎</UBadge>
-          <span class="text-xs font-medium text-stone-500">Loanable Funds & Foreign-Currency Exchange</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">Loanable Funds & Foreign-Currency Exchange</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           如果我是總統：貿易逆差與開放經濟的兩大市場
         </h2>
       </div>
@@ -108,8 +108,8 @@ const fxDemandPts = computed(() => {
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="mt-4 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+    <div class="mt-4 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         背景故事 · 總統桌上的貿易逆差難題
       </div>
       過去三十年來，美國進口的商品與服務持續多於出口，長期處於<strong>貿易逆差（Trade Deficit, NX &lt; 0）</strong>。許多企業領袖主張這是「外國不公平競爭」所致，呼籲政府對外國汽車或紡織品設限。想像你剛當選總統，想解決貿易逆差：你該直接禁止進口，還是先看懂國內儲蓄、跨國資金與匯率背後的兩大市場？本單元將透過「<strong>可貸資金市場</strong>」與「<strong>外匯市場</strong>」，在給定實質 GDP 與物價水準的前提下，帶你拆解開放經濟如何同時決定利率與匯率。
@@ -128,9 +128,9 @@ const fxDemandPts = computed(() => {
     <!-- TAB 1: Market for Loanable Funds -->
     <div v-if="activeMarket === 'lf'" class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <div class="lg:col-span-5 space-y-4 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 space-y-3">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs sm:text-sm font-semibold text-slate-800">
+            <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-stone-200">
               測試實質利率（Real Interest Rate, r）
             </span>
             <UBadge color="primary" variant="solid" size="sm" class="font-mono">
@@ -146,7 +146,7 @@ const fxDemandPts = computed(() => {
             class="w-full"
             @update:model-value="onInteract"
           />
-          <div class="flex justify-between text-[11px] text-stone-500 font-mono">
+          <div class="flex justify-between text-[11px] text-stone-500 dark:text-stone-400 font-mono">
             <span>1.0%（低利率）</span>
             <span>均衡 5.0%</span>
             <span>10.0%（高利率）</span>
@@ -155,21 +155,21 @@ const fxDemandPts = computed(() => {
 
         <!-- KPI breakdown -->
         <div class="grid grid-cols-2 gap-3">
-          <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-3">
-            <div class="text-[11px] font-semibold text-amber-800">資金供給（國民儲蓄 S）</div>
-            <div class="mt-1 text-lg font-bold font-mono text-amber-900">${{ lfState.supply }}B</div>
+          <div class="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/50 dark:bg-amber-950/30 p-3">
+            <div class="text-[11px] font-semibold text-amber-800 dark:text-amber-300">資金供給（國民儲蓄 S）</div>
+            <div class="mt-1 text-lg font-bold font-mono text-amber-900 dark:text-amber-200">${{ lfState.supply }}B</div>
           </div>
-          <div class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3">
-            <div class="text-[11px] font-semibold text-indigo-800">資金總需求（I + NCO）</div>
-            <div class="mt-1 text-lg font-bold font-mono text-indigo-900">${{ lfState.demand }}B</div>
+          <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/50 dark:bg-indigo-950/35 p-3">
+            <div class="text-[11px] font-semibold text-indigo-800 dark:text-indigo-300">資金總需求（I + NCO）</div>
+            <div class="mt-1 text-lg font-bold font-mono text-indigo-900 dark:text-indigo-200">${{ lfState.demand }}B</div>
           </div>
-          <div class="rounded-xl border border-stone-200 bg-white p-3">
-            <div class="text-[11px] font-semibold text-stone-600">國內投資（I）</div>
-            <div class="mt-1 text-base font-bold font-mono text-slate-800">${{ lfState.investment }}B</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+            <div class="text-[11px] font-semibold text-stone-600 dark:text-stone-400">國內投資（I）</div>
+            <div class="mt-1 text-base font-bold font-mono text-slate-800 dark:text-stone-200">${{ lfState.investment }}B</div>
           </div>
-          <div class="rounded-xl border border-sky-200 bg-sky-50/50 p-3">
-            <div class="text-[11px] font-semibold text-sky-800">淨資本流出（NCO）</div>
-            <div class="mt-1 text-base font-bold font-mono" :class="lfState.nco >= 0 ? 'text-sky-900' : 'text-rose-700'">
+          <div class="rounded-xl border border-sky-200 dark:border-sky-800/70 bg-sky-50/50 dark:bg-sky-950/30 p-3">
+            <div class="text-[11px] font-semibold text-sky-800 dark:text-sky-300">淨資本流出（NCO）</div>
+            <div class="mt-1 text-base font-bold font-mono" :class="lfState.nco >= 0 ? 'text-sky-900 dark:text-sky-200' : 'text-rose-700 dark:text-rose-300'">
               {{ lfState.nco >= 0 ? `$${lfState.nco}B（淨流出）` : `-$${Math.abs(lfState.nco)}B（淨流入）` }}
             </div>
           </div>
@@ -187,32 +187,32 @@ const fxDemandPts = computed(() => {
               : `儲蓄供給比資金需求多出 $${Math.abs(lfState.gap)}B，過剩資金將把實質利率往下壓回 5.0%。`"
         />
 
-        <div class="rounded-xl border border-stone-200 bg-stone-50 p-3.5 text-xs leading-relaxed text-slate-600">
-          <strong class="text-slate-800">美德共同基金直覺：</strong>當美國實質利率上升時，美國公債相較德國公債更有吸引力。美國基金減少買德債、德國基金增加買美債，兩股力量同時壓低美國的淨資本流出（NCO）；若利率高到超過 9%，NCO 甚至會轉負（外資淨流入）。
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/60 p-3.5 text-xs leading-relaxed text-slate-600 dark:text-stone-400">
+          <strong class="text-slate-800 dark:text-stone-200">美德共同基金直覺：</strong>當美國實質利率上升時，美國公債相較德國公債更有吸引力。美國基金減少買德債、德國基金增加買美債，兩股力量同時壓低美國的淨資本流出（NCO）；若利率高到超過 9%，NCO 甚至會轉負（外資淨流入）。
         </div>
       </div>
 
       <div class="lg:col-span-7 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
           <svg
             viewBox="0 0 380 240"
             class="w-full h-auto max-w-full select-none"
             role="img"
             aria-label="可貸資金市場供需互動圖"
           >
-            <line x1="56" y1="28" x2="56" y2="200" stroke="#475569" stroke-width="1.5" />
-            <line x1="56" y1="200" x2="352" y2="200" stroke="#475569" stroke-width="1.5" />
-            <text x="20" y="42" font-size="11" font-weight="700" fill="#334155">實質</text>
-            <text x="20" y="56" font-size="11" font-weight="700" fill="#334155">利率 r</text>
-            <text x="204" y="226" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">
+            <line x1="56" y1="28" x2="56" y2="200" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+            <line x1="56" y1="200" x2="352" y2="200" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+            <text x="20" y="42" font-size="11" font-weight="700" fill="var(--econ-svg-text)">實質</text>
+            <text x="20" y="56" font-size="11" font-weight="700" fill="var(--econ-svg-text)">利率 r</text>
+            <text x="204" y="226" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--econ-svg-text)">
               可貸資金量（十億美元）
             </text>
 
             <!-- Curves -->
             <polyline :points="lfSupplyPts" fill="none" stroke="#d97706" stroke-width="2.8" />
             <polyline :points="lfDemandPts" fill="none" stroke="#4f46e5" stroke-width="2.8" />
-            <text x="295" y="48" font-size="11.5" font-weight="700" fill="#b45309">供給 (S)</text>
-            <text x="278" y="186" font-size="11.5" font-weight="700" fill="#4338ca">需求 (I+NCO)</text>
+            <text x="295" y="48" font-size="11.5" font-weight="700" fill="var(--econ-svg-amber-text)">供給 (S)</text>
+            <text x="278" y="186" font-size="11.5" font-weight="700" fill="var(--econ-svg-indigo-text)">需求 (I+NCO)</text>
 
             <!-- Equilibrium marker -->
             <circle :cx="xLF(1000)" :cy="yLF(5)" r="4.5" fill="#10b981" />
@@ -223,7 +223,7 @@ const fxDemandPts = computed(() => {
               :y1="yLF(testRate)"
               :x2="Math.max(xLF(lfState.supply), xLF(lfState.demand))"
               :y2="yLF(testRate)"
-              stroke="#64748b"
+              stroke="var(--econ-svg-muted-slate)"
               stroke-width="1.4"
               stroke-dasharray="4 3"
             />
@@ -237,9 +237,9 @@ const fxDemandPts = computed(() => {
               stroke-width="4"
               stroke-linecap="round"
             />
-            <circle :cx="xLF(lfState.supply)" :cy="yLF(testRate)" r="5" fill="#d97706" stroke="#fff" stroke-width="1.5" />
-            <circle :cx="xLF(lfState.demand)" :cy="yLF(testRate)" r="5" fill="#4f46e5" stroke="#fff" stroke-width="1.5" />
-            <text x="50" :y="yLF(testRate) + 4" text-anchor="end" font-size="11" font-weight="700" fill="#1e293b">
+            <circle :cx="xLF(lfState.supply)" :cy="yLF(testRate)" r="5" fill="#d97706" stroke="var(--econ-svg-point-stroke)" stroke-width="1.5" />
+            <circle :cx="xLF(lfState.demand)" :cy="yLF(testRate)" r="5" fill="#4f46e5" stroke="var(--econ-svg-point-stroke)" stroke-width="1.5" />
+            <text x="50" :y="yLF(testRate) + 4" text-anchor="end" font-size="11" font-weight="700" fill="var(--econ-svg-text)">
               {{ testRate.toFixed(1) }}%
             </text>
           </svg>
@@ -250,9 +250,9 @@ const fxDemandPts = computed(() => {
     <!-- TAB 2: Market for Foreign-Currency Exchange -->
     <div v-else class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <div class="lg:col-span-5 space-y-4 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 space-y-3">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs sm:text-sm font-semibold text-slate-800">
+            <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-stone-200">
               測試實質匯率（Real Exchange Rate, E）
             </span>
             <UBadge color="primary" variant="solid" size="sm" class="font-mono">
@@ -268,14 +268,14 @@ const fxDemandPts = computed(() => {
             class="w-full"
             @update:model-value="onInteract"
           />
-          <div class="flex justify-between text-[11px] text-stone-500 font-mono">
+          <div class="flex justify-between text-[11px] text-stone-500 dark:text-stone-400 font-mono">
             <span>0.40（弱勢貶值）</span>
             <span>均衡 1.00</span>
             <span>1.60（強勢升值）</span>
           </div>
 
-          <div class="pt-2 border-t border-stone-200 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-slate-700">購買力平價（PPP）特例模式</span>
+          <div class="pt-2 border-t border-stone-200 dark:border-stone-800 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-700 dark:text-stone-300">購買力平價（PPP）特例模式</span>
             <UButton
               size="xs"
               :color="pppMode ? 'primary' : 'neutral'"
@@ -288,13 +288,13 @@ const fxDemandPts = computed(() => {
         </div>
 
         <div class="grid grid-cols-2 gap-3">
-          <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-3">
-            <div class="text-[11px] font-semibold text-amber-800">美元供給（固定 NCO）</div>
-            <div class="mt-1 text-lg font-bold font-mono text-amber-900">${{ fxState.supply }}B</div>
+          <div class="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/50 dark:bg-amber-950/30 p-3">
+            <div class="text-[11px] font-semibold text-amber-800 dark:text-amber-300">美元供給（固定 NCO）</div>
+            <div class="mt-1 text-lg font-bold font-mono text-amber-900 dark:text-amber-200">${{ fxState.supply }}B</div>
           </div>
-          <div class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3">
-            <div class="text-[11px] font-semibold text-indigo-800">美元需求（淨出口 NX）</div>
-            <div class="mt-1 text-lg font-bold font-mono text-indigo-900">
+          <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/50 dark:bg-indigo-950/35 p-3">
+            <div class="text-[11px] font-semibold text-indigo-800 dark:text-indigo-300">美元需求（淨出口 NX）</div>
+            <div class="mt-1 text-lg font-bold font-mono text-indigo-900 dark:text-indigo-200">
               {{ pppMode && fxState.status !== 'equilibrium' ? (fxState.status === 'shortage' ? '極大 (∞)' : '極小 (-∞)') : `$${fxState.demand}B` }}
             </div>
           </div>
@@ -312,42 +312,42 @@ const fxDemandPts = computed(() => {
               : '偏高的匯率讓美國商品過貴，外國人對美元的需求小於供給，美元過剩將把匯率往下壓低。'"
         />
 
-        <div class="rounded-xl border border-stone-200 bg-stone-50 p-3.5 text-xs leading-relaxed text-slate-600 space-y-1.5">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/60 p-3.5 text-xs leading-relaxed text-slate-600 dark:text-stone-400 space-y-1.5">
           <div>
-            <strong class="text-slate-800">為何外匯供給線（NCO）是垂直的？</strong>
+            <strong class="text-slate-800 dark:text-stone-200">為何外匯供給線（NCO）是垂直的？</strong>
             強勢美元雖讓美國人買日本股票的「入場成本」變便宜，但未來配發的日圓股利換回美元時也會縮水，成本與收益正好抵銷，因此 NCO 只取決於實質利率 r，不取決於匯率 E。
           </div>
-          <div v-if="pppMode" class="text-indigo-800 font-medium">
+          <div v-if="pppMode" class="text-indigo-800 dark:text-indigo-300 font-medium">
             <strong>PPP 特例：</strong>若國際貿易對微小價差極度敏感，任何偏離 1.00 的匯率都會引發巨量套利貿易，使外匯需求線呈現水平，實質匯率固定不變。
           </div>
         </div>
       </div>
 
       <div class="lg:col-span-7 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
           <svg
             viewBox="0 0 380 240"
             class="w-full h-auto max-w-full select-none"
             role="img"
             aria-label="外匯市場供需互動圖"
           >
-            <line x1="56" y1="28" x2="56" y2="200" stroke="#475569" stroke-width="1.5" />
-            <line x1="56" y1="200" x2="352" y2="200" stroke="#475569" stroke-width="1.5" />
-            <text x="18" y="42" font-size="11" font-weight="700" fill="#334155">實質</text>
-            <text x="18" y="56" font-size="11" font-weight="700" fill="#334155">匯率 E</text>
-            <text x="204" y="226" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">
+            <line x1="56" y1="28" x2="56" y2="200" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+            <line x1="56" y1="200" x2="352" y2="200" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+            <text x="18" y="42" font-size="11" font-weight="700" fill="var(--econ-svg-text)">實質</text>
+            <text x="18" y="56" font-size="11" font-weight="700" fill="var(--econ-svg-text)">匯率 E</text>
+            <text x="204" y="226" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--econ-svg-text)">
               美元兌換量（十億美元）
             </text>
 
             <!-- Vertical Supply (NCO = 200) -->
             <line :x1="xFX(200)" y1="36" :x2="xFX(200)" y2="200" stroke="#d97706" stroke-width="2.8" />
-            <text :x="xFX(200) + 6" y="48" font-size="11.5" font-weight="700" fill="#b45309">
+            <text :x="xFX(200) + 6" y="48" font-size="11.5" font-weight="700" fill="var(--econ-svg-amber-text)">
               供給 (NCO)
             </text>
 
             <!-- Demand (NX) -->
             <polyline :points="fxDemandPts" fill="none" stroke="#4f46e5" stroke-width="2.8" />
-            <text x="275" :y="pppMode ? yFX(1.0) - 8 : 186" font-size="11.5" font-weight="700" fill="#4338ca">
+            <text x="275" :y="pppMode ? yFX(1.0) - 8 : 186" font-size="11.5" font-weight="700" fill="var(--econ-svg-indigo-text)">
               {{ pppMode ? 'PPP 水平需求' : '需求 (NX)' }}
             </text>
 
@@ -360,21 +360,21 @@ const fxDemandPts = computed(() => {
               :y1="yFX(testExchange)"
               x2="340"
               :y2="yFX(testExchange)"
-              stroke="#64748b"
+              stroke="var(--econ-svg-muted-slate)"
               stroke-width="1.3"
               stroke-dasharray="4 3"
             />
-            <circle :cx="xFX(fxState.supply)" :cy="yFX(testExchange)" r="5" fill="#d97706" stroke="#fff" stroke-width="1.5" />
+            <circle :cx="xFX(fxState.supply)" :cy="yFX(testExchange)" r="5" fill="#d97706" stroke="var(--econ-svg-point-stroke)" stroke-width="1.5" />
             <circle
               v-if="!pppMode"
               :cx="xFX(fxState.demand)"
               :cy="yFX(testExchange)"
               r="5"
               fill="#4f46e5"
-              stroke="#fff"
+              stroke="var(--econ-svg-point-stroke)"
               stroke-width="1.5"
             />
-            <text x="50" :y="yFX(testExchange) + 4" text-anchor="end" font-size="11" font-weight="700" fill="#1e293b">
+            <text x="50" :y="yFX(testExchange) + 4" text-anchor="end" font-size="11" font-weight="700" fill="var(--econ-svg-text)">
               {{ testExchange.toFixed(2) }}
             </text>
           </svg>
@@ -383,11 +383,11 @@ const fxDemandPts = computed(() => {
     </div>
 
     <!-- Disentangling Supply & Demand FYI Interactive Box -->
-    <div class="mt-5 rounded-xl border border-stone-200 bg-stone-50/70 p-4">
+    <div class="mt-5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div class="flex items-center gap-2">
           <UIcon name="i-lucide-apple" class="h-4 w-4 text-rose-500 shrink-0" />
-          <span class="text-xs sm:text-sm font-bold text-slate-800">
+          <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-stone-200">
             延伸釐清：果園主人吃自家蘋果——「供給」與「需求」的歸類方式
           </span>
         </div>
@@ -410,7 +410,7 @@ const fxDemandPts = computed(() => {
           </UButton>
         </div>
       </div>
-      <p class="mt-2.5 text-xs sm:text-sm leading-relaxed text-slate-600">
+      <p class="mt-2.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-stone-400">
         <template v-if="showClassificationMode === 'standard'">
           就像果園主人吃掉自家蘋果既可視為「需求增加」也可視為「供給減少」，經濟模型對歸類的劃分只要前後一致，結論完全相同。本章採用 <strong>S = I + NCO</strong>（強調國內產生的儲蓄可供國內或海外投資），並在外匯市場規定：美國人進口日本車視為「<strong>美元需求減少</strong>（NX 下降）」，日本人買美國公債視為「<strong>美元供給減少</strong>（NCO 下降）」。
         </template>

@@ -57,15 +57,15 @@ const yInfl = (pi: number) => 210 - (pi / 12) * 182
 <template>
   <section
     id="sec-long-run-phillips"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="success" variant="subtle" size="sm">長期均衡 · 貨幣中立性</UBadge>
-          <span class="text-xs font-medium text-stone-500">Long-Run Phillips Curve</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">Long-Run Phillips Curve</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           長期垂直菲利浦曲線與「自然」失業率
         </h2>
       </div>
@@ -82,8 +82,8 @@ const yInfl = (pi: number) => 210 - (pi / 12) * 182
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="mt-3 rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
         背景故事 · 印鈔票能永遠消滅失業嗎？
       </div>
       1960 年代許多官員曾樂觀地相信：只要央行願意每年多印一點鈔票、容忍較高的通膨，就能把失業率永久壓在低檔。
@@ -93,9 +93,9 @@ const yInfl = (pi: number) => 210 - (pi / 12) * 182
 
     <!-- Controls -->
     <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4">
-      <div class="lg:col-span-6 min-w-0 rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-3">
+      <div class="lg:col-span-6 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <label class="text-sm font-semibold text-stone-800">
+          <label class="text-sm font-semibold text-stone-800 dark:text-stone-200">
             1. 央行長期貨幣供給成長率
           </label>
           <UBadge color="primary" variant="soft" size="sm">
@@ -110,14 +110,14 @@ const yInfl = (pi: number) => 210 - (pi / 12) * 182
           color="primary"
           @update:model-value="onMoneyChange"
         />
-        <p class="text-xs text-stone-600 leading-relaxed">
+        <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
           試著把貨幣成長率從 2% 拉到 9%：你會看到右圖的均衡點沿著<strong>垂直線</strong>直直往上移動——通膨飆升，但失業率紋絲不動！
         </p>
       </div>
 
-      <div class="lg:col-span-6 min-w-0 rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-3">
+      <div class="lg:col-span-6 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-sm font-semibold text-stone-800">
+          <span class="text-sm font-semibold text-stone-800 dark:text-stone-200">
             2. 改變勞動市場結構政策（移動自然失業率）
           </span>
           <UBadge color="success" variant="soft" size="sm">
@@ -136,7 +136,7 @@ const yInfl = (pi: number) => 210 - (pi / 12) * 182
             {{ policy.label }}
           </UButton>
         </div>
-        <p class="text-xs text-stone-600 leading-relaxed">
+        <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
           {{ activePolicy.summary }}
         </p>
       </div>
@@ -145,17 +145,17 @@ const yInfl = (pi: number) => 210 - (pi / 12) * 182
     <!-- Dual SVG -->
     <div class="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
       <!-- Left: Vertical LRAS -->
-      <div class="min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
-        <div class="text-xs sm:text-sm font-bold text-stone-800 mb-2">
+      <div class="min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
+        <div class="text-xs sm:text-sm font-bold text-stone-800 dark:text-stone-200 mb-2">
           （左圖）長期總合供給曲線（LRAS）
         </div>
         <svg viewBox="0 0 360 250" class="w-full h-auto max-w-full select-none">
-          <line x1="52" y1="210" x2="340" y2="210" stroke="#78716c" stroke-width="1.5" />
-          <line x1="52" y1="210" x2="52" y2="22" stroke="#78716c" stroke-width="1.5" />
-          <text x="200" y="242" text-anchor="middle" font-size="11" fill="#57534e" font-weight="600">
+          <line x1="52" y1="210" x2="340" y2="210" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
+          <line x1="52" y1="210" x2="52" y2="22" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
+          <text x="200" y="242" text-anchor="middle" font-size="11" fill="var(--econ-svg-muted)" font-weight="600">
             總產出數量（自然產出 = {{ state.naturalOutput.toLocaleString() }}）
           </text>
-          <text x="16" y="116" text-anchor="middle" font-size="11" fill="#57534e" font-weight="600" transform="rotate(-90 16 116)">
+          <text x="16" y="116" text-anchor="middle" font-size="11" fill="var(--econ-svg-muted)" font-weight="600" transform="rotate(-90 16 116)">
             物價水準（P）
           </text>
 
@@ -165,7 +165,7 @@ const yInfl = (pi: number) => 210 - (pi / 12) * 182
             y1="30"
             :x2="xOut(15500)"
             y2="210"
-            stroke="#d6d3d1"
+            stroke="var(--econ-svg-grid)"
             stroke-width="1.5"
             stroke-dasharray="4 3"
           />
@@ -179,7 +179,7 @@ const yInfl = (pi: number) => 210 - (pi / 12) * 182
             stroke="#059669"
             stroke-width="3"
           />
-          <text :x="xOut(state.naturalOutput)" y="22" text-anchor="middle" font-size="11" fill="#047857" font-weight="700">
+          <text :x="xOut(state.naturalOutput)" y="22" text-anchor="middle" font-size="11" fill="var(--econ-svg-emerald-text)" font-weight="700">
             LRAS
           </text>
 
@@ -203,7 +203,7 @@ const yInfl = (pi: number) => 210 - (pi / 12) * 182
             stroke-width="1.2"
             stroke-dasharray="3 3"
           />
-          <text x="45" :y="yPrice(state.priceLevel) + 4" text-anchor="end" font-size="10.5" fill="#4338ca" font-weight="600">
+          <text x="45" :y="yPrice(state.priceLevel) + 4" text-anchor="end" font-size="10.5" fill="var(--econ-svg-indigo-text)" font-weight="600">
             {{ state.priceLevel.toFixed(0) }}
           </text>
 
@@ -213,34 +213,34 @@ const yInfl = (pi: number) => 210 - (pi / 12) * 182
             :cy="yPrice(state.priceLevel)"
             r="6.5"
             fill="#4f46e5"
-            stroke="#ffffff"
+            stroke="var(--econ-svg-point-stroke)"
             stroke-width="2"
           />
         </svg>
       </div>
 
       <!-- Right: Vertical LRPC -->
-      <div class="min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
-        <div class="text-xs sm:text-sm font-bold text-stone-800 mb-2">
+      <div class="min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
+        <div class="text-xs sm:text-sm font-bold text-stone-800 dark:text-stone-200 mb-2">
           （右圖）長期菲利浦曲線（LRPC）
         </div>
         <svg viewBox="0 0 360 250" class="w-full h-auto max-w-full select-none">
-          <line x1="52" y1="210" x2="340" y2="210" stroke="#78716c" stroke-width="1.5" />
-          <line x1="52" y1="210" x2="52" y2="22" stroke="#78716c" stroke-width="1.5" />
-          <text x="200" y="242" text-anchor="middle" font-size="11" fill="#57534e" font-weight="600">
+          <line x1="52" y1="210" x2="340" y2="210" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
+          <line x1="52" y1="210" x2="52" y2="22" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
+          <text x="200" y="242" text-anchor="middle" font-size="11" fill="var(--econ-svg-muted)" font-weight="600">
             失業率（自然失業率 = {{ state.naturalUnemployment.toFixed(1) }}%）
           </text>
-          <text x="16" y="116" text-anchor="middle" font-size="11" fill="#57534e" font-weight="600" transform="rotate(-90 16 116)">
+          <text x="16" y="116" text-anchor="middle" font-size="11" fill="var(--econ-svg-muted)" font-weight="600" transform="rotate(-90 16 116)">
             通貨膨脹率（%）
           </text>
 
           <g v-for="uTick in [2, 4, 6, 8]" :key="`lu-${uTick}`">
-            <line :x1="xUnemp(uTick)" y1="210" :x2="xUnemp(uTick)" y2="215" stroke="#78716c" />
-            <text :x="xUnemp(uTick)" y="227" text-anchor="middle" font-size="10.5" fill="#78716c">{{ uTick }}%</text>
+            <line :x1="xUnemp(uTick)" y1="210" :x2="xUnemp(uTick)" y2="215" stroke="var(--econ-svg-muted)" />
+            <text :x="xUnemp(uTick)" y="227" text-anchor="middle" font-size="10.5" fill="var(--econ-svg-muted)">{{ uTick }}%</text>
           </g>
           <g v-for="pTick in [2, 5, 8, 10]" :key="`lp-${pTick}`">
-            <line x1="47" :y1="yInfl(pTick)" x2="52" :y2="yInfl(pTick)" stroke="#78716c" />
-            <text x="43" :y="yInfl(pTick) + 4" text-anchor="end" font-size="10.5" fill="#78716c">{{ pTick }}%</text>
+            <line x1="47" :y1="yInfl(pTick)" x2="52" :y2="yInfl(pTick)" stroke="var(--econ-svg-muted)" />
+            <text x="43" :y="yInfl(pTick) + 4" text-anchor="end" font-size="10.5" fill="var(--econ-svg-muted)">{{ pTick }}%</text>
           </g>
 
           <!-- Baseline LRPC ghost -->
@@ -249,7 +249,7 @@ const yInfl = (pi: number) => 210 - (pi / 12) * 182
             y1="30"
             :x2="xUnemp(5.0)"
             y2="210"
-            stroke="#d6d3d1"
+            stroke="var(--econ-svg-grid)"
             stroke-width="1.5"
             stroke-dasharray="4 3"
           />
@@ -263,7 +263,7 @@ const yInfl = (pi: number) => 210 - (pi / 12) * 182
             stroke="#059669"
             stroke-width="3"
           />
-          <text :x="xUnemp(state.naturalUnemployment)" y="22" text-anchor="middle" font-size="11" fill="#047857" font-weight="700">
+          <text :x="xUnemp(state.naturalUnemployment)" y="22" text-anchor="middle" font-size="11" fill="var(--econ-svg-emerald-text)" font-weight="700">
             LRPC
           </text>
 
@@ -284,14 +284,14 @@ const yInfl = (pi: number) => 210 - (pi / 12) * 182
             :cy="yInfl(state.inflationRate)"
             r="6.5"
             fill="#e11d48"
-            stroke="#ffffff"
+            stroke="var(--econ-svg-point-stroke)"
             stroke-width="2"
           />
           <text
             :x="xUnemp(state.naturalUnemployment) + 10"
             :y="yInfl(state.inflationRate) + 4"
             font-size="11"
-            fill="#be123c"
+            fill="var(--econ-svg-rose-text)"
             font-weight="700"
           >
             π = {{ state.inflationRate.toFixed(1) }}%

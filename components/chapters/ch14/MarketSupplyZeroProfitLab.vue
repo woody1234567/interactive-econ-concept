@@ -112,14 +112,14 @@ const resetDefaults = () => {
 <template>
   <section
     id="sec-market-supply"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-5"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-5"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
-        <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 mb-1">
+        <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">
           市場加總 · 短期供給、長期均衡與零利潤
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           4. 從個別廠商到市場供給曲線與「零經濟利潤」之謎
         </h2>
       </div>
@@ -135,8 +135,8 @@ const resetDefaults = () => {
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+    <div class="rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
         背景故事 · 1,000 家小廠與「賺零元還不收攤」的農場主人
       </div>
       短期內，市場上固定有 1,000 家條件相同的廠商，整個市場的供給量就是把這 1,000 家各自的供給水平加總起來。但把時間拉長後，只要行業有賺頭就會有新對手加入、賠錢就會有人退場，最後把所有廠商的「經濟利潤」壓到零。等一下——既然長期經濟利潤是零，老闆們幹嘛不全部關門回家？答案就藏在<strong>會計利潤</strong>與<strong>經濟利潤</strong>的差別裡！
@@ -146,18 +146,18 @@ const resetDefaults = () => {
       <template #content="{ item }">
         <!-- TAB 1: Short-Run Market Supply -->
         <div v-if="item.value === 'short-run'" class="pt-4 space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-stone-200 bg-stone-50/50 p-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-3.5">
             <div class="space-y-1.5">
               <div class="flex items-center justify-between text-xs sm:text-sm">
-                <span class="font-semibold text-slate-700">市場價格 P</span>
-                <span class="font-bold text-indigo-700">{{ formatCh14Currency(srPrice, 2) }}</span>
+                <span class="font-semibold text-slate-700 dark:text-stone-300">市場價格 P</span>
+                <span class="font-bold text-indigo-700 dark:text-indigo-300">{{ formatCh14Currency(srPrice, 2) }}</span>
               </div>
               <USlider v-model="srPrice" :min="0.5" :max="2.2" :step="0.1" color="primary" @update:model-value="markDone" />
             </div>
             <div class="space-y-1.5">
               <div class="flex items-center justify-between text-xs sm:text-sm">
-                <span class="font-semibold text-slate-700">短期固定廠商數 N</span>
-                <span class="font-bold text-emerald-700">{{ firmCount.toLocaleString() }} 家</span>
+                <span class="font-semibold text-slate-700 dark:text-stone-300">短期固定廠商數 N</span>
+                <span class="font-bold text-emerald-700 dark:text-emerald-300">{{ firmCount.toLocaleString() }} 家</span>
               </div>
               <USlider v-model="firmCount" :min="500" :max="2000" :step="250" color="success" @update:model-value="markDone" />
             </div>
@@ -165,45 +165,45 @@ const resetDefaults = () => {
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <!-- Panel A: Individual Firm -->
-            <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4 min-w-0">
-              <div class="text-xs font-bold text-slate-700 mb-1.5">
+            <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4 min-w-0">
+              <div class="text-xs font-bold text-slate-700 dark:text-stone-300 mb-1.5">
                 (a) 單一廠商供給（MC 曲線）：q = {{ srSupply.firmQuantity }} 單位
               </div>
               <svg viewBox="0 0 280 200" class="w-full h-auto max-w-full select-none" role="img" aria-label="單一廠商短期供給曲線">
-                <line :x1="srSvg.left" :y1="srSvg.top" :x2="srSvg.left" :y2="srSvg.bottom" stroke="#475569" stroke-width="1.5" />
-                <line :x1="srSvg.left" :y1="srSvg.bottom" :x2="srSvg.right" :y2="srSvg.bottom" stroke="#475569" stroke-width="1.5" />
+                <line :x1="srSvg.left" :y1="srSvg.top" :x2="srSvg.left" :y2="srSvg.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+                <line :x1="srSvg.left" :y1="srSvg.bottom" :x2="srSvg.right" :y2="srSvg.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
 
-                <text :x="srSvg.left - 6" :y="mapSrY(1) + 4" text-anchor="end" class="fill-slate-500 text-[11px]">$1</text>
-                <text :x="srSvg.left - 6" :y="mapSrY(2) + 4" text-anchor="end" class="fill-slate-500 text-[11px]">$2</text>
-                <text :x="mapFirmX(100)" :y="srSvg.bottom + 14" text-anchor="middle" class="fill-slate-500 text-[11px]">100</text>
-                <text :x="mapFirmX(200)" :y="srSvg.bottom + 14" text-anchor="middle" class="fill-slate-500 text-[11px]">200</text>
-                <text :x="(srSvg.left + srSvg.right) / 2" y="194" text-anchor="middle" class="fill-slate-600 text-[11px] font-semibold">個別產量 q</text>
+                <text :x="srSvg.left - 6" :y="mapSrY(1) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400 text-[11px]">$1</text>
+                <text :x="srSvg.left - 6" :y="mapSrY(2) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400 text-[11px]">$2</text>
+                <text :x="mapFirmX(100)" :y="srSvg.bottom + 14" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400 text-[11px]">100</text>
+                <text :x="mapFirmX(200)" :y="srSvg.bottom + 14" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400 text-[11px]">200</text>
+                <text :x="(srSvg.left + srSvg.right) / 2" y="194" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[11px] font-semibold">個別產量 q</text>
 
                 <!-- Individual MC line -->
                 <line :x1="mapFirmX(50)" :y1="mapSrY(0.5)" :x2="mapFirmX(220)" :y2="mapSrY(2.2)" stroke="#dc2626" stroke-width="2.6" />
-                <text :x="mapFirmX(224)" :y="mapSrY(2.2) + 4" class="fill-red-600 text-[11px] font-bold">MC</text>
+                <text :x="mapFirmX(224)" :y="mapSrY(2.2) + 4" class="fill-red-600 dark:fill-red-400 text-[11px] font-bold">MC</text>
 
                 <!-- Active guides -->
                 <line :x1="srSvg.left" :y1="mapSrY(srPrice)" :x2="mapFirmX(srSupply.firmQuantity)" :y2="mapSrY(srPrice)" stroke="#4f46e5" stroke-dasharray="4 3" />
                 <line :x1="mapFirmX(srSupply.firmQuantity)" :y1="mapSrY(srPrice)" :x2="mapFirmX(srSupply.firmQuantity)" :y2="srSvg.bottom" stroke="#4f46e5" stroke-dasharray="4 3" />
-                <circle :cx="mapFirmX(srSupply.firmQuantity)" :cy="mapSrY(srPrice)" r="5" fill="#4f46e5" stroke="#fff" stroke-width="1.5" />
+                <circle :cx="mapFirmX(srSupply.firmQuantity)" :cy="mapSrY(srPrice)" r="5" fill="#4f46e5" stroke="var(--econ-svg-point-stroke)" stroke-width="1.5" />
               </svg>
             </div>
 
             <!-- Panel B: Market Supply -->
-            <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4 min-w-0">
-              <div class="text-xs font-bold text-slate-700 mb-1.5">
+            <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4 min-w-0">
+              <div class="text-xs font-bold text-slate-700 dark:text-stone-300 mb-1.5">
                 (b) 市場總供給（{{ firmCount.toLocaleString() }} 家水平加總）：Q = {{ srSupply.marketQuantity.toLocaleString() }} 單位
               </div>
               <svg viewBox="0 0 280 200" class="w-full h-auto max-w-full select-none" role="img" aria-label="短期市場總供給曲線">
-                <line :x1="srSvg.left" :y1="srSvg.top" :x2="srSvg.left" :y2="srSvg.bottom" stroke="#475569" stroke-width="1.5" />
-                <line :x1="srSvg.left" :y1="srSvg.bottom" :x2="srSvg.right" :y2="srSvg.bottom" stroke="#475569" stroke-width="1.5" />
+                <line :x1="srSvg.left" :y1="srSvg.top" :x2="srSvg.left" :y2="srSvg.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+                <line :x1="srSvg.left" :y1="srSvg.bottom" :x2="srSvg.right" :y2="srSvg.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
 
-                <text :x="srSvg.left - 6" :y="mapSrY(1) + 4" text-anchor="end" class="fill-slate-500 text-[11px]">$1</text>
-                <text :x="srSvg.left - 6" :y="mapSrY(2) + 4" text-anchor="end" class="fill-slate-500 text-[11px]">$2</text>
-                <text :x="mapMktX(200000)" :y="srSvg.bottom + 14" text-anchor="middle" class="fill-slate-500 text-[11px]">20萬</text>
-                <text :x="mapMktX(400000)" :y="srSvg.bottom + 14" text-anchor="middle" class="fill-slate-500 text-[11px]">40萬</text>
-                <text :x="(srSvg.left + srSvg.right) / 2" y="194" text-anchor="middle" class="fill-slate-600 text-[11px] font-semibold">市場總產量 Q</text>
+                <text :x="srSvg.left - 6" :y="mapSrY(1) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400 text-[11px]">$1</text>
+                <text :x="srSvg.left - 6" :y="mapSrY(2) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400 text-[11px]">$2</text>
+                <text :x="mapMktX(200000)" :y="srSvg.bottom + 14" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400 text-[11px]">20萬</text>
+                <text :x="mapMktX(400000)" :y="srSvg.bottom + 14" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400 text-[11px]">40萬</text>
+                <text :x="(srSvg.left + srSvg.right) / 2" y="194" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[11px] font-semibold">市場總產量 Q</text>
 
                 <!-- Market Supply line -->
                 <line
@@ -214,12 +214,12 @@ const resetDefaults = () => {
                   stroke="#059669"
                   stroke-width="2.6"
                 />
-                <text :x="Math.min(srSvg.right - 22, mapMktX(220 * firmCount) + 4)" :y="mapSrY(2.2) + 4" class="fill-emerald-700 text-[11px] font-bold">S</text>
+                <text :x="Math.min(srSvg.right - 22, mapMktX(220 * firmCount) + 4)" :y="mapSrY(2.2) + 4" class="fill-emerald-700 dark:fill-emerald-300 text-[11px] font-bold">S</text>
 
                 <!-- Active guides -->
                 <line :x1="srSvg.left" :y1="mapSrY(srPrice)" :x2="mapMktX(srSupply.marketQuantity)" :y2="mapSrY(srPrice)" stroke="#059669" stroke-dasharray="4 3" />
                 <line :x1="mapMktX(srSupply.marketQuantity)" :y1="mapSrY(srPrice)" :x2="mapMktX(srSupply.marketQuantity)" :y2="srSvg.bottom" stroke="#059669" stroke-dasharray="4 3" />
-                <circle :cx="mapMktX(srSupply.marketQuantity)" :cy="mapSrY(srPrice)" r="5" fill="#059669" stroke="#fff" stroke-width="1.5" />
+                <circle :cx="mapMktX(srSupply.marketQuantity)" :cy="mapSrY(srPrice)" r="5" fill="#059669" stroke="var(--econ-svg-point-stroke)" stroke-width="1.5" />
               </svg>
             </div>
           </div>
@@ -227,8 +227,8 @@ const resetDefaults = () => {
 
         <!-- TAB 2: Long-Run Market Supply & Efficient Scale -->
         <div v-else-if="item.value === 'long-run'" class="pt-4 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-stone-200 bg-stone-50/50 p-3.5">
-            <span class="text-xs sm:text-sm font-semibold text-slate-700">點擊測試不同市場價格，觀察自由進出如何把價格拉回均衡：</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-3.5">
+            <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-stone-300">點擊測試不同市場價格，觀察自由進出如何把價格拉回均衡：</span>
             <div class="flex flex-wrap gap-2">
               <UButton
                 size="xs"
@@ -259,24 +259,24 @@ const resetDefaults = () => {
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <!-- Panel A: Firm Zero-Profit Condition -->
-            <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4 min-w-0">
-              <div class="text-xs font-bold text-slate-700 mb-1.5">
+            <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4 min-w-0">
+              <div class="text-xs font-bold text-slate-700 dark:text-stone-300 mb-1.5">
                 (a) 個別廠商：長期必落在最低 ATC（有效率規模 Q = 10）
               </div>
               <svg viewBox="0 0 280 200" class="w-full h-auto max-w-full select-none" role="img" aria-label="長期均衡個別廠商零利潤圖">
-                <line :x1="lrSvg.left" :y1="lrSvg.top" :x2="lrSvg.left" :y2="lrSvg.bottom" stroke="#475569" stroke-width="1.5" />
-                <line :x1="lrSvg.left" :y1="lrSvg.bottom" :x2="lrSvg.right" :y2="lrSvg.bottom" stroke="#475569" stroke-width="1.5" />
-                <text :x="lrSvg.left - 6" :y="mapLrY(8) + 4" text-anchor="end" class="fill-indigo-700 text-[11px] font-bold">$8</text>
-                <text :x="(lrSvg.left + lrSvg.right) / 2" y="194" text-anchor="middle" class="fill-slate-600 text-[11px] font-semibold">個別產量 q</text>
+                <line :x1="lrSvg.left" :y1="lrSvg.top" :x2="lrSvg.left" :y2="lrSvg.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+                <line :x1="lrSvg.left" :y1="lrSvg.bottom" :x2="lrSvg.right" :y2="lrSvg.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+                <text :x="lrSvg.left - 6" :y="mapLrY(8) + 4" text-anchor="end" class="fill-indigo-700 dark:fill-indigo-300 text-[11px] font-bold">$8</text>
+                <text :x="(lrSvg.left + lrSvg.right) / 2" y="194" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[11px] font-semibold">個別產量 q</text>
 
                 <path :d="lrAtcPath" fill="none" stroke="#2563eb" stroke-width="2.2" />
                 <path :d="lrMcPath" fill="none" stroke="#dc2626" stroke-width="2.4" />
-                <text :x="mapLrFirmX(12.6)" :y="mapLrY(14.5)" class="fill-red-600 text-[11px] font-bold">MC</text>
-                <text :x="mapLrFirmX(12.6)" :y="mapLrY(10.2)" class="fill-blue-600 text-[11px] font-bold">ATC</text>
+                <text :x="mapLrFirmX(12.6)" :y="mapLrY(14.5)" class="fill-red-600 dark:fill-red-400 text-[11px] font-bold">MC</text>
+                <text :x="mapLrFirmX(12.6)" :y="mapLrY(10.2)" class="fill-blue-600 dark:fill-blue-400 text-[11px] font-bold">ATC</text>
 
                 <!-- Long-run equilibrium horizontal reference -->
                 <line :x1="lrSvg.left" :x2="lrSvg.right" :y1="mapLrY(8)" :y2="mapLrY(8)" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="4 3" />
-                <circle :cx="mapLrFirmX(10)" :cy="mapLrY(8)" r="5" fill="#4f46e5" stroke="#fff" stroke-width="1.5" />
+                <circle :cx="mapLrFirmX(10)" :cy="mapLrY(8)" r="5" fill="#4f46e5" stroke="var(--econ-svg-point-stroke)" stroke-width="1.5" />
 
                 <!-- Probe price line -->
                 <line
@@ -293,7 +293,7 @@ const resetDefaults = () => {
                   :x="lrSvg.right - 10"
                   :y="mapLrY(probeConfig.price) - 5"
                   text-anchor="end"
-                  :class="lrProbePrice === 'high' ? 'fill-emerald-700' : 'fill-rose-600'"
+                  :class="lrProbePrice === 'high' ? 'fill-emerald-700 dark:fill-emerald-300' : 'fill-rose-600 dark:fill-rose-400'"
                   class="text-[11px] font-bold"
                 >
                   {{ lrProbePrice === 'high' ? '正利潤 → 吸引進入 ↓' : '虧損 → 迫使退出 ↑' }}
@@ -302,22 +302,22 @@ const resetDefaults = () => {
             </div>
 
             <!-- Panel B: Horizontal LR Market Supply -->
-            <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4 min-w-0">
-              <div class="text-xs font-bold text-slate-700 mb-1.5">
+            <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4 min-w-0">
+              <div class="text-xs font-bold text-slate-700 dark:text-stone-300 mb-1.5">
                 (b) 市場長期供給曲線：在 P = 最低 ATC 處呈完全彈性水平線
               </div>
               <svg viewBox="0 0 280 200" class="w-full h-auto max-w-full select-none" role="img" aria-label="長期市場水平供給曲線圖">
-                <line :x1="lrSvg.left" :y1="lrSvg.top" :x2="lrSvg.left" :y2="lrSvg.bottom" stroke="#475569" stroke-width="1.5" />
-                <line :x1="lrSvg.left" :y1="lrSvg.bottom" :x2="lrSvg.right" :y2="lrSvg.bottom" stroke="#475569" stroke-width="1.5" />
-                <text :x="lrSvg.left - 6" :y="mapLrY(8) + 4" text-anchor="end" class="fill-indigo-700 text-[11px] font-bold">$8</text>
-                <text :x="(lrSvg.left + lrSvg.right) / 2" y="194" text-anchor="middle" class="fill-slate-600 text-[11px] font-semibold">市場總產量 Q</text>
+                <line :x1="lrSvg.left" :y1="lrSvg.top" :x2="lrSvg.left" :y2="lrSvg.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+                <line :x1="lrSvg.left" :y1="lrSvg.bottom" :x2="lrSvg.right" :y2="lrSvg.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+                <text :x="lrSvg.left - 6" :y="mapLrY(8) + 4" text-anchor="end" class="fill-indigo-700 dark:fill-indigo-300 text-[11px] font-bold">$8</text>
+                <text :x="(lrSvg.left + lrSvg.right) / 2" y="194" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[11px] font-semibold">市場總產量 Q</text>
 
                 <!-- Horizontal Long-Run Supply Curve -->
                 <line :x1="lrSvg.left" :x2="lrSvg.right - 10" :y1="mapLrY(8)" :y2="mapLrY(8)" stroke="#4f46e5" stroke-width="3.2" />
-                <text :x="lrSvg.right - 10" :y="mapLrY(8) - 8" text-anchor="end" class="fill-indigo-700 text-[11px] font-bold">
+                <text :x="lrSvg.right - 10" :y="mapLrY(8) - 8" text-anchor="end" class="fill-indigo-700 dark:fill-indigo-300 text-[11px] font-bold">
                   長期供給曲線 (LR Supply)
                 </text>
-                <text :x="lrSvg.left + 10" :y="mapLrY(8) + 16" class="fill-slate-500 text-[10px]">
+                <text :x="lrSvg.left + 10" :y="mapLrY(8) + 16" class="fill-slate-500 dark:fill-stone-400 text-[10px]">
                   廠商數量自由調整，滿足任何需求量
                 </text>
               </svg>
@@ -336,39 +336,39 @@ const resetDefaults = () => {
         <!-- TAB 3: Zero Economic Profit Mystery -->
         <div v-else class="pt-4 space-y-4">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
-            <div class="lg:col-span-6 space-y-3 rounded-xl border border-stone-200 bg-stone-50/50 p-3.5 min-w-0">
-              <div class="text-xs font-bold text-slate-700">
+            <div class="lg:col-span-6 space-y-3 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-3.5 min-w-0">
+              <div class="text-xs font-bold text-slate-700 dark:text-stone-300">
                 農場年度財務參數（預設即為「零經濟利潤」狀態）
               </div>
 
               <div class="space-y-1">
                 <div class="flex items-center justify-between text-xs">
-                  <span class="text-slate-700">農場年總營收（TR）</span>
-                  <span class="font-bold text-indigo-700">{{ formatCh14Currency(totalRevenue) }}</span>
+                  <span class="text-slate-700 dark:text-stone-300">農場年總營收（TR）</span>
+                  <span class="font-bold text-indigo-700 dark:text-indigo-300">{{ formatCh14Currency(totalRevenue) }}</span>
                 </div>
                 <USlider v-model="totalRevenue" :min="140000" :max="280000" :step="10000" color="primary" @update:model-value="markDone" />
               </div>
 
               <div class="space-y-1">
                 <div class="flex items-center justify-between text-xs">
-                  <span class="text-slate-700">外顯成本（飼料、農機油料、雇工薪資）</span>
-                  <span class="font-bold text-slate-700">{{ formatCh14Currency(explicitCosts) }}</span>
+                  <span class="text-slate-700 dark:text-stone-300">外顯成本（飼料、農機油料、雇工薪資）</span>
+                  <span class="font-bold text-slate-700 dark:text-stone-300">{{ formatCh14Currency(explicitCosts) }}</span>
                 </div>
                 <USlider v-model="explicitCosts" :min="80000" :max="180000" :step="10000" color="neutral" @update:model-value="markDone" />
               </div>
 
               <div class="space-y-1">
                 <div class="flex items-center justify-between text-xs">
-                  <span class="text-slate-700">自有投入資本（若存銀行享 {{ interestRatePct }}% 利息 = {{ formatCh14Currency(breakdown.forgoneInterest) }}）</span>
-                  <span class="font-bold text-amber-700">{{ formatCh14Currency(investedCapital) }}</span>
+                  <span class="text-slate-700 dark:text-stone-300">自有投入資本（若存銀行享 {{ interestRatePct }}% 利息 = {{ formatCh14Currency(breakdown.forgoneInterest) }}）</span>
+                  <span class="font-bold text-amber-700 dark:text-amber-300">{{ formatCh14Currency(investedCapital) }}</span>
                 </div>
                 <USlider v-model="investedCapital" :min="200000" :max="2000000" :step="200000" color="warning" @update:model-value="markDone" />
               </div>
 
               <div class="space-y-1">
                 <div class="flex items-center justify-between text-xs">
-                  <span class="text-slate-700">放棄的另一份工作年薪（隱含工資）</span>
-                  <span class="font-bold text-amber-700">{{ formatCh14Currency(forgoneWage) }}</span>
+                  <span class="text-slate-700 dark:text-stone-300">放棄的另一份工作年薪（隱含工資）</span>
+                  <span class="font-bold text-amber-700 dark:text-amber-300">{{ formatCh14Currency(forgoneWage) }}</span>
                 </div>
                 <USlider v-model="forgoneWage" :min="10000" :max="80000" :step="5000" color="warning" @update:model-value="markDone" />
               </div>
@@ -376,24 +376,24 @@ const resetDefaults = () => {
 
             <div class="lg:col-span-6 space-y-3 min-w-0">
               <div class="grid grid-cols-2 gap-3">
-                <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3.5">
-                  <div class="text-xs font-semibold text-emerald-800">會計利潤（帳面淨賺）</div>
-                  <div class="text-xl font-bold text-emerald-700 mt-1">
+                <div class="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/50 dark:bg-emerald-950/30 p-3.5">
+                  <div class="text-xs font-semibold text-emerald-800 dark:text-emerald-300">會計利潤（帳面淨賺）</div>
+                  <div class="text-xl font-bold text-emerald-700 dark:text-emerald-300 mt-1">
                     {{ formatCh14Currency(breakdown.accountingProfit) }}
                   </div>
-                  <div class="text-xs text-slate-600 mt-1">
+                  <div class="text-xs text-slate-600 dark:text-stone-400 mt-1">
                     = 營收 − 外顯成本
                   </div>
                 </div>
-                <div class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3.5">
-                  <div class="text-xs font-semibold text-indigo-800">經濟利潤（超額報酬）</div>
+                <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/50 dark:bg-indigo-950/35 p-3.5">
+                  <div class="text-xs font-semibold text-indigo-800 dark:text-indigo-300">經濟利潤（超額報酬）</div>
                   <div
                     class="text-xl font-bold mt-1"
-                    :class="breakdown.economicProfit > 0 ? 'text-emerald-700' : breakdown.economicProfit < 0 ? 'text-rose-600' : 'text-indigo-700'"
+                    :class="breakdown.economicProfit > 0 ? 'text-emerald-700 dark:text-emerald-300' : breakdown.economicProfit < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-indigo-700 dark:text-indigo-300'"
                   >
                     {{ formatCh14Currency(breakdown.economicProfit) }}
                   </div>
-                  <div class="text-xs text-slate-600 mt-1">
+                  <div class="text-xs text-slate-600 dark:text-stone-400 mt-1">
                     = 會計利潤 − 隱含成本 ({{ formatCh14Currency(breakdown.implicitCosts) }})
                   </div>
                 </div>

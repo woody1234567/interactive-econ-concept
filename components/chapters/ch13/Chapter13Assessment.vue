@@ -296,7 +296,7 @@ const activeTab = ref('flashcards')
 <template>
   <section
     id="sec-assessment"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -306,7 +306,7 @@ const activeTab = ref('flashcards')
             測驗進度 {{ answeredCount }}/{{ quizQuestions.length }}（答對 {{ correctCount }} 題）
           </UBadge>
         </div>
-        <h2 class="mt-2 text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="mt-2 text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           核心概念字卡、隨堂測驗與實戰習題
         </h2>
       </div>
@@ -318,7 +318,7 @@ const activeTab = ref('flashcards')
 
     <!-- Tab 1: Flashcards -->
     <div v-if="activeTab === 'flashcards'" class="mt-5 space-y-3">
-      <p class="text-xs sm:text-sm text-slate-600">
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-stone-400">
         點擊任一張字卡翻面查看白話定義與生活範例，快速鞏固本章 20 個核心成本術語。
       </p>
       <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
@@ -329,29 +329,29 @@ const activeTab = ref('flashcards')
           class="text-left rounded-xl border p-4 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-400"
           :class="
             flippedIds[card.id]
-              ? 'border-indigo-300 bg-indigo-50/50 shadow-sm'
-              : 'border-stone-200 bg-stone-50/60 hover:border-indigo-200 hover:bg-white'
+              ? 'border-indigo-300 dark:border-indigo-700 bg-indigo-50/50 dark:bg-indigo-950/35 shadow-sm'
+              : 'border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 hover:border-indigo-200 dark:hover:border-indigo-800/70 hover:bg-white dark:hover:bg-stone-900'
           "
           @click="toggleFlip(card.id)"
         >
           <div class="flex items-start justify-between gap-2">
             <div>
-              <div class="text-sm font-bold text-slate-900">{{ card.termZh }}</div>
-              <div class="text-xs font-medium text-indigo-700">{{ card.termEn }}</div>
+              <div class="text-sm font-bold text-slate-900 dark:text-stone-100">{{ card.termZh }}</div>
+              <div class="text-xs font-medium text-indigo-700 dark:text-indigo-300">{{ card.termEn }}</div>
             </div>
             <UIcon
               :name="flippedIds[card.id] ? 'i-lucide-eye-off' : 'i-lucide-rotate-cw'"
-              class="w-4 h-4 text-slate-400 shrink-0 mt-0.5"
+              class="w-4 h-4 text-slate-400 dark:text-stone-500 shrink-0 mt-0.5"
             />
           </div>
 
-          <div v-if="flippedIds[card.id]" class="mt-3 pt-3 border-t border-indigo-200/70 space-y-2 text-xs leading-relaxed">
-            <p class="text-slate-800">{{ card.definition }}</p>
-            <p class="text-indigo-800 bg-white/80 rounded-lg p-2 border border-indigo-100">
+          <div v-if="flippedIds[card.id]" class="mt-3 pt-3 border-t border-indigo-200/70 dark:border-indigo-800/60 space-y-2 text-xs leading-relaxed">
+            <p class="text-slate-800 dark:text-stone-200">{{ card.definition }}</p>
+            <p class="text-indigo-800 dark:text-indigo-300 bg-white/80 dark:bg-stone-900/80 rounded-lg p-2 border border-indigo-100 dark:border-indigo-900/60">
               {{ card.example }}
             </p>
           </div>
-          <div v-else class="mt-3 text-xs text-slate-500">
+          <div v-else class="mt-3 text-xs text-slate-500 dark:text-stone-400">
             點擊翻看定義與生活實例 →
           </div>
         </button>
@@ -363,9 +363,9 @@ const activeTab = ref('flashcards')
       <div
         v-for="q in quizQuestions"
         :key="q.id"
-        class="rounded-xl border border-stone-200 bg-stone-50/40 p-4 space-y-3"
+        class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 space-y-3"
       >
-        <div class="text-sm font-semibold text-slate-900 leading-relaxed">
+        <div class="text-sm font-semibold text-slate-900 dark:text-stone-100 leading-relaxed">
           {{ q.prompt }}
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -377,9 +377,9 @@ const activeTab = ref('flashcards')
             :class="
               progress.quizAnswers[q.id] === opt.id
                 ? opt.id === q.correctId
-                  ? 'border-emerald-400 bg-emerald-50 text-emerald-900 font-semibold'
-                  : 'border-rose-400 bg-rose-50 text-rose-900 font-semibold'
-                : 'border-stone-200 bg-white hover:border-indigo-300 text-slate-700'
+                  ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200 font-semibold'
+                  : 'border-rose-400 bg-rose-50 dark:bg-rose-950/35 text-rose-900 dark:text-rose-200 font-semibold'
+                : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 hover:border-indigo-300 dark:hover:border-indigo-700 text-slate-700 dark:text-stone-300'
             "
             @click="selectAnswer(q, opt.id)"
           >
@@ -401,13 +401,13 @@ const activeTab = ref('flashcards')
 
     <!-- Tab 3: Problems and Applications -->
     <div v-else class="mt-5 space-y-3">
-      <p class="text-xs sm:text-sm text-slate-600">
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-stone-400">
         點開下方實戰應用題，先自己動筆算算看，再對照逐步解析檢查觀念是否完全融會貫通。
       </p>
       <UAccordion
         :items="problemItems"
         type="multiple"
-        :ui="{ body: 'whitespace-pre-line text-xs sm:text-sm leading-relaxed text-slate-700 pb-4' }"
+        :ui="{ body: 'whitespace-pre-line text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300 pb-4' }"
         @update:model-value="emit('complete')"
       />
     </div>

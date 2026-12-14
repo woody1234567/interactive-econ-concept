@@ -106,15 +106,15 @@ function resetDefaults() {
 <template>
   <section
     id="sec-capital-flight"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="error" variant="subtle" size="sm">政策衝擊三 · 國際資金流動</UBadge>
-          <span class="text-xs font-medium text-stone-500">Capital Flight, Official Reserves & Exchange Rate Rhetoric</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">Capital Flight, Official Reserves & Exchange Rate Rhetoric</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           資本外逃、外匯干預與「強勢貨幣」思辨
         </h2>
       </div>
@@ -130,8 +130,8 @@ function resetDefaults() {
       </UButton>
     </div>
 
-    <div class="mt-4 rounded-xl border-l-4 border-rose-400 bg-rose-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 mb-1">
+    <div class="mt-4 rounded-xl border-l-4 border-rose-400 bg-rose-50/50 dark:bg-rose-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300 mb-1">
         背景故事 · 1994 墨西哥披索危機與 3 兆美元外匯存底
       </div>
       1994 年墨西哥遭遇政治暗殺與動盪，全球投資人一夕間恐慌撤資，將資金湧向美國等「避風港」。短短數月內，墨西哥公債利率從 <strong>14% 飆到 70%</strong>，披索價值腰斬（從 <strong>29 美分跌到 15 美分</strong>）。有趣的是，除了危機引發的<strong>資本外逃（Capital Flight）</strong>，也有國家政府主動累積巨額外國公債（如中國累積約 3 兆美元外匯存底）來引導資本流出。兩種截然不同的動機，在三圖模型下會產生怎樣的跨國效應？
@@ -151,9 +151,9 @@ function resetDefaults() {
     <div v-if="activeTab === 'flight'" class="mt-5 space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
         <div class="lg:col-span-5 space-y-4 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 space-y-3">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs sm:text-sm font-semibold text-slate-800">危機國資本外逃強度（ΔNCO 右移）</span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-stone-200">危機國資本外逃強度（ΔNCO 右移）</span>
               <UBadge color="error" variant="solid" size="sm" class="font-mono">
                 +${{ flightMagnitude }}B
               </UBadge>
@@ -167,53 +167,53 @@ function resetDefaults() {
               class="w-full"
               @update:model-value="onInteract"
             />
-            <p class="text-xs leading-relaxed text-slate-600">
+            <p class="text-xs leading-relaxed text-slate-600 dark:text-stone-400">
               投資人急於變賣本國資產換成外幣，導致 <strong>NCO 曲線右移</strong>，同時因為 NCO 屬於可貸資金需求的一部分，<strong>D_LF 也同步右移</strong>！
             </p>
           </div>
 
           <!-- Two-country spillover table -->
-          <div class="rounded-xl border border-stone-200 bg-white p-3.5">
-            <div class="text-xs font-bold text-slate-800 mb-2.5">雙國鏡像連動比較（危機國 vs. 避風港國）</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3.5">
+            <div class="text-xs font-bold text-slate-800 dark:text-stone-200 mb-2.5">雙國鏡像連動比較（危機國 vs. 避風港國）</div>
             <div class="w-full overflow-x-auto">
               <table class="w-full text-xs text-left border-collapse">
                 <thead>
-                  <tr class="border-b border-stone-200 text-stone-500">
+                  <tr class="border-b border-stone-200 dark:border-stone-800 text-stone-500 dark:text-stone-400">
                     <th class="py-1.5 pr-2 font-semibold">總體變數</th>
-                    <th class="py-1.5 px-2 font-semibold text-rose-700">資本外逃國（如墨西哥）</th>
-                    <th class="py-1.5 pl-2 font-semibold text-indigo-700">避風港國（如美國）</th>
+                    <th class="py-1.5 px-2 font-semibold text-rose-700 dark:text-rose-300">資本外逃國（如墨西哥）</th>
+                    <th class="py-1.5 pl-2 font-semibold text-indigo-700 dark:text-indigo-300">避風港國（如美國）</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-stone-100 font-mono">
+                <tbody class="divide-y divide-stone-100 dark:divide-stone-800 font-mono">
                   <tr>
-                    <td class="py-2 pr-2 font-sans font-medium text-slate-700">實質利率 r</td>
-                    <td class="py-2 px-2 text-rose-700 font-bold">{{ formatSigned(pair.homeDelta.r, 2, '%') }} (↑)</td>
-                    <td class="py-2 pl-2 text-emerald-700 font-bold">{{ formatSigned(pair.havenDelta.r, 2, '%') }} (↓)</td>
+                    <td class="py-2 pr-2 font-sans font-medium text-slate-700 dark:text-stone-300">實質利率 r</td>
+                    <td class="py-2 px-2 text-rose-700 dark:text-rose-300 font-bold">{{ formatSigned(pair.homeDelta.r, 2, '%') }} (↑)</td>
+                    <td class="py-2 pl-2 text-emerald-700 dark:text-emerald-300 font-bold">{{ formatSigned(pair.havenDelta.r, 2, '%') }} (↓)</td>
                   </tr>
                   <tr>
-                    <td class="py-2 pr-2 font-sans font-medium text-slate-700">國內投資 I</td>
-                    <td class="py-2 px-2 text-rose-700">{{ formatSigned(pair.homeDelta.investment, 0, 'B') }} (成長減緩)</td>
-                    <td class="py-2 pl-2 text-emerald-700">{{ formatSigned(pair.havenDelta.investment, 0, 'B') }} (投資受惠)</td>
+                    <td class="py-2 pr-2 font-sans font-medium text-slate-700 dark:text-stone-300">國內投資 I</td>
+                    <td class="py-2 px-2 text-rose-700 dark:text-rose-300">{{ formatSigned(pair.homeDelta.investment, 0, 'B') }} (成長減緩)</td>
+                    <td class="py-2 pl-2 text-emerald-700 dark:text-emerald-300">{{ formatSigned(pair.havenDelta.investment, 0, 'B') }} (投資受惠)</td>
                   </tr>
                   <tr>
-                    <td class="py-2 pr-2 font-sans font-medium text-slate-700">淨資本流出 NCO</td>
-                    <td class="py-2 px-2 text-amber-700">{{ formatSigned(pair.homeDelta.nco, 0, 'B') }} (↑)</td>
-                    <td class="py-2 pl-2 text-sky-700">{{ formatSigned(pair.havenDelta.nco, 0, 'B') }} (↓)</td>
+                    <td class="py-2 pr-2 font-sans font-medium text-slate-700 dark:text-stone-300">淨資本流出 NCO</td>
+                    <td class="py-2 px-2 text-amber-700 dark:text-amber-300">{{ formatSigned(pair.homeDelta.nco, 0, 'B') }} (↑)</td>
+                    <td class="py-2 pl-2 text-sky-700 dark:text-sky-300">{{ formatSigned(pair.havenDelta.nco, 0, 'B') }} (↓)</td>
                   </tr>
                   <tr>
-                    <td class="py-2 pr-2 font-sans font-medium text-slate-700">實質匯率 E</td>
-                    <td class="py-2 px-2 text-rose-700 font-bold">{{ formatSigned(pair.homeDelta.e, 2) }} (重貶)</td>
-                    <td class="py-2 pl-2 text-indigo-700 font-bold">{{ formatSigned(pair.havenDelta.e, 2) }} (升值)</td>
+                    <td class="py-2 pr-2 font-sans font-medium text-slate-700 dark:text-stone-300">實質匯率 E</td>
+                    <td class="py-2 px-2 text-rose-700 dark:text-rose-300 font-bold">{{ formatSigned(pair.homeDelta.e, 2) }} (重貶)</td>
+                    <td class="py-2 pl-2 text-indigo-700 dark:text-indigo-300 font-bold">{{ formatSigned(pair.havenDelta.e, 2) }} (升值)</td>
                   </tr>
                   <tr>
-                    <td class="py-2 pr-2 font-sans font-medium text-slate-700">貿易餘額 NX</td>
-                    <td class="py-2 px-2 text-emerald-700">{{ formatSigned(pair.homeDelta.nx, 0, 'B') }} (推向順差)</td>
-                    <td class="py-2 pl-2 text-rose-700">{{ formatSigned(pair.havenDelta.nx, 0, 'B') }} (推向逆差)</td>
+                    <td class="py-2 pr-2 font-sans font-medium text-slate-700 dark:text-stone-300">貿易餘額 NX</td>
+                    <td class="py-2 px-2 text-emerald-700 dark:text-emerald-300">{{ formatSigned(pair.homeDelta.nx, 0, 'B') }} (推向順差)</td>
+                    <td class="py-2 pl-2 text-rose-700 dark:text-rose-300">{{ formatSigned(pair.havenDelta.nx, 0, 'B') }} (推向逆差)</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <p class="mt-2 text-[11px] text-stone-500">
+            <p class="mt-2 text-[11px] text-stone-500 dark:text-stone-400">
               註：因美國經濟體量遠大於墨西哥，外溢對美國的實際影響幅度通常相對溫和。
             </p>
           </div>
@@ -232,11 +232,11 @@ function resetDefaults() {
         <div
           v-for="crisis in historicalCrises"
           :key="crisis.year"
-          class="rounded-xl border border-stone-200 bg-stone-50/60 p-3.5"
+          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-3.5"
         >
-          <div class="text-xs font-bold text-rose-800">{{ crisis.year }}</div>
-          <div class="mt-1 text-xs font-semibold text-slate-800">{{ crisis.trigger }}</div>
-          <p class="mt-1 text-[11px] leading-relaxed text-slate-600">{{ crisis.result }}</p>
+          <div class="text-xs font-bold text-rose-800 dark:text-rose-300">{{ crisis.year }}</div>
+          <div class="mt-1 text-xs font-semibold text-slate-800 dark:text-stone-200">{{ crisis.trigger }}</div>
+          <p class="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-stone-400">{{ crisis.result }}</p>
         </div>
       </div>
     </div>
@@ -244,32 +244,32 @@ function resetDefaults() {
     <!-- TAB 2: Policy Capital Flows & Strong Currency Debate -->
     <div v-else class="mt-5 space-y-5">
       <!-- China Capital Flows Case -->
-      <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-3">
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-3">
         <div class="flex flex-wrap items-center gap-2">
           <UBadge color="secondary" variant="soft" size="sm">真實案例剖析</UBadge>
-          <h3 class="text-sm sm:text-base font-bold text-slate-900">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100">
             政府主導的資本流出：中國累積外匯存底對美國是純粹的壞事嗎？
           </h3>
         </div>
-        <p class="text-xs sm:text-sm leading-relaxed text-slate-700">
+        <p class="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
           當一國政府（如中國）透過買進大量美國公債等外國資產（2012 年底外匯存底約達 <strong>3 兆美元</strong>）來主動製造資本流出時，其總體效應與資本外逃相同：<strong>人民幣被壓低、中國維持貿易順差；美元走強、美國貿易逆差擴大</strong>。但對資金流入國（美國）而言，這項政策同時創造了輸家與贏家：
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="rounded-lg border border-rose-200 bg-white p-3">
-            <div class="text-xs font-bold text-rose-700">美國輸家：進口競爭製造業</div>
-            <p class="mt-1 text-xs text-slate-600">
+          <div class="rounded-lg border border-rose-200 dark:border-rose-800/70 bg-white dark:bg-stone-900 p-3">
+            <div class="text-xs font-bold text-rose-700 dark:text-rose-300">美國輸家：進口競爭製造業</div>
+            <p class="mt-1 text-xs text-slate-600 dark:text-stone-400">
               人民幣偏低讓中國商品更便宜，擠壓美國本土製造商的市占率，引發國會關稅報復呼聲。
             </p>
           </div>
-          <div class="rounded-lg border border-emerald-200 bg-white p-3">
-            <div class="text-xs font-bold text-emerald-700">美國贏家 1：一般消費者</div>
-            <p class="mt-1 text-xs text-slate-600">
+          <div class="rounded-lg border border-emerald-200 dark:border-emerald-800/70 bg-white dark:bg-stone-900 p-3">
+            <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300">美國贏家 1：一般消費者</div>
+            <p class="mt-1 text-xs text-slate-600 dark:text-stone-400">
               強勢美元與低價進口商品直接降低美國家庭的日常消費成本。
             </p>
           </div>
-          <div class="rounded-lg border border-indigo-200 bg-white p-3">
-            <div class="text-xs font-bold text-indigo-700">美國贏家 2：國內企業與借款人</div>
-            <p class="mt-1 text-xs text-slate-600">
+          <div class="rounded-lg border border-indigo-200 dark:border-indigo-800/70 bg-white dark:bg-stone-900 p-3">
+            <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300">美國贏家 2：國內企業與借款人</div>
+            <p class="mt-1 text-xs text-slate-600 dark:text-stone-400">
               龐大外資流入壓低美國實質利率（r↓），促進美國國內投資（I↑），某種程度上等於由外國儲蓄協助融通美國成長。
             </p>
           </div>
@@ -277,15 +277,15 @@ function resetDefaults() {
       </div>
 
       <!-- Strong Currency Diagnostic -->
-      <div class="rounded-xl border border-stone-200 bg-white p-4 space-y-4">
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 space-y-4">
         <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-1">
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 mb-1">
             互動診斷 · 政客口中的「強勢美元」迷思
           </div>
-          <h3 class="text-sm sm:text-base font-bold text-slate-900">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100">
             強勢貨幣永遠符合國家利益嗎？點選不同情境檢驗！
           </h3>
-          <p class="mt-1 text-xs text-slate-600">
+          <p class="mt-1 text-xs text-slate-600 dark:text-stone-400">
             在浮動匯率制度下，匯率是市場供需決定的價格，而非財政部喊話就能控制。匯率升貶是好是壞，取決於<strong>背後原因</strong>與<strong>當下景氣狀態</strong>：
           </p>
         </div>
@@ -311,8 +311,8 @@ function resetDefaults() {
           :description="`${dollarCases[activeCase].cause}。${dollarCases[activeCase].detail}`"
         />
 
-        <div class="rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 p-3.5 text-xs sm:text-sm leading-relaxed text-slate-700">
-          <strong class="text-emerald-900">全章核心省思：別急著怪外國人！</strong>
+        <div class="rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30 p-3.5 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+          <strong class="text-emerald-900 dark:text-emerald-200">全章核心省思：別急著怪外國人！</strong>
           政治人物常把國內經濟困境歸咎於外國競爭（因為責怪外國人最不會得罪國內選民），但經濟學家指出，許多總體問題其實是「<strong>本土因素</strong>」造成的——例如<strong>偏低的國民儲蓄率</strong>。無論經濟是封閉還是開放，儲蓄不足都會阻礙資本累積、生產力與長期生活水準的提升。
         </div>
       </div>

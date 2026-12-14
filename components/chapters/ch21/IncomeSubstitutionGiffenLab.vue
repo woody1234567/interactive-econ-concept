@@ -93,7 +93,7 @@ const giffenDeltaMeat = computed(() => gCurr.value.meat - gBase.value.meat)
 <template>
   <section
     id="sec-effects-giffen"
-    class="bg-white border border-stone-200 rounded-2xl shadow-sm p-4 sm:p-6 space-y-8"
+    class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-sm p-4 sm:p-6 space-y-8"
   >
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -102,7 +102,7 @@ const giffenDeltaMeat = computed(() => gCurr.value.meat - gBase.value.meat)
           <UBadge color="primary" variant="subtle" size="sm">進階拆解 · 兩大效果與季芬財</UBadge>
           <UBadge color="error" variant="soft" size="sm">破解謎題一：漲價反而買更多？</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           所得效果、替代效果與季芬財（Giffen Good）之謎
         </h2>
       </div>
@@ -118,8 +118,8 @@ const giffenDeltaMeat = computed(() => gCurr.value.meat - gBase.value.meat)
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="rounded-xl border-l-4 border-rose-400 bg-rose-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 mb-1">
+    <div class="rounded-xl border-l-4 border-rose-400 bg-rose-50/50 dark:bg-rose-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300 mb-1">
         背景故事 · 降價時腦中閃過的兩個念頭，以及飢荒中的反常行為
       </div>
       當可樂從 $2 降價到 $1 時，小美腦中其實同時發生兩種力量：第一，「太棒了！同樣的薪水能買更多東西，我<strong>變有錢了</strong>，披薩和可樂都可以多買！」（<strong>所得效果 Income Effect</strong>）；第二，「可樂變好划算，披薩相對變貴了，我應該<strong>少買點披薩、多換成可樂</strong>！」（<strong>替代效果 Substitution Effect</strong>）。這兩股力量的拉扯，不只解釋日常購物，更能解開經濟學最驚奇的反例：為何極度貧窮家庭在主食漲價時，竟然會被迫買更多主食？
@@ -128,7 +128,7 @@ const giffenDeltaMeat = computed(() => gCurr.value.meat - gBase.value.meat)
     <!-- PART 1: Hicksian Decomposition -->
     <div class="space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <h3 class="text-base font-bold text-slate-900">一、可樂降價（$2 → $1）兩步驟拆解：A → B → C</h3>
+        <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">一、可樂降價（$2 → $1）兩步驟拆解：A → B → C</h3>
         <div class="flex flex-wrap gap-1.5">
           <UButton
             size="xs"
@@ -160,8 +160,8 @@ const giffenDeltaMeat = computed(() => gCurr.value.meat - gBase.value.meat)
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
         <div class="lg:col-span-5 space-y-4 min-w-0">
           <!-- Preference elasticity switch -->
-          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-3.5 space-y-2">
-            <div class="text-xs font-bold text-slate-800">觀察披薩（另一商品）的「方向不確定性」：</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-3.5 space-y-2">
+            <div class="text-xs font-bold text-slate-800 dark:text-stone-200">觀察披薩（另一商品）的「方向不確定性」：</div>
             <div class="flex flex-wrap gap-2">
               <UButton
                 size="xs"
@@ -191,10 +191,10 @@ const giffenDeltaMeat = computed(() => gCurr.value.meat - gBase.value.meat)
           </div>
 
           <!-- Effects Summary Table -->
-          <div class="w-full overflow-x-auto rounded-xl border border-stone-200">
+          <div class="w-full overflow-x-auto rounded-xl border border-stone-200 dark:border-stone-800">
             <table class="w-full text-left text-xs border-collapse">
               <thead>
-                <tr class="bg-stone-100/80 text-slate-700 border-b border-stone-200">
+                <tr class="bg-stone-100/80 dark:bg-stone-800/80 text-slate-700 dark:text-stone-300 border-b border-stone-200 dark:border-stone-800">
                   <th class="py-2 px-2.5 font-semibold">商品</th>
                   <th class="py-2 px-2.5 font-semibold">替代 (A→B)</th>
                   <th class="py-2 px-2.5 font-semibold">所得 (B→C)</th>
@@ -202,17 +202,17 @@ const giffenDeltaMeat = computed(() => gCurr.value.meat - gBase.value.meat)
                 </tr>
               </thead>
               <tbody>
-                <tr class="border-b border-stone-100">
-                  <td class="py-2 px-2.5 font-bold text-indigo-800">可樂（降價）</td>
-                  <td class="py-2 px-2.5 text-emerald-700 font-semibold">{{ formatSigned(decomp.substitutionEffectY) }} L</td>
-                  <td class="py-2 px-2.5 text-emerald-700 font-semibold">{{ formatSigned(decomp.incomeEffectY) }} L</td>
-                  <td class="py-2 px-2.5 text-emerald-800 font-bold">{{ formatSigned(decomp.totalEffectY) }} L（必增）</td>
+                <tr class="border-b border-stone-100 dark:border-stone-800/80">
+                  <td class="py-2 px-2.5 font-bold text-indigo-800 dark:text-indigo-300">可樂（降價）</td>
+                  <td class="py-2 px-2.5 text-emerald-700 dark:text-emerald-300 font-semibold">{{ formatSigned(decomp.substitutionEffectY) }} L</td>
+                  <td class="py-2 px-2.5 text-emerald-700 dark:text-emerald-300 font-semibold">{{ formatSigned(decomp.incomeEffectY) }} L</td>
+                  <td class="py-2 px-2.5 text-emerald-800 dark:text-emerald-300 font-bold">{{ formatSigned(decomp.totalEffectY) }} L（必增）</td>
                 </tr>
                 <tr>
-                  <td class="py-2 px-2.5 font-bold text-amber-800">披薩（原價）</td>
-                  <td class="py-2 px-2.5 text-rose-700 font-semibold">{{ formatSigned(decomp.substitutionEffectX) }} 份</td>
-                  <td class="py-2 px-2.5 text-emerald-700 font-semibold">{{ formatSigned(decomp.incomeEffectX) }} 份</td>
-                  <td class="py-2 px-2.5 font-bold text-slate-900">
+                  <td class="py-2 px-2.5 font-bold text-amber-800 dark:text-amber-300">披薩（原價）</td>
+                  <td class="py-2 px-2.5 text-rose-700 dark:text-rose-300 font-semibold">{{ formatSigned(decomp.substitutionEffectX) }} 份</td>
+                  <td class="py-2 px-2.5 text-emerald-700 dark:text-emerald-300 font-semibold">{{ formatSigned(decomp.incomeEffectX) }} 份</td>
+                  <td class="py-2 px-2.5 font-bold text-slate-900 dark:text-stone-100">
                     {{ formatSigned(decomp.totalEffectX) }} 份
                   </td>
                 </tr>
@@ -242,10 +242,10 @@ const giffenDeltaMeat = computed(() => gCurr.value.meat - gBase.value.meat)
         </div>
 
         <div class="lg:col-span-7 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
             <svg viewBox="0 0 400 260" class="w-full h-auto max-w-full select-none" role="img" aria-label="所得效果與替代效果分解圖">
               <!-- Initial Budget Line -->
-              <line :x1="dX(0)" :y1="dY(bcInit.maxY)" :x2="dX(bcInit.maxX)" :y2="dY(0)" stroke="#64748b" stroke-width="2" />
+              <line :x1="dX(0)" :y1="dY(bcInit.maxY)" :x2="dX(bcInit.maxX)" :y2="dY(0)" stroke="var(--econ-svg-muted-slate)" stroke-width="2" />
               <!-- New Budget Line -->
               <line :x1="dX(0)" :y1="dY(bcNew.maxY)" :x2="dX(bcNew.maxX)" :y2="dY(0)" stroke="#4f46e5" stroke-width="2.5" />
 
@@ -262,31 +262,31 @@ const giffenDeltaMeat = computed(() => gCurr.value.meat - gBase.value.meat)
               />
 
               <!-- ICs -->
-              <polyline :points="decompIc1" fill="none" stroke="#0f172a" stroke-width="2.2" />
+              <polyline :points="decompIc1" fill="none" stroke="var(--econ-svg-axis)" stroke-width="2.2" />
               <polyline v-if="decompStep >= 2" :points="decompIc2" fill="none" stroke="#10b981" stroke-width="2.6" />
 
               <!-- Axes -->
-              <line :x1="dL" :y1="dT" :x2="dL" :y2="260 - dB" stroke="#334155" stroke-width="1.6" />
-              <line :x1="dL" :y1="260 - dB" :x2="400 - dR" :y2="260 - dB" stroke="#334155" stroke-width="1.6" />
+              <line :x1="dL" :y1="dT" :x2="dL" :y2="260 - dB" stroke="var(--econ-svg-axis)" stroke-width="1.6" />
+              <line :x1="dL" :y1="260 - dB" :x2="400 - dR" :y2="260 - dB" stroke="var(--econ-svg-axis)" stroke-width="1.6" />
 
               <!-- Point A -->
-              <circle :cx="dX(decomp.pointA.x)" :cy="dY(decomp.pointA.y)" r="5.5" fill="#334155" stroke="#fff" stroke-width="1.8" />
-              <text :x="dX(decomp.pointA.x) + 8" :y="dY(decomp.pointA.y) + 4" fill="#1e293b" font-size="11" font-weight="700">A</text>
+              <circle :cx="dX(decomp.pointA.x)" :cy="dY(decomp.pointA.y)" r="5.5" fill="var(--econ-svg-text)" stroke="var(--econ-svg-point-stroke)" stroke-width="1.8" />
+              <text :x="dX(decomp.pointA.x) + 8" :y="dY(decomp.pointA.y) + 4" fill="var(--econ-svg-text)" font-size="11" font-weight="700">A</text>
 
               <!-- Point B -->
               <template v-if="decompStep >= 1">
-                <circle :cx="dX(decomp.pointB.x)" :cy="dY(decomp.pointB.y)" r="5.5" fill="#d97706" stroke="#fff" stroke-width="1.8" />
-                <text :x="dX(decomp.pointB.x) - 16" :y="dY(decomp.pointB.y) + 4" fill="#b45309" font-size="11" font-weight="700">B</text>
+                <circle :cx="dX(decomp.pointB.x)" :cy="dY(decomp.pointB.y)" r="5.5" fill="#d97706" stroke="var(--econ-svg-point-stroke)" stroke-width="1.8" />
+                <text :x="dX(decomp.pointB.x) - 16" :y="dY(decomp.pointB.y) + 4" fill="var(--econ-svg-amber-text)" font-size="11" font-weight="700">B</text>
               </template>
 
               <!-- Point C -->
               <template v-if="decompStep >= 2">
-                <circle :cx="dX(decomp.pointC.x)" :cy="dY(decomp.pointC.y)" r="6" fill="#10b981" stroke="#fff" stroke-width="2" />
-                <text :x="dX(decomp.pointC.x) + 9" :y="dY(decomp.pointC.y) - 6" fill="#047857" font-size="11" font-weight="700">C（新最適）</text>
+                <circle :cx="dX(decomp.pointC.x)" :cy="dY(decomp.pointC.y)" r="6" fill="#10b981" stroke="var(--econ-svg-point-stroke)" stroke-width="2" />
+                <text :x="dX(decomp.pointC.x) + 9" :y="dY(decomp.pointC.y) - 6" fill="var(--econ-svg-emerald-text)" font-size="11" font-weight="700">C（新最適）</text>
               </template>
 
-              <text :x="dL + dW / 2" y="252" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">披薩數量（份）</text>
-              <text x="14" :y="dT + dH / 2" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700" :transform="`rotate(-90 14 ${dT + dH / 2})`">可樂數量（公升）</text>
+              <text :x="dL + dW / 2" y="252" text-anchor="middle" fill="var(--econ-svg-text)" font-size="12" font-weight="700">披薩數量（份）</text>
+              <text x="14" :y="dT + dH / 2" text-anchor="middle" fill="var(--econ-svg-text)" font-size="12" font-weight="700" :transform="`rotate(-90 14 ${dT + dH / 2})`">可樂數量（公升）</text>
             </svg>
           </div>
         </div>
@@ -294,11 +294,11 @@ const giffenDeltaMeat = computed(() => gCurr.value.meat - gBase.value.meat)
     </div>
 
     <!-- PART 2: Giffen Good Lab -->
-    <div class="pt-4 border-t border-stone-200 space-y-4">
+    <div class="pt-4 border-t border-stone-200 dark:border-stone-800 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <h3 class="text-base font-bold text-slate-900">二、應用一：季芬財（Giffen Good）互動實驗室</h3>
-          <p class="text-xs text-slate-600 mt-0.5">
+          <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">二、應用一：季芬財（Giffen Good）互動實驗室</h3>
+          <p class="text-xs text-slate-600 dark:text-stone-400 mt-0.5">
             肉類（$10）與馬鈴薯（基準 $2），預算 $100。拉高馬鈴薯價格，看看什麼時候會違反需求法則！
           </p>
         </div>
@@ -324,33 +324,33 @@ const giffenDeltaMeat = computed(() => gCurr.value.meat - gBase.value.meat)
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
         <div class="lg:col-span-5 space-y-4 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-2">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-2">
             <div class="flex justify-between text-xs sm:text-sm">
-              <span class="font-semibold text-slate-800">馬鈴薯價格（基準 $2.0）</span>
-              <span class="font-bold text-rose-700">${{ roundCh21(potatoPrice, 2) }} / 磅</span>
+              <span class="font-semibold text-slate-800 dark:text-stone-200">馬鈴薯價格（基準 $2.0）</span>
+              <span class="font-bold text-rose-700 dark:text-rose-300">${{ roundCh21(potatoPrice, 2) }} / 磅</span>
             </div>
             <USlider v-model="potatoPrice" :min="2.0" :max="3.5" :step="0.1" color="error" @update:model-value="emit('complete')" />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
-            <div class="rounded-xl border border-stone-200 bg-white p-3">
-              <div class="text-xs text-slate-500">馬鈴薯購買量</div>
+            <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+              <div class="text-xs text-slate-500 dark:text-stone-400">馬鈴薯購買量</div>
               <div
                 class="text-base font-bold mt-1"
-                :class="giffenDeltaPotatoes > 0.05 ? 'text-rose-700' : 'text-indigo-700'"
+                :class="giffenDeltaPotatoes > 0.05 ? 'text-rose-700 dark:text-rose-300' : 'text-indigo-700 dark:text-indigo-300'"
               >
                 {{ roundCh21(gBase.potatoes, 1) }} → {{ roundCh21(gCurr.potatoes, 1) }}
               </div>
-              <div class="text-xs" :class="giffenDeltaPotatoes > 0.05 ? 'text-rose-600 font-semibold' : 'text-slate-500'">
+              <div class="text-xs" :class="giffenDeltaPotatoes > 0.05 ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-slate-500 dark:text-stone-400'">
                 {{ giffenDeltaPotatoes > 0.05 ? '漲價反而買更多！' : giffenDeltaPotatoes < -0.05 ? '漲價買更少（符合常規）' : '與基準相同' }}
               </div>
             </div>
-            <div class="rounded-xl border border-stone-200 bg-white p-3">
-              <div class="text-xs text-slate-500">肉類購買量（奢侈品）</div>
-              <div class="text-base font-bold text-slate-900 mt-1">
+            <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+              <div class="text-xs text-slate-500 dark:text-stone-400">肉類購買量（奢侈品）</div>
+              <div class="text-base font-bold text-slate-900 dark:text-stone-100 mt-1">
                 {{ roundCh21(gBase.meat, 1) }} → {{ roundCh21(gCurr.meat, 1) }}
               </div>
-              <div class="text-xs text-slate-500">
+              <div class="text-xs text-slate-500 dark:text-stone-400">
                 變動 {{ formatSigned(giffenDeltaMeat) }} 磅
               </div>
             </div>
@@ -374,35 +374,35 @@ const giffenDeltaMeat = computed(() => gCurr.value.meat - gBase.value.meat)
         </div>
 
         <div class="lg:col-span-7 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
             <svg viewBox="0 0 400 260" class="w-full h-auto max-w-full select-none" role="img" aria-label="季芬財肉類與馬鈴薯無異曲線圖">
               <!-- Initial Budget (10 meat, 50 potatoes) -->
-              <line :x1="gX(0)" :y1="gY(50)" :x2="gX(10)" :y2="gY(0)" stroke="#64748b" stroke-width="2" />
+              <line :x1="gX(0)" :y1="gY(50)" :x2="gX(10)" :y2="gY(0)" stroke="var(--econ-svg-muted-slate)" stroke-width="2" />
               <!-- New Budget -->
               <line :x1="gX(0)" :y1="gY(gCurr.maxPotatoes)" :x2="gX(10)" :y2="gY(0)" stroke="#e11d48" stroke-width="2.5" />
 
               <!-- Indifference curves -->
-              <polyline :points="gIcBase" fill="none" stroke="#475569" stroke-width="2" />
+              <polyline :points="gIcBase" fill="none" stroke="var(--econ-svg-axis)" stroke-width="2" />
               <polyline :points="gIcCurr" fill="none" stroke="#e11d48" stroke-width="2.4" />
 
               <!-- Axes -->
-              <line :x1="dL" :y1="dT" :x2="dL" :y2="260 - dB" stroke="#334155" stroke-width="1.6" />
-              <line :x1="dL" :y1="260 - dB" :x2="400 - dR" :y2="260 - dB" stroke="#334155" stroke-width="1.6" />
+              <line :x1="dL" :y1="dT" :x2="dL" :y2="260 - dB" stroke="var(--econ-svg-axis)" stroke-width="1.6" />
+              <line :x1="dL" :y1="260 - dB" :x2="400 - dR" :y2="260 - dB" stroke="var(--econ-svg-axis)" stroke-width="1.6" />
 
               <!-- Initial Optimum C -->
-              <line :x1="dL" :y1="gY(gBase.potatoes)" :x2="gX(gBase.meat)" :y2="gY(gBase.potatoes)" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
-              <circle :cx="gX(gBase.meat)" :cy="gY(gBase.potatoes)" r="5" fill="#475569" stroke="#fff" stroke-width="1.8" />
-              <text :x="gX(gBase.meat) + 8" :y="gY(gBase.potatoes) + 4" fill="#334155" font-size="11" font-weight="700">原最適 C</text>
+              <line :x1="dL" :y1="gY(gBase.potatoes)" :x2="gX(gBase.meat)" :y2="gY(gBase.potatoes)" stroke="var(--econ-svg-muted-slate)" stroke-width="1" stroke-dasharray="3,3" />
+              <circle :cx="gX(gBase.meat)" :cy="gY(gBase.potatoes)" r="5" fill="var(--econ-svg-text)" stroke="var(--econ-svg-point-stroke)" stroke-width="1.8" />
+              <text :x="gX(gBase.meat) + 8" :y="gY(gBase.potatoes) + 4" fill="var(--econ-svg-text)" font-size="11" font-weight="700">原最適 C</text>
 
               <!-- New Optimum E -->
               <line :x1="dL" :y1="gY(gCurr.potatoes)" :x2="gX(gCurr.meat)" :y2="gY(gCurr.potatoes)" stroke="#e11d48" stroke-width="1.2" stroke-dasharray="3,3" />
-              <circle :cx="gX(gCurr.meat)" :cy="gY(gCurr.potatoes)" r="6" fill="#e11d48" stroke="#fff" stroke-width="2" />
-              <text :x="Math.max(gX(gCurr.meat) - 10, dL + 8)" :y="gY(gCurr.potatoes) - 10" fill="#be123c" font-size="11" font-weight="700">
+              <circle :cx="gX(gCurr.meat)" :cy="gY(gCurr.potatoes)" r="6" fill="#e11d48" stroke="var(--econ-svg-point-stroke)" stroke-width="2" />
+              <text :x="Math.max(gX(gCurr.meat) - 10, dL + 8)" :y="gY(gCurr.potatoes) - 10" fill="var(--econ-svg-rose-text)" font-size="11" font-weight="700">
                 新最適 E ({{ roundCh21(gCurr.potatoes, 1) }})
               </text>
 
-              <text :x="dL + dW / 2" y="252" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">肉類數量（磅）</text>
-              <text x="14" :y="dT + dH / 2" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700" :transform="`rotate(-90 14 ${dT + dH / 2})`">馬鈴薯數量（磅）</text>
+              <text :x="dL + dW / 2" y="252" text-anchor="middle" fill="var(--econ-svg-text)" font-size="12" font-weight="700">肉類數量（磅）</text>
+              <text x="14" :y="dT + dH / 2" text-anchor="middle" fill="var(--econ-svg-text)" font-size="12" font-weight="700" :transform="`rotate(-90 14 ${dT + dH / 2})`">馬鈴薯數量（磅）</text>
             </svg>
           </div>
         </div>
@@ -410,21 +410,21 @@ const giffenDeltaMeat = computed(() => gCurr.value.meat - gBase.value.meat)
 
       <!-- Real-World Evidence Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-3.5 space-y-1">
-          <div class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-            <UIcon name="i-lucide-book-open" class="size-4 text-amber-600" />
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-3.5 space-y-1">
+          <div class="text-xs font-bold text-slate-900 dark:text-stone-100 flex items-center gap-1.5">
+            <UIcon name="i-lucide-book-open" class="size-4 text-amber-600 dark:text-amber-400" />
             歷史案例：19 世紀愛爾蘭馬鈴薯饑荒
           </div>
-          <p class="text-xs text-slate-600 leading-relaxed">
+          <p class="text-xs text-slate-600 dark:text-stone-400 leading-relaxed">
             部分歷史學家指出，馬鈴薯佔當時愛爾蘭家庭飲食極大比重，價格飆漲引發龐大負所得效果，迫使家庭徹底放棄肉類、反而買進更多馬鈴薯來維持生存熱量。
           </p>
         </div>
-        <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-3.5 space-y-1">
-          <div class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-            <UIcon name="i-lucide-flask-conical" class="size-4 text-indigo-600" />
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-3.5 space-y-1">
+          <div class="text-xs font-bold text-slate-900 dark:text-stone-100 flex items-center gap-1.5">
+            <UIcon name="i-lucide-flask-conical" class="size-4 text-indigo-600 dark:text-indigo-400" />
             現代實證：湖南稻米補貼券田野實驗
           </div>
-          <p class="text-xs text-slate-600 leading-relaxed">
+          <p class="text-xs text-slate-600 dark:text-stone-400 leading-relaxed">
             經濟學家 Jensen 與 Miller 在中國湖南進行五個月隨機田野實驗，發放稻米價格補貼券給貧困家庭。結果發現<strong>稻米降價反而讓貧困家庭減少吃米</strong>（改買更多肉與配菜），取消補貼後吃米量又回升，首度提供季芬行為的嚴謹實證！
           </p>
         </div>

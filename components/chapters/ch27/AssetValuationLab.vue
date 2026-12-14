@@ -81,7 +81,7 @@ const resetAll = () => {
 <template>
   <section
     id="sec-valuation"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-6"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-6"
   >
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -90,7 +90,7 @@ const resetAll = () => {
           <UBadge color="success" variant="subtle" size="sm">核心工具 4 · 資產評價</UBadge>
           <UBadge color="neutral" variant="soft" size="sm">基本面分析 / 現金流折現</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           資產評價與基本面分析
         </h2>
       </div>
@@ -106,8 +106,8 @@ const resetAll = () => {
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+    <div class="rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
         背景故事 · 面對數千家上市公司，如何判斷一檔股票是「撿便宜」還是「買貴了」？
       </div>
       假設你已經決定把 60% 的儲蓄投入股市，並挑選 20 檔股票來分散風險。買股票本質上是買下企業的一部分所有權，因此你必須比較兩件事：
@@ -118,43 +118,43 @@ const resetAll = () => {
     <!-- Interactive Stock Valuation Calculator -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <div class="lg:col-span-5 space-y-4 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-3.5">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-3.5">
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span class="font-semibold text-slate-700">目前市場股價（P）</span>
-              <span class="font-mono font-bold text-slate-900">${{ marketPrice }}</span>
+              <span class="font-semibold text-slate-700 dark:text-stone-300">目前市場股價（P）</span>
+              <span class="font-mono font-bold text-slate-900 dark:text-stone-100">${{ marketPrice }}</span>
             </div>
             <USlider v-model="marketPrice" :min="60" :max="180" :step="2" color="neutral" @update:model-value="emit('complete')" />
           </div>
 
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span class="font-semibold text-slate-700">每年預期股利（Dividend）</span>
-              <span class="font-mono font-bold text-emerald-700">${{ annualDividend }} / 年</span>
+              <span class="font-semibold text-slate-700 dark:text-stone-300">每年預期股利（Dividend）</span>
+              <span class="font-mono font-bold text-emerald-700 dark:text-emerald-300">${{ annualDividend }} / 年</span>
             </div>
             <USlider v-model="annualDividend" :min="0" :max="15" :step="1" color="success" @update:model-value="emit('complete')" />
           </div>
 
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span class="font-semibold text-slate-700">預計持有年數（N）</span>
-              <span class="font-mono font-bold text-slate-900">{{ holdingYears }} 年</span>
+              <span class="font-semibold text-slate-700 dark:text-stone-300">預計持有年數（N）</span>
+              <span class="font-mono font-bold text-slate-900 dark:text-stone-100">{{ holdingYears }} 年</span>
             </div>
             <USlider v-model="holdingYears" :min="1" :max="5" :step="1" color="primary" @update:model-value="emit('complete')" />
           </div>
 
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span class="font-semibold text-slate-700">第 {{ holdingYears }} 年底預期賣出價</span>
-              <span class="font-mono font-bold text-indigo-700">${{ expectedSalePrice }}</span>
+              <span class="font-semibold text-slate-700 dark:text-stone-300">第 {{ holdingYears }} 年底預期賣出價</span>
+              <span class="font-mono font-bold text-indigo-700 dark:text-indigo-300">${{ expectedSalePrice }}</span>
             </div>
             <USlider v-model="expectedSalePrice" :min="80" :max="200" :step="5" color="primary" @update:model-value="emit('complete')" />
           </div>
 
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span class="font-semibold text-slate-700">機會成本利率 / 折現率（r）</span>
-              <span class="font-mono font-bold text-amber-700">{{ discountRatePct }}%</span>
+              <span class="font-semibold text-slate-700 dark:text-stone-300">機會成本利率 / 折現率（r）</span>
+              <span class="font-mono font-bold text-amber-700 dark:text-amber-300">{{ discountRatePct }}%</span>
             </div>
             <USlider v-model="discountRatePct" :min="2" :max="14" :step="1" color="secondary" @update:model-value="emit('complete')" />
           </div>
@@ -171,9 +171,9 @@ const resetAll = () => {
 
       <div class="lg:col-span-7 space-y-4 min-w-0">
         <!-- SVG Comparison Bar Chart -->
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="text-xs font-bold text-slate-700">股票內在價值 ＝ 未來股利現值總和 ＋ 期末售價現值</span>
+            <span class="text-xs font-bold text-slate-700 dark:text-stone-300">股票內在價值 ＝ 未來股利現值總和 ＋ 期末售價現值</span>
             <UBadge :color="statusMeta.color" variant="soft" size="xs">{{ statusMeta.badge }}</UBadge>
           </div>
           <svg
@@ -189,14 +189,14 @@ const resetAll = () => {
                 :x2="chart.w - chart.padR"
                 :y1="by(maxBarVal * frac)"
                 :y2="by(maxBarVal * frac)"
-                stroke="#e7e5e4"
+                stroke="var(--econ-svg-grid)"
                 stroke-width="1"
               />
               <text
                 :x="chart.padL - 8"
                 :y="by(maxBarVal * frac) + 4"
                 text-anchor="end"
-                class="fill-slate-500 text-[11px] font-mono"
+                class="fill-slate-500 dark:fill-stone-400 text-[11px] font-mono"
               >
                 ${{ Math.round(maxBarVal * frac) }}
               </text>
@@ -208,7 +208,7 @@ const resetAll = () => {
               :y1="chart.padT"
               :x2="chart.padL"
               :y2="chart.h - chart.padB"
-              stroke="#64748b"
+              stroke="var(--econ-svg-muted-slate)"
               stroke-width="1.5"
             />
             <line
@@ -216,7 +216,7 @@ const resetAll = () => {
               :y1="chart.h - chart.padB"
               :x2="chart.w - chart.padR"
               :y2="chart.h - chart.padB"
-              stroke="#64748b"
+              stroke="var(--econ-svg-muted-slate)"
               stroke-width="1.5"
             />
 
@@ -227,12 +227,12 @@ const resetAll = () => {
               width="72"
               :height="bh(marketPrice)"
               rx="6"
-              fill="#64748b"
+              fill="var(--econ-svg-muted-slate)"
             />
-            <text x="131" :y="by(marketPrice) - 7" text-anchor="middle" class="fill-slate-800 text-[12px] font-bold font-mono">
+            <text x="131" :y="by(marketPrice) - 7" text-anchor="middle" class="fill-slate-800 dark:fill-stone-200 text-[12px] font-bold font-mono">
               ${{ marketPrice.toFixed(0) }}
             </text>
-            <text x="131" :y="chart.h - chart.padB + 18" text-anchor="middle" class="fill-slate-700 text-[11px] font-semibold">
+            <text x="131" :y="chart.h - chart.padB + 18" text-anchor="middle" class="fill-slate-700 dark:fill-stone-200 text-[11px] font-semibold">
               目前市場股價
             </text>
 
@@ -253,14 +253,14 @@ const resetAll = () => {
               rx="4"
               fill="#10b981"
             />
-            <text x="256" :y="by(valuation.intrinsicValue) - 7" text-anchor="middle" class="fill-indigo-800 text-[12px] font-bold font-mono">
+            <text x="256" :y="by(valuation.intrinsicValue) - 7" text-anchor="middle" class="fill-indigo-800 dark:fill-indigo-300 text-[12px] font-bold font-mono">
               ${{ valuation.intrinsicValue.toFixed(2) }}
             </text>
-            <text x="256" :y="chart.h - chart.padB + 18" text-anchor="middle" class="fill-slate-700 text-[11px] font-semibold">
+            <text x="256" :y="chart.h - chart.padB + 18" text-anchor="middle" class="fill-slate-700 dark:fill-stone-200 text-[11px] font-semibold">
               折現內在價值
             </text>
           </svg>
-          <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-600 mt-1">
+          <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-600 dark:text-stone-400 mt-1">
             <span class="flex items-center gap-1.5">
               <span class="inline-block w-3 h-3 rounded-sm bg-emerald-500" />
               股利現值合計：${{ valuation.totalDividendsPv.toFixed(2) }}
@@ -273,9 +273,9 @@ const resetAll = () => {
         </div>
 
         <!-- Cash Flow Breakdown Table -->
-        <div class="w-full overflow-x-auto rounded-xl border border-stone-200">
+        <div class="w-full overflow-x-auto rounded-xl border border-stone-200 dark:border-stone-800">
           <table class="w-full text-xs text-left border-collapse">
-            <thead class="bg-stone-100 text-slate-700">
+            <thead class="bg-stone-100 dark:bg-stone-800 text-slate-700 dark:text-stone-300">
               <tr>
                 <th class="py-2 px-3 font-semibold">時間點</th>
                 <th class="py-2 px-3 font-semibold">現金流項目</th>
@@ -283,22 +283,22 @@ const resetAll = () => {
                 <th class="py-2 px-3 font-semibold text-right">折現現值（r={{ discountRatePct }}%）</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-stone-200 bg-white">
+            <tbody class="divide-y divide-stone-200 dark:divide-stone-800 bg-white dark:bg-stone-900">
               <tr v-for="cf in valuation.dividendCashFlows" :key="cf.year">
                 <td class="py-2 px-3 font-mono">第 {{ cf.year }} 年底</td>
-                <td class="py-2 px-3 text-slate-600">年度股利</td>
+                <td class="py-2 px-3 text-slate-600 dark:text-stone-400">年度股利</td>
                 <td class="py-2 px-3 text-right font-mono">${{ cf.dividend.toFixed(2) }}</td>
-                <td class="py-2 px-3 text-right font-mono font-semibold text-emerald-700">${{ cf.presentValue.toFixed(2) }}</td>
+                <td class="py-2 px-3 text-right font-mono font-semibold text-emerald-700 dark:text-emerald-300">${{ cf.presentValue.toFixed(2) }}</td>
               </tr>
               <tr>
                 <td class="py-2 px-3 font-mono">第 {{ holdingYears }} 年底</td>
-                <td class="py-2 px-3 text-slate-600">預期賣出股價</td>
+                <td class="py-2 px-3 text-slate-600 dark:text-stone-400">預期賣出股價</td>
                 <td class="py-2 px-3 text-right font-mono">${{ expectedSalePrice.toFixed(2) }}</td>
-                <td class="py-2 px-3 text-right font-mono font-semibold text-indigo-700">${{ valuation.salePricePv.toFixed(2) }}</td>
+                <td class="py-2 px-3 text-right font-mono font-semibold text-indigo-700 dark:text-indigo-300">${{ valuation.salePricePv.toFixed(2) }}</td>
               </tr>
-              <tr class="bg-stone-50 font-bold">
-                <td colspan="3" class="py-2 px-3 text-slate-900">合計內在價值（Intrinsic Value）</td>
-                <td class="py-2 px-3 text-right font-mono text-indigo-800">${{ valuation.intrinsicValue.toFixed(2) }}</td>
+              <tr class="bg-stone-50 dark:bg-stone-800/60 font-bold">
+                <td colspan="3" class="py-2 px-3 text-slate-900 dark:text-stone-100">合計內在價值（Intrinsic Value）</td>
+                <td class="py-2 px-3 text-right font-mono text-indigo-800 dark:text-indigo-300">${{ valuation.intrinsicValue.toFixed(2) }}</td>
               </tr>
             </tbody>
           </table>
@@ -308,21 +308,21 @@ const resetAll = () => {
 
     <!-- Fundamental Analysis Factors -->
     <div class="space-y-3">
-      <h3 class="text-sm sm:text-base font-bold text-slate-900">基本面分析關注什麼？三種實踐管道</h3>
+      <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100">基本面分析關注什麼？三種實踐管道</h3>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div
           v-for="f in fundamentalFactors"
           :key="f.title"
-          class="rounded-xl border border-stone-200 bg-stone-50/50 p-3.5 space-y-1.5"
+          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-3.5 space-y-1.5"
         >
-          <div class="flex items-center gap-2 text-xs font-bold text-slate-900">
-            <UIcon :name="f.icon" class="w-4 h-4 text-emerald-600 shrink-0" />
+          <div class="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-stone-100">
+            <UIcon :name="f.icon" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
             {{ f.title }}
           </div>
-          <p class="text-xs text-slate-600 leading-relaxed">{{ f.desc }}</p>
+          <p class="text-xs text-slate-600 dark:text-stone-400 leading-relaxed">{{ f.desc }}</p>
         </div>
       </div>
-      <p class="text-xs text-slate-600 leading-relaxed">
+      <p class="text-xs text-slate-600 dark:text-stone-400 leading-relaxed">
         一般投資人進行基本面選股通常有三條路：① <strong>自行研究</strong>企業年報與財報；② <strong>參考分析師建議</strong>；③ <strong>買進共同基金（Mutual Fund）</strong>，由專業經理人代為選股。但下一節我們將看到：花大把時間與費用挑選「被低估的股票」，真的能打敗大盤嗎？
       </p>
     </div>

@@ -35,15 +35,15 @@ function reset() {
 <template>
   <section
     id="sec-monetary-tools"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="primary" variant="subtle" size="sm">政策工具 · 間接調控</UBadge>
-          <span class="text-xs font-medium text-stone-500">Tools of Monetary Control</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">Tools of Monetary Control</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           中央銀行四大貨幣政策工具箱
         </h2>
       </div>
@@ -59,16 +59,16 @@ function reset() {
       </UButton>
     </div>
 
-    <div class="mt-4 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-stone-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+    <div class="mt-4 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-stone-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 兩組調控水庫流量的槓桿
       </div>
       在部分準備銀行制度下，貨幣有一大半是商業銀行透過放貸創造出來的，因此央行對貨幣供給的控制是<strong>間接的</strong>。央行手上有四大政策工具，可分成兩大類：<strong>第一類改變「準備金數量」</strong>（決定水庫裡有多少原始水）；<strong>第二類改變「準備率與貨幣乘數」</strong>（決定每滴水能循環放大幾倍）。
     </div>
 
     <!-- Direction switch -->
-    <div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-stone-200 bg-stone-50/50 p-3.5">
-      <div class="text-xs sm:text-sm font-bold text-stone-800">選擇貨幣政策方向：</div>
+    <div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-3.5">
+      <div class="text-xs sm:text-sm font-bold text-stone-800 dark:text-stone-200">選擇貨幣政策方向：</div>
       <div class="flex flex-wrap gap-2">
         <UButton
           size="xs"
@@ -95,7 +95,7 @@ function reset() {
       <!-- Tool groups -->
       <div class="lg:col-span-5 min-w-0 space-y-4">
         <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 mb-2">
             A. 影響準備金數量的工具
           </div>
           <div class="space-y-2">
@@ -105,21 +105,21 @@ function reset() {
               type="button"
               class="w-full text-left rounded-xl border p-3 transition-all cursor-pointer"
               :class="selectedToolId === tool.id
-                ? 'border-indigo-500 bg-indigo-50/70 ring-1 ring-indigo-500'
-                : 'border-stone-200 bg-white hover:border-indigo-300'"
+                ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40 ring-1 ring-indigo-500'
+                : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 hover:border-indigo-300 dark:hover:border-indigo-700'"
               @click="selectTool(tool.id)"
             >
               <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-sm text-stone-900">{{ tool.nameZh }}</span>
+                <span class="font-bold text-sm text-stone-900 dark:text-stone-100">{{ tool.nameZh }}</span>
                 <UBadge color="primary" variant="subtle" size="xs">{{ tool.group === 'reserves' ? '準備金' : '準備率' }}</UBadge>
               </div>
-              <div class="text-xs text-stone-500 mt-0.5">{{ tool.nameEn }}</div>
+              <div class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">{{ tool.nameEn }}</div>
             </button>
           </div>
         </div>
 
         <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-2">
             B. 影響準備率與貨幣乘數的工具
           </div>
           <div class="space-y-2">
@@ -129,15 +129,15 @@ function reset() {
               type="button"
               class="w-full text-left rounded-xl border p-3 transition-all cursor-pointer"
               :class="selectedToolId === tool.id
-                ? 'border-amber-500 bg-amber-50/70 ring-1 ring-amber-500'
-                : 'border-stone-200 bg-white hover:border-amber-300'"
+                ? 'border-amber-500 bg-amber-50/70 dark:bg-amber-950/35 ring-1 ring-amber-500'
+                : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 hover:border-amber-300 dark:hover:border-amber-700'"
               @click="selectTool(tool.id)"
             >
               <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-sm text-stone-900">{{ tool.nameZh }}</span>
+                <span class="font-bold text-sm text-stone-900 dark:text-stone-100">{{ tool.nameZh }}</span>
                 <UBadge color="secondary" variant="subtle" size="xs">乘數</UBadge>
               </div>
-              <div class="text-xs text-stone-500 mt-0.5">{{ tool.nameEn }}</div>
+              <div class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">{{ tool.nameEn }}</div>
             </button>
           </div>
         </div>
@@ -148,15 +148,15 @@ function reset() {
         <div
           class="rounded-xl border p-4 sm:p-5"
           :class="policyDirection === 'expand'
-            ? 'border-emerald-200 bg-emerald-50/40'
-            : 'border-rose-200 bg-rose-50/40'"
+            ? 'border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/30'
+            : 'border-rose-200 dark:border-rose-800/70 bg-rose-50/40 dark:bg-rose-950/30'"
         >
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
-              <h3 class="font-bold text-base text-stone-900">
+              <h3 class="font-bold text-base text-stone-900 dark:text-stone-100">
                 {{ selectedTool.nameZh }}（{{ selectedTool.nameEn }}）
               </h3>
-              <div class="text-xs text-stone-500 mt-0.5">使用頻率：{{ selectedTool.frequency }}</div>
+              <div class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">使用頻率：{{ selectedTool.frequency }}</div>
             </div>
             <UBadge
               :color="policyDirection === 'expand' ? 'success' : 'error'"
@@ -167,9 +167,9 @@ function reset() {
             </UBadge>
           </div>
 
-          <div class="rounded-lg bg-white border border-stone-200 p-3.5 mb-3">
-            <div class="text-xs font-bold text-stone-500 mb-1">央行行動</div>
-            <div class="text-sm sm:text-base font-bold text-stone-900">
+          <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3.5 mb-3">
+            <div class="text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">央行行動</div>
+            <div class="text-sm sm:text-base font-bold text-stone-900 dark:text-stone-100">
               {{ policyDirection === 'expand' ? selectedTool.expansionAction : selectedTool.contractionAction }}
             </div>
           </div>
@@ -178,7 +178,7 @@ function reset() {
             <div
               v-for="(step, idx) in (policyDirection === 'expand' ? selectedTool.expansionChain : selectedTool.contractionChain)"
               :key="idx"
-              class="flex items-start gap-2.5 rounded-lg bg-white/90 border border-stone-200 px-3 py-2 text-xs sm:text-sm text-stone-800"
+              class="flex items-start gap-2.5 rounded-lg bg-white/90 dark:bg-stone-900/90 border border-stone-200 dark:border-stone-800 px-3 py-2 text-xs sm:text-sm text-stone-800 dark:text-stone-200"
             >
               <span
                 class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white mt-0.5"
@@ -190,7 +190,7 @@ function reset() {
             </div>
           </div>
 
-          <p class="mt-3 text-xs sm:text-sm text-stone-600 leading-relaxed">
+          <p class="mt-3 text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
             <strong>重點備註：</strong>{{ selectedTool.note }}
           </p>
         </div>

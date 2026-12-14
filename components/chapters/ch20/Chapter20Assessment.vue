@@ -239,12 +239,12 @@ const problems = [
 </script>
 
 <template>
-  <section id="sec-assessment" class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-6">
+  <section id="sec-assessment" class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-6">
     <div>
       <UBadge color="primary" variant="subtle" size="sm" class="mb-1.5">
         學習檢核 · 觀念鞏固
       </UBadge>
-      <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+      <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
         六、核心名詞字卡、隨堂測驗與應用習題
       </h2>
     </div>
@@ -252,10 +252,10 @@ const problems = [
     <!-- 1. Flashcards -->
     <div class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3 class="text-base font-bold text-slate-900">
+        <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">
           核心名詞翻轉字卡（點擊卡片查看定義與生活實例）
         </h3>
-        <span class="text-xs text-slate-500">共 {{ flashcards.length }} 張</span>
+        <span class="text-xs text-slate-500 dark:text-stone-400">共 {{ flashcards.length }} 張</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
@@ -266,29 +266,29 @@ const problems = [
           class="text-left rounded-xl border p-4 transition-all cursor-pointer min-h-[132px] flex flex-col justify-between"
           :class="
             flippedIds[card.id]
-              ? 'border-indigo-300 bg-indigo-50/50'
-              : 'border-stone-200 bg-stone-50/40 hover:border-indigo-300'
+              ? 'border-indigo-300 dark:border-indigo-700 bg-indigo-50/50 dark:bg-indigo-950/35'
+              : 'border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 hover:border-indigo-300 dark:hover:border-indigo-700'
           "
           @click="toggleCard(card.id)"
         >
           <div v-if="!flippedIds[card.id]" class="space-y-1.5">
-            <div class="text-xs font-semibold text-indigo-600 uppercase tracking-wide">
+            <div class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wide">
               {{ card.termEn }}
             </div>
-            <div class="text-base font-bold text-slate-900">
+            <div class="text-base font-bold text-slate-900 dark:text-stone-100">
               {{ card.termZh }}
             </div>
-            <div class="text-xs text-slate-500 pt-2 flex items-center gap-1">
+            <div class="text-xs text-slate-500 dark:text-stone-400 pt-2 flex items-center gap-1">
               <UIcon name="i-lucide-rotate-cw" class="w-3.5 h-3.5" />
               點擊翻面查看解釋
             </div>
           </div>
           <div v-else class="space-y-2">
-            <div class="text-xs font-bold text-indigo-800">
+            <div class="text-xs font-bold text-indigo-800 dark:text-indigo-300">
               {{ card.termZh }}（{{ card.termEn }}）
             </div>
-            <p class="text-xs text-slate-700 leading-relaxed">{{ card.definition }}</p>
-            <p class="text-xs text-slate-600 bg-white/80 rounded-lg p-2 border border-indigo-100">
+            <p class="text-xs text-slate-700 dark:text-stone-300 leading-relaxed">{{ card.definition }}</p>
+            <p class="text-xs text-slate-600 dark:text-stone-400 bg-white/80 dark:bg-stone-900/80 rounded-lg p-2 border border-indigo-100 dark:border-indigo-900/60">
               {{ card.example }}
             </p>
           </div>
@@ -297,9 +297,9 @@ const problems = [
     </div>
 
     <!-- 2. Quick Check Multiple Choice -->
-    <div class="space-y-4 pt-2 border-t border-stone-200">
+    <div class="space-y-4 pt-2 border-t border-stone-200 dark:border-stone-800">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3 class="text-base font-bold text-slate-900">
+        <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">
           隨堂單選測驗（即時批改與進度儲存）
         </h3>
         <UBadge :color="correctCount === quizQuestions.length ? 'success' : 'primary'" variant="soft">
@@ -311,9 +311,9 @@ const problems = [
         <div
           v-for="q in quizQuestions"
           :key="q.id"
-          class="rounded-xl border border-stone-200 bg-stone-50/40 p-4 space-y-3"
+          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 space-y-3"
         >
-          <div class="text-sm font-bold text-slate-900 leading-relaxed">
+          <div class="text-sm font-bold text-slate-900 dark:text-stone-100 leading-relaxed">
             {{ q.question }}
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -325,9 +325,9 @@ const problems = [
               :class="
                 progress.quizAnswers[q.id] === opt.id
                   ? opt.id === q.correctId
-                    ? 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold'
-                    : 'border-rose-500 bg-rose-50 text-rose-900 font-semibold'
-                  : 'border-stone-200 bg-white text-slate-700 hover:border-indigo-300'
+                    ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200 font-semibold'
+                    : 'border-rose-500 bg-rose-50 dark:bg-rose-950/35 text-rose-900 dark:text-rose-200 font-semibold'
+                  : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-slate-700 dark:text-stone-300 hover:border-indigo-300 dark:hover:border-indigo-700'
               "
               @click="selectAnswer(q, opt.id)"
             >
@@ -340,8 +340,8 @@ const problems = [
             class="rounded-lg p-3 text-xs leading-relaxed"
             :class="
               progress.quizAnswers[q.id] === q.correctId
-                ? 'bg-emerald-50 border border-emerald-200 text-emerald-900'
-                : 'bg-rose-50 border border-rose-200 text-rose-900'
+                ? 'bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200'
+                : 'bg-rose-50 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/70 text-rose-900 dark:text-rose-200'
             "
           >
             <strong>{{ progress.quizAnswers[q.id] === q.correctId ? '答對了！' : '再想想看：' }}</strong>
@@ -352,13 +352,13 @@ const problems = [
     </div>
 
     <!-- 3. Problems and Applications -->
-    <div class="space-y-3 pt-2 border-t border-stone-200">
-      <h3 class="text-base font-bold text-slate-900">
+    <div class="space-y-3 pt-2 border-t border-stone-200 dark:border-stone-800">
+      <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">
         應用習題與分步解析
       </h3>
       <UAccordion :items="problems" type="multiple">
         <template #body="{ item }">
-          <div class="whitespace-pre-line text-xs sm:text-sm text-slate-700 leading-relaxed bg-stone-50/70 rounded-lg p-3.5 border border-stone-200">
+          <div class="whitespace-pre-line text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed bg-stone-50/70 dark:bg-stone-800/60 rounded-lg p-3.5 border border-stone-200 dark:border-stone-800">
             {{ item.content }}
           </div>
         </template>

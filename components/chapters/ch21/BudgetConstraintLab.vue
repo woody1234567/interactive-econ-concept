@@ -166,7 +166,7 @@ const threeMysteries = [
 <template>
   <section
     id="sec-budget"
-    class="bg-white border border-stone-200 rounded-2xl shadow-sm p-4 sm:p-6 space-y-6"
+    class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-sm p-4 sm:p-6 space-y-6"
   >
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -175,7 +175,7 @@ const threeMysteries = [
           <UBadge color="primary" variant="subtle" size="sm">核心起點 · 預算限制線</UBadge>
           <UBadge color="neutral" variant="soft" size="sm">消費能力邊界</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           預算限制線（Budget Constraint）：消費者買得起什麼？
         </h2>
       </div>
@@ -191,26 +191,26 @@ const threeMysteries = [
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 space-y-2">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800">
+    <div class="rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300 space-y-2">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
         背景故事 · 走進超市的兩難與三大生活謎題
       </div>
       <p>
         想像你剛領到這個月的零用與餐費預算 <strong>$1,000</strong>，走進超市面對琳瑯滿目的商品。為了把問題看清楚，我們先假設你只買兩種東西：<strong>披薩（每份 $10）</strong>與<strong>可樂（每公升 $2）</strong>。因為荷包有限，每多拿一份披薩，就得少拿幾公升可樂——這條衡量「買得起與買不起」的邊界，就是<strong>預算限制線（Budget Constraint）</strong>。
       </p>
-      <p class="text-slate-600">
+      <p class="text-slate-600 dark:text-stone-400">
         學會這套分析框架後，我們將解開三個看似毫無關聯、卻都源自同一套選擇邏輯的生活謎題：
       </p>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
         <div
           v-for="item in threeMysteries"
           :key="item.title"
-          class="rounded-lg bg-white/85 border border-amber-200/80 p-2.5 flex items-start gap-2"
+          class="rounded-lg bg-white/85 dark:bg-stone-900/85 border border-amber-200/80 dark:border-amber-800/60 p-2.5 flex items-start gap-2"
         >
-          <UIcon :name="item.icon" class="size-4 text-amber-600 shrink-0 mt-0.5" />
+          <UIcon :name="item.icon" class="size-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
           <div class="min-w-0">
-            <div class="text-xs font-bold text-slate-800">{{ item.title }}</div>
-            <div class="text-xs text-slate-600 leading-snug mt-0.5">{{ item.desc }}</div>
+            <div class="text-xs font-bold text-slate-800 dark:text-stone-200">{{ item.title }}</div>
+            <div class="text-xs text-slate-600 dark:text-stone-400 leading-snug mt-0.5">{{ item.desc }}</div>
           </div>
         </div>
       </div>
@@ -256,11 +256,11 @@ const threeMysteries = [
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <!-- Left Controls -->
       <div class="lg:col-span-5 space-y-4 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-4">
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span class="font-semibold text-slate-800">每月所得（Income, I）</span>
-              <span class="font-bold text-indigo-700">${{ income.toLocaleString() }}</span>
+              <span class="font-semibold text-slate-800 dark:text-stone-200">每月所得（Income, I）</span>
+              <span class="font-bold text-indigo-700 dark:text-indigo-300">${{ income.toLocaleString() }}</span>
             </div>
             <USlider
               v-model="income"
@@ -274,8 +274,8 @@ const threeMysteries = [
 
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span class="font-semibold text-slate-800">披薩價格（P_pizza）</span>
-              <span class="font-bold text-amber-700">${{ pricePizza }} / 份</span>
+              <span class="font-semibold text-slate-800 dark:text-stone-200">披薩價格（P_pizza）</span>
+              <span class="font-bold text-amber-700 dark:text-amber-300">${{ pricePizza }} / 份</span>
             </div>
             <USlider
               v-model="pricePizza"
@@ -289,8 +289,8 @@ const threeMysteries = [
 
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span class="font-semibold text-slate-800">可樂價格（P_pepsi）</span>
-              <span class="font-bold text-emerald-700">${{ pricePepsi }} / 公升</span>
+              <span class="font-semibold text-slate-800 dark:text-stone-200">可樂價格（P_pepsi）</span>
+              <span class="font-bold text-emerald-700 dark:text-emerald-300">${{ pricePepsi }} / 公升</span>
             </div>
             <USlider
               v-model="pricePepsi"
@@ -304,13 +304,13 @@ const threeMysteries = [
         </div>
 
         <!-- Test any bundle -->
-        <div class="rounded-xl border border-stone-200 bg-white p-4 space-y-3">
-          <div class="text-xs font-bold text-slate-800">檢驗購物車組合（拖曳測試是否買得起）</div>
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 space-y-3">
+          <div class="text-xs font-bold text-slate-800 dark:text-stone-200">檢驗購物車組合（拖曳測試是否買得起）</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="space-y-1">
               <div class="flex justify-between text-xs">
-                <span class="text-slate-600">披薩數量</span>
-                <span class="font-bold text-slate-900">{{ chosenPizza }} 份</span>
+                <span class="text-slate-600 dark:text-stone-400">披薩數量</span>
+                <span class="font-bold text-slate-900 dark:text-stone-100">{{ chosenPizza }} 份</span>
               </div>
               <USlider
                 v-model="chosenPizza"
@@ -323,8 +323,8 @@ const threeMysteries = [
             </div>
             <div class="space-y-1">
               <div class="flex justify-between text-xs">
-                <span class="text-slate-600">可樂數量</span>
-                <span class="font-bold text-slate-900">{{ chosenPepsi }} 公升</span>
+                <span class="text-slate-600 dark:text-stone-400">可樂數量</span>
+                <span class="font-bold text-slate-900 dark:text-stone-100">{{ chosenPepsi }} 公升</span>
               </div>
               <USlider
                 v-model="chosenPepsi"
@@ -364,19 +364,19 @@ const threeMysteries = [
 
         <!-- KPI Metrics -->
         <div class="grid grid-cols-2 gap-3">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-3">
-            <div class="text-xs text-slate-500">斜率（相對價格）</div>
-            <div class="text-lg font-bold text-indigo-700 mt-0.5">
-              {{ roundCh21(bc.relativePrice, 2) }} <span class="text-xs font-normal text-slate-600">公升/份</span>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-3">
+            <div class="text-xs text-slate-500 dark:text-stone-400">斜率（相對價格）</div>
+            <div class="text-lg font-bold text-indigo-700 dark:text-indigo-300 mt-0.5">
+              {{ roundCh21(bc.relativePrice, 2) }} <span class="text-xs font-normal text-slate-600 dark:text-stone-400">公升/份</span>
             </div>
-            <div class="text-xs text-slate-500 mt-0.5">1 份披薩 = {{ roundCh21(bc.relativePrice, 2) }} 公升可樂</div>
+            <div class="text-xs text-slate-500 dark:text-stone-400 mt-0.5">1 份披薩 = {{ roundCh21(bc.relativePrice, 2) }} 公升可樂</div>
           </div>
-          <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-3">
-            <div class="text-xs text-slate-500">最大可買量（截距）</div>
-            <div class="text-sm font-bold text-slate-900 mt-1">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-3">
+            <div class="text-xs text-slate-500 dark:text-stone-400">最大可買量（截距）</div>
+            <div class="text-sm font-bold text-slate-900 dark:text-stone-100 mt-1">
               披薩 {{ roundCh21(bc.maxX, 1) }} 份
             </div>
-            <div class="text-sm font-bold text-slate-900">
+            <div class="text-sm font-bold text-slate-900 dark:text-stone-100">
               可樂 {{ roundCh21(bc.maxY, 1) }} 公升
             </div>
           </div>
@@ -385,7 +385,7 @@ const threeMysteries = [
 
       <!-- Right SVG Diagram -->
       <div class="lg:col-span-7 min-w-0 space-y-3">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
           <svg
             viewBox="0 0 420 270"
             class="w-full h-auto max-w-full select-none"
@@ -393,7 +393,7 @@ const threeMysteries = [
             aria-label="預算限制線互動圖表"
           >
             <!-- Grid lines -->
-            <g stroke="#e7e5e4" stroke-width="1">
+            <g stroke="var(--econ-svg-grid)" stroke-width="1">
               <line v-for="yVal in [250, 500, 750, 1000]" :key="'gy-' + yVal" :x1="padL" :y1="toSvgY(yVal)" :x2="420 - padR" :y2="toSvgY(yVal)" />
               <line v-for="xVal in [50, 100, 150, 200]" :key="'gx-' + xVal" :x1="toSvgX(xVal)" :y1="padT" :x2="toSvgX(xVal)" :y2="270 - padB" />
             </g>
@@ -407,7 +407,7 @@ const threeMysteries = [
               :y1="baseY"
               :x2="baseX"
               :y2="270 - padB"
-              stroke="#94a3b8"
+              stroke="var(--econ-svg-muted-slate)"
               stroke-width="1.5"
               stroke-dasharray="5,4"
             />
@@ -415,7 +415,7 @@ const threeMysteries = [
               :x="baseX - 4"
               :y="baseY + 26"
               text-anchor="end"
-              fill="#64748b"
+              fill="var(--econ-svg-muted-slate)"
               font-size="11"
             >
               基準線
@@ -432,11 +432,11 @@ const threeMysteries = [
             />
 
             <!-- Axes -->
-            <line :x1="padL" :y1="padT" :x2="padL" :y2="270 - padB" stroke="#334155" stroke-width="1.8" />
-            <line :x1="padL" :y1="270 - padB" :x2="420 - padR" :y2="270 - padB" stroke="#334155" stroke-width="1.8" />
+            <line :x1="padL" :y1="padT" :x2="padL" :y2="270 - padB" stroke="var(--econ-svg-axis)" stroke-width="1.8" />
+            <line :x1="padL" :y1="270 - padB" :x2="420 - padR" :y2="270 - padB" stroke="var(--econ-svg-axis)" stroke-width="1.8" />
 
             <!-- Axis ticks & labels -->
-            <g fill="#475569" font-size="11">
+            <g fill="var(--econ-svg-text)" font-size="11">
               <text v-for="yVal in [0, 250, 500, 750, 1000]" :key="'ty-' + yVal" :x="padL - 8" :y="toSvgY(yVal) + 4" text-anchor="end">
                 {{ yVal }}
               </text>
@@ -446,10 +446,10 @@ const threeMysteries = [
             </g>
 
             <!-- Axis titles -->
-            <text :x="padL + plotW / 2" y="262" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">
+            <text :x="padL + plotW / 2" y="262" text-anchor="middle" fill="var(--econ-svg-text)" font-size="12" font-weight="700">
               披薩數量（份）
             </text>
-            <text x="14" :y="padT + plotH / 2" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700" :transform="`rotate(-90 14 ${padT + plotH / 2})`">
+            <text x="14" :y="padT + plotH / 2" text-anchor="middle" fill="var(--econ-svg-text)" font-size="12" font-weight="700" :transform="`rotate(-90 14 ${padT + plotH / 2})`">
               可樂數量（公升）
             </text>
 
@@ -459,7 +459,7 @@ const threeMysteries = [
               :y1="pointSvg.y"
               :x2="pointSvg.x"
               :y2="pointSvg.y"
-              stroke="#64748b"
+              stroke="var(--econ-svg-muted-slate)"
               stroke-width="1"
               stroke-dasharray="3,3"
             />
@@ -468,7 +468,7 @@ const threeMysteries = [
               :y1="pointSvg.y"
               :x2="pointSvg.x"
               :y2="270 - padB"
-              stroke="#64748b"
+              stroke="var(--econ-svg-muted-slate)"
               stroke-width="1"
               stroke-dasharray="3,3"
             />
@@ -483,7 +483,7 @@ const threeMysteries = [
                     ? '#4f46e5'
                     : '#e11d48'
               "
-              stroke="#ffffff"
+              stroke="var(--econ-svg-point-stroke)"
               stroke-width="2"
             />
             <text
@@ -499,8 +499,8 @@ const threeMysteries = [
         </div>
 
         <!-- Intuition note -->
-        <div class="rounded-xl border border-indigo-100 bg-indigo-50/50 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-          <strong class="text-indigo-900">關鍵直覺：</strong>
+        <div class="rounded-xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/35 p-3.5 text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">
+          <strong class="text-indigo-900 dark:text-indigo-200">關鍵直覺：</strong>
           預算線的<strong>斜率（絕對值）= 兩財貨的相對價格（P_pizza / P_pepsi）</strong>，代表市場開出的交換條件。當所得變動但價格不變，預算線會<strong>平行移動</strong>；當單一商品價格變動，預算線則會以另一軸截距為支點<strong>旋轉</strong>。
         </div>
       </div>
@@ -509,13 +509,13 @@ const threeMysteries = [
     <!-- Interactive Budget Schedule Table -->
     <div class="space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3 class="text-sm font-bold text-slate-900">花完所有預算的可行組合表（點擊任一列可在圖上標記）</h3>
-        <span class="text-xs text-slate-500">總花費恆等於 ${{ income.toLocaleString() }}</span>
+        <h3 class="text-sm font-bold text-slate-900 dark:text-stone-100">花完所有預算的可行組合表（點擊任一列可在圖上標記）</h3>
+        <span class="text-xs text-slate-500 dark:text-stone-400">總花費恆等於 ${{ income.toLocaleString() }}</span>
       </div>
-      <div class="w-full overflow-x-auto rounded-xl border border-stone-200">
+      <div class="w-full overflow-x-auto rounded-xl border border-stone-200 dark:border-stone-800">
         <table class="w-full text-left text-xs sm:text-sm border-collapse">
           <thead>
-            <tr class="bg-stone-100/80 text-slate-700 border-b border-stone-200">
+            <tr class="bg-stone-100/80 dark:bg-stone-800/80 text-slate-700 dark:text-stone-300 border-b border-stone-200 dark:border-stone-800">
               <th class="py-2 px-3 font-semibold">披薩（份）</th>
               <th class="py-2 px-3 font-semibold">可樂（公升）</th>
               <th class="py-2 px-3 font-semibold">披薩支出</th>
@@ -527,11 +527,11 @@ const threeMysteries = [
             <tr
               v-for="(row, idx) in budgetRows"
               :key="idx"
-              class="border-b border-stone-100 last:border-b-0 cursor-pointer transition-colors"
+              class="border-b border-stone-100 dark:border-stone-800/80 last:border-b-0 cursor-pointer transition-colors"
               :class="
                 Math.abs(chosenPizza - row.qtyX) < 1 && Math.abs(chosenPepsi - row.qtyY) < 2
-                  ? 'bg-indigo-50 font-semibold text-indigo-900'
-                  : 'hover:bg-stone-50 text-slate-700'
+                  ? 'bg-indigo-50 dark:bg-indigo-950/40 font-semibold text-indigo-900 dark:text-indigo-200'
+                  : 'hover:bg-stone-50 dark:hover:bg-stone-800/60 text-slate-700 dark:text-stone-300'
               "
               @click="selectBundleRow(row.qtyX, row.qtyY)"
             >

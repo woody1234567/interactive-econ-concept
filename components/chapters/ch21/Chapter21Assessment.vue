@@ -225,7 +225,7 @@ const problems = [
 <template>
   <section
     id="sec-assessment"
-    class="bg-white border border-stone-200 rounded-2xl shadow-sm p-4 sm:p-6 space-y-8"
+    class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-sm p-4 sm:p-6 space-y-8"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -235,7 +235,7 @@ const problems = [
             隨堂測驗：{{ correctCount }} / {{ quizQuestions.length }} 答對（已作答 {{ answeredCount }} 題）
           </UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           核心概念字卡、隨堂選擇測驗與生活實戰習題
         </h2>
       </div>
@@ -244,8 +244,8 @@ const problems = [
     <!-- 1. Flashcards -->
     <div class="space-y-3">
       <div class="flex items-center justify-between gap-2">
-        <h3 class="text-base font-bold text-slate-900">一、核心概念互動字卡（點擊翻面）</h3>
-        <span class="text-xs text-slate-500">共 {{ flashcards.length }} 張</span>
+        <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">一、核心概念互動字卡（點擊翻面）</h3>
+        <span class="text-xs text-slate-500 dark:text-stone-400">共 {{ flashcards.length }} 張</span>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
         <button
@@ -255,26 +255,26 @@ const problems = [
           class="text-left rounded-xl border p-4 transition-all cursor-pointer min-h-[140px] flex flex-col justify-between"
           :class="
             flippedIds[card.id]
-              ? 'border-indigo-300 bg-indigo-50/60 shadow-sm'
-              : 'border-stone-200 bg-stone-50/60 hover:border-indigo-300 hover:bg-white'
+              ? 'border-indigo-300 dark:border-indigo-700 bg-indigo-50/60 dark:bg-indigo-950/40 shadow-sm'
+              : 'border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-white dark:hover:bg-stone-900'
           "
           @click="toggleCard(card.id)"
         >
           <template v-if="!flippedIds[card.id]">
             <div>
-              <div class="text-xs font-semibold text-indigo-600 mb-1">{{ card.termEn }}</div>
-              <div class="text-base font-bold text-slate-900">{{ card.termZh }}</div>
+              <div class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-1">{{ card.termEn }}</div>
+              <div class="text-base font-bold text-slate-900 dark:text-stone-100">{{ card.termZh }}</div>
             </div>
-            <div class="text-xs text-slate-400 flex items-center gap-1 pt-3">
+            <div class="text-xs text-slate-400 dark:text-stone-500 flex items-center gap-1 pt-3">
               <UIcon name="i-lucide-rotate-cw" class="size-3.5" />
               <span>點擊查看白話定義與實例</span>
             </div>
           </template>
           <template v-else>
             <div class="space-y-2">
-              <div class="text-xs font-bold text-indigo-800">{{ card.termZh }}</div>
-              <p class="text-xs text-slate-700 leading-relaxed">{{ card.definition }}</p>
-              <p class="text-xs text-slate-600 bg-white/80 rounded-lg p-2 border border-indigo-100">
+              <div class="text-xs font-bold text-indigo-800 dark:text-indigo-300">{{ card.termZh }}</div>
+              <p class="text-xs text-slate-700 dark:text-stone-300 leading-relaxed">{{ card.definition }}</p>
+              <p class="text-xs text-slate-600 dark:text-stone-400 bg-white/80 dark:bg-stone-900/80 rounded-lg p-2 border border-indigo-100 dark:border-indigo-900/60">
                 {{ card.example }}
               </p>
             </div>
@@ -285,14 +285,14 @@ const problems = [
 
     <!-- 2. Quick Check Multiple Choice -->
     <div class="space-y-4">
-      <h3 class="text-base font-bold text-slate-900">二、隨堂選擇測驗（即時回饋並自動存檔）</h3>
+      <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">二、隨堂選擇測驗（即時回饋並自動存檔）</h3>
       <div class="space-y-4">
         <div
           v-for="q in quizQuestions"
           :key="q.id"
-          class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-3"
+          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-3"
         >
-          <div class="text-sm font-semibold text-slate-900 leading-relaxed">
+          <div class="text-sm font-semibold text-slate-900 dark:text-stone-100 leading-relaxed">
             {{ q.question }}
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -304,9 +304,9 @@ const problems = [
               :class="[
                 progress.quizAnswers[q.id] === opt.id
                   ? opt.id === q.correctId
-                    ? 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold'
-                    : 'border-rose-500 bg-rose-50 text-rose-900 font-semibold'
-                  : 'border-stone-200 bg-white text-slate-700 hover:border-indigo-300'
+                    ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200 font-semibold'
+                    : 'border-rose-500 bg-rose-50 dark:bg-rose-950/35 text-rose-900 dark:text-rose-200 font-semibold'
+                  : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-slate-700 dark:text-stone-300 hover:border-indigo-300 dark:hover:border-indigo-700'
               ]"
               @click="selectOption(q, opt.id)"
             >
@@ -328,10 +328,10 @@ const problems = [
 
     <!-- 3. Problems and Applications -->
     <div class="space-y-3">
-      <h3 class="text-base font-bold text-slate-900">三、生活實戰習題（點擊展開逐步詳解）</h3>
+      <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">三、生活實戰習題（點擊展開逐步詳解）</h3>
       <UAccordion :items="problems" type="multiple">
         <template #body="{ item }">
-          <div class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line pb-2">
+          <div class="text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed whitespace-pre-line pb-2">
             {{ item.content }}
           </div>
         </template>

@@ -211,7 +211,7 @@ const isHighlightedRowBest = (r: number, c: number) => {
 <template>
   <section
     id="sec-prisoners-dilemma"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-5"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-5"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -219,7 +219,7 @@ const isHighlightedRowBest = (r: number, c: number) => {
           <UBadge color="error" variant="subtle">合作的經濟學 · 囚徒困境</UBadge>
           <UBadge color="neutral" variant="soft">2×2 報酬矩陣分析器</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           囚徒困境與優勢策略：為何合作如此困難？
         </h2>
       </div>
@@ -234,9 +234,9 @@ const isHighlightedRowBest = (r: number, c: number) => {
 
     <!-- Scenario narrative box -->
     <div
-      class="rounded-xl border-l-4 border-rose-400 bg-rose-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700"
+      class="rounded-xl border-l-4 border-rose-400 bg-rose-50/50 dark:bg-rose-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300"
     >
-      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 mb-1">
+      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300 mb-1">
         情境故事 · {{ currentScenario.storyTitle }}
       </div>
       {{ currentScenario.storyText }}
@@ -245,7 +245,7 @@ const isHighlightedRowBest = (r: number, c: number) => {
     <!-- Step-by-step best response controls -->
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="text-xs font-semibold text-slate-600">
+        <span class="text-xs font-semibold text-slate-600 dark:text-stone-400">
           推演 {{ currentScenario.rowPlayer }} 的最佳策略：
         </span>
         <UButton
@@ -282,17 +282,17 @@ const isHighlightedRowBest = (r: number, c: number) => {
       <table class="w-full border-collapse text-xs sm:text-sm">
         <thead>
           <tr>
-            <th class="p-2 w-36 bg-stone-50 border border-stone-200 text-left text-slate-500 font-medium">
+            <th class="p-2 w-36 bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-800 text-left text-slate-500 dark:text-stone-400 font-medium">
               {{ currentScenario.rowPlayer }} ＼ {{ currentScenario.colPlayer }}
             </th>
             <th
               v-for="(colStrat, cIdx) in currentScenario.colStrategies"
               :key="colStrat"
-              class="p-3 border border-stone-200 text-center font-bold transition-colors"
+              class="p-3 border border-stone-200 dark:border-stone-800 text-center font-bold transition-colors"
               :class="
                 assumeColStrategy === cIdx
-                  ? 'bg-indigo-100 text-indigo-900'
-                  : 'bg-indigo-50/60 text-indigo-800'
+                  ? 'bg-indigo-100 dark:bg-indigo-950/60 text-indigo-900 dark:text-indigo-200'
+                  : 'bg-indigo-50/60 dark:bg-indigo-950/40 text-indigo-800 dark:text-indigo-300'
               "
             >
               <div>{{ colStrat }}</div>
@@ -310,7 +310,7 @@ const isHighlightedRowBest = (r: number, c: number) => {
         </thead>
         <tbody>
           <tr v-for="(rowStrat, rIdx) in currentScenario.rowStrategies" :key="rowStrat">
-            <th class="p-3 border border-stone-200 bg-amber-50/70 text-amber-900 font-bold text-left align-middle">
+            <th class="p-3 border border-stone-200 dark:border-stone-800 bg-amber-50/70 dark:bg-amber-950/35 text-amber-900 dark:text-amber-200 font-bold text-left align-middle">
               <div>{{ rowStrat }}</div>
               <UBadge
                 v-if="showSolution && analysis.rowDominantStrategy === rIdx"
@@ -326,27 +326,27 @@ const isHighlightedRowBest = (r: number, c: number) => {
             <td
               v-for="(_, cIdx) in currentScenario.colStrategies"
               :key="`${rIdx}-${cIdx}`"
-              class="p-3 sm:p-4 border border-stone-200 align-top transition-all"
+              class="p-3 sm:p-4 border border-stone-200 dark:border-stone-800 align-top transition-all"
               :class="[
                 showSolution && isNashCell(rIdx, cIdx)
-                  ? 'bg-rose-50 ring-2 ring-inset ring-rose-500'
+                  ? 'bg-rose-50 dark:bg-rose-950/35 ring-2 ring-inset ring-rose-500'
                   : showSolution && rIdx === 1 && cIdx === 1
-                    ? 'bg-emerald-50/70 ring-1 ring-inset ring-emerald-400'
+                    ? 'bg-emerald-50/70 dark:bg-emerald-950/35 ring-1 ring-inset ring-emerald-400'
                     : isHighlightedRowBest(rIdx, cIdx)
-                      ? 'bg-amber-50 ring-2 ring-inset ring-amber-400'
+                      ? 'bg-amber-50 dark:bg-amber-950/35 ring-2 ring-inset ring-amber-400'
                       : assumeColStrategy !== null && assumeColStrategy !== cIdx
-                        ? 'opacity-45 bg-stone-50/50'
-                        : 'bg-white'
+                        ? 'opacity-45 bg-stone-50/50 dark:bg-stone-800/50'
+                        : 'bg-white dark:bg-stone-900'
               ]"
             >
               <div class="space-y-2">
                 <div class="flex items-start justify-between gap-2">
-                  <span class="rounded-md bg-indigo-50 px-2 py-1 text-indigo-800 font-semibold text-xs">
+                  <span class="rounded-md bg-indigo-50 dark:bg-indigo-950/40 px-2 py-1 text-indigo-800 dark:text-indigo-300 font-semibold text-xs">
                     {{ currentScenario.cellLabels[rIdx][cIdx].col }}
                   </span>
                 </div>
                 <div class="flex items-start justify-between gap-2">
-                  <span class="rounded-md bg-amber-50 px-2 py-1 text-amber-900 font-semibold text-xs">
+                  <span class="rounded-md bg-amber-50 dark:bg-amber-950/35 px-2 py-1 text-amber-900 dark:text-amber-200 font-semibold text-xs">
                     {{ currentScenario.cellLabels[rIdx][cIdx].row }}
                   </span>
                 </div>
@@ -374,12 +374,12 @@ const isHighlightedRowBest = (r: number, c: number) => {
 
     <!-- Explanation & Social Welfare Verdict -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 space-y-1.5 text-xs sm:text-sm">
-        <div class="font-bold text-slate-900 flex items-center gap-1.5">
-          <UIcon name="i-lucide-target" class="w-4 h-4 text-indigo-600" />
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-4 space-y-1.5 text-xs sm:text-sm">
+        <div class="font-bold text-slate-900 dark:text-stone-100 flex items-center gap-1.5">
+          <UIcon name="i-lucide-target" class="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
           什麼是優勢策略（Dominant Strategy）？
         </div>
-        <p class="text-slate-700 leading-relaxed">
+        <p class="text-slate-700 dark:text-stone-300 leading-relaxed">
           無論對方怎麼選，對自己都最有利的那個策略，就是<strong>優勢策略</strong>。
           在這四個情境中，兩位玩家的優勢策略都是「背叛」（招供、高產量、擴軍、鑽兩口井）。
           即使事前立下口頭約定，只要各自追求私利，最終仍會落入對雙方都較差的左上角納許均衡。
@@ -397,9 +397,9 @@ const isHighlightedRowBest = (r: number, c: number) => {
 
     <div
       v-if="currentScenario.realWorldNote"
-      class="rounded-xl border border-amber-200 bg-amber-50/60 p-3.5 text-xs sm:text-sm text-amber-950 leading-relaxed"
+      class="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/60 dark:bg-amber-950/35 p-3.5 text-xs sm:text-sm text-amber-950 dark:text-amber-100 leading-relaxed"
     >
-      <strong class="text-amber-900">真實市場見證：</strong>{{ currentScenario.realWorldNote }}
+      <strong class="text-amber-900 dark:text-amber-200">真實市場見證：</strong>{{ currentScenario.realWorldNote }}
     </div>
   </section>
 </template>

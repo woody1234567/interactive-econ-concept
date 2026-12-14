@@ -90,15 +90,15 @@ const verdictBadge = computed(() => {
 <template>
   <section
     id="sec-stabilization"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="primary" variant="subtle" size="sm">辯論一 · 景氣穩定政策</UBadge>
-          <span class="text-xs font-medium text-stone-500">Active vs. Passive Stabilization</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">Active vs. Passive Stabilization</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           貨幣與財政決策者應該積極穩定經濟嗎？
         </h2>
       </div>
@@ -115,8 +115,8 @@ const verdictBadge = computed(() => {
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         背景故事 · 經濟感冒時該開藥，還是讓身體自癒？
       </div>
       想像整個社會突然陷入悲觀：家庭縮減消費、企業暫緩蓋新廠，工廠機器停擺、失業率節節攀升。支持積極干預的經濟學家認為，這種資源閒置純屬浪費，政府與央行應立刻「逆風而行（Leaning against the wind）」降息或擴大支出來拉抬總合需求；但反對者卻引用醫師誓言「切勿傷害（Do no harm）」警告：政策從拍板到見效存在漫長的<strong>政策時滯（Policy Lag）</strong>，當刺激效果終於發酵時，景氣可能早已自行復甦，反而造成過熱與更劇烈的震盪。
@@ -142,11 +142,11 @@ const verdictBadge = computed(() => {
     <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <!-- Controls -->
       <div class="lg:col-span-5 min-w-0 space-y-4">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-4">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-1.5">
-              <span class="font-semibold text-stone-800">政策生效時滯（Policy Lag）</span>
-              <span class="font-bold text-indigo-700">{{ lagMonths }} 個月</span>
+              <span class="font-semibold text-stone-800 dark:text-stone-200">政策生效時滯（Policy Lag）</span>
+              <span class="font-bold text-indigo-700 dark:text-indigo-300">{{ lagMonths }} 個月</span>
             </div>
             <USlider
               v-model="lagMonths"
@@ -156,15 +156,15 @@ const verdictBadge = computed(() => {
               color="primary"
               @update:model-value="emit('complete')"
             />
-            <p class="mt-1 text-xs text-stone-500">
+            <p class="mt-1 text-xs text-stone-500 dark:text-stone-400">
               貨幣政策約需 6 個月影響投資與消費；財政政策因國會審議與發包可能長達 12–20 個月。
             </p>
           </div>
 
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-1.5">
-              <span class="font-semibold text-stone-800">逆風政策介入強度</span>
-              <span class="font-bold text-amber-700">{{ Math.round(strength * 100) }}%</span>
+              <span class="font-semibold text-stone-800 dark:text-stone-200">逆風政策介入強度</span>
+              <span class="font-bold text-amber-700 dark:text-amber-300">{{ Math.round(strength * 100) }}%</span>
             </div>
             <USlider
               v-model="strength"
@@ -174,7 +174,7 @@ const verdictBadge = computed(() => {
               color="secondary"
               @update:model-value="emit('complete')"
             />
-            <p class="mt-1 text-xs text-stone-500">
+            <p class="mt-1 text-xs text-stone-500 dark:text-stone-400">
               0% 代表被動不干預；越高代表衰退時刺激越猛烈、過熱時緊縮越強。
             </p>
           </div>
@@ -182,20 +182,20 @@ const verdictBadge = computed(() => {
 
         <!-- KPI Metrics -->
         <div class="grid grid-cols-2 gap-3">
-          <div class="rounded-xl border border-stone-200 bg-white p-3">
-            <div class="text-xs text-stone-500">自然景氣波動幅度</div>
-            <div class="text-lg font-bold text-stone-800 mt-0.5">{{ result.naturalRms }}%</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+            <div class="text-xs text-stone-500 dark:text-stone-400">自然景氣波動幅度</div>
+            <div class="text-lg font-bold text-stone-800 dark:text-stone-200 mt-0.5">{{ result.naturalRms }}%</div>
           </div>
-          <div class="rounded-xl border border-stone-200 bg-white p-3">
-            <div class="text-xs text-stone-500">干預後波動變化</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+            <div class="text-xs text-stone-500 dark:text-stone-400">干預後波動變化</div>
             <div
               class="text-lg font-bold mt-0.5"
               :class="
                 result.verdict === 'stabilized'
-                  ? 'text-emerald-700'
+                  ? 'text-emerald-700 dark:text-emerald-300'
                   : result.verdict === 'destabilized'
-                    ? 'text-rose-700'
-                    : 'text-stone-700'
+                    ? 'text-rose-700 dark:text-rose-300'
+                    : 'text-stone-700 dark:text-stone-300'
               "
             >
               {{ result.volatilityChangePct > 0 ? '+' : '' }}{{ result.volatilityChangePct }}%
@@ -218,15 +218,15 @@ const verdictBadge = computed(() => {
       </div>
 
       <!-- SVG Chart -->
-      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="text-xs font-semibold text-stone-700">產出缺口軌跡模擬（36 個月）</span>
+          <span class="text-xs font-semibold text-stone-700 dark:text-stone-300">產出缺口軌跡模擬（36 個月）</span>
           <div class="flex flex-wrap items-center gap-3 text-xs">
-            <span class="inline-flex items-center gap-1.5 text-stone-600">
-              <span class="w-4 h-0.5 border-t-2 border-dashed border-stone-400" />
+            <span class="inline-flex items-center gap-1.5 text-stone-600 dark:text-stone-400">
+              <span class="w-4 h-0.5 border-t-2 border-dashed border-stone-400 dark:border-stone-600" />
               無干預自然波動
             </span>
-            <span class="inline-flex items-center gap-1.5 text-indigo-700 font-medium">
+            <span class="inline-flex items-center gap-1.5 text-indigo-700 dark:text-indigo-300 font-medium">
               <span class="w-4 h-0.5 bg-indigo-600" />
               政策干預後軌跡
             </span>
@@ -245,7 +245,7 @@ const verdictBadge = computed(() => {
             :y="yOf(0)"
             :width="plotW"
             :height="yOf(-yRange) - yOf(0)"
-            fill="#fff1f2"
+            fill="var(--econ-svg-area-rose)"
             opacity="0.45"
           />
 
@@ -264,7 +264,7 @@ const verdictBadge = computed(() => {
               :y="yOf(val) + 4"
               text-anchor="end"
               font-size="11"
-              fill="#57534e"
+              fill="var(--econ-svg-muted)"
             >
               {{ val > 0 ? `+${val}%` : `${val}%` }}
             </text>
@@ -277,7 +277,7 @@ const verdictBadge = computed(() => {
               :y1="padT"
               :x2="xOf(m)"
               :y2="H - padB"
-              stroke="#f5f5f4"
+              stroke="var(--econ-svg-grid)"
               stroke-width="1"
             />
             <text
@@ -285,17 +285,17 @@ const verdictBadge = computed(() => {
               :y="H - 12"
               text-anchor="middle"
               font-size="11"
-              fill="#57534e"
+              fill="var(--econ-svg-muted)"
             >
               {{ m }}月
             </text>
           </g>
 
           <!-- Zone Labels -->
-          <text :x="W - padR - 4" :y="padT + 14" text-anchor="end" font-size="11" fill="#b45309">
+          <text :x="W - padR - 4" :y="padT + 14" text-anchor="end" font-size="11" fill="var(--econ-svg-amber-text)">
             景氣過熱區（通膨壓力）
           </text>
-          <text :x="W - padR - 4" :y="H - padB - 8" text-anchor="end" font-size="11" fill="#be123c">
+          <text :x="W - padR - 4" :y="H - padB - 8" text-anchor="end" font-size="11" fill="var(--econ-svg-rose-text)">
             景氣衰退區（失業上升）
           </text>
 
@@ -315,7 +315,7 @@ const verdictBadge = computed(() => {
               text-anchor="middle"
               font-size="11"
               font-weight="600"
-              fill="#b45309"
+              fill="var(--econ-svg-amber-text)"
             >
               時滯 {{ lagMonths }}m
             </text>
@@ -325,7 +325,7 @@ const verdictBadge = computed(() => {
           <path
             :d="naturalPath"
             fill="none"
-            stroke="#a8a29e"
+            stroke="var(--econ-svg-muted)"
             stroke-width="2"
             stroke-dasharray="5 4"
           />
@@ -343,23 +343,23 @@ const verdictBadge = computed(() => {
 
     <!-- Pro vs Con Comparison -->
     <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4">
-        <div class="flex items-center gap-2 font-bold text-emerald-900 text-sm mb-2">
-          <UIcon name="i-lucide-thumbs-up" class="w-4 h-4 text-emerald-600" />
+      <div class="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/30 p-4">
+        <div class="flex items-center gap-2 font-bold text-emerald-900 dark:text-emerald-200 text-sm mb-2">
+          <UIcon name="i-lucide-thumbs-up" class="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           正方：應該積極穩定經濟
         </div>
-        <ul class="space-y-1.5 text-xs sm:text-sm text-stone-700 list-disc pl-4">
+        <ul class="space-y-1.5 text-xs sm:text-sm text-stone-700 dark:text-stone-300 list-disc pl-4">
           <li>民間悲觀情緒容易自我實現，造成工廠閒置與非自願失業，純屬社會資源浪費。</li>
           <li>衰退時擴大政府支出、減稅與增加貨幣供給，過熱時反向緊縮，能減少景氣震盪帶來的痛苦。</li>
         </ul>
       </div>
 
-      <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-4">
-        <div class="flex items-center gap-2 font-bold text-rose-900 text-sm mb-2">
-          <UIcon name="i-lucide-thumbs-down" class="w-4 h-4 text-rose-600" />
+      <div class="rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/40 dark:bg-rose-950/30 p-4">
+        <div class="flex items-center gap-2 font-bold text-rose-900 dark:text-rose-200 text-sm mb-2">
+          <UIcon name="i-lucide-thumbs-down" class="w-4 h-4 text-rose-600 dark:text-rose-400" />
           反方：不該頻繁介入
         </div>
-        <ul class="space-y-1.5 text-xs sm:text-sm text-stone-700 list-disc pl-4">
+        <ul class="space-y-1.5 text-xs sm:text-sm text-stone-700 dark:text-stone-300 list-disc pl-4">
           <li>貨幣政策（約 6 個月）與財政政策（漫長國會立法）都有嚴重時滯，而總體經濟預測極不精準。</li>
           <li>歷史上許多劇烈波動（包含 1930 年代大蕭條）都與失當的政策介入有關，過度干預反而弊大於利。</li>
         </ul>
@@ -367,9 +367,9 @@ const verdictBadge = computed(() => {
     </div>
 
     <!-- Zero Lower Bound Forward Guidance Extension -->
-    <div class="mt-5 rounded-xl border border-stone-200 bg-stone-50/50 p-4">
+    <div class="mt-5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div class="text-sm font-bold text-stone-900">
+        <div class="text-sm font-bold text-stone-900 dark:text-stone-100">
           延伸情境：當利率已經降到接近 0% 時，央行如何與市場溝通？
         </div>
         <UBadge color="secondary" variant="subtle" size="xs">前瞻指引 Forward Guidance</UBadge>
@@ -381,10 +381,10 @@ const verdictBadge = computed(() => {
         variant="pill"
         size="sm"
       />
-      <div v-if="activeGuidanceTab === 'date'" class="mt-3 text-xs sm:text-sm text-stone-700 leading-relaxed">
+      <div v-if="activeGuidanceTab === 'date'" class="mt-3 text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
         <strong>日期導向（例如承諾「低利率至少維持到兩年後」）：</strong>雖然傳達了寬鬆意願，但存在一大風險——市場可能誤以為「央行掌握了我們不知道的悲觀內幕，未來兩年經濟一定很慘」，反而讓企業與家庭緊抱現金、不敢消費與投資。
       </div>
-      <div v-else class="mt-3 text-xs sm:text-sm text-stone-700 leading-relaxed">
+      <div v-else class="mt-3 text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
         <strong>指標門檻導向（例如承諾「只要失業率高於 6.5% 且預期通膨不超過 2.5%，就維持近零利率」）：</strong>讓升息時機明確取決於經濟復甦進度，比單純綁定日曆日期更具彈性與透明度；但央行仍須澄清 2.5% 只是暫時門檻，而非放棄長期 2% 通膨承諾，以免動搖市場對長期物價穩定的信心。
       </div>
     </div>

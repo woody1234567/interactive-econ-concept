@@ -119,7 +119,7 @@ const moveLabel = (m: RepeatedMove) => (m === 'cooperate' ? '合作（30 加侖�
 <template>
   <section
     id="sec-repeated-game"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-5"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-5"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -127,7 +127,7 @@ const moveLabel = (m: RepeatedMove) => (m === 'cooperate' ? '合作（30 加侖�
           <UBadge color="success" variant="subtle">重複賽局 · 合作如何誕生</UBadge>
           <UBadge color="neutral" variant="soft">長期利潤與以牙還牙沙盒</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           重複賽局與以牙還牙：何時能維持合作？
         </h2>
       </div>
@@ -143,9 +143,9 @@ const moveLabel = (m: RepeatedMove) => (m === 'cooperate' ? '合作（30 加侖�
     </div>
 
     <div
-      class="rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700"
+      class="rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300"
     >
-      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
         背景故事 · 每個週六都要見面，以及經典的電腦錦標賽
       </div>
       如果傑克和吉兒只賣一次水，雙方幾乎注定背叛。但如果他們知道<strong>每個週六</strong>都會繼續在鎮上賣水呢？
@@ -156,10 +156,10 @@ const moveLabel = (m: RepeatedMove) => (m === 'cooperate' ? '合作（30 加侖�
     <!-- Part 1: Cumulative Profit Chart -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <div class="lg:col-span-5 min-w-0 space-y-4">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 space-y-3">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
-            <span class="font-semibold text-slate-800">賽局重複週數</span>
-            <span class="font-mono font-bold text-emerald-700">{{ weeks }} 週</span>
+            <span class="font-semibold text-slate-800 dark:text-stone-200">賽局重複週數</span>
+            <span class="font-mono font-bold text-emerald-700 dark:text-emerald-300">{{ weeks }} 週</span>
           </div>
           <USlider
             v-model="weeks"
@@ -170,21 +170,21 @@ const moveLabel = (m: RepeatedMove) => (m === 'cooperate' ? '合作（30 加侖�
             class="w-full"
             @update:model-value="emit('complete')"
           />
-          <p class="text-xs text-slate-600 leading-relaxed">
+          <p class="text-xs text-slate-600 dark:text-stone-400 leading-relaxed">
             比較兩種選擇：① <strong>持續合作</strong>（每週賺 $1,800）vs. ② <strong>第 1 週背叛</strong>（第 1 週賺 $2,000，但觸發報復後第 2 週起每週只賺 $1,600）。
           </p>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
-          <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3">
-            <div class="text-xs text-emerald-800 font-medium">持續合作累積利潤</div>
-            <div class="text-lg font-bold font-mono text-emerald-900">
+          <div class="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/60 dark:bg-emerald-950/35 p-3">
+            <div class="text-xs text-emerald-800 dark:text-emerald-300 font-medium">持續合作累積利潤</div>
+            <div class="text-lg font-bold font-mono text-emerald-900 dark:text-emerald-200">
               {{ formatCh17Currency(sim.finalCoopCumulative) }}
             </div>
           </div>
-          <div class="rounded-xl border border-rose-200 bg-rose-50/60 p-3">
-            <div class="text-xs text-rose-800 font-medium">第 1 週背叛累積利潤</div>
-            <div class="text-lg font-bold font-mono text-rose-900">
+          <div class="rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/60 dark:bg-rose-950/35 p-3">
+            <div class="text-xs text-rose-800 dark:text-rose-300 font-medium">第 1 週背叛累積利潤</div>
+            <div class="text-lg font-bold font-mono text-rose-900 dark:text-rose-200">
               {{ formatCh17Currency(sim.finalDefectCumulative) }}
             </div>
           </div>
@@ -206,8 +206,8 @@ const moveLabel = (m: RepeatedMove) => (m === 'cooperate' ? '合作（30 加侖�
       </div>
 
       <div class="lg:col-span-7 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
-          <div class="text-xs font-bold text-slate-700 mb-2">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
+          <div class="text-xs font-bold text-slate-700 dark:text-stone-300 mb-2">
             累積利潤比較：持續合作（綠線）vs. 背叛遭報復（紅線）
           </div>
           <svg
@@ -217,8 +217,8 @@ const moveLabel = (m: RepeatedMove) => (m === 'cooperate' ? '合作（30 加侖�
             aria-label="重複賽局累積利潤比較折線圖"
           >
             <!-- Axes -->
-            <line :x1="pad.left" :y1="pad.top" :x2="pad.left" :y2="yScale(0)" stroke="#334155" stroke-width="1.5" />
-            <line :x1="pad.left" :y1="yScale(0)" :x2="svgW - pad.right" :y2="yScale(0)" stroke="#334155" stroke-width="1.5" />
+            <line :x1="pad.left" :y1="pad.top" :x2="pad.left" :y2="yScale(0)" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+            <line :x1="pad.left" :y1="yScale(0)" :x2="svgW - pad.right" :y2="yScale(0)" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
 
             <!-- Horizontal grid -->
             <line
@@ -226,7 +226,7 @@ const moveLabel = (m: RepeatedMove) => (m === 'cooperate' ? '合作（30 加侖�
               :y1="yScale(maxProfit / 2)"
               :x2="svgW - pad.right"
               :y2="yScale(maxProfit / 2)"
-              stroke="#e7e5e4"
+              stroke="var(--econ-svg-grid)"
               stroke-dasharray="3 3"
             />
 
@@ -242,24 +242,24 @@ const moveLabel = (m: RepeatedMove) => (m === 'cooperate' ? '合作（30 加侖�
                 :x="xScale(pt.week)"
                 :y="yScale(0) + 16"
                 text-anchor="middle"
-                class="fill-slate-500 text-[11px]"
+                class="fill-slate-500 dark:fill-stone-400 text-[11px]"
               >
                 W{{ pt.week }}
               </text>
             </g>
 
             <!-- Y ticks -->
-            <text :x="pad.left - 8" :y="yScale(maxProfit) + 4" text-anchor="end" class="fill-slate-500 text-[11px]">
+            <text :x="pad.left - 8" :y="yScale(maxProfit) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400 text-[11px]">
               ${{ (maxProfit / 1000).toFixed(1) }}k
             </text>
-            <text :x="pad.left - 8" :y="yScale(maxProfit / 2) + 4" text-anchor="end" class="fill-slate-500 text-[11px]">
+            <text :x="pad.left - 8" :y="yScale(maxProfit / 2) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400 text-[11px]">
               ${{ (maxProfit / 2000).toFixed(1) }}k
             </text>
-            <text :x="pad.left - 8" :y="yScale(0) + 4" text-anchor="end" class="fill-slate-500 text-[11px]">
+            <text :x="pad.left - 8" :y="yScale(0) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400 text-[11px]">
               $0
             </text>
 
-            <text :x="pad.left + plotW / 2" :y="svgH - 4" text-anchor="middle" class="fill-slate-700 text-[11px] font-semibold">
+            <text :x="pad.left + plotW / 2" :y="svgH - 4" text-anchor="middle" class="fill-slate-700 dark:fill-stone-200 text-[11px] font-semibold">
               營業週數（Week）
             </text>
           </svg>
@@ -268,13 +268,13 @@ const moveLabel = (m: RepeatedMove) => (m === 'cooperate' ? '合作（30 加侖�
     </div>
 
     <!-- Part 2: Interactive Repeated Match Sandbox -->
-    <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-4">
+    <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <h3 class="text-sm sm:text-base font-bold text-slate-900">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100">
             實戰沙盒：與不同策略的對手進行 {{ maxRounds }} 回合雙占賽局
           </h3>
-          <p class="text-xs text-slate-600 mt-0.5">
+          <p class="text-xs text-slate-600 dark:text-stone-400 mt-0.5">
             選擇對手策略後，親自決定每一輪要「合作（30 加侖）」或「背叛（40 加侖）」，觀察不同策略的長期勝負！
           </p>
         </div>
@@ -296,7 +296,7 @@ const moveLabel = (m: RepeatedMove) => (m === 'cooperate' ? '合作（30 加侖�
         </UButton>
       </div>
 
-      <div class="text-xs text-slate-600 bg-white rounded-lg border border-stone-200 px-3 py-2">
+      <div class="text-xs text-slate-600 dark:text-stone-400 bg-white dark:bg-stone-900 rounded-lg border border-stone-200 dark:border-stone-800 px-3 py-2">
         <strong>目前對手性格：</strong>{{ currentAiDesc }}
       </div>
 
@@ -317,25 +317,25 @@ const moveLabel = (m: RepeatedMove) => (m === 'cooperate' ? '合作（30 加侖�
         >
           本輪背叛（抽 40 加侖）
         </UButton>
-        <span class="text-xs font-mono text-slate-600">
+        <span class="text-xs font-mono text-slate-600 dark:text-stone-400">
           進度：{{ roundLogs.length }} / {{ maxRounds }} 輪
         </span>
       </div>
 
       <div class="grid grid-cols-2 gap-3">
-        <div class="rounded-lg bg-white border border-indigo-200 p-3">
-          <div class="text-xs text-indigo-700">你的累積利潤</div>
-          <div class="text-lg font-bold font-mono text-indigo-900">{{ formatCh17Currency(playerTotal) }}</div>
+        <div class="rounded-lg bg-white dark:bg-stone-900 border border-indigo-200 dark:border-indigo-800/70 p-3">
+          <div class="text-xs text-indigo-700 dark:text-indigo-300">你的累積利潤</div>
+          <div class="text-lg font-bold font-mono text-indigo-900 dark:text-indigo-200">{{ formatCh17Currency(playerTotal) }}</div>
         </div>
-        <div class="rounded-lg bg-white border border-amber-200 p-3">
-          <div class="text-xs text-amber-800">對手的累積利潤</div>
-          <div class="text-lg font-bold font-mono text-amber-900">{{ formatCh17Currency(aiTotal) }}</div>
+        <div class="rounded-lg bg-white dark:bg-stone-900 border border-amber-200 dark:border-amber-800/70 p-3">
+          <div class="text-xs text-amber-800 dark:text-amber-300">對手的累積利潤</div>
+          <div class="text-lg font-bold font-mono text-amber-900 dark:text-amber-200">{{ formatCh17Currency(aiTotal) }}</div>
         </div>
       </div>
 
-      <div v-if="roundLogs.length > 0" class="w-full overflow-x-auto rounded-lg border border-stone-200 bg-white">
+      <div v-if="roundLogs.length > 0" class="w-full overflow-x-auto rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900">
         <table class="w-full text-xs text-left border-collapse">
-          <thead class="bg-stone-100 text-slate-700">
+          <thead class="bg-stone-100 dark:bg-stone-800 text-slate-700 dark:text-stone-300">
             <tr>
               <th class="px-3 py-2">回合</th>
               <th class="px-3 py-2">你的選擇</th>
@@ -345,7 +345,7 @@ const moveLabel = (m: RepeatedMove) => (m === 'cooperate' ? '合作（30 加侖�
               <th class="px-3 py-2">對手利潤</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-stone-200">
+          <tbody class="divide-y divide-stone-200 dark:divide-stone-800">
             <tr v-for="log in roundLogs" :key="log.round">
               <td class="px-3 py-2 font-mono font-semibold">第 {{ log.round }} 輪</td>
               <td class="px-3 py-2">
@@ -359,8 +359,8 @@ const moveLabel = (m: RepeatedMove) => (m === 'cooperate' ? '合作（30 加侖�
                 </UBadge>
               </td>
               <td class="px-3 py-2 font-mono">{{ formatCh17Currency(log.marketPrice) }}</td>
-              <td class="px-3 py-2 font-mono font-semibold text-indigo-700">{{ formatCh17Currency(log.playerProfit) }}</td>
-              <td class="px-3 py-2 font-mono font-semibold text-amber-800">{{ formatCh17Currency(log.aiProfit) }}</td>
+              <td class="px-3 py-2 font-mono font-semibold text-indigo-700 dark:text-indigo-300">{{ formatCh17Currency(log.playerProfit) }}</td>
+              <td class="px-3 py-2 font-mono font-semibold text-amber-800 dark:text-amber-300">{{ formatCh17Currency(log.aiProfit) }}</td>
             </tr>
           </tbody>
         </table>

@@ -58,28 +58,28 @@ function setParableStep(idx: number) {
 </script>
 
 <template>
-  <section id="sec-policy-debates" class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm">
+  <section id="sec-policy-debates" class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm">
     <div>
       <div class="flex flex-wrap items-center gap-2 mb-1">
         <UBadge color="primary" variant="subtle" size="sm">現實政治與制度 · 貿易協定與思辨</UBadge>
       </div>
-      <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+      <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
         貿易政治、多邊協定（WTO）與神祕發明家寓言
       </h2>
     </div>
 
-    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 為什麼保護主義難以消除，又該如何推動開放？
       </div>
       歷史經驗顯示，1930 年代經濟大蕭條期間各國競相祭出高關稅與「以鄰為壑（Beggar-thy-neighbor）」政策，反而讓全球貿易崩盤；而且關稅一旦上路，既得利益者就會拼命阻止取消。既然自由貿易對整體有利，現實世界各國如何克服政治阻力？又該如何回應全球化對所得分配的擔憂？
     </div>
 
     <!-- Part 1: Unilateral vs Multilateral & WTO -->
-    <div class="mt-5 rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-4">
+    <div class="mt-5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-          <UIcon name="i-lucide-globe" class="w-4 h-4 text-indigo-600" />
+        <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100 flex items-center gap-2">
+          <UIcon name="i-lucide-globe" class="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
           通往自由貿易的兩條路：單邊開放 vs. 多邊協定
         </h3>
         <UBadge color="success" variant="soft" size="xs" class="self-start sm:self-auto">
@@ -97,8 +97,8 @@ function setParableStep(idx: number) {
       />
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="rounded-xl bg-white border border-stone-200 p-3.5 space-y-2 text-xs sm:text-sm text-slate-700">
-          <div class="font-bold text-slate-900">
+        <div class="rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3.5 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-stone-300">
+          <div class="font-bold text-slate-900 dark:text-stone-100">
             {{ agreementMode === 'unilateral' ? '單邊做法：獨自拆除貿易壁壘' : '多邊做法：與貿易夥伴同步降稅' }}
           </div>
           <p v-if="agreementMode === 'unilateral'" class="leading-relaxed">
@@ -109,46 +109,46 @@ function setParableStep(idx: number) {
           </p>
         </div>
 
-        <div class="rounded-xl bg-white border border-stone-200 p-3.5 space-y-2 text-xs sm:text-sm">
-          <div class="font-bold text-slate-900 flex items-center gap-1.5">
-            <UIcon name="i-lucide-scale" class="w-4 h-4 text-amber-600" />
+        <div class="rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3.5 space-y-2 text-xs sm:text-sm">
+          <div class="font-bold text-slate-900 dark:text-stone-100 flex items-center gap-1.5">
+            <UIcon name="i-lucide-scale" class="w-4 h-4 text-amber-600 dark:text-amber-400" />
             國內政治力天平比較
           </div>
           <div v-if="agreementMode === 'unilateral'" class="space-y-2">
             <div class="flex items-center justify-between text-xs">
-              <span class="text-rose-700 font-semibold">反對降稅：孤島國紡織業（集中、強力遊說）</span>
-              <span class="font-bold text-rose-700">政治影響力高</span>
+              <span class="text-rose-700 dark:text-rose-300 font-semibold">反對降稅：孤島國紡織業（集中、強力遊說）</span>
+              <span class="font-bold text-rose-700 dark:text-rose-300">政治影響力高</span>
             </div>
-            <div class="w-full h-2.5 rounded-full bg-stone-100 overflow-hidden">
+            <div class="w-full h-2.5 rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
               <div class="h-full bg-rose-500 w-4/5 rounded-full" />
             </div>
             <div class="flex items-center justify-between text-xs">
-              <span class="text-emerald-700 font-semibold">支持降稅：一般消費者（人數眾多但分散）</span>
-              <span class="font-bold text-slate-500">難組織動員</span>
+              <span class="text-emerald-700 dark:text-emerald-300 font-semibold">支持降稅：一般消費者（人數眾多但分散）</span>
+              <span class="font-bold text-slate-500 dark:text-stone-400">難組織動員</span>
             </div>
-            <div class="w-full h-2.5 rounded-full bg-stone-100 overflow-hidden">
+            <div class="w-full h-2.5 rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
               <div class="h-full bg-emerald-500 w-1/4 rounded-full" />
             </div>
-            <p class="text-xs text-slate-600 pt-1">
+            <p class="text-xs text-slate-600 dark:text-stone-400 pt-1">
               結果：單獨調降紡織品關稅，政治上往往阻力重重。
             </p>
           </div>
           <div v-else class="space-y-2">
             <div class="flex items-center justify-between text-xs">
-              <span class="text-rose-700 font-semibold">反對陣營：孤島國紡織業（擔心進口競爭）</span>
-              <span class="font-bold text-rose-600">集中反對</span>
+              <span class="text-rose-700 dark:text-rose-300 font-semibold">反對陣營：孤島國紡織業（擔心進口競爭）</span>
+              <span class="font-bold text-rose-600 dark:text-rose-400">集中反對</span>
             </div>
-            <div class="w-full h-2.5 rounded-full bg-stone-100 overflow-hidden">
+            <div class="w-full h-2.5 rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
               <div class="h-full bg-rose-400 w-3/5 rounded-full" />
             </div>
             <div class="flex items-center justify-between text-xs">
-              <span class="text-emerald-700 font-semibold">支持陣營：消費者 ＋ 孤島國小麥農（換得鄰國降稅）</span>
-              <span class="font-bold text-emerald-700">出口商強力挺進！</span>
+              <span class="text-emerald-700 dark:text-emerald-300 font-semibold">支持陣營：消費者 ＋ 孤島國小麥農（換得鄰國降稅）</span>
+              <span class="font-bold text-emerald-700 dark:text-emerald-300">出口商強力挺進！</span>
             </div>
-            <div class="w-full h-2.5 rounded-full bg-stone-100 overflow-hidden">
+            <div class="w-full h-2.5 rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
               <div class="h-full bg-emerald-500 w-11/12 rounded-full" />
             </div>
-            <p class="text-xs text-emerald-800 pt-1">
+            <p class="text-xs text-emerald-800 dark:text-emerald-300 pt-1">
               結果：多邊協定把「出口生產者（如小麥農）」拉進支持陣營，成功克服保護主義阻力！
             </p>
           </div>
@@ -157,12 +157,12 @@ function setParableStep(idx: number) {
     </div>
 
     <!-- Part 2: Should Winners Compensate Losers? -->
-    <div class="mt-5 rounded-xl border border-stone-200 bg-white p-4 space-y-3">
-      <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-        <UIcon name="i-lucide-messages-square" class="w-4 h-4 text-amber-600" />
+    <div class="mt-5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 space-y-3">
+      <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100 flex items-center gap-2">
+        <UIcon name="i-lucide-messages-square" class="w-4 h-4 text-amber-600 dark:text-amber-400" />
         經濟學家內部思辨：贏家應該補償輸家嗎？
       </h3>
-      <p class="text-xs sm:text-sm text-slate-600">
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-stone-400">
         雖然經濟學家大多同意自由貿易會讓國家整體變富（提升效率），但面對「受衝擊的勞工是否需要政府補償或協助」以及「所得分配不均」問題，學者間存在不同見解：
       </p>
 
@@ -175,8 +175,8 @@ function setParableStep(idx: number) {
         @update:model-value="emit('complete')"
       />
 
-      <div v-if="debateView === 'market'" class="rounded-xl border border-indigo-100 bg-indigo-50/40 p-3.5 text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed">
-        <div class="font-bold text-indigo-900">自由市場派觀點：日常交易本無補償義務</div>
+      <div v-if="debateView === 'market'" class="rounded-xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/40 dark:bg-indigo-950/30 p-3.5 text-xs sm:text-sm text-slate-700 dark:text-stone-300 space-y-2 leading-relaxed">
+        <div class="font-bold text-indigo-900 dark:text-indigo-200">自由市場派觀點：日常交易本無補償義務</div>
         <p>
           幾乎每個人從出生起都持續享受著與他人自由貿易的好處。若你在網路上找到更便宜的洗髮精、或搬進更划算的公寓，你並不會覺得道德上必須補償原本的藥局老闆或舊房東。
         </p>
@@ -185,8 +185,8 @@ function setParableStep(idx: number) {
         </p>
       </div>
 
-      <div v-else class="rounded-xl border border-amber-200 bg-amber-50/40 p-3.5 text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed">
-        <div class="font-bold text-amber-900">分配關懷派觀點：低薪國家貿易衝擊工資，但解方是安全網而非關稅</div>
+      <div v-else class="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/40 dark:bg-amber-950/30 p-3.5 text-xs sm:text-sm text-slate-700 dark:text-stone-300 space-y-2 leading-relaxed">
+        <div class="font-bold text-amber-900 dark:text-amber-200">分配關懷派觀點：低薪國家貿易衝擊工資，但解方是安全網而非關稅</div>
         <p>
           當已開發國家與開發中低薪國家的製造業貿易大幅增加時，高學歷勞工受益於研發與出口機會，但學歷較低的勞工可能面臨實質工資下行壓力，低價進口商品未必足以完全彌補其損失——也就是<strong>自由貿易雖提高效率，卻可能擴大所得不均</strong>。
         </p>
@@ -197,13 +197,13 @@ function setParableStep(idx: number) {
     </div>
 
     <!-- Part 3: Interactive Parable of the Inventor -->
-    <div class="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-3">
+    <div class="mt-5 rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/30 p-4 space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <h3 class="text-sm sm:text-base font-bold text-emerald-950 flex items-center gap-2">
-          <UIcon name="i-lucide-book-open" class="w-4 h-4 text-emerald-700" />
+        <h3 class="text-sm sm:text-base font-bold text-emerald-950 dark:text-emerald-100 flex items-center gap-2">
+          <UIcon name="i-lucide-book-open" class="w-4 h-4 text-emerald-700 dark:text-emerald-300" />
           互動寓言：《神祕的紡織發明家》
         </h3>
-        <span class="text-xs text-emerald-800 font-medium">
+        <span class="text-xs text-emerald-800 dark:text-emerald-300 font-medium">
           點擊進度條逐步揭曉真相（{{ parableStep + 1 }} / {{ parableStages.length }}）
         </span>
       </div>
@@ -221,14 +221,14 @@ function setParableStep(idx: number) {
         </UButton>
       </div>
 
-      <div class="rounded-xl bg-white border border-emerald-200 p-4 space-y-2">
-        <div class="text-sm sm:text-base font-bold text-slate-900">
+      <div class="rounded-xl bg-white dark:bg-stone-900 border border-emerald-200 dark:border-emerald-800/70 p-4 space-y-2">
+        <div class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100">
           {{ parableStages[parableStep].title }}
         </div>
-        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">
           {{ parableStages[parableStep].body }}
         </p>
-        <div class="rounded-lg bg-emerald-50/80 border border-emerald-100 px-3 py-2 text-xs sm:text-sm font-medium text-emerald-900">
+        <div class="rounded-lg bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/60 px-3 py-2 text-xs sm:text-sm font-medium text-emerald-900 dark:text-emerald-200">
           {{ parableStages[parableStep].highlight }}
         </div>
         <div class="pt-1 flex justify-between">

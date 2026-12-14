@@ -37,7 +37,7 @@ const groupMeta: Record<
 <template>
   <section
     id="sec-brand-summary"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-6"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-6"
   >
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -46,7 +46,7 @@ const groupMeta: Record<
           <UBadge color="secondary" variant="subtle" size="sm">品牌經濟學 · 全章總結</UBadge>
           <UBadge color="neutral" variant="soft" size="sm">三種市場結構對照</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           品牌名稱（Brand Names）的功過，與三種市場結構總比較
         </h2>
       </div>
@@ -54,9 +54,9 @@ const groupMeta: Record<
 
     <!-- Self-Contained Background Story -->
     <div
-      class="rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700"
+      class="rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300"
     >
-      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
         背景故事 · 陌生小鎮的午餐抉擇
       </div>
       想像你獨自開車長途旅行，中午在一座從沒來過的小鎮停下來找午餐。路邊剛好並排著兩家店：左邊是招牌熟悉的全國連鎖速食店，右邊是一間沒聽過的在地家庭餐館。在地小館也許手藝更好、價格更實惠，但你完全無從得知；連鎖速食店雖然貴一點，但你在全國任何城市都知道它吃起來是什麼味道。你會推開哪一扇門？
@@ -64,24 +64,24 @@ const groupMeta: Record<
 
     <!-- Interactive Brand Dilemma Card -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      <div class="lg:col-span-6 min-w-0 rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-3">
-        <h3 class="text-sm font-bold text-slate-900">做出你的旅行午餐選擇</h3>
+      <div class="lg:col-span-6 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-3">
+        <h3 class="text-sm font-bold text-slate-900 dark:text-stone-100">做出你的旅行午餐選擇</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <button
             type="button"
             class="text-left rounded-xl border p-3.5 transition-all cursor-pointer"
             :class="
               dinnerChoice === 'chain'
-                ? 'border-indigo-500 bg-indigo-50/70 ring-2 ring-indigo-200'
-                : 'border-stone-200 bg-white hover:border-indigo-300'
+                ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40 ring-2 ring-indigo-200 dark:ring-indigo-800'
+                : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 hover:border-indigo-300 dark:hover:border-indigo-700'
             "
             @click="chooseDinner('chain')"
           >
-            <div class="flex items-center gap-2 font-bold text-sm text-slate-900">
-              <UIcon name="i-lucide-store" class="w-4 h-4 text-indigo-600" />
+            <div class="flex items-center gap-2 font-bold text-sm text-slate-900 dark:text-stone-100">
+              <UIcon name="i-lucide-store" class="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
               全國連鎖品牌速食店
             </div>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+            <p class="text-xs text-slate-600 dark:text-stone-400 mt-1.5 leading-relaxed">
               品質標準化、全國口味一致，但價格略高於無名小店。
             </p>
           </button>
@@ -91,16 +91,16 @@ const groupMeta: Record<
             class="text-left rounded-xl border p-3.5 transition-all cursor-pointer"
             :class="
               dinnerChoice === 'local'
-                ? 'border-amber-500 bg-amber-50/70 ring-2 ring-amber-200'
-                : 'border-stone-200 bg-white hover:border-amber-300'
+                ? 'border-amber-500 bg-amber-50/70 dark:bg-amber-950/35 ring-2 ring-amber-200 dark:ring-amber-800'
+                : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 hover:border-amber-300 dark:hover:border-amber-700'
             "
             @click="chooseDinner('local')"
           >
-            <div class="flex items-center gap-2 font-bold text-sm text-slate-900">
-              <UIcon name="i-lucide-utensils" class="w-4 h-4 text-amber-600" />
+            <div class="flex items-center gap-2 font-bold text-sm text-slate-900 dark:text-stone-100">
+              <UIcon name="i-lucide-utensils" class="w-4 h-4 text-amber-600 dark:text-amber-400" />
               陌生在地無名小館
             </div>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+            <p class="text-xs text-slate-600 dark:text-stone-400 mt-1.5 leading-relaxed">
               可能是平價美食驚喜，也可能衛生或口味不如預期。
             </p>
           </button>
@@ -125,25 +125,25 @@ const groupMeta: Record<
 
       <!-- Brand Names Pro vs Con -->
       <div class="lg:col-span-6 min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-4 space-y-2">
-          <div class="text-xs font-bold text-rose-800 flex items-center gap-1.5">
+        <div class="rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/40 dark:bg-rose-950/30 p-4 space-y-2">
+          <div class="text-xs font-bold text-rose-800 dark:text-rose-300 flex items-center gap-1.5">
             <UIcon name="i-lucide-thumbs-down" class="w-4 h-4" />
             品牌批判派觀點
           </div>
-          <p class="text-xs text-slate-700 leading-relaxed">
+          <p class="text-xs text-slate-700 dark:text-stone-300 leading-relaxed">
             以藥局架上的知名品牌阿斯匹靈與學名藥、或知名可樂與自有品牌可樂為例，兩者成分幾乎無異，卻賣出明顯價差。
           </p>
-          <p class="text-xs text-slate-700 leading-relaxed">
+          <p class="text-xs text-slate-700 dark:text-stone-300 leading-relaxed">
             早期獨占性競爭理論先驅 Edward Chamberlin 甚至主張，品牌誘發消費者的非理性溢價，政府不該保護排他性商標。
           </p>
         </div>
 
-        <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-2">
-          <div class="text-xs font-bold text-emerald-800 flex items-center gap-1.5">
+        <div class="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/30 p-4 space-y-2">
+          <div class="text-xs font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
             <UIcon name="i-lucide-thumbs-up" class="w-4 h-4" />
             品牌辯護派兩大論點
           </div>
-          <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+          <ul class="text-xs text-slate-700 dark:text-stone-300 space-y-1.5 list-disc pl-4 leading-relaxed">
             <li>
               <strong>品質資訊功能</strong>：當購買前難以判斷品質時，品牌成為可靠的品質捷徑。
             </li>
@@ -159,10 +159,10 @@ const groupMeta: Record<
     <div class="space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <h3 class="text-sm sm:text-base font-bold text-slate-900">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100">
             全章核心總覽：獨占性競爭為何是「獨占」與「完全競爭」的混合體？
           </h3>
-          <p class="text-xs text-slate-600 mt-0.5">
+          <p class="text-xs text-slate-600 dark:text-stone-400 mt-0.5">
             點擊下方篩選條件，拆解獨占性競爭分別繼承了哪一邊的基因。
           </p>
         </div>
@@ -202,23 +202,23 @@ const groupMeta: Record<
         </div>
       </div>
 
-      <div class="w-full overflow-x-auto rounded-xl border border-stone-200">
+      <div class="w-full overflow-x-auto rounded-xl border border-stone-200 dark:border-stone-800">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
-            <tr class="bg-stone-100/80 text-slate-700 border-b border-stone-200">
+            <tr class="bg-stone-100/80 dark:bg-stone-800/80 text-slate-700 dark:text-stone-300 border-b border-stone-200 dark:border-stone-800">
               <th class="py-2.5 px-3 font-bold">比較項目</th>
-              <th class="py-2.5 px-3 font-bold text-emerald-800">完全競爭</th>
-              <th class="py-2.5 px-3 font-bold text-indigo-800 bg-indigo-50/70">獨占性競爭</th>
-              <th class="py-2.5 px-3 font-bold text-rose-800">獨占</th>
+              <th class="py-2.5 px-3 font-bold text-emerald-800 dark:text-emerald-300">完全競爭</th>
+              <th class="py-2.5 px-3 font-bold text-indigo-800 dark:text-indigo-300 bg-indigo-50/70 dark:bg-indigo-950/40">獨占性競爭</th>
+              <th class="py-2.5 px-3 font-bold text-rose-800 dark:text-rose-300">獨占</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-stone-200 bg-white">
+          <tbody class="divide-y divide-stone-200 dark:divide-stone-800 bg-white dark:bg-stone-900">
             <tr
               v-for="row in filteredRows"
               :key="row.id"
-              class="hover:bg-stone-50/60 transition-colors"
+              class="hover:bg-stone-50/60 dark:hover:bg-stone-800/60 transition-colors"
             >
-              <td class="py-2.5 px-3 font-medium text-slate-800">
+              <td class="py-2.5 px-3 font-medium text-slate-800 dark:text-stone-200">
                 <div class="flex flex-wrap items-center gap-1.5">
                   <UBadge :color="groupMeta[row.group].badgeColor" variant="soft" size="xs">
                     {{ groupMeta[row.group].label }}
@@ -226,11 +226,11 @@ const groupMeta: Record<
                   <span>{{ row.featureZh }}</span>
                 </div>
               </td>
-              <td class="py-2.5 px-3 text-slate-700">{{ row.perfectCompetition }}</td>
-              <td class="py-2.5 px-3 font-semibold text-indigo-900 bg-indigo-50/40">
+              <td class="py-2.5 px-3 text-slate-700 dark:text-stone-300">{{ row.perfectCompetition }}</td>
+              <td class="py-2.5 px-3 font-semibold text-indigo-900 dark:text-indigo-200 bg-indigo-50/40 dark:bg-indigo-950/30">
                 {{ row.monopolisticCompetition }}
               </td>
-              <td class="py-2.5 px-3 text-slate-700">{{ row.monopoly }}</td>
+              <td class="py-2.5 px-3 text-slate-700 dark:text-stone-300">{{ row.monopoly }}</td>
             </tr>
           </tbody>
         </table>

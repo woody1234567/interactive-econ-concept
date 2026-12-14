@@ -90,15 +90,15 @@ const importsPath = computed(() =>
 <template>
   <section
     id="sec-open-goods"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="primary" variant="subtle" size="sm">核心概念 · 國際商品流</UBadge>
-          <span class="text-xs font-medium text-stone-500">Exports, Imports &amp; Net Exports</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">Exports, Imports &amp; Net Exports</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           開放經濟與商品貿易流
         </h2>
       </div>
@@ -114,8 +114,8 @@ const importsPath = computed(() =>
       </UButton>
     </div>
 
-    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         背景故事 · 從買車、度假到一場籃球熱潮
       </div>
       當你決定買車時，可能會比較福特與豐田；規劃假期時，會猶豫要去佛羅里達還是墨西哥海灘；連外國旅客飛來現場看一場籃球賽、或海外球迷買一件球衣，都在無形中推動跨國貿易。不與世界往來的稱為<strong>封閉經濟體（Closed Economy）</strong>，而能自由買賣跨國商品與金融資產的則是<strong>開放經濟體（Open Economy）</strong>。讓我們先從跨國商品與服務的進出開始算起。
@@ -135,11 +135,11 @@ const importsPath = computed(() =>
     <div v-if="activeTab === 'sandbox'" class="mt-5 space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
         <div class="lg:col-span-6 space-y-4 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-4">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-4">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 text-sm mb-1.5">
-                <span class="font-semibold text-indigo-700">出口總值（Exports, EX）</span>
-                <span class="font-mono font-bold text-indigo-700">${{ exportsVal }}B</span>
+                <span class="font-semibold text-indigo-700 dark:text-indigo-300">出口總值（Exports, EX）</span>
+                <span class="font-mono font-bold text-indigo-700 dark:text-indigo-300">${{ exportsVal }}B</span>
               </div>
               <USlider
                 v-model="exportsVal"
@@ -153,8 +153,8 @@ const importsPath = computed(() =>
 
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 text-sm mb-1.5">
-                <span class="font-semibold text-amber-700">進口總值（Imports, IM）</span>
-                <span class="font-mono font-bold text-amber-700">${{ importsVal }}B</span>
+                <span class="font-semibold text-amber-700 dark:text-amber-300">進口總值（Imports, IM）</span>
+                <span class="font-mono font-bold text-amber-700 dark:text-amber-300">${{ importsVal }}B</span>
               </div>
               <USlider
                 v-model="importsVal"
@@ -168,7 +168,7 @@ const importsPath = computed(() =>
           </div>
 
           <div class="space-y-2">
-            <div class="text-xs font-semibold text-stone-600">
+            <div class="text-xs font-semibold text-stone-600 dark:text-stone-400">
               點擊加入真實跨國交易事件，觀察淨出口變化：
             </div>
             <div class="flex flex-wrap gap-2">
@@ -183,17 +183,17 @@ const importsPath = computed(() =>
                 {{ sample.direction === 'export' ? '出口 +' : '進口 +' }}${{ sample.amountBillions }}B · {{ sample.title }}
               </UButton>
             </div>
-            <div class="rounded-lg border border-stone-200 bg-white p-3 text-xs text-stone-600">
-              <span class="font-bold text-stone-800">{{ selectedSample.title }}：</span>
+            <div class="rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3 text-xs text-stone-600 dark:text-stone-400">
+              <span class="font-bold text-stone-800 dark:text-stone-200">{{ selectedSample.title }}：</span>
               {{ selectedSample.description }}
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-6 space-y-4 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-4">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-bold text-stone-600">淨出口（Net Exports / Trade Balance）</span>
+              <span class="text-xs font-bold text-stone-600 dark:text-stone-400">淨出口（Net Exports / Trade Balance）</span>
               <UBadge
                 :color="tradeResult.status === 'surplus' ? 'success' : tradeResult.status === 'deficit' ? 'error' : 'neutral'"
                 variant="soft"
@@ -204,38 +204,38 @@ const importsPath = computed(() =>
             </div>
 
             <div class="grid grid-cols-2 gap-3 mb-4">
-              <div class="rounded-lg bg-white border border-stone-200 p-3">
-                <div class="text-xs text-stone-500">公式：NX = EX − IM</div>
+              <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3">
+                <div class="text-xs text-stone-500 dark:text-stone-400">公式：NX = EX − IM</div>
                 <div
                   class="mt-1 text-xl sm:text-2xl font-mono font-bold"
-                  :class="tradeResult.netExports > 0 ? 'text-emerald-600' : tradeResult.netExports < 0 ? 'text-rose-600' : 'text-stone-700'"
+                  :class="tradeResult.netExports > 0 ? 'text-emerald-600 dark:text-emerald-400' : tradeResult.netExports < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-stone-700 dark:text-stone-300'"
                 >
                   {{ tradeResult.netExports >= 0 ? '+' : '' }}${{ tradeResult.netExports }}B
                 </div>
               </div>
-              <div class="rounded-lg bg-white border border-stone-200 p-3">
-                <div class="text-xs text-stone-500">世界市場角色</div>
-                <div class="mt-1 text-sm font-bold text-stone-800">
+              <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3">
+                <div class="text-xs text-stone-500 dark:text-stone-400">世界市場角色</div>
+                <div class="mt-1 text-sm font-bold text-stone-800 dark:text-stone-200">
                   {{ tradeResult.status === 'surplus' ? '淨賣家（賣出大於買入）' : tradeResult.status === 'deficit' ? '淨買家（買入大於賣出）' : '買賣剛好打平' }}
                 </div>
               </div>
             </div>
 
             <svg viewBox="0 0 360 120" class="w-full h-auto max-w-full select-none">
-              <text x="8" y="28" font-size="11" font-weight="600" fill="#4338ca">出口 EX</text>
+              <text x="8" y="28" font-size="11" font-weight="600" fill="var(--econ-svg-indigo-text)">出口 EX</text>
               <rect x="70" y="15" :width="Math.max(4, (exportsVal / 500) * 230)" height="18" rx="4" fill="#6366f1" />
-              <text :x="76 + Math.max(4, (exportsVal / 500) * 230)" y="28" font-size="11" font-weight="700" fill="#312e81">
+              <text :x="76 + Math.max(4, (exportsVal / 500) * 230)" y="28" font-size="11" font-weight="700" fill="var(--econ-svg-indigo-text)">
                 ${{ exportsVal }}B
               </text>
 
-              <text x="8" y="64" font-size="11" font-weight="600" fill="#b45309">進口 IM</text>
+              <text x="8" y="64" font-size="11" font-weight="600" fill="var(--econ-svg-amber-text)">進口 IM</text>
               <rect x="70" y="51" :width="Math.max(4, (importsVal / 500) * 230)" height="18" rx="4" fill="#f59e0b" />
-              <text :x="76 + Math.max(4, (importsVal / 500) * 230)" y="64" font-size="11" font-weight="700" fill="#92400e">
+              <text :x="76 + Math.max(4, (importsVal / 500) * 230)" y="64" font-size="11" font-weight="700" fill="var(--econ-svg-amber-text)">
                 ${{ importsVal }}B
               </text>
 
-              <line x1="70" y1="84" x2="345" y2="84" stroke="#d6d3d1" stroke-dasharray="3 3" />
-              <text x="8" y="106" font-size="11" font-weight="700" fill="#44403c">淨出口 NX</text>
+              <line x1="70" y1="84" x2="345" y2="84" stroke="var(--econ-svg-grid)" stroke-dasharray="3 3" />
+              <text x="8" y="106" font-size="11" font-weight="700" fill="var(--econ-svg-text)">淨出口 NX</text>
               <rect
                 x="70"
                 y="93"
@@ -259,15 +259,15 @@ const importsPath = computed(() =>
       </div>
 
       <div>
-        <h3 class="text-sm font-bold text-stone-800 mb-2">影響一國淨出口（NX）的六大關鍵因素</h3>
+        <h3 class="text-sm font-bold text-stone-800 dark:text-stone-200 mb-2">影響一國淨出口（NX）的六大關鍵因素</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <div
             v-for="item in nxDeterminants"
             :key="item.title"
-            class="rounded-xl border border-stone-200 bg-stone-50/50 p-3"
+            class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-3"
           >
-            <div class="text-xs font-bold text-indigo-700">{{ item.title }}</div>
-            <p class="mt-1 text-xs text-stone-600 leading-relaxed">{{ item.desc }}</p>
+            <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300">{{ item.title }}</div>
+            <p class="mt-1 text-xs text-stone-600 dark:text-stone-400 leading-relaxed">{{ item.desc }}</p>
           </div>
         </div>
       </div>
@@ -277,14 +277,14 @@ const importsPath = computed(() =>
     <div v-else-if="activeTab === 'history'" class="mt-5 space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
         <div class="lg:col-span-8 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold text-stone-700">美國進出口佔 GDP 比重演變（1950–2012）</span>
+              <span class="text-xs font-bold text-stone-700 dark:text-stone-300">美國進出口佔 GDP 比重演變（1950–2012）</span>
               <div class="flex items-center gap-3 text-xs">
-                <span class="inline-flex items-center gap-1 text-amber-700 font-semibold">
+                <span class="inline-flex items-center gap-1 text-amber-700 dark:text-amber-300 font-semibold">
                   <span class="h-2.5 w-2.5 rounded-full bg-amber-500" /> 進口 Imports
                 </span>
-                <span class="inline-flex items-center gap-1 text-indigo-700 font-semibold">
+                <span class="inline-flex items-center gap-1 text-indigo-700 dark:text-indigo-300 font-semibold">
                   <span class="h-2.5 w-2.5 rounded-full bg-indigo-600" /> 出口 Exports
                 </span>
               </div>
@@ -297,16 +297,16 @@ const importsPath = computed(() =>
                   :x2="chartW - padR"
                   :y1="yForPct(tick)"
                   :y2="yForPct(tick)"
-                  stroke="#e7e5e4"
+                  stroke="var(--econ-svg-grid)"
                   stroke-dasharray="3 3"
                 />
-                <text :x="padL - 8" :y="yForPct(tick) + 4" text-anchor="end" font-size="11" fill="#78716c">
+                <text :x="padL - 8" :y="yForPct(tick) + 4" text-anchor="end" font-size="11" fill="var(--econ-svg-muted)">
                   {{ tick }}%
                 </text>
               </g>
 
               <g v-for="yr in [1950, 1965, 1980, 1995, 2010]" :key="yr">
-                <text :x="xForYear(yr)" :y="chartH - 10" text-anchor="middle" font-size="11" fill="#78716c">
+                <text :x="xForYear(yr)" :y="chartH - 10" text-anchor="middle" font-size="11" fill="var(--econ-svg-muted)">
                   {{ yr }}
                 </text>
               </g>
@@ -319,7 +319,7 @@ const importsPath = computed(() =>
                 :x2="xForYear(selectedHistoryPoint.year)"
                 :y1="padT"
                 :y2="chartH - padB"
-                stroke="#0f172a"
+                stroke="var(--econ-svg-axis)"
                 stroke-width="1.2"
                 stroke-dasharray="4 3"
               />
@@ -328,7 +328,7 @@ const importsPath = computed(() =>
                 :cy="yForPct(selectedHistoryPoint.importsPctGdp)"
                 r="5"
                 fill="#f59e0b"
-                stroke="#ffffff"
+                stroke="var(--econ-svg-point-stroke)"
                 stroke-width="1.5"
               />
               <circle
@@ -336,7 +336,7 @@ const importsPath = computed(() =>
                 :cy="yForPct(selectedHistoryPoint.exportsPctGdp)"
                 r="5"
                 fill="#4f46e5"
-                stroke="#ffffff"
+                stroke="var(--econ-svg-point-stroke)"
                 stroke-width="1.5"
               />
             </svg>
@@ -344,8 +344,8 @@ const importsPath = computed(() =>
         </div>
 
         <div class="lg:col-span-4 space-y-3 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-3">
-            <div class="text-xs font-bold text-stone-700">選擇年份檢視全球化里程碑</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-3">
+            <div class="text-xs font-bold text-stone-700 dark:text-stone-300">選擇年份檢視全球化里程碑</div>
             <div class="flex flex-wrap gap-1.5">
               <UButton
                 v-for="pt in HISTORICAL_OPENNESS_SERIES.filter(p => p.milestone)"
@@ -359,23 +359,23 @@ const importsPath = computed(() =>
               </UButton>
             </div>
 
-            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-200">
-              <div class="rounded-lg bg-white p-2.5 border border-stone-200">
-                <div class="text-xs text-stone-500">出口 / GDP</div>
-                <div class="text-lg font-mono font-bold text-indigo-700">
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-200 dark:border-stone-800">
+              <div class="rounded-lg bg-white dark:bg-stone-900 p-2.5 border border-stone-200 dark:border-stone-800">
+                <div class="text-xs text-stone-500 dark:text-stone-400">出口 / GDP</div>
+                <div class="text-lg font-mono font-bold text-indigo-700 dark:text-indigo-300">
                   {{ selectedHistoryPoint.exportsPctGdp }}%
                 </div>
               </div>
-              <div class="rounded-lg bg-white p-2.5 border border-stone-200">
-                <div class="text-xs text-stone-500">進口 / GDP</div>
-                <div class="text-lg font-mono font-bold text-amber-700">
+              <div class="rounded-lg bg-white dark:bg-stone-900 p-2.5 border border-stone-200 dark:border-stone-800">
+                <div class="text-xs text-stone-500 dark:text-stone-400">進口 / GDP</div>
+                <div class="text-lg font-mono font-bold text-amber-700 dark:text-amber-300">
                   {{ selectedHistoryPoint.importsPctGdp }}%
                 </div>
               </div>
             </div>
 
-            <p v-if="selectedHistoryPoint.milestone" class="text-xs text-stone-700 leading-relaxed bg-white rounded-lg p-3 border border-stone-200">
-              <span class="font-bold text-indigo-700">{{ selectedHistoryPoint.year }} 年關鍵推動力：</span>
+            <p v-if="selectedHistoryPoint.milestone" class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed bg-white dark:bg-stone-900 rounded-lg p-3 border border-stone-200 dark:border-stone-800">
+              <span class="font-bold text-indigo-700 dark:text-indigo-300">{{ selectedHistoryPoint.year }} 年關鍵推動力：</span>
               {{ selectedHistoryPoint.milestone }}
             </p>
           </div>
@@ -387,36 +387,36 @@ const importsPath = computed(() =>
     <div v-else class="mt-5 space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
         <div class="lg:col-span-6 space-y-3 min-w-0">
-          <div class="rounded-xl border border-indigo-200 bg-indigo-50/40 p-4 space-y-2 text-xs sm:text-sm text-slate-700">
-            <div class="font-bold text-indigo-900">為什麼外國人來觀光、留學或看球賽也算「出口」？</div>
+          <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/30 p-4 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-stone-300">
+            <div class="font-bold text-indigo-900 dark:text-indigo-200">為什麼外國人來觀光、留學或看球賽也算「出口」？</div>
             <p class="leading-relaxed">
               出口不只限於貨櫃裡裝載的汽車或機械。當海外旅客來訪入住飯店、留學生繳交大學學費、外國企業購買數位廣告，或海外球迷購買球衣與轉播授權時，都是「國內生產的服務賣給外國人」，在總體帳上全數計入服務業出口（New Exports）。
             </p>
             <div class="grid grid-cols-2 gap-2 pt-2">
-              <div class="rounded-lg bg-white p-2.5 border border-indigo-100">
-                <div class="text-xs text-stone-500">服務業年出口額</div>
-                <div class="text-base font-mono font-bold text-indigo-700">&gt; $6,000 億</div>
+              <div class="rounded-lg bg-white dark:bg-stone-900 p-2.5 border border-indigo-100 dark:border-indigo-900/60">
+                <div class="text-xs text-stone-500 dark:text-stone-400">服務業年出口額</div>
+                <div class="text-base font-mono font-bold text-indigo-700 dark:text-indigo-300">&gt; $6,000 億</div>
               </div>
-              <div class="rounded-lg bg-white p-2.5 border border-indigo-100">
-                <div class="text-xs text-stone-500">服務業貿易順差</div>
-                <div class="text-base font-mono font-bold text-emerald-700">+$1,790 億</div>
+              <div class="rounded-lg bg-white dark:bg-stone-900 p-2.5 border border-indigo-100 dark:border-indigo-900/60">
+                <div class="text-xs text-stone-500 dark:text-stone-400">服務業貿易順差</div>
+                <div class="text-base font-mono font-bold text-emerald-700 dark:text-emerald-300">+$1,790 億</div>
               </div>
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-6 space-y-3 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-3">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
-              <span class="font-bold text-stone-800">觀光簽證官投入與服務出口估算</span>
+              <span class="font-bold text-stone-800 dark:text-stone-200">觀光簽證官投入與服務出口估算</span>
               <UBadge color="success" variant="soft" size="sm">
                 每 $1 成本帶動 ${{ visaRoi.exportsPerCostDollar }} 出口
               </UBadge>
             </div>
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-1">
-                <span class="text-stone-600">增派海外領事簽證官人數（平均每位旅客消費 $5,000）</span>
-                <span class="font-mono font-bold text-indigo-700">{{ officersAdded }} 名</span>
+                <span class="text-stone-600 dark:text-stone-400">增派海外領事簽證官人數（平均每位旅客消費 $5,000）</span>
+                <span class="font-mono font-bold text-indigo-700 dark:text-indigo-300">{{ officersAdded }} 名</span>
               </div>
               <USlider
                 v-model="officersAdded"
@@ -429,21 +429,21 @@ const importsPath = computed(() =>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-                <div class="text-xs text-stone-500">政府年度人事成本</div>
-                <div class="text-sm font-mono font-bold text-stone-800">
+              <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+                <div class="text-xs text-stone-500 dark:text-stone-400">政府年度人事成本</div>
+                <div class="text-sm font-mono font-bold text-stone-800 dark:text-stone-200">
                   ${{ (visaRoi.annualCostUsd / 10000).toFixed(0) }} 萬
                 </div>
               </div>
-              <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-                <div class="text-xs text-stone-500">帶動觀光服務出口</div>
-                <div class="text-sm font-mono font-bold text-emerald-700">
+              <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+                <div class="text-xs text-stone-500 dark:text-stone-400">帶動觀光服務出口</div>
+                <div class="text-sm font-mono font-bold text-emerald-700 dark:text-emerald-300">
                   ${{ (visaRoi.travelExportsUsd / 1000000).toFixed(0) }} 百萬
                 </div>
               </div>
-              <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-                <div class="text-xs text-stone-500">額外簽證規費收入</div>
-                <div class="text-sm font-mono font-bold text-indigo-700">
+              <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+                <div class="text-xs text-stone-500 dark:text-stone-400">額外簽證規費收入</div>
+                <div class="text-sm font-mono font-bold text-indigo-700 dark:text-indigo-300">
                   ${{ (visaRoi.visaFeesUsd / 1000000).toFixed(1) }} 百萬
                 </div>
               </div>

@@ -15,6 +15,12 @@
   --econ-svg-area-amber: #fef3c7;
   --econ-svg-area-emerald: #d1fae5;
   --econ-svg-area-rose: #ffe4e6;
+  --econ-svg-indigo-text: #3730a3;
+  --econ-svg-emerald-text: #047857;
+  --econ-svg-rose-text: #be123c;
+  --econ-svg-amber-text: #b45309;
+  --econ-svg-sky-text: #0369a1;
+  --econ-svg-teal-text: #0f766e;
 }
 
 .dark {
@@ -31,6 +37,12 @@
   --econ-svg-area-amber: #78350f;
   --econ-svg-area-emerald: #064e3b;
   --econ-svg-area-rose: #881337;
+  --econ-svg-indigo-text: #a5b4fc;
+  --econ-svg-emerald-text: #34d399;
+  --econ-svg-rose-text: #fb7185;
+  --econ-svg-amber-text: #fbbf24;
+  --econ-svg-sky-text: #38bdf8;
+  --econ-svg-teal-text: #2dd4bf;
 }
 
 @layer base {

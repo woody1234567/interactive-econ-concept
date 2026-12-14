@@ -247,7 +247,7 @@ const categoryCards: Array<{
 <template>
   <section
     id="sec-goods-classification"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-5"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-5"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -255,7 +255,7 @@ const categoryCards: Array<{
           <UBadge color="primary" variant="subtle" size="sm">核心概念 · 財貨分類</UBadge>
           <UBadge color="neutral" variant="soft" size="sm">排他性 × 消費敵對性</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           為什麼「免費的東西」反而最容易讓市場失靈？
         </h2>
       </div>
@@ -271,8 +271,8 @@ const categoryCards: Array<{
     </div>
 
     <!-- Self-contained narrative hook -->
-    <div class="rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+    <div class="rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         背景故事 · 「生命中最美好的事物都是免費的」？
       </div>
       大自然免費賜予我們河流、山脈、海灘與海洋魚群，政府也免費提供公園、遊樂場與國慶遊行。然而在經濟學裡，當一項有價值的物品<strong>沒有標上價格</strong>，買賣雙方就失去了價格訊號的指引——市場可以把「甜筒冰淇淋」分配得恰到好處，卻保護不了乾淨的空氣，也無法自動建出保護小鎮的龍捲風警報器。為了看清市場何時靈光、何時失靈，經濟學家只用兩個問題，就把世上所有財貨分成四大類。
@@ -280,34 +280,34 @@ const categoryCards: Array<{
 
     <!-- Two key definitions -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-      <div class="rounded-xl border border-indigo-200 bg-indigo-50/40 p-4">
-        <div class="flex items-center gap-2 text-indigo-900 font-bold text-sm mb-1">
+      <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/30 p-4">
+        <div class="flex items-center gap-2 text-indigo-900 dark:text-indigo-200 font-bold text-sm mb-1">
           <UIcon name="i-lucide-lock" class="size-4 shrink-0" />
           <span>排他性（Excludability）</span>
         </div>
-        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">
           能否在合理成本下<strong>阻止未付費的人使用</strong>這項財貨？例如不付錢就不給冰淇淋（具排他性），但無法阻止沒付錢的路人聽見龍捲風警報（不具排他性）。
         </p>
       </div>
-      <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-4">
-        <div class="flex items-center gap-2 text-amber-900 font-bold text-sm mb-1">
+      <div class="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/40 dark:bg-amber-950/30 p-4">
+        <div class="flex items-center gap-2 text-amber-900 dark:text-amber-200 font-bold text-sm mb-1">
           <UIcon name="i-lucide-users" class="size-4 shrink-0" />
           <span>消費敵對性（Rivalry in Consumption）</span>
         </div>
-        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">
           當一個人使用這項財貨時，是否會<strong>減少其他人同時使用的能力或品質</strong>？例如你吃掉一支冰淇淋，別人就少一支（具敵對性）；但多一人欣賞煙火不影響他人（不具敵對性）。
         </p>
       </div>
     </div>
 
     <!-- Part A: Interactive 2x2 Classification Challenge -->
-    <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-4">
+    <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <h3 class="text-sm sm:text-base font-bold text-slate-900">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100">
             互動實驗一 · 四象限財貨分類挑戰
           </h3>
-          <p class="text-xs text-slate-600">
+          <p class="text-xs text-slate-600 dark:text-stone-400">
             先挑選一項生活中的財貨，再點擊下方四象限中你認為正確的分類！
           </p>
         </div>
@@ -338,15 +338,15 @@ const categoryCards: Array<{
       </div>
 
       <!-- Active item prompt -->
-      <div class="rounded-xl border border-stone-200 bg-white p-4 space-y-2">
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 space-y-2">
         <div class="flex flex-wrap items-center gap-2">
-          <UIcon :name="activeItem.icon" class="size-5 text-indigo-600 shrink-0" />
-          <span class="font-bold text-slate-900 text-sm sm:text-base">
+          <UIcon :name="activeItem.icon" class="size-5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+          <span class="font-bold text-slate-900 dark:text-stone-100 text-sm sm:text-base">
             {{ activeItem.nameZh }}
           </span>
-          <span class="text-xs text-slate-500">({{ activeItem.nameEn }})</span>
+          <span class="text-xs text-slate-500 dark:text-stone-400">({{ activeItem.nameEn }})</span>
         </div>
-        <p class="text-xs sm:text-sm text-slate-600">
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-stone-400">
           提示：{{ activeItem.hint }}
         </p>
       </div>
@@ -357,20 +357,20 @@ const categoryCards: Array<{
           v-for="card in categoryCards"
           :key="card.category"
           type="button"
-          class="text-left rounded-xl border-2 p-4 transition-all cursor-pointer bg-white hover:border-indigo-400 focus:outline-none"
+          class="text-left rounded-xl border-2 p-4 transition-all cursor-pointer bg-white dark:bg-stone-900 hover:border-indigo-400 focus:outline-none"
           :class="[
             userAnswers[activeItem.id] === card.category
               ? card.category === activeCorrectCategory
-                ? 'border-emerald-500 bg-emerald-50/40'
-                : 'border-rose-500 bg-rose-50/40'
-              : 'border-stone-200'
+                ? 'border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/30'
+                : 'border-rose-500 bg-rose-50/40 dark:bg-rose-950/30'
+              : 'border-stone-200 dark:border-stone-800'
           ]"
           @click="chooseCategory(card.category)"
         >
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="font-bold text-slate-900 text-sm">
+            <span class="font-bold text-slate-900 dark:text-stone-100 text-sm">
               {{ card.titleZh }}
-              <span class="text-xs font-normal text-slate-500">({{ card.titleEn }})</span>
+              <span class="text-xs font-normal text-slate-500 dark:text-stone-400">({{ card.titleEn }})</span>
             </span>
             <UBadge :color="card.badgeColor" variant="subtle" size="xs">
               {{ card.excludable ? '可排他' : '不可排他' }} · {{ card.rival ? '具敵對性' : '無敵對性' }}
@@ -380,7 +380,7 @@ const categoryCards: Array<{
             <span
               v-for="ex in card.examples"
               :key="ex"
-              class="text-xs px-2 py-0.5 rounded-md bg-stone-100 text-slate-600"
+              class="text-xs px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-slate-600 dark:text-stone-400"
             >
               {{ ex }}
             </span>
@@ -408,12 +408,12 @@ const categoryCards: Array<{
     </div>
 
     <!-- Part B: Dynamic Boundary Simulator -->
-    <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-4">
+    <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-4">
       <div>
-        <h3 class="text-sm sm:text-base font-bold text-slate-900">
+        <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100">
           互動實驗二 · 財貨邊界會「變身」嗎？
         </h3>
-        <p class="text-xs text-slate-600">
+        <p class="text-xs text-slate-600 dark:text-stone-400">
           四象限的界線並非一成不變，往往取決於「技術能否收費」與「使用人數是否飽和」。切換下方條件，觀察同一項財貨如何跨象限移動：
         </p>
       </div>
@@ -434,8 +434,8 @@ const categoryCards: Array<{
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
         <!-- Controls -->
         <div class="lg:col-span-6 space-y-3 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-white p-3.5 space-y-2">
-            <div class="text-xs font-bold text-slate-700">{{ activeScenario.toggleATitle }}</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3.5 space-y-2">
+            <div class="text-xs font-bold text-slate-700 dark:text-stone-300">{{ activeScenario.toggleATitle }}</div>
             <div class="flex flex-wrap gap-2">
               <UButton
                 size="xs"
@@ -456,8 +456,8 @@ const categoryCards: Array<{
             </div>
           </div>
 
-          <div class="rounded-xl border border-stone-200 bg-white p-3.5 space-y-2">
-            <div class="text-xs font-bold text-slate-700">{{ activeScenario.toggleBTitle }}</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3.5 space-y-2">
+            <div class="text-xs font-bold text-slate-700 dark:text-stone-300">{{ activeScenario.toggleBTitle }}</div>
             <div class="flex flex-wrap gap-2">
               <UButton
                 size="xs"
@@ -488,7 +488,7 @@ const categoryCards: Array<{
         </div>
 
         <!-- SVG 2x2 Position Map -->
-        <div class="lg:col-span-6 min-w-0 rounded-xl border border-stone-200 bg-white p-3 sm:p-4">
+        <div class="lg:col-span-6 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3 sm:p-4">
           <svg
             viewBox="0 0 380 250"
             class="w-full h-auto max-w-full select-none"
@@ -496,13 +496,13 @@ const categoryCards: Array<{
             aria-label="財貨四象限動態位置圖"
           >
             <!-- Headers -->
-            <text x="225" y="18" text-anchor="middle" class="fill-slate-700 font-bold" font-size="12">
+            <text x="225" y="18" text-anchor="middle" class="fill-slate-700 dark:fill-stone-200 font-bold" font-size="12">
               具消費敵對性（Rival）？
             </text>
-            <text x="145" y="38" text-anchor="middle" class="fill-slate-600 font-semibold" font-size="11">
+            <text x="145" y="38" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 font-semibold" font-size="11">
               是（Yes）
             </text>
-            <text x="295" y="38" text-anchor="middle" class="fill-slate-600 font-semibold" font-size="11">
+            <text x="295" y="38" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 font-semibold" font-size="11">
               否（No）
             </text>
 
@@ -511,15 +511,15 @@ const categoryCards: Array<{
               y="142"
               text-anchor="middle"
               transform="rotate(-90 22 142)"
-              class="fill-slate-700 font-bold"
+              class="fill-slate-700 dark:fill-stone-200 font-bold"
               font-size="12"
             >
               具排他性（Excludable）？
             </text>
-            <text x="58" y="96" text-anchor="middle" class="fill-slate-600 font-semibold" font-size="11">
+            <text x="58" y="96" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 font-semibold" font-size="11">
               是
             </text>
-            <text x="58" y="188" text-anchor="middle" class="fill-slate-600 font-semibold" font-size="11">
+            <text x="58" y="188" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 font-semibold" font-size="11">
               否
             </text>
 
@@ -534,13 +534,13 @@ const categoryCards: Array<{
               :stroke="simResult.category === 'private' ? '#4f46e5' : '#cbd5e1'"
               :stroke-width="simResult.category === 'private' ? 2.5 : 1"
             />
-            <text x="147" y="84" text-anchor="middle" class="fill-slate-900 font-bold" font-size="13">
+            <text x="147" y="84" text-anchor="middle" class="fill-slate-900 dark:fill-stone-100 font-bold" font-size="13">
               私有財
             </text>
-            <text x="147" y="102" text-anchor="middle" class="fill-slate-500" font-size="11">
+            <text x="147" y="102" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400" font-size="11">
               Private Goods
             </text>
-            <text x="147" y="122" text-anchor="middle" class="fill-indigo-700" font-size="10">
+            <text x="147" y="122" text-anchor="middle" class="fill-indigo-700 dark:fill-indigo-300" font-size="10">
               市場運作有效率
             </text>
 
@@ -555,13 +555,13 @@ const categoryCards: Array<{
               :stroke="simResult.category === 'club' ? '#d97706' : '#cbd5e1'"
               :stroke-width="simResult.category === 'club' ? 2.5 : 1"
             />
-            <text x="297" y="84" text-anchor="middle" class="fill-slate-900 font-bold" font-size="13">
+            <text x="297" y="84" text-anchor="middle" class="fill-slate-900 dark:fill-stone-100 font-bold" font-size="13">
               俱樂部財
             </text>
-            <text x="297" y="102" text-anchor="middle" class="fill-slate-500" font-size="11">
+            <text x="297" y="102" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400" font-size="11">
               Club Goods
             </text>
-            <text x="297" y="122" text-anchor="middle" class="fill-amber-700" font-size="10">
+            <text x="297" y="122" text-anchor="middle" class="fill-amber-700 dark:fill-amber-300" font-size="10">
               可收費 · 自然獨占
             </text>
 
@@ -576,13 +576,13 @@ const categoryCards: Array<{
               :stroke="simResult.category === 'common' ? '#e11d48' : '#cbd5e1'"
               :stroke-width="simResult.category === 'common' ? 2.5 : 1"
             />
-            <text x="147" y="182" text-anchor="middle" class="fill-slate-900 font-bold" font-size="13">
+            <text x="147" y="182" text-anchor="middle" class="fill-slate-900 dark:fill-stone-100 font-bold" font-size="13">
               共有資源
             </text>
-            <text x="147" y="200" text-anchor="middle" class="fill-slate-500" font-size="11">
+            <text x="147" y="200" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400" font-size="11">
               Common Resources
             </text>
-            <text x="147" y="220" text-anchor="middle" class="fill-rose-700" font-size="10">
+            <text x="147" y="220" text-anchor="middle" class="fill-rose-700 dark:fill-rose-300" font-size="10">
               負向外部性 → 過度使用
             </text>
 
@@ -597,13 +597,13 @@ const categoryCards: Array<{
               :stroke="simResult.category === 'public' ? '#059669' : '#cbd5e1'"
               :stroke-width="simResult.category === 'public' ? 2.5 : 1"
             />
-            <text x="297" y="182" text-anchor="middle" class="fill-slate-900 font-bold" font-size="13">
+            <text x="297" y="182" text-anchor="middle" class="fill-slate-900 dark:fill-stone-100 font-bold" font-size="13">
               公共財
             </text>
-            <text x="297" y="200" text-anchor="middle" class="fill-slate-500" font-size="11">
+            <text x="297" y="200" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400" font-size="11">
               Public Goods
             </text>
-            <text x="297" y="220" text-anchor="middle" class="fill-emerald-700" font-size="10">
+            <text x="297" y="220" text-anchor="middle" class="fill-emerald-700 dark:fill-emerald-300" font-size="10">
               正向外部性 → 供給不足
             </text>
 
@@ -612,7 +612,7 @@ const categoryCards: Array<{
               :cx="simRival ? 147 : 297"
               :cy="simExcludable ? 64 : 162"
               r="6"
-              fill="#0f172a"
+              fill="var(--econ-svg-text)"
             />
           </svg>
         </div>

@@ -84,7 +84,7 @@ function resetLab() {
 <template>
   <section
     id="sec-tragedy-of-commons"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-5"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-5"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -92,7 +92,7 @@ function resetLab() {
           <UBadge color="error" variant="subtle" size="sm">共有資源 · 共有財悲劇</UBadge>
           <UBadge color="neutral" variant="soft" size="sm">Tragedy of the Commons</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           共有財悲劇：為什麼「大家都能免費使用」最後卻毀了資源？
         </h2>
       </div>
@@ -108,8 +108,8 @@ function resetLab() {
     </div>
 
     <!-- Self-contained narrative hook -->
-    <div class="rounded-xl border-l-4 border-rose-400 bg-rose-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 mb-1">
+    <div class="rounded-xl border-l-4 border-rose-400 bg-rose-50/60 dark:bg-rose-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300 mb-1">
         背景故事 · 中世紀公共牧場與維克南（Wiknam）湖泊漁場
       </div>
       在中世紀小鎮裡，居民共同擁有一片公共牧場（Town Common），起初牧草豐美，誰放羊都不影響別人；但隨著人口增加、羊群變多，每一戶多養一隻羊都會啃掉別人家羊群的草，卻沒有單一家庭願意主動縮減羊群，最終草地徹底荒蕪。同樣的邏輯也發生在 <strong>500 萬人口的維克南國</strong>：居民可在「養殖魚場」穩定每天生產 <strong>2 條魚</strong>，或去「公共湖泊」免費捕魚——但湖裡捕魚的人越多（設為 $N$ 百萬人），每個人每天捕到的魚就越少（<strong>X = 6 − N</strong> 條）。讓我們用互動模擬看看自由開放與課稅管制的驚人差距！
@@ -144,11 +144,11 @@ function resetLab() {
     </div>
 
     <!-- Controls -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 rounded-xl border border-stone-200 bg-stone-50/50 p-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4">
       <div class="space-y-1.5 min-w-0">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700 dark:text-stone-300">
           <span>手動調整湖泊捕魚人數（N）</span>
-          <span class="font-bold text-indigo-700">
+          <span class="font-bold text-indigo-700 dark:text-indigo-300">
             湖泊 {{ currentState.lakeFishersM.toFixed(1) }} 百萬人 ／ 魚場 {{ currentState.farmWorkersM.toFixed(1) }} 百萬人
           </span>
         </div>
@@ -160,15 +160,15 @@ function resetLab() {
           color="primary"
           @update:model-value="onManualChange"
         />
-        <p class="text-xs text-slate-500">
+        <p class="text-xs text-slate-500 dark:text-stone-400">
           自由開放時，只要湖泊人均漁獲 &gt; 2 條，大家就會持續湧入湖泊，直到人均漁獲跌到與魚場相同的 2 條（N = 4）。
         </p>
       </div>
 
       <div class="space-y-1.5 min-w-0">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700 dark:text-stone-300">
           <span>對湖泊捕魚課徵矯正稅（T，稅收全民均分）</span>
-          <span class="font-bold text-emerald-700">每名漁夫課稅 {{ fishingTax.toFixed(1) }} 條／日</span>
+          <span class="font-bold text-emerald-700 dark:text-emerald-300">每名漁夫課稅 {{ fishingTax.toFixed(1) }} 條／日</span>
         </div>
         <USlider
           v-model="fishingTax"
@@ -178,7 +178,7 @@ function resetLab() {
           color="success"
           @update:model-value="onTaxChange"
         />
-        <p class="text-xs text-slate-500">
+        <p class="text-xs text-slate-500 dark:text-stone-400">
           課稅後湖泊稅後報酬 = 6 − N − T，人們會移動直到 6 − N − T = 2（即 N = 4 − T）。
         </p>
       </div>
@@ -187,8 +187,8 @@ function resetLab() {
     <!-- Dual SVG Charts -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <!-- SVG 1: Average vs Marginal Product -->
-      <div class="min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
-        <div class="text-xs font-bold text-slate-700 mb-2">
+      <div class="min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
+        <div class="text-xs font-bold text-slate-700 dark:text-stone-300 mb-2">
           圖 A · 湖泊人均漁獲（私人誘因）vs. 邊際社會產出
         </div>
         <svg
@@ -198,15 +198,15 @@ function resetLab() {
           aria-label="湖泊人均漁獲與邊際社會產出交點圖"
         >
           <!-- Axes -->
-          <line x1="48" y1="24" x2="48" y2="178" stroke="#64748b" stroke-width="1.5" />
-          <line x1="48" :y1="y1(0)" x2="322" :y2="y1(0)" stroke="#64748b" stroke-width="1.5" />
+          <line x1="48" y1="24" x2="48" y2="178" stroke="var(--econ-svg-muted-slate)" stroke-width="1.5" />
+          <line x1="48" :y1="y1(0)" x2="322" :y2="y1(0)" stroke="var(--econ-svg-muted-slate)" stroke-width="1.5" />
 
           <!-- Y ticks -->
-          <text x="42" :y="y1(6) + 4" text-anchor="end" class="fill-slate-500" font-size="10">6</text>
-          <text x="42" :y="y1(4) + 4" text-anchor="end" class="fill-slate-500" font-size="10">4</text>
-          <text x="42" :y="y1(2) + 4" text-anchor="end" class="fill-slate-500" font-size="10">2</text>
-          <text x="42" :y="y1(0) + 4" text-anchor="end" class="fill-slate-500" font-size="10">0</text>
-          <text x="42" :y="y1(-2) + 4" text-anchor="end" class="fill-slate-500" font-size="10">-2</text>
+          <text x="42" :y="y1(6) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400" font-size="10">6</text>
+          <text x="42" :y="y1(4) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400" font-size="10">4</text>
+          <text x="42" :y="y1(2) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400" font-size="10">2</text>
+          <text x="42" :y="y1(0) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400" font-size="10">0</text>
+          <text x="42" :y="y1(-2) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400" font-size="10">-2</text>
 
           <!-- X ticks -->
           <text
@@ -215,12 +215,12 @@ function resetLab() {
             :x="x1(n)"
             y="194"
             text-anchor="middle"
-            class="fill-slate-500"
+            class="fill-slate-500 dark:fill-stone-400"
             font-size="10"
           >
             {{ n }}M
           </text>
-          <text x="184" y="207" text-anchor="middle" class="fill-slate-700 font-semibold" font-size="10">
+          <text x="184" y="207" text-anchor="middle" class="fill-slate-700 dark:fill-stone-200 font-semibold" font-size="10">
             湖泊捕魚人數 N（百萬人）
           </text>
 
@@ -234,19 +234,19 @@ function resetLab() {
             stroke-width="2"
             stroke-dasharray="5 3"
           />
-          <text x="313" :y="y1(2) - 5" text-anchor="end" class="fill-amber-700 font-bold" font-size="10">
+          <text x="313" :y="y1(2) - 5" text-anchor="end" class="fill-amber-700 dark:fill-amber-300 font-bold" font-size="10">
             魚場固定產出 = 2
           </text>
 
           <!-- Average Product line X = 6 - N -->
           <line :x1="x1(0)" :y1="y1(6)" :x2="x1(5)" :y2="y1(1)" stroke="#4f46e5" stroke-width="2.5" />
-          <text :x="x1(3.8)" :y="y1(2.8)" class="fill-indigo-700 font-bold" font-size="10">
+          <text :x="x1(3.8)" :y="y1(2.8)" class="fill-indigo-700 dark:fill-indigo-300 font-bold" font-size="10">
             人均漁獲 6−N
           </text>
 
           <!-- Marginal Social Product line MP = 6 - 2N (from N=0 to N=4) -->
           <line :x1="x1(0)" :y1="y1(6)" :x2="x1(4)" :y2="y1(-2)" stroke="#e11d48" stroke-width="2" stroke-dasharray="4 3" />
-          <text :x="x1(2.2)" :y="y1(0.4)" class="fill-rose-700 font-bold" font-size="10">
+          <text :x="x1(2.2)" :y="y1(0.4)" class="fill-rose-700 dark:fill-rose-300 font-bold" font-size="10">
             邊際產出 6−2N
           </text>
 
@@ -256,7 +256,7 @@ function resetLab() {
             y1="26"
             :x2="x1(currentState.lakeFishersM)"
             y2="178"
-            stroke="#0f172a"
+            stroke="var(--econ-svg-axis)"
             stroke-width="1.2"
             stroke-dasharray="3 3"
           />
@@ -265,15 +265,15 @@ function resetLab() {
             :cy="y1(currentState.lakeAvgCatch)"
             r="5.5"
             fill="#4f46e5"
-            stroke="#fff"
+            stroke="var(--econ-svg-point-stroke)"
             stroke-width="1.5"
           />
         </svg>
       </div>
 
       <!-- SVG 2: Total Fish Output Inverted-U -->
-      <div class="min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
-        <div class="text-xs font-bold text-slate-700 mb-2">
+      <div class="min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
+        <div class="text-xs font-bold text-slate-700 dark:text-stone-300 mb-2">
           圖 B · 全國每日總漁獲量（湖泊 + 魚場）
         </div>
         <svg
@@ -283,15 +283,15 @@ function resetLab() {
           aria-label="全國每日總漁獲量倒 U 曲線圖"
         >
           <!-- Axes -->
-          <line x1="48" y1="24" x2="48" y2="178" stroke="#64748b" stroke-width="1.5" />
-          <line x1="48" y1="178" x2="322" y2="178" stroke="#64748b" stroke-width="1.5" />
+          <line x1="48" y1="24" x2="48" y2="178" stroke="var(--econ-svg-muted-slate)" stroke-width="1.5" />
+          <line x1="48" y1="178" x2="322" y2="178" stroke="var(--econ-svg-muted-slate)" stroke-width="1.5" />
 
           <!-- Y ticks -->
-          <text x="42" :y="y2(16) + 4" text-anchor="end" class="fill-slate-500" font-size="10">16M</text>
-          <text x="42" :y="y2(12) + 4" text-anchor="end" class="fill-slate-500" font-size="10">12M</text>
-          <text x="42" :y="y2(8) + 4" text-anchor="end" class="fill-slate-500" font-size="10">8M</text>
-          <text x="42" :y="y2(4) + 4" text-anchor="end" class="fill-slate-500" font-size="10">4M</text>
-          <text x="42" :y="y2(0) + 4" text-anchor="end" class="fill-slate-500" font-size="10">0</text>
+          <text x="42" :y="y2(16) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400" font-size="10">16M</text>
+          <text x="42" :y="y2(12) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400" font-size="10">12M</text>
+          <text x="42" :y="y2(8) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400" font-size="10">8M</text>
+          <text x="42" :y="y2(4) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400" font-size="10">4M</text>
+          <text x="42" :y="y2(0) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400" font-size="10">0</text>
 
           <!-- X ticks -->
           <text
@@ -300,12 +300,12 @@ function resetLab() {
             :x="x1(n)"
             y="194"
             text-anchor="middle"
-            class="fill-slate-500"
+            class="fill-slate-500 dark:fill-stone-400"
             font-size="10"
           >
             {{ n }}M
           </text>
-          <text x="184" y="207" text-anchor="middle" class="fill-slate-700 font-semibold" font-size="10">
+          <text x="184" y="207" text-anchor="middle" class="fill-slate-700 dark:fill-stone-200 font-semibold" font-size="10">
             湖泊捕魚人數 N（百萬人）
           </text>
 
@@ -314,7 +314,7 @@ function resetLab() {
 
           <!-- Peak marker at N=2, Total=14 -->
           <circle :cx="x1(2)" :cy="y2(14)" r="4" fill="#059669" />
-          <text :x="x1(2)" :y="y2(14) - 8" text-anchor="middle" class="fill-emerald-700 font-bold" font-size="10">
+          <text :x="x1(2)" :y="y2(14) - 8" text-anchor="middle" class="fill-emerald-700 dark:fill-emerald-300 font-bold" font-size="10">
             最適高峰 14M（N=2）
           </text>
 
@@ -324,7 +324,7 @@ function resetLab() {
             y1="178"
             :x2="x1(currentState.lakeFishersM)"
             :y2="y2(currentState.totalFishM)"
-            stroke="#0f172a"
+            stroke="var(--econ-svg-axis)"
             stroke-width="1.2"
             stroke-dasharray="3 3"
           />
@@ -333,7 +333,7 @@ function resetLab() {
             :cy="y2(currentState.totalFishM)"
             r="6"
             :fill="currentState.totalFishM >= 14 ? '#059669' : '#e11d48'"
-            stroke="#fff"
+            stroke="var(--econ-svg-point-stroke)"
             stroke-width="2"
           />
         </svg>
@@ -342,37 +342,37 @@ function resetLab() {
 
     <!-- Live KPI Tiles -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-      <div class="rounded-xl border border-stone-200 bg-white p-3">
-        <div class="text-xs text-slate-500">全國每日總漁獲</div>
-        <div class="text-base sm:text-lg font-bold text-emerald-700 mt-0.5">
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+        <div class="text-xs text-slate-500 dark:text-stone-400">全國每日總漁獲</div>
+        <div class="text-base sm:text-lg font-bold text-emerald-700 dark:text-emerald-300 mt-0.5">
           {{ currentState.totalFishM.toFixed(1) }} 百萬條
         </div>
-        <div class="text-xs text-slate-500">
+        <div class="text-xs text-slate-500 dark:text-stone-400">
           湖泊 {{ currentState.lakeTotalFishM.toFixed(1) }}M + 魚場 {{ currentState.farmTotalFishM.toFixed(1) }}M
         </div>
       </div>
-      <div class="rounded-xl border border-stone-200 bg-white p-3">
-        <div class="text-xs text-slate-500">湖泊人均捕獲（稅前）</div>
-        <div class="text-base sm:text-lg font-bold text-indigo-700 mt-0.5">
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+        <div class="text-xs text-slate-500 dark:text-stone-400">湖泊人均捕獲（稅前）</div>
+        <div class="text-base sm:text-lg font-bold text-indigo-700 dark:text-indigo-300 mt-0.5">
           {{ currentState.lakeAvgCatch.toFixed(1) }} 條／日
         </div>
-        <div class="text-xs text-slate-500">
+        <div class="text-xs text-slate-500 dark:text-stone-400">
           邊際社會產出 {{ currentState.lakeMarginalProduct.toFixed(1) }} 條
         </div>
       </div>
-      <div class="rounded-xl border border-stone-200 bg-white p-3">
-        <div class="text-xs text-slate-500">每人稅收退稅（全民均分）</div>
-        <div class="text-base sm:text-lg font-bold text-amber-700 mt-0.5">
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+        <div class="text-xs text-slate-500 dark:text-stone-400">每人稅收退稅（全民均分）</div>
+        <div class="text-base sm:text-lg font-bold text-amber-700 dark:text-amber-300 mt-0.5">
           +{{ currentState.rebatePerResident.toFixed(2) }} 條／日
         </div>
-        <div class="text-xs text-slate-500">總稅收 {{ currentState.taxRevenueM.toFixed(1) }}M 條</div>
+        <div class="text-xs text-slate-500 dark:text-stone-400">總稅收 {{ currentState.taxRevenueM.toFixed(1) }}M 條</div>
       </div>
-      <div class="rounded-xl border border-stone-200 bg-white p-3">
-        <div class="text-xs text-slate-500">居民實得報酬（含退稅）</div>
-        <div class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+        <div class="text-xs text-slate-500 dark:text-stone-400">居民實得報酬（含退稅）</div>
+        <div class="text-base sm:text-lg font-bold text-slate-900 dark:text-stone-100 mt-0.5">
           {{ currentState.netIncomeFarmWorker.toFixed(2) }} 條／日
         </div>
-        <div class="text-xs text-slate-500">
+        <div class="text-xs text-slate-500 dark:text-stone-400">
           {{
             currentState.netIncomeFarmWorker > 2
               ? '比自由放任（2.0 條）人人都更富有！'
@@ -383,25 +383,25 @@ function resetLab() {
     </div>
 
     <!-- Schedule Table -->
-    <div class="w-full overflow-x-auto rounded-xl border border-stone-200">
+    <div class="w-full overflow-x-auto rounded-xl border border-stone-200 dark:border-stone-800">
       <table class="w-full text-xs sm:text-sm text-left border-collapse">
-        <thead class="bg-stone-100 text-slate-700">
+        <thead class="bg-stone-100 dark:bg-stone-800 text-slate-700 dark:text-stone-300">
           <tr>
             <th class="px-3 py-2 font-semibold">湖泊人數 N</th>
             <th class="px-3 py-2 font-semibold">魚場人數</th>
             <th class="px-3 py-2 font-semibold">湖泊人均 (6−N)</th>
             <th class="px-3 py-2 font-semibold">湖泊總產出</th>
             <th class="px-3 py-2 font-semibold">魚場總產出</th>
-            <th class="px-3 py-2 font-semibold text-emerald-700">全國總產出</th>
+            <th class="px-3 py-2 font-semibold text-emerald-700 dark:text-emerald-300">全國總產出</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-stone-200 bg-white">
+        <tbody class="divide-y divide-stone-200 dark:divide-stone-800 bg-white dark:bg-stone-900">
           <tr
             v-for="row in schedule"
             :key="row.lakeFishersM"
             :class="[
-              row.lakeFishersM === 2 ? 'bg-emerald-50/50 font-semibold' : '',
-              row.lakeFishersM === 4 ? 'bg-rose-50/40' : ''
+              row.lakeFishersM === 2 ? 'bg-emerald-50/50 dark:bg-emerald-950/30 font-semibold' : '',
+              row.lakeFishersM === 4 ? 'bg-rose-50/40 dark:bg-rose-950/30' : ''
             ]"
           >
             <td class="px-3 py-2">
@@ -417,7 +417,7 @@ function resetLab() {
             <td class="px-3 py-2">{{ row.lakeAvgCatch }} 條</td>
             <td class="px-3 py-2">{{ row.lakeTotalFishM }}M</td>
             <td class="px-3 py-2">{{ row.farmTotalFishM }}M</td>
-            <td class="px-3 py-2 font-bold text-emerald-700">{{ row.totalFishM }}M</td>
+            <td class="px-3 py-2 font-bold text-emerald-700 dark:text-emerald-300">{{ row.totalFishM }}M</td>
           </tr>
         </tbody>
       </table>

@@ -112,7 +112,7 @@ function revealConsultant(id: string) {
 <template>
   <section
     id="sec-short-long-run"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-6"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-6"
   >
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -121,7 +121,7 @@ function revealConsultant(id: string) {
           <UBadge color="primary" variant="subtle" size="sm">互動實驗 · 短期與長期均衡</UBadge>
           <UBadge color="neutral" variant="soft" size="sm">自由進出與相切條件</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           短期獲利、新店湧入與長期零利潤相切均衡
         </h2>
       </div>
@@ -138,26 +138,26 @@ function revealConsultant(id: string) {
 
     <!-- Self-Contained Background Story -->
     <div
-      class="rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700"
+      class="rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300"
     >
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 街角手沖咖啡館的創業週期
       </div>
       假設你在社區開了一家主打自家烘焙的特色咖啡館。由於風味與裝潢獨具特色，你就像小型獨占者一樣面對<strong>負斜率需求曲線</strong>，依循
-      <strong class="text-slate-900">邊際收益 = 邊際成本（MR = MC）</strong>決定最適杯數並訂出售價。但好景不常：只要大家發現開咖啡館能賺到豐厚的經濟利潤，新店家就會不斷湧入同一條街，瓜分你的客源（需求線左移）；反之若開太多店導致集體虧損，撐不住的店家會關門退出（留存店家的需求線右移）。拖動下方「市場廠商數量 N」，親眼見證市場如何自動收斂到<strong>零經濟利潤的相切均衡</strong>！
+      <strong class="text-slate-900 dark:text-stone-100">邊際收益 = 邊際成本（MR = MC）</strong>決定最適杯數並訂出售價。但好景不常：只要大家發現開咖啡館能賺到豐厚的經濟利潤，新店家就會不斷湧入同一條街，瓜分你的客源（需求線左移）；反之若開太多店導致集體虧損，撐不住的店家會關門退出（留存店家的需求線右移）。拖動下方「市場廠商數量 N」，親眼見證市場如何自動收斂到<strong>零經濟利潤的相切均衡</strong>！
     </div>
 
     <!-- Main Split: Controls + Interactive SVG -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <!-- Left Controls -->
       <div class="lg:col-span-5 min-w-0 space-y-4">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-4">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <label class="text-xs sm:text-sm font-bold text-slate-800">
+              <label class="text-xs sm:text-sm font-bold text-slate-800 dark:text-stone-200">
                 市場上的競爭廠商數（N）
               </label>
-              <span class="font-mono text-base font-bold text-indigo-700">
+              <span class="font-mono text-base font-bold text-indigo-700 dark:text-indigo-300">
                 {{ firmCount }} 家
               </span>
             </div>
@@ -169,7 +169,7 @@ function revealConsultant(id: string) {
               color="primary"
               @update:model-value="emit('complete')"
             />
-            <div class="flex justify-between text-xs text-slate-500 mt-1">
+            <div class="flex justify-between text-xs text-slate-500 dark:text-stone-400 mt-1">
               <span>2.5 家（少數競爭・高利潤）</span>
               <span>9 家（過度擁擠・虧損）</span>
             </div>
@@ -248,21 +248,21 @@ function revealConsultant(id: string) {
 
         <!-- Numeric KPI Grid -->
         <div class="grid grid-cols-2 gap-2.5 text-xs">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-3">
-            <div class="text-slate-500">最適產量 Q* (MR = MC)</div>
-            <div class="font-mono text-base font-bold text-slate-900 mt-0.5">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-3">
+            <div class="text-slate-500 dark:text-stone-400">最適產量 Q* (MR = MC)</div>
+            <div class="font-mono text-base font-bold text-slate-900 dark:text-stone-100 mt-0.5">
               {{ round2(metrics.profitMaxQ) }} 單位
             </div>
           </div>
-          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-3">
-            <div class="text-slate-500">定價 P* vs. 平均成本 ATC</div>
-            <div class="font-mono text-base font-bold text-indigo-700 mt-0.5">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-3">
+            <div class="text-slate-500 dark:text-stone-400">定價 P* vs. 平均成本 ATC</div>
+            <div class="font-mono text-base font-bold text-indigo-700 dark:text-indigo-300 mt-0.5">
               ${{ round2(metrics.price) }} / ${{ round2(metrics.averageTotalCost) }}
             </div>
           </div>
-          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-3">
-            <div class="text-slate-500">邊際成本 MC（加價 Markup）</div>
-            <div class="font-mono text-base font-bold text-amber-700 mt-0.5">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-3">
+            <div class="text-slate-500 dark:text-stone-400">邊際成本 MC（加價 Markup）</div>
+            <div class="font-mono text-base font-bold text-amber-700 dark:text-amber-300 mt-0.5">
               ${{ round2(metrics.marginalCost) }} (+${{ round2(metrics.markup) }})
             </div>
           </div>
@@ -270,21 +270,21 @@ function revealConsultant(id: string) {
             class="rounded-xl border p-3"
             :class="
               metrics.regime === 'profit'
-                ? 'border-emerald-200 bg-emerald-50/60'
+                ? 'border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/60 dark:bg-emerald-950/35'
                 : metrics.regime === 'loss'
-                  ? 'border-rose-200 bg-rose-50/60'
-                  : 'border-indigo-200 bg-indigo-50/60'
+                  ? 'border-rose-200 dark:border-rose-800/70 bg-rose-50/60 dark:bg-rose-950/35'
+                  : 'border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/60 dark:bg-indigo-950/40'
             "
           >
-            <div class="text-slate-600">單一廠商經濟利潤 π</div>
+            <div class="text-slate-600 dark:text-stone-400">單一廠商經濟利潤 π</div>
             <div
               class="font-mono text-base font-bold mt-0.5"
               :class="
                 metrics.regime === 'profit'
-                  ? 'text-emerald-700'
+                  ? 'text-emerald-700 dark:text-emerald-300'
                   : metrics.regime === 'loss'
-                    ? 'text-rose-700'
-                    : 'text-indigo-700'
+                    ? 'text-rose-700 dark:text-rose-300'
+                    : 'text-indigo-700 dark:text-indigo-300'
               "
             >
               {{ metrics.profit >= 0 ? '+' : '-' }}${{ round2(Math.abs(metrics.profit)) }}
@@ -294,10 +294,10 @@ function revealConsultant(id: string) {
       </div>
 
       <!-- Right Interactive SVG -->
-      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs">
-          <span class="font-semibold text-slate-700">單一獨占性競爭廠商的成本與需求圖</span>
-          <div class="flex flex-wrap items-center gap-3 text-slate-600">
+          <span class="font-semibold text-slate-700 dark:text-stone-300">單一獨占性競爭廠商的成本與需求圖</span>
+          <div class="flex flex-wrap items-center gap-3 text-slate-600 dark:text-stone-400">
             <span class="inline-flex items-center gap-1">
               <span class="w-3 h-0.5 bg-indigo-600 inline-block" /> Demand (D)
             </span>
@@ -320,7 +320,7 @@ function revealConsultant(id: string) {
           aria-label="獨占性競爭廠商短期與長期均衡圖"
         >
           <!-- Grid lines -->
-          <g stroke="#e7e5e4" stroke-width="1">
+          <g stroke="var(--econ-svg-grid)" stroke-width="1">
             <line v-for="p in [10, 20, 30, 40]" :key="`gp-${p}`" :x1="padL" :y1="yOf(p)" :x2="460 - padR" :y2="yOf(p)" />
             <line v-for="q in [2, 4, 6, 8, 10, 12]" :key="`gq-${q}`" :x1="xOf(q)" :y1="padT" :x2="xOf(q)" :y2="300 - padB" />
           </g>
@@ -337,11 +337,11 @@ function revealConsultant(id: string) {
           />
 
           <!-- Axes -->
-          <line :x1="padL" :y1="padT" :x2="padL" :y2="300 - padB" stroke="#475569" stroke-width="1.5" />
-          <line :x1="padL" :y1="300 - padB" :x2="460 - padR" :y2="300 - padB" stroke="#475569" stroke-width="1.5" />
+          <line :x1="padL" :y1="padT" :x2="padL" :y2="300 - padB" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+          <line :x1="padL" :y1="300 - padB" :x2="460 - padR" :y2="300 - padB" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
 
           <!-- Axis Ticks -->
-          <g class="fill-slate-500 text-[11px]">
+          <g class="fill-slate-500 dark:fill-stone-400 text-[11px]">
             <text v-for="p in [0, 10, 20, 30, 40]" :key="`tp-${p}`" :x="padL - 8" :y="yOf(p) + 4" text-anchor="end">
               ${{ p }}
             </text>
@@ -350,10 +350,10 @@ function revealConsultant(id: string) {
             </text>
           </g>
 
-          <text :x="padL - 6" :y="padT - 8" text-anchor="start" class="fill-slate-700 text-[11px] font-bold">
+          <text :x="padL - 6" :y="padT - 8" text-anchor="start" class="fill-slate-700 dark:fill-stone-200 text-[11px] font-bold">
             價格 / 成本 ($)
           </text>
-          <text :x="460 - padR" :y="292" text-anchor="end" class="fill-slate-700 text-[11px] font-bold">
+          <text :x="460 - padR" :y="292" text-anchor="end" class="fill-slate-700 dark:fill-stone-200 text-[11px] font-bold">
             單一廠商產量 (Q)
           </text>
 
@@ -369,7 +369,7 @@ function revealConsultant(id: string) {
             :y1="yOf(Math.min(maxP, Math.max(metrics.price, metrics.averageTotalCost)))"
             :x2="xOf(metrics.profitMaxQ)"
             :y2="300 - padB"
-            stroke="#64748b"
+            stroke="var(--econ-svg-muted-slate)"
             stroke-width="1.2"
             stroke-dasharray="4 3"
           />
@@ -400,7 +400,7 @@ function revealConsultant(id: string) {
             :cy="yOf(metrics.marginalCost)"
             r="4.5"
             fill="#e11d48"
-            stroke="#ffffff"
+            stroke="var(--econ-svg-point-stroke)"
             stroke-width="1.5"
           />
           <!-- Price Point on Demand -->
@@ -409,7 +409,7 @@ function revealConsultant(id: string) {
             :cy="yOf(metrics.price)"
             r="5"
             fill="#4f46e5"
-            stroke="#ffffff"
+            stroke="var(--econ-svg-point-stroke)"
             stroke-width="1.5"
           />
           <!-- Efficient Scale Dot (min ATC) -->
@@ -418,21 +418,21 @@ function revealConsultant(id: string) {
             :cy="yOf(metrics.minATC)"
             r="3.5"
             fill="#d97706"
-            stroke="#ffffff"
+            stroke="var(--econ-svg-point-stroke)"
             stroke-width="1.2"
           />
 
           <!-- Curve End Labels -->
-          <text :x="xOf(12.2)" :y="yOf(calcATC(12.2, F)) - 8" class="fill-amber-700 text-[11px] font-bold">
+          <text :x="xOf(12.2)" :y="yOf(calcATC(12.2, F)) - 8" class="fill-amber-700 dark:fill-amber-300 text-[11px] font-bold">
             ATC
           </text>
-          <text :x="xOf(12.2)" :y="yOf(calcMarginalCost(12.2)) - 6" class="fill-rose-700 text-[11px] font-bold">
+          <text :x="xOf(12.2)" :y="yOf(calcMarginalCost(12.2)) - 6" class="fill-rose-700 dark:fill-rose-300 text-[11px] font-bold">
             MC
           </text>
           <text
             :x="xOf(Math.min(12.8, A / firmCount - 1))"
             :y="yOf(Math.max(2, calcDemandPrice(Math.min(12.8, A / firmCount - 1), A, firmCount))) - 6"
-            class="fill-indigo-700 text-[11px] font-bold"
+            class="fill-indigo-700 dark:fill-indigo-300 text-[11px] font-bold"
           >
             D
           </text>
@@ -448,7 +448,7 @@ function revealConsultant(id: string) {
           <text
             :x="xOf(metrics.profitMaxQ) + 8"
             :y="yOf(metrics.price) - 6"
-            class="fill-indigo-800 text-[11px] font-bold"
+            class="fill-indigo-800 dark:fill-indigo-300 text-[11px] font-bold"
           >
             P*={{ round2(metrics.price) }}
           </text>
@@ -456,7 +456,7 @@ function revealConsultant(id: string) {
             v-if="metrics.regime === 'zero-profit'"
             :x="xOf(metrics.profitMaxQ) + 8"
             :y="yOf(metrics.price) + 12"
-            class="fill-emerald-700 text-[11px] font-bold"
+            class="fill-emerald-700 dark:fill-emerald-300 text-[11px] font-bold"
           >
             相切點 (P=ATC)
           </text>
@@ -465,31 +465,31 @@ function revealConsultant(id: string) {
             :x="xOf(metrics.profitMaxQ / 2)"
             :y="(yOf(metrics.price) + yOf(metrics.averageTotalCost)) / 2 + 4"
             text-anchor="middle"
-            :class="metrics.profit > 0 ? 'fill-emerald-800' : 'fill-rose-800'"
+            :class="metrics.profit > 0 ? 'fill-emerald-800 dark:fill-emerald-300' : 'fill-rose-800 dark:fill-rose-300'"
             class="text-[11px] font-bold"
           >
             {{ metrics.profit > 0 ? '經濟利潤' : '經濟虧損' }}
           </text>
         </svg>
 
-        <p class="text-xs text-slate-500 mt-2 leading-relaxed">
-          模型設定：單店需求 <code class="font-mono text-slate-700">P = 100/N − Q</code>、邊際收益
-          <code class="font-mono text-slate-700">MR = 100/N − 2Q</code>、總成本
-          <code class="font-mono text-slate-700">TC = 50 + Q²</code>。注意在長期均衡
-          <code class="font-mono text-slate-700">N* = 5</code> 時，需求曲線剛好與 ATC 曲線相切於
-          <code class="font-mono text-slate-700">Q* = 5</code>，且該點正好對齊下方
-          <code class="font-mono text-slate-700">MR = MC</code> 的交點！
+        <p class="text-xs text-slate-500 dark:text-stone-400 mt-2 leading-relaxed">
+          模型設定：單店需求 <code class="font-mono text-slate-700 dark:text-stone-300">P = 100/N − Q</code>、邊際收益
+          <code class="font-mono text-slate-700 dark:text-stone-300">MR = 100/N − 2Q</code>、總成本
+          <code class="font-mono text-slate-700 dark:text-stone-300">TC = 50 + Q²</code>。注意在長期均衡
+          <code class="font-mono text-slate-700 dark:text-stone-300">N* = 5</code> 時，需求曲線剛好與 ATC 曲線相切於
+          <code class="font-mono text-slate-700 dark:text-stone-300">Q* = 5</code>，且該點正好對齊下方
+          <code class="font-mono text-slate-700 dark:text-stone-300">MR = MC</code> 的交點！
         </p>
       </div>
     </div>
 
     <!-- Business Consultant Diagnosis Mini-Lab -->
-    <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-3">
+    <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-3">
       <div>
-        <h3 class="text-sm sm:text-base font-bold text-slate-900">
+        <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100">
           商業顧問急診室：根據價格與成本關係，診斷這家廠商該怎麼做？
         </h3>
-        <p class="text-xs text-slate-600 mt-0.5">
+        <p class="text-xs text-slate-600 dark:text-stone-400 mt-0.5">
           點選四種常見財務現況，先在心中判斷「它可能已達利潤極大嗎？處於長期均衡嗎？」，再點擊展開專業診斷。
         </p>
       </div>
@@ -507,19 +507,19 @@ function revealConsultant(id: string) {
         </UButton>
       </div>
 
-      <div class="rounded-xl border border-stone-200 bg-white p-4 space-y-3">
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-          <div class="rounded-lg bg-indigo-50/60 border border-indigo-100 p-2.5">
-            <span class="text-slate-500">目前售價 P</span>
-            <div class="font-mono text-base font-bold text-indigo-700">${{ activeConsultantCase.price }}</div>
+          <div class="rounded-lg bg-indigo-50/60 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 p-2.5">
+            <span class="text-slate-500 dark:text-stone-400">目前售價 P</span>
+            <div class="font-mono text-base font-bold text-indigo-700 dark:text-indigo-300">${{ activeConsultantCase.price }}</div>
           </div>
-          <div class="rounded-lg bg-rose-50/60 border border-rose-100 p-2.5">
-            <span class="text-slate-500">邊際成本 MC</span>
-            <div class="font-mono text-base font-bold text-rose-700">${{ activeConsultantCase.mc }}</div>
+          <div class="rounded-lg bg-rose-50/60 dark:bg-rose-950/35 border border-rose-100 dark:border-rose-900/60 p-2.5">
+            <span class="text-slate-500 dark:text-stone-400">邊際成本 MC</span>
+            <div class="font-mono text-base font-bold text-rose-700 dark:text-rose-300">${{ activeConsultantCase.mc }}</div>
           </div>
-          <div class="rounded-lg bg-amber-50/60 border border-amber-100 p-2.5">
-            <span class="text-slate-500">平均總成本 ATC</span>
-            <div class="font-mono text-base font-bold text-amber-700">${{ activeConsultantCase.atc }}</div>
+          <div class="rounded-lg bg-amber-50/60 dark:bg-amber-950/35 border border-amber-100 dark:border-amber-900/60 p-2.5">
+            <span class="text-slate-500 dark:text-stone-400">平均總成本 ATC</span>
+            <div class="font-mono text-base font-bold text-amber-700 dark:text-amber-300">${{ activeConsultantCase.atc }}</div>
           </div>
         </div>
 
@@ -542,8 +542,8 @@ function revealConsultant(id: string) {
               {{ activeConsultantCase.isLongRunEq ? '處於長期均衡' : '尚未達長期均衡' }}
             </UBadge>
           </div>
-          <p class="text-slate-700 leading-relaxed">{{ activeConsultantCase.advice }}</p>
-          <p class="text-slate-600 leading-relaxed">{{ activeConsultantCase.longRunDynamics }}</p>
+          <p class="text-slate-700 dark:text-stone-300 leading-relaxed">{{ activeConsultantCase.advice }}</p>
+          <p class="text-slate-600 dark:text-stone-400 leading-relaxed">{{ activeConsultantCase.longRunDynamics }}</p>
         </div>
       </div>
     </div>

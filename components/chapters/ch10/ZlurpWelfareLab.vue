@@ -42,7 +42,7 @@ const barW = barSlot * 0.62
 <template>
   <section
     id="sec-zlurp"
-    class="bg-white border border-stone-200 rounded-2xl shadow-sm p-4 sm:p-6 space-y-5"
+    class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-sm p-4 sm:p-6 space-y-5"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -52,7 +52,7 @@ const barW = barSlot * 0.62
             {{ result.deadweightLoss === 0 ? '已達社會總剩餘最大值 ($4.50)' : `存在無謂損失 $${result.deadweightLoss.toFixed(2)}` }}
           </UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           實戰沙盒：胡村（Whoville）Zlurp 飲料與外部性福利試算
         </h2>
       </div>
@@ -67,8 +67,8 @@ const barW = barSlot * 0.62
       </UButton>
     </div>
 
-    <div class="rounded-xl border-l-4 border-rose-400 bg-rose-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 mb-1">
+    <div class="rounded-xl border-l-4 border-rose-400 bg-rose-50/50 dark:bg-rose-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300 mb-1">
         背景故事 · 個人自願減量 vs. 市長開徵矯正稅
       </div>
       在胡村，每位居民都熱愛喝清涼的 Zlurp 飲料：第 1 到第 5 瓶的願付價格依序為 <strong>$5、$4、$3、$2、$1</strong>。
@@ -107,11 +107,11 @@ const barW = barSlot * 0.62
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <!-- Controls + KPIs -->
       <div class="lg:col-span-5 space-y-4 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-3">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-3">
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-xs sm:text-sm">
-              <span class="font-semibold text-indigo-800">每瓶矯正稅（Tax per bottle）</span>
-              <span class="font-mono font-bold text-indigo-700">${{ tax.toFixed(2) }}</span>
+              <span class="font-semibold text-indigo-800 dark:text-indigo-300">每瓶矯正稅（Tax per bottle）</span>
+              <span class="font-mono font-bold text-indigo-700 dark:text-indigo-300">${{ tax.toFixed(2) }}</span>
             </div>
             <USlider
               v-model="tax"
@@ -121,43 +121,43 @@ const barW = barSlot * 0.62
               color="primary"
               @update:model-value="voluntaryReduction = 0; emit('complete')"
             />
-            <p class="text-xs text-slate-500">
+            <p class="text-xs text-slate-500 dark:text-stone-400">
               目前零售價 = 私人成本 ${{ ZLURP_PRIVATE_COST.toFixed(2) }} + 稅 ${{ tax.toFixed(2) }} =
-              <strong class="text-slate-800">${{ result.pricePaid.toFixed(2) }}</strong>
+              <strong class="text-slate-800 dark:text-stone-200">${{ result.pricePaid.toFixed(2) }}</strong>
             </p>
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
-          <div class="rounded-xl border border-stone-200 bg-white p-3">
-            <div class="text-xs text-slate-500">每人消費瓶數</div>
-            <div class="text-lg font-bold font-mono text-slate-900">{{ result.quantity }} 瓶</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+            <div class="text-xs text-slate-500 dark:text-stone-400">每人消費瓶數</div>
+            <div class="text-lg font-bold font-mono text-slate-900 dark:text-stone-100">{{ result.quantity }} 瓶</div>
           </div>
-          <div class="rounded-xl border border-indigo-200 bg-indigo-50/40 p-3">
-            <div class="text-xs text-indigo-800">消費者剩餘（CS）</div>
-            <div class="text-lg font-bold font-mono text-indigo-700">${{ result.consumerSurplus.toFixed(2) }}</div>
+          <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/30 p-3">
+            <div class="text-xs text-indigo-800 dark:text-indigo-300">消費者剩餘（CS）</div>
+            <div class="text-lg font-bold font-mono text-indigo-700 dark:text-indigo-300">${{ result.consumerSurplus.toFixed(2) }}</div>
           </div>
-          <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-3">
-            <div class="text-xs text-rose-800">外部污染成本</div>
-            <div class="text-lg font-bold font-mono text-rose-700">-${{ result.externalCost.toFixed(2) }}</div>
+          <div class="rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/40 dark:bg-rose-950/30 p-3">
+            <div class="text-xs text-rose-800 dark:text-rose-300">外部污染成本</div>
+            <div class="text-lg font-bold font-mono text-rose-700 dark:text-rose-300">-${{ result.externalCost.toFixed(2) }}</div>
           </div>
-          <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-3">
-            <div class="text-xs text-amber-800">政府稅收</div>
-            <div class="text-lg font-bold font-mono text-amber-700">+${{ result.taxRevenue.toFixed(2) }}</div>
+          <div class="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/40 dark:bg-amber-950/30 p-3">
+            <div class="text-xs text-amber-800 dark:text-amber-300">政府稅收</div>
+            <div class="text-lg font-bold font-mono text-amber-700 dark:text-amber-300">+${{ result.taxRevenue.toFixed(2) }}</div>
           </div>
         </div>
 
         <div
           class="rounded-xl border p-3.5 flex items-center justify-between"
-          :class="result.deadweightLoss === 0 ? 'border-emerald-300 bg-emerald-50/60' : 'border-stone-200 bg-stone-50'"
+          :class="result.deadweightLoss === 0 ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50/60 dark:bg-emerald-950/35' : 'border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/60'"
         >
           <div>
-            <div class="text-xs font-semibold text-slate-600">每人社會總剩餘（CS + 稅收 − 外部成本）</div>
-            <div class="text-xs text-slate-500">社會最適最大值為 ${{ result.optimalTotalSurplus.toFixed(2) }}</div>
+            <div class="text-xs font-semibold text-slate-600 dark:text-stone-400">每人社會總剩餘（CS + 稅收 − 外部成本）</div>
+            <div class="text-xs text-slate-500 dark:text-stone-400">社會最適最大值為 ${{ result.optimalTotalSurplus.toFixed(2) }}</div>
           </div>
           <div
             class="text-2xl font-bold font-mono"
-            :class="result.deadweightLoss === 0 ? 'text-emerald-700' : 'text-slate-900'"
+            :class="result.deadweightLoss === 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-900 dark:text-stone-100'"
           >
             ${{ result.totalSurplus.toFixed(2) }}
           </div>
@@ -166,15 +166,15 @@ const barW = barSlot * 0.62
 
       <!-- Step Demand Bar SVG -->
       <div class="lg:col-span-7 space-y-3 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
           <svg viewBox="0 0 380 230" class="w-full h-auto max-w-full select-none" role="img" aria-label="胡村 Zlurp 飲料階梯願付價格與成本圖">
-            <line :x1="pad.left" :y1="pad.top" :x2="pad.left" :y2="pad.top + plotH" stroke="#475569" stroke-width="1.5" />
-            <line :x1="pad.left" :y1="pad.top + plotH" :x2="pad.left + plotW" :y2="pad.top + plotH" stroke="#475569" stroke-width="1.5" />
+            <line :x1="pad.left" :y1="pad.top" :x2="pad.left" :y2="pad.top + plotH" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+            <line :x1="pad.left" :y1="pad.top + plotH" :x2="pad.left + plotW" :y2="pad.top + plotH" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
 
             <!-- Y axis ticks -->
             <g v-for="tick in [1, 2, 3, 4, 5]" :key="tick">
-              <line :x1="pad.left - 4" :y1="toY(tick)" :x2="pad.left + plotW" :y2="toY(tick)" stroke="#e2e8f0" stroke-width="1" />
-              <text :x="pad.left - 8" :y="toY(tick) + 4" text-anchor="end" font-size="11" fill="#64748b">${{ tick }}</text>
+              <line :x1="pad.left - 4" :y1="toY(tick)" :x2="pad.left + plotW" :y2="toY(tick)" stroke="var(--econ-svg-grid-slate)" stroke-width="1" />
+              <text :x="pad.left - 8" :y="toY(tick) + 4" text-anchor="end" font-size="11" fill="var(--econ-svg-muted-slate)">${{ tick }}</text>
             </g>
 
             <!-- Bars for each bottle -->
@@ -209,7 +209,7 @@ const barW = barSlot * 0.62
                 :y="pad.top + plotH + 16"
                 text-anchor="middle"
                 font-size="11"
-                fill="#334155"
+                fill="var(--econ-svg-text)"
               >
                 第 {{ row.bottle }} 瓶
               </text>
@@ -221,7 +221,7 @@ const barW = barSlot * 0.62
               :x2="pad.left + plotW" :y2="toY(ZLURP_PRIVATE_COST)"
               stroke="#d97706" stroke-width="2" stroke-dasharray="5,3"
             />
-            <text :x="pad.left + plotW - 2" :y="toY(ZLURP_PRIVATE_COST) - 4" text-anchor="end" font-size="11" font-weight="600" fill="#b45309">
+            <text :x="pad.left + plotW - 2" :y="toY(ZLURP_PRIVATE_COST) - 4" text-anchor="end" font-size="11" font-weight="600" fill="var(--econ-svg-amber-text)">
               私人成本 $1.50
             </text>
 

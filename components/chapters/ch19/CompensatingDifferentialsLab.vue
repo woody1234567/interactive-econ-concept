@@ -74,7 +74,7 @@ const unpleasantSupplyLine = computed(() => ({
 <template>
   <section
     id="sec-compensating"
-    class="bg-white border border-stone-200 rounded-2xl shadow-sm p-4 sm:p-6 space-y-5"
+    class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-sm p-4 sm:p-6 space-y-5"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -82,7 +82,7 @@ const unpleasantSupplyLine = computed(() => ({
           <UBadge color="primary" variant="subtle" size="sm">核心概念 · 薪資差異的起點</UBadge>
           <UBadge color="warning" variant="soft" size="sm">互動雙市場模擬</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           為何辛苦工作薪水高？補償性工資差異（Compensating Differentials）
         </h2>
       </div>
@@ -98,8 +98,8 @@ const unpleasantSupplyLine = computed(() => ({
     </div>
 
     <!-- Opening hook & zero-prerequisite recap -->
-    <div class="rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 space-y-2">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800">
+    <div class="rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300 space-y-2">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
         背景故事 · 醫師、警察、廚師與海濱小鎮的暑假打工
       </div>
       <p>
@@ -113,7 +113,7 @@ const unpleasantSupplyLine = computed(() => ({
 
     <!-- Job pair presets -->
     <div class="space-y-2">
-      <div class="text-xs font-semibold text-slate-600">切換真實職業對照組：</div>
+      <div class="text-xs font-semibold text-slate-600 dark:text-stone-400">切換真實職業對照組：</div>
       <div class="flex flex-wrap gap-2">
         <UButton
           v-for="preset in COMPENSATING_PRESETS"
@@ -126,15 +126,15 @@ const unpleasantSupplyLine = computed(() => ({
           {{ preset.pleasantJob }} vs. {{ preset.unpleasantJob }}
         </UButton>
       </div>
-      <p class="text-xs sm:text-sm text-slate-600 bg-stone-50 border border-stone-200 rounded-lg px-3 py-2">
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-stone-400 bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-800 rounded-lg px-3 py-2">
         {{ activePreset.nonmonetaryNote }}
       </p>
     </div>
 
     <!-- Slider control -->
-    <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 space-y-3">
+    <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <label class="text-xs sm:text-sm font-semibold text-slate-800">
+        <label class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-stone-200">
           工作「非金錢不適感／辛苦與危險落差」（調整兩市場勞動供給）
         </label>
         <UBadge color="warning" variant="solid" size="sm">
@@ -149,7 +149,7 @@ const unpleasantSupplyLine = computed(() => ({
         color="warning"
         @update:model-value="onSliderInput"
       />
-      <div class="flex justify-between text-xs text-slate-500">
+      <div class="flex justify-between text-xs text-slate-500 dark:text-stone-400">
         <span>$0（工作條件完全相同）</span>
         <span>$10（中等落差）</span>
         <span>$20（極度高危／高壓）</span>
@@ -159,9 +159,9 @@ const unpleasantSupplyLine = computed(() => ({
     <!-- Dual SVG Labor Markets -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <!-- Pleasant Job Market -->
-      <div class="min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4 space-y-2">
+      <div class="min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4 space-y-2">
         <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm font-bold text-emerald-800">
+          <h3 class="text-sm font-bold text-emerald-800 dark:text-emerald-300">
             輕鬆／理想工作：{{ activePreset.pleasantJob }}
           </h3>
           <UBadge color="success" variant="subtle" size="sm">
@@ -170,10 +170,10 @@ const unpleasantSupplyLine = computed(() => ({
         </div>
         <svg viewBox="0 0 320 220" class="w-full h-auto max-w-full select-none">
           <!-- Axes -->
-          <line x1="42" y1="186" x2="300" y2="186" stroke="#64748b" stroke-width="1.5" />
-          <line x1="42" y1="186" x2="42" y2="18" stroke="#64748b" stroke-width="1.5" />
-          <text x="12" y="24" class="fill-slate-600 text-[11px] font-semibold">時薪</text>
-          <text x="258" y="206" class="fill-slate-600 text-[11px] font-semibold">勞動量 L</text>
+          <line x1="42" y1="186" x2="300" y2="186" stroke="var(--econ-svg-muted-slate)" stroke-width="1.5" />
+          <line x1="42" y1="186" x2="42" y2="18" stroke="var(--econ-svg-muted-slate)" stroke-width="1.5" />
+          <text x="12" y="24" class="fill-slate-600 dark:fill-stone-300 text-[11px] font-semibold">時薪</text>
+          <text x="258" y="206" class="fill-slate-600 dark:fill-stone-300 text-[11px] font-semibold">勞動量 L</text>
 
           <!-- Baseline supply (dashed) -->
           <line
@@ -181,7 +181,7 @@ const unpleasantSupplyLine = computed(() => ({
             :y1="baseSupplyLine.y1"
             :x2="baseSupplyLine.x2"
             :y2="baseSupplyLine.y2"
-            stroke="#94a3b8"
+            stroke="var(--econ-svg-muted-slate)"
             stroke-width="1.5"
             stroke-dasharray="4 4"
           />
@@ -195,7 +195,7 @@ const unpleasantSupplyLine = computed(() => ({
             stroke="#4f46e5"
             stroke-width="2.5"
           />
-          <text :x="demandLine.x2 - 18" :y="demandLine.y2 - 6" class="fill-indigo-700 text-[11px] font-bold">D</text>
+          <text :x="demandLine.x2 - 18" :y="demandLine.y2 - 6" class="fill-indigo-700 dark:fill-indigo-300 text-[11px] font-bold">D</text>
 
           <!-- Shifted Supply (Rightward / Lower) -->
           <line
@@ -206,7 +206,7 @@ const unpleasantSupplyLine = computed(() => ({
             stroke="#059669"
             stroke-width="2.5"
           />
-          <text :x="pleasantSupplyLine.x2 - 22" :y="pleasantSupplyLine.y2 + 14" class="fill-emerald-700 text-[11px] font-bold">
+          <text :x="pleasantSupplyLine.x2 - 22" :y="pleasantSupplyLine.y2 + 14" class="fill-emerald-700 dark:fill-emerald-300 text-[11px] font-bold">
             S (多)
           </text>
 
@@ -235,22 +235,22 @@ const unpleasantSupplyLine = computed(() => ({
             r="5"
             fill="#059669"
           />
-          <text x="6" :y="mapY(result.pleasant.wage) + 4" class="fill-emerald-800 text-[11px] font-bold">
+          <text x="6" :y="mapY(result.pleasant.wage) + 4" class="fill-emerald-800 dark:fill-emerald-300 text-[11px] font-bold">
             ${{ result.pleasant.wage }}
           </text>
-          <text :x="mapX(result.pleasant.employment) - 10" y="201" class="fill-emerald-800 text-[11px] font-bold">
+          <text :x="mapX(result.pleasant.employment) - 10" y="201" class="fill-emerald-800 dark:fill-emerald-300 text-[11px] font-bold">
             {{ result.pleasant.employment }}
           </text>
         </svg>
-        <p class="text-xs text-slate-600">
+        <p class="text-xs text-slate-600 dark:text-stone-400">
           工作環境愈輕鬆愉快，願意應徵的人愈多，勞動供給線<strong>向右移</strong>，拉低均衡工資。
         </p>
       </div>
 
       <!-- Unpleasant Job Market -->
-      <div class="min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4 space-y-2">
+      <div class="min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4 space-y-2">
         <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm font-bold text-rose-800">
+          <h3 class="text-sm font-bold text-rose-800 dark:text-rose-300">
             辛苦／高壓工作：{{ activePreset.unpleasantJob }}
           </h3>
           <UBadge color="error" variant="subtle" size="sm">
@@ -259,10 +259,10 @@ const unpleasantSupplyLine = computed(() => ({
         </div>
         <svg viewBox="0 0 320 220" class="w-full h-auto max-w-full select-none">
           <!-- Axes -->
-          <line x1="42" y1="186" x2="300" y2="186" stroke="#64748b" stroke-width="1.5" />
-          <line x1="42" y1="186" x2="42" y2="18" stroke="#64748b" stroke-width="1.5" />
-          <text x="12" y="24" class="fill-slate-600 text-[11px] font-semibold">時薪</text>
-          <text x="258" y="206" class="fill-slate-600 text-[11px] font-semibold">勞動量 L</text>
+          <line x1="42" y1="186" x2="300" y2="186" stroke="var(--econ-svg-muted-slate)" stroke-width="1.5" />
+          <line x1="42" y1="186" x2="42" y2="18" stroke="var(--econ-svg-muted-slate)" stroke-width="1.5" />
+          <text x="12" y="24" class="fill-slate-600 dark:fill-stone-300 text-[11px] font-semibold">時薪</text>
+          <text x="258" y="206" class="fill-slate-600 dark:fill-stone-300 text-[11px] font-semibold">勞動量 L</text>
 
           <!-- Baseline supply (dashed) -->
           <line
@@ -270,7 +270,7 @@ const unpleasantSupplyLine = computed(() => ({
             :y1="baseSupplyLine.y1"
             :x2="baseSupplyLine.x2"
             :y2="baseSupplyLine.y2"
-            stroke="#94a3b8"
+            stroke="var(--econ-svg-muted-slate)"
             stroke-width="1.5"
             stroke-dasharray="4 4"
           />
@@ -284,7 +284,7 @@ const unpleasantSupplyLine = computed(() => ({
             stroke="#4f46e5"
             stroke-width="2.5"
           />
-          <text :x="demandLine.x2 - 18" :y="demandLine.y2 - 6" class="fill-indigo-700 text-[11px] font-bold">D</text>
+          <text :x="demandLine.x2 - 18" :y="demandLine.y2 - 6" class="fill-indigo-700 dark:fill-indigo-300 text-[11px] font-bold">D</text>
 
           <!-- Shifted Supply (Leftward / Higher) -->
           <line
@@ -295,7 +295,7 @@ const unpleasantSupplyLine = computed(() => ({
             stroke="#e11d48"
             stroke-width="2.5"
           />
-          <text :x="unpleasantSupplyLine.x2 - 22" :y="Math.max(24, unpleasantSupplyLine.y2 - 6)" class="fill-rose-700 text-[11px] font-bold">
+          <text :x="unpleasantSupplyLine.x2 - 22" :y="Math.max(24, unpleasantSupplyLine.y2 - 6)" class="fill-rose-700 dark:fill-rose-300 text-[11px] font-bold">
             S (少)
           </text>
 
@@ -324,14 +324,14 @@ const unpleasantSupplyLine = computed(() => ({
             r="5"
             fill="#e11d48"
           />
-          <text x="6" :y="mapY(result.unpleasant.wage) + 4" class="fill-rose-800 text-[11px] font-bold">
+          <text x="6" :y="mapY(result.unpleasant.wage) + 4" class="fill-rose-800 dark:fill-rose-300 text-[11px] font-bold">
             ${{ result.unpleasant.wage }}
           </text>
-          <text :x="mapX(result.unpleasant.employment) - 10" y="201" class="fill-rose-800 text-[11px] font-bold">
+          <text :x="mapX(result.unpleasant.employment) - 10" y="201" class="fill-rose-800 dark:fill-rose-300 text-[11px] font-bold">
             {{ result.unpleasant.employment }}
           </text>
         </svg>
-        <p class="text-xs text-slate-600">
+        <p class="text-xs text-slate-600 dark:text-stone-400">
           工作愈危險、吵雜或傷身，願意應徵的人愈少，勞動供給線<strong>向左移</strong>，推升均衡工資。
         </p>
       </div>
@@ -339,21 +339,21 @@ const unpleasantSupplyLine = computed(() => ({
 
     <!-- KPI summary -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-      <div class="rounded-xl border border-stone-200 bg-stone-50 p-3">
-        <div class="text-xs text-slate-500">補償性工資差異（時薪差額）</div>
-        <div class="text-xl font-bold text-amber-700 mt-0.5">
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/60 p-3">
+        <div class="text-xs text-slate-500 dark:text-stone-400">補償性工資差異（時薪差額）</div>
+        <div class="text-xl font-bold text-amber-700 dark:text-amber-300 mt-0.5">
           +${{ result.wageDifferential }} / hr
         </div>
       </div>
-      <div class="rounded-xl border border-stone-200 bg-stone-50 p-3">
-        <div class="text-xs text-slate-500">{{ activePreset.pleasantJob }} 均衡人數</div>
-        <div class="text-xl font-bold text-emerald-700 mt-0.5">
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/60 p-3">
+        <div class="text-xs text-slate-500 dark:text-stone-400">{{ activePreset.pleasantJob }} 均衡人數</div>
+        <div class="text-xl font-bold text-emerald-700 dark:text-emerald-300 mt-0.5">
           {{ result.pleasant.employment }} 人
         </div>
       </div>
-      <div class="rounded-xl border border-stone-200 bg-stone-50 p-3">
-        <div class="text-xs text-slate-500">{{ activePreset.unpleasantJob }} 均衡人數</div>
-        <div class="text-xl font-bold text-rose-700 mt-0.5">
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/60 p-3">
+        <div class="text-xs text-slate-500 dark:text-stone-400">{{ activePreset.unpleasantJob }} 均衡人數</div>
+        <div class="text-xl font-bold text-rose-700 dark:text-rose-300 mt-0.5">
           {{ result.unpleasant.employment }} 人
         </div>
       </div>

@@ -58,14 +58,14 @@ const resetDefaults = () => {
 <template>
   <section
     id="sec-welfare-cost"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-5"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-5"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
-        <div class="text-xs font-bold uppercase tracking-wider text-rose-600 mb-1">
+        <div class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-1">
           福利經濟學 · 社會最適產量與無謂損失
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           3. 獨佔的社會福利代價：無謂損失（Deadweight Loss）
         </h2>
       </div>
@@ -81,8 +81,8 @@ const resetDefaults = () => {
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="rounded-xl border-l-4 border-rose-400 bg-rose-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 mb-1">
+    <div class="rounded-xl border-l-4 border-rose-400 bg-rose-50/50 dark:bg-rose-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300 mb-1">
         背景故事 · 獨佔就像一位「私人的徵稅官」
       </div>
       獨佔者把售價訂得高於邊際成本，讓消費者多付錢、廠商大賺一筆。但如果把消費者與廠商的福利加總起來看，獨佔利潤其實只是「錢從買家口袋移到賣家口袋」，並沒有讓社會大餅縮水！真正的問題在於：因為定價太高，有一群明明願意出高於邊際成本的顧客乾脆不買了——這些「本該成交卻被嚇跑的互利交易」，就是讓社會大餅縮水的<strong>無謂損失（Deadweight Loss）</strong>。
@@ -91,44 +91,44 @@ const resetDefaults = () => {
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <!-- Controls & Metrics -->
       <div class="lg:col-span-5 space-y-4 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-3.5 space-y-3">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-3.5 space-y-3">
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-xs sm:text-sm">
-              <span class="font-semibold text-slate-700">需求截距（最高願付價）</span>
-              <span class="font-bold text-indigo-700">{{ formatCh15Currency(demandIntercept) }}</span>
+              <span class="font-semibold text-slate-700 dark:text-stone-300">需求截距（最高願付價）</span>
+              <span class="font-bold text-indigo-700 dark:text-indigo-300">{{ formatCh15Currency(demandIntercept) }}</span>
             </div>
             <USlider v-model="demandIntercept" :min="70" :max="110" :step="5" color="primary" @update:model-value="markDone" />
           </div>
 
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-xs sm:text-sm">
-              <span class="font-semibold text-slate-700">邊際成本 MC</span>
-              <span class="font-bold text-amber-700">{{ formatCh15Currency(mc) }}</span>
+              <span class="font-semibold text-slate-700 dark:text-stone-300">邊際成本 MC</span>
+              <span class="font-bold text-amber-700 dark:text-amber-300">{{ formatCh15Currency(mc) }}</span>
             </div>
             <USlider v-model="mc" :min="10" :max="50" :step="5" color="warning" @update:model-value="markDone" />
           </div>
 
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-xs sm:text-sm">
-              <span class="font-semibold text-slate-700">檢視第 Q 單位的價值 vs. 成本</span>
-              <span class="font-bold text-emerald-700">Q = {{ probeQ }}</span>
+              <span class="font-semibold text-slate-700 dark:text-stone-300">檢視第 Q 單位的價值 vs. 成本</span>
+              <span class="font-bold text-emerald-700 dark:text-emerald-300">Q = {{ probeQ }}</span>
             </div>
             <USlider v-model="probeQ" :min="10" :max="95" :step="5" color="success" @update:model-value="markDone" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <div class="rounded-xl border border-indigo-200 bg-indigo-50/40 p-2.5">
-            <div class="text-xs text-indigo-700">消費者剩餘 CS</div>
-            <div class="text-base font-bold text-indigo-800 mt-0.5">{{ formatCh15Currency(res.monopolyCS) }}</div>
+          <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/30 p-2.5">
+            <div class="text-xs text-indigo-700 dark:text-indigo-300">消費者剩餘 CS</div>
+            <div class="text-base font-bold text-indigo-800 dark:text-indigo-300 mt-0.5">{{ formatCh15Currency(res.monopolyCS) }}</div>
           </div>
-          <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-2.5">
-            <div class="text-xs text-emerald-700">獨佔利潤 PS</div>
-            <div class="text-base font-bold text-emerald-800 mt-0.5">{{ formatCh15Currency(res.monopolyPSGross) }}</div>
+          <div class="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/30 p-2.5">
+            <div class="text-xs text-emerald-700 dark:text-emerald-300">獨佔利潤 PS</div>
+            <div class="text-base font-bold text-emerald-800 dark:text-emerald-300 mt-0.5">{{ formatCh15Currency(res.monopolyPSGross) }}</div>
           </div>
-          <div class="rounded-xl border border-rose-200 bg-rose-50/50 p-2.5">
-            <div class="text-xs text-rose-700">無謂損失 DWL</div>
-            <div class="text-base font-bold text-rose-700 mt-0.5">{{ formatCh15Currency(res.deadweightLoss) }}</div>
+          <div class="rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/50 dark:bg-rose-950/30 p-2.5">
+            <div class="text-xs text-rose-700 dark:text-rose-300">無謂損失 DWL</div>
+            <div class="text-base font-bold text-rose-700 dark:text-rose-300 mt-0.5">{{ formatCh15Currency(res.deadweightLoss) }}</div>
           </div>
         </div>
 
@@ -149,8 +149,8 @@ const resetDefaults = () => {
 
       <!-- SVG Welfare Diagram -->
       <div class="lg:col-span-7 space-y-3 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 mb-2">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-stone-400 mb-2">
             <span>獨佔產量 Q_M = {{ res.monopolyQ }} ｜ 社會最適 Q_eff = {{ res.competitiveQ }}</span>
             <span>競爭總剩餘 = {{ formatCh15Currency(res.competitiveCS) }}</span>
           </div>
@@ -168,9 +168,9 @@ const resetDefaults = () => {
             <polygon :points="dwlPolygon" fill="#f43f5e" fill-opacity="0.32" />
 
             <!-- Axes -->
-            <line :x1="sBox.left" :y1="sBox.top" :x2="sBox.left" :y2="sBox.bottom" stroke="#475569" stroke-width="1.5" />
-            <line :x1="sBox.left" :y1="sBox.bottom" :x2="sBox.right" :y2="sBox.bottom" stroke="#475569" stroke-width="1.5" />
-            <text :x="(sBox.left + sBox.right) / 2" y="252" text-anchor="middle" class="fill-slate-600 text-[11px] font-semibold">產量 Q</text>
+            <line :x1="sBox.left" :y1="sBox.top" :x2="sBox.left" :y2="sBox.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+            <line :x1="sBox.left" :y1="sBox.bottom" :x2="sBox.right" :y2="sBox.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+            <text :x="(sBox.left + sBox.right) / 2" y="252" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[11px] font-semibold">產量 Q</text>
 
             <!-- Curves -->
             <line :x1="mapX(0)" :y1="mapY(res.a)" :x2="mapX(res.a)" :y2="mapY(0)" stroke="#2563eb" stroke-width="2.5" />
@@ -182,26 +182,26 @@ const resetDefaults = () => {
             <line :x1="mapX(res.competitiveQ)" :y1="mapY(res.mc)" :x2="mapX(res.competitiveQ)" :y2="sBox.bottom" stroke="#059669" stroke-dasharray="4 3" />
 
             <!-- Probe Q line -->
-            <line :x1="mapX(probeQ)" :y1="mapY(Math.max(probeWtp, res.mc))" :x2="mapX(probeQ)" :y2="sBox.bottom" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="2 2" />
-            <circle :cx="mapX(probeQ)" :cy="mapY(probeWtp)" r="4.5" fill="#0f172a" />
+            <line :x1="mapX(probeQ)" :y1="mapY(Math.max(probeWtp, res.mc))" :x2="mapX(probeQ)" :y2="sBox.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.5" stroke-dasharray="2 2" />
+            <circle :cx="mapX(probeQ)" :cy="mapY(probeWtp)" r="4.5" fill="var(--econ-svg-text)" />
 
             <!-- Area Labels -->
-            <text :x="mapX(res.monopolyQ * 0.35)" :y="mapY((res.a + res.monopolyP) / 2 + 2)" class="fill-indigo-800 text-[11px] font-bold">CS</text>
-            <text :x="mapX(res.monopolyQ * 0.42)" :y="mapY((res.monopolyP + res.mc) / 2 - 2)" class="fill-emerald-800 text-[11px] font-bold">獨佔利潤</text>
-            <text :x="mapX(res.monopolyQ + (res.competitiveQ - res.monopolyQ) * 0.25)" :y="mapY(res.mc + (res.monopolyP - res.mc) * 0.35)" class="fill-rose-800 text-[11px] font-bold">DWL</text>
+            <text :x="mapX(res.monopolyQ * 0.35)" :y="mapY((res.a + res.monopolyP) / 2 + 2)" class="fill-indigo-800 dark:fill-indigo-300 text-[11px] font-bold">CS</text>
+            <text :x="mapX(res.monopolyQ * 0.42)" :y="mapY((res.monopolyP + res.mc) / 2 - 2)" class="fill-emerald-800 dark:fill-emerald-300 text-[11px] font-bold">獨佔利潤</text>
+            <text :x="mapX(res.monopolyQ + (res.competitiveQ - res.monopolyQ) * 0.25)" :y="mapY(res.mc + (res.monopolyP - res.mc) * 0.35)" class="fill-rose-800 dark:fill-rose-300 text-[11px] font-bold">DWL</text>
 
             <!-- Axis markers -->
-            <text :x="mapX(res.monopolyQ)" :y="sBox.bottom + 14" text-anchor="middle" class="fill-indigo-700 text-[10px] font-bold">Q_M={{ res.monopolyQ }}</text>
-            <text :x="mapX(res.competitiveQ)" :y="sBox.bottom + 14" text-anchor="middle" class="fill-emerald-700 text-[10px] font-bold">Q_eff={{ res.competitiveQ }}</text>
-            <text :x="sBox.left - 6" :y="mapY(res.monopolyP) + 4" text-anchor="end" class="fill-indigo-700 text-[10px] font-bold">${{ res.monopolyP }}</text>
-            <text :x="sBox.left - 6" :y="mapY(res.mc) + 4" text-anchor="end" class="fill-amber-700 text-[10px] font-bold">${{ res.mc }}</text>
+            <text :x="mapX(res.monopolyQ)" :y="sBox.bottom + 14" text-anchor="middle" class="fill-indigo-700 dark:fill-indigo-300 text-[10px] font-bold">Q_M={{ res.monopolyQ }}</text>
+            <text :x="mapX(res.competitiveQ)" :y="sBox.bottom + 14" text-anchor="middle" class="fill-emerald-700 dark:fill-emerald-300 text-[10px] font-bold">Q_eff={{ res.competitiveQ }}</text>
+            <text :x="sBox.left - 6" :y="mapY(res.monopolyP) + 4" text-anchor="end" class="fill-indigo-700 dark:fill-indigo-300 text-[10px] font-bold">${{ res.monopolyP }}</text>
+            <text :x="sBox.left - 6" :y="mapY(res.mc) + 4" text-anchor="end" class="fill-amber-700 dark:fill-amber-300 text-[10px] font-bold">${{ res.mc }}</text>
           </svg>
         </div>
 
         <!-- Rent-seeking toggle card -->
-        <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-3.5 space-y-2">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-3.5 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs sm:text-sm font-bold text-slate-800">迷思檢驗：獨佔利潤本身算不算社會損失？</span>
+            <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-stone-200">迷思檢驗：獨佔利潤本身算不算社會損失？</span>
             <UButton
               size="xs"
               :color="rentSeekingMode ? 'error' : 'primary'"
@@ -211,7 +211,7 @@ const resetDefaults = () => {
               {{ rentSeekingMode ? '切回一般移轉情況' : '加入「遊說護航成本」例外' }}
             </UButton>
           </div>
-          <p class="text-xs text-slate-700 leading-relaxed">
+          <p class="text-xs text-slate-700 dark:text-stone-300 leading-relaxed">
             <template v-if="!rentSeekingMode">
               <strong>原則上不算</strong>：在經濟效率分析中，獨佔利潤只是把原本屬於消費者的剩餘移轉給廠商股東，並未減少總剩餘；真正縮小經濟大餅的是產量不足造成的<strong>無謂損失（DWL）</strong>。
             </template>

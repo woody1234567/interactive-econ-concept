@@ -85,7 +85,7 @@ const dwlMultiple = computed(() =>
 <template>
   <section
     id="sec-laffer-curve"
-    class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-5"
+    class="scroll-mt-24 rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-5"
   >
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
@@ -93,10 +93,10 @@ const dwlMultiple = computed(() =>
         <div class="flex items-center gap-2 mb-1">
           <UBadge color="success" variant="subtle" size="sm">進階動態 · 平方法則與拉弗曲線</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           稅率越高，稅收越多嗎？平方法則與拉弗曲線（Deadweight Loss &amp; the Laffer Curve）
         </h2>
-        <p class="mt-1 text-sm text-slate-600">
+        <p class="mt-1 text-sm text-slate-600 dark:text-stone-400">
           把稅額調高為原本的 2 倍，無謂損失會變成幾倍？政府稅收又會在哪個臨界點開始「越加稅、收越少」？
         </p>
       </div>
@@ -113,17 +113,17 @@ const dwlMultiple = computed(() =>
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+    <div class="rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
         背景故事 · 餐巾紙上的靈感與「拍完四部片就停工」
       </div>
       1974 年，經濟學家 Arthur Laffer 在華盛頓一家餐廳的餐巾紙上畫出一條倒 U 形曲線，提出驚人觀點：當稅率高到極端時，減稅反而可能讓政府稅收增加。這條<strong>拉弗曲線（Laffer Curve）</strong>深深打動了美國總統雷根（Ronald Reagan）——雷根年輕時在好萊塢拍電影，二戰期間最高邊際所得稅率曾高達 90%，「我們只要拍完四部片就衝上最高稅率級距，於是大家索性停工去鄉下度假！」高稅率逼退了市場活動，讓稅基大幅萎縮，這也是<strong>供給面經濟學（Supply-Side Economics）</strong>的核心洞見。
     </div>
 
     <!-- Tax Slider & Quadratic Presets -->
-    <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-3">
+    <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-sm font-semibold text-slate-800">
+        <span class="text-sm font-semibold text-slate-800 dark:text-stone-200">
           調整每單位稅額 T（模型：Qˢ = 2P，Qᴰ = 300 − P）
         </span>
         <div class="flex items-center gap-2">
@@ -150,14 +150,14 @@ const dwlMultiple = computed(() =>
     <!-- 3 Synchronized SVG Charts -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
       <!-- Chart 1: Market Wedge -->
-      <div class="min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 space-y-1.5">
-        <div class="text-xs font-bold text-slate-800">1. 市場供需與稅收／無謂損失面積</div>
+      <div class="min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 space-y-1.5">
+        <div class="text-xs font-bold text-slate-800 dark:text-stone-200">1. 市場供需與稅收／無謂損失面積</div>
         <svg viewBox="0 0 320 210" class="w-full h-auto max-w-full select-none" role="img" aria-label="市場供需與稅收無謂損失圖">
           <polygon :points="marketRevPoly" fill="#34d399" fill-opacity="0.4" />
           <polygon :points="marketDwlPoly" fill="#f43f5e" fill-opacity="0.55" />
 
-          <line :x1="mPad.left" :y1="mPad.top" :x2="mPad.left" :y2="210 - mPad.bottom" stroke="#475569" stroke-width="1.4" />
-          <line :x1="mPad.left" :y1="210 - mPad.bottom" :x2="320 - mPad.right" :y2="210 - mPad.bottom" stroke="#475569" stroke-width="1.4" />
+          <line :x1="mPad.left" :y1="mPad.top" :x2="mPad.left" :y2="210 - mPad.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.4" />
+          <line :x1="mPad.left" :y1="210 - mPad.bottom" :x2="320 - mPad.right" :y2="210 - mPad.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.4" />
 
           <!-- Demand P = 300 - Q -->
           <line :x1="mx(0)" :y1="my(300)" :x2="mx(300)" :y2="my(0)" stroke="#4f46e5" stroke-width="2.2" />
@@ -170,46 +170,46 @@ const dwlMultiple = computed(() =>
             :y1="my(welfare.buyerPrice)"
             :x2="mx(welfare.taxQuantity)"
             :y2="my(welfare.sellerPrice)"
-            stroke="#0f172a"
+            stroke="var(--econ-svg-axis)"
             stroke-width="2.5"
           />
-          <circle :cx="mx(200)" :cy="my(100)" r="3.5" fill="#0f172a" />
+          <circle :cx="mx(200)" :cy="my(100)" r="3.5" fill="var(--econ-svg-text)" />
 
-          <text :x="mx(welfare.taxQuantity)" :y="210 - mPad.bottom + 14" text-anchor="middle" class="fill-slate-800 text-[10px] font-bold">
+          <text :x="mx(welfare.taxQuantity)" :y="210 - mPad.bottom + 14" text-anchor="middle" class="fill-slate-800 dark:fill-stone-200 text-[10px] font-bold">
             Q={{ welfare.taxQuantity }}
           </text>
-          <text :x="mPad.left - 5" :y="mPad.top - 4" text-anchor="end" class="fill-slate-500 text-[10px]">P</text>
-          <text :x="320 - mPad.right" :y="210 - 6" text-anchor="end" class="fill-slate-500 text-[10px]">Q</text>
+          <text :x="mPad.left - 5" :y="mPad.top - 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400 text-[10px]">P</text>
+          <text :x="320 - mPad.right" :y="210 - 6" text-anchor="end" class="fill-slate-500 dark:fill-stone-400 text-[10px]">Q</text>
         </svg>
-        <div class="text-[11px] text-slate-600">
+        <div class="text-[11px] text-slate-600 dark:text-stone-400">
           交易量 Q₂ = <strong>{{ welfare.taxQuantity }}</strong>（原均衡 200）
         </div>
       </div>
 
       <!-- Chart 2: Quadratic DWL Curve -->
-      <div class="min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 space-y-1.5">
-        <div class="text-xs font-bold text-rose-800">2. 無謂損失曲線（隨稅額平方急升）</div>
+      <div class="min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 space-y-1.5">
+        <div class="text-xs font-bold text-rose-800 dark:text-rose-300">2. 無謂損失曲線（隨稅額平方急升）</div>
         <svg viewBox="0 0 300 190" class="w-full h-auto max-w-full select-none" role="img" aria-label="無謂損失平方曲線">
-          <line :x1="cPad.left" :y1="cPad.top" :x2="cPad.left" :y2="190 - cPad.bottom" stroke="#475569" stroke-width="1.4" />
-          <line :x1="cPad.left" :y1="190 - cPad.bottom" :x2="300 - cPad.right" :y2="190 - cPad.bottom" stroke="#475569" stroke-width="1.4" />
+          <line :x1="cPad.left" :y1="cPad.top" :x2="cPad.left" :y2="190 - cPad.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.4" />
+          <line :x1="cPad.left" :y1="190 - cPad.bottom" :x2="300 - cPad.right" :y2="190 - cPad.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.4" />
 
           <polyline :points="dwlPolyline" fill="none" stroke="#e11d48" stroke-width="2.5" />
           <line :x1="cx(tax)" :y1="cyDwl(welfare.deadweightLoss)" :x2="cx(tax)" :y2="190 - cPad.bottom" stroke="#e11d48" stroke-dasharray="3 3" />
-          <circle :cx="cx(tax)" :cy="cyDwl(welfare.deadweightLoss)" r="4.5" fill="#e11d48" stroke="#fff" stroke-width="1.5" />
+          <circle :cx="cx(tax)" :cy="cyDwl(welfare.deadweightLoss)" r="4.5" fill="#e11d48" stroke="var(--econ-svg-point-stroke)" stroke-width="1.5" />
 
-          <text :x="cPad.left - 4" :y="cPad.top + 4" text-anchor="end" class="fill-rose-700 text-[10px] font-semibold">30k</text>
-          <text :x="cPad.left - 4" :y="cyDwl(15000) + 3" text-anchor="end" class="fill-slate-500 text-[10px]">15k</text>
-          <text :x="cx(tax)" :y="190 - cPad.bottom + 14" text-anchor="middle" class="fill-rose-700 text-[10px] font-bold">T={{ tax }}</text>
-          <text :x="300 - cPad.right" :y="190 - 4" text-anchor="end" class="fill-slate-500 text-[10px]">稅額 T</text>
+          <text :x="cPad.left - 4" :y="cPad.top + 4" text-anchor="end" class="fill-rose-700 dark:fill-rose-300 text-[10px] font-semibold">30k</text>
+          <text :x="cPad.left - 4" :y="cyDwl(15000) + 3" text-anchor="end" class="fill-slate-500 dark:fill-stone-400 text-[10px]">15k</text>
+          <text :x="cx(tax)" :y="190 - cPad.bottom + 14" text-anchor="middle" class="fill-rose-700 dark:fill-rose-300 text-[10px] font-bold">T={{ tax }}</text>
+          <text :x="300 - cPad.right" :y="190 - 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400 text-[10px]">稅額 T</text>
         </svg>
-        <div class="text-[11px] text-rose-700">
+        <div class="text-[11px] text-rose-700 dark:text-rose-300">
           DWL = <strong>{{ formatCh08Currency(welfare.deadweightLoss) }}</strong>（公式：T² / 3）
         </div>
       </div>
 
       <!-- Chart 3: Laffer Curve -->
-      <div class="min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 space-y-1.5">
-        <div class="text-xs font-bold text-emerald-800">3. 拉弗曲線（稅收先升後降）</div>
+      <div class="min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 space-y-1.5">
+        <div class="text-xs font-bold text-emerald-800 dark:text-emerald-300">3. 拉弗曲線（稅收先升後降）</div>
         <svg viewBox="0 0 300 190" class="w-full h-auto max-w-full select-none" role="img" aria-label="拉弗曲線圖">
           <!-- Wrong side shaded region -->
           <rect
@@ -217,28 +217,28 @@ const dwlMultiple = computed(() =>
             :y="cPad.top"
             :width="cx(300) - cx(peak.optimalTax)"
             :height="cH"
-            fill="#fecdd3"
+            fill="var(--econ-svg-area-rose)"
             fill-opacity="0.35"
           />
 
-          <line :x1="cPad.left" :y1="cPad.top" :x2="cPad.left" :y2="190 - cPad.bottom" stroke="#475569" stroke-width="1.4" />
-          <line :x1="cPad.left" :y1="190 - cPad.bottom" :x2="300 - cPad.right" :y2="190 - cPad.bottom" stroke="#475569" stroke-width="1.4" />
+          <line :x1="cPad.left" :y1="cPad.top" :x2="cPad.left" :y2="190 - cPad.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.4" />
+          <line :x1="cPad.left" :y1="190 - cPad.bottom" :x2="300 - cPad.right" :y2="190 - cPad.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.4" />
 
           <polyline :points="lafferPolyline" fill="none" stroke="#059669" stroke-width="2.5" />
 
           <!-- Peak marker -->
-          <line :x1="cx(peak.optimalTax)" :y1="cyRev(peak.maxRevenue)" :x2="cx(peak.optimalTax)" :y2="190 - cPad.bottom" stroke="#94a3b8" stroke-dasharray="3 3" />
+          <line :x1="cx(peak.optimalTax)" :y1="cyRev(peak.maxRevenue)" :x2="cx(peak.optimalTax)" :y2="190 - cPad.bottom" stroke="var(--econ-svg-muted-slate)" stroke-dasharray="3 3" />
           <circle :cx="cx(peak.optimalTax)" :cy="cyRev(peak.maxRevenue)" r="3.5" fill="#059669" />
 
           <!-- Current T marker -->
-          <circle :cx="cx(tax)" :cy="cyRev(welfare.taxRevenue)" r="4.5" :fill="isWrongSide ? '#e11d48' : '#059669'" stroke="#fff" stroke-width="1.5" />
+          <circle :cx="cx(tax)" :cy="cyRev(welfare.taxRevenue)" r="4.5" :fill="isWrongSide ? '#e11d48' : '#059669'" stroke="var(--econ-svg-point-stroke)" stroke-width="1.5" />
 
-          <text :x="cPad.left - 4" :y="cyRev(15000) + 3" text-anchor="end" class="fill-emerald-700 text-[10px] font-semibold">15k</text>
-          <text :x="cx(peak.optimalTax)" :y="cPad.top + 10" text-anchor="middle" class="fill-emerald-800 text-[10px] font-bold">峰值 T*=150</text>
-          <text :x="cx(230)" :y="cPad.top + 24" text-anchor="middle" class="fill-rose-700 text-[9px] font-semibold">降稅增收區</text>
-          <text :x="cx(tax)" :y="190 - cPad.bottom + 14" text-anchor="middle" class="fill-slate-800 text-[10px] font-bold">T={{ tax }}</text>
+          <text :x="cPad.left - 4" :y="cyRev(15000) + 3" text-anchor="end" class="fill-emerald-700 dark:fill-emerald-300 text-[10px] font-semibold">15k</text>
+          <text :x="cx(peak.optimalTax)" :y="cPad.top + 10" text-anchor="middle" class="fill-emerald-800 dark:fill-emerald-300 text-[10px] font-bold">峰值 T*=150</text>
+          <text :x="cx(230)" :y="cPad.top + 24" text-anchor="middle" class="fill-rose-700 dark:fill-rose-300 text-[9px] font-semibold">降稅增收區</text>
+          <text :x="cx(tax)" :y="190 - cPad.bottom + 14" text-anchor="middle" class="fill-slate-800 dark:fill-stone-200 text-[10px] font-bold">T={{ tax }}</text>
         </svg>
-        <div class="text-[11px] text-emerald-700">
+        <div class="text-[11px] text-emerald-700 dark:text-emerald-300">
           政府稅收 = <strong>{{ formatCh08Currency(welfare.taxRevenue) }}</strong>（峰值 $15,000）
         </div>
       </div>

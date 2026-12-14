@@ -107,14 +107,14 @@ const resetDefaults = () => {
 <template>
   <section
     id="sec-price-discrimination"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-5"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-5"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
-        <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 mb-1">
+        <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">
           定價策略 · 差別定價與市場區隔
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           4. 差別定價（Price Discrimination）：利潤與福利的驚奇翻轉
         </h2>
       </div>
@@ -130,15 +130,15 @@ const resetDefaults = () => {
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+    <div class="rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
         背景故事 · 出版社社長的難題：一本電子書該賣 $30 還是 $5？
       </div>
       假設你是出版社社長，剛付了 <strong>$200 萬</strong> 簽下暢銷作家的新電子書（多賣一份的邊際成本為 $0）。市調顯示有兩群讀者：澳洲有 <strong>10 萬名鐵粉</strong>願出 $30，美國有 <strong>40 萬名一般讀者</strong>最多只願出 $5。如果只能訂一個價格，你會怎麼選？如果能對不同市場收取不同價格——也就是<strong>差別定價（Price Discrimination）</strong>——結果又會如何？
     </div>
 
     <!-- Interactive 1: Readalot Publishing Parable -->
-    <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-4">
+    <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-4">
       <div class="flex flex-wrap gap-2">
         <UButton
           v-for="btn in strategyButtons"
@@ -153,23 +153,23 @@ const resetDefaults = () => {
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="rounded-xl border border-stone-200 bg-white p-3">
-          <div class="text-xs text-slate-500">總銷售本數</div>
-          <div class="text-lg font-bold text-slate-900 mt-0.5">{{ readalot.totalSold.toLocaleString() }} 本</div>
-          <div class="text-xs text-slate-500">澳 {{ readalot.auSold.toLocaleString() }} / 美 {{ readalot.usSold.toLocaleString() }}</div>
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+          <div class="text-xs text-slate-500 dark:text-stone-400">總銷售本數</div>
+          <div class="text-lg font-bold text-slate-900 dark:text-stone-100 mt-0.5">{{ readalot.totalSold.toLocaleString() }} 本</div>
+          <div class="text-xs text-slate-500 dark:text-stone-400">澳 {{ readalot.auSold.toLocaleString() }} / 美 {{ readalot.usSold.toLocaleString() }}</div>
         </div>
-        <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-3">
-          <div class="text-xs text-emerald-700">出版社淨利潤（扣 $2M 版稅）</div>
-          <div class="text-lg font-bold text-emerald-800 mt-0.5">{{ formatCh15Currency(readalot.profit) }}</div>
-          <div class="text-xs text-slate-500">總營收 {{ formatCh15Currency(readalot.totalRevenue) }}</div>
+        <div class="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/30 p-3">
+          <div class="text-xs text-emerald-700 dark:text-emerald-300">出版社淨利潤（扣 $2M 版稅）</div>
+          <div class="text-lg font-bold text-emerald-800 dark:text-emerald-300 mt-0.5">{{ formatCh15Currency(readalot.profit) }}</div>
+          <div class="text-xs text-slate-500 dark:text-stone-400">總營收 {{ formatCh15Currency(readalot.totalRevenue) }}</div>
         </div>
-        <div class="rounded-xl border border-indigo-200 bg-indigo-50/40 p-3">
-          <div class="text-xs text-indigo-700">消費者剩餘 CS</div>
-          <div class="text-lg font-bold text-indigo-800 mt-0.5">{{ formatCh15Currency(readalot.consumerSurplus) }}</div>
+        <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/30 p-3">
+          <div class="text-xs text-indigo-700 dark:text-indigo-300">消費者剩餘 CS</div>
+          <div class="text-lg font-bold text-indigo-800 dark:text-indigo-300 mt-0.5">{{ formatCh15Currency(readalot.consumerSurplus) }}</div>
         </div>
-        <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-3">
-          <div class="text-xs text-rose-700">無謂損失 DWL</div>
-          <div class="text-lg font-bold text-rose-700 mt-0.5">{{ formatCh15Currency(readalot.deadweightLoss) }}</div>
+        <div class="rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/40 dark:bg-rose-950/30 p-3">
+          <div class="text-xs text-rose-700 dark:text-rose-300">無謂損失 DWL</div>
+          <div class="text-lg font-bold text-rose-700 dark:text-rose-300 mt-0.5">{{ formatCh15Currency(readalot.deadweightLoss) }}</div>
         </div>
       </div>
 
@@ -184,8 +184,8 @@ const resetDefaults = () => {
 
     <!-- Visual Comparison: Single Price vs Perfect Price Discrimination -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4 min-w-0">
-        <div class="text-xs font-bold text-slate-700 mb-1.5">
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4 min-w-0">
+        <div class="text-xs font-bold text-slate-700 dark:text-stone-300 mb-1.5">
           (a) 單一定價獨佔：有消費者剩餘，但存在無謂損失（DWL）
         </div>
         <svg viewBox="0 0 280 190" class="w-full h-auto max-w-full select-none" role="img" aria-label="單一定價獨佔福利圖">
@@ -193,53 +193,53 @@ const resetDefaults = () => {
           <rect x="36" y="84" width="90" height="54" fill="#10b981" fill-opacity="0.24" />
           <polygon points="126,84 126,138 207,138" fill="#f43f5e" fill-opacity="0.32" />
 
-          <line x1="36" y1="18" x2="36" y2="164" stroke="#475569" stroke-width="1.5" />
-          <line x1="36" y1="164" x2="262" y2="164" stroke="#475569" stroke-width="1.5" />
+          <line x1="36" y1="18" x2="36" y2="164" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+          <line x1="36" y1="164" x2="262" y2="164" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
           <line x1="36" y1="24" x2="246" y2="164" stroke="#2563eb" stroke-width="2.2" />
           <line x1="36" y1="24" x2="141" y2="164" stroke="#dc2626" stroke-width="1.8" />
           <line x1="36" y1="138" x2="256" y2="138" stroke="#d97706" stroke-width="2" />
 
-          <text x="50" y="68" class="fill-indigo-800 text-[10px] font-bold">CS</text>
-          <text x="64" y="114" class="fill-emerald-800 text-[10px] font-bold">利潤</text>
-          <text x="136" y="128" class="fill-rose-800 text-[10px] font-bold">DWL</text>
-          <text x="252" y="133" text-anchor="end" class="fill-amber-700 text-[10px] font-bold">MC</text>
-          <text x="148" y="182" text-anchor="middle" class="fill-slate-600 text-[10px] font-semibold">銷售量 Q</text>
+          <text x="50" y="68" class="fill-indigo-800 dark:fill-indigo-300 text-[10px] font-bold">CS</text>
+          <text x="64" y="114" class="fill-emerald-800 dark:fill-emerald-300 text-[10px] font-bold">利潤</text>
+          <text x="136" y="128" class="fill-rose-800 dark:fill-rose-300 text-[10px] font-bold">DWL</text>
+          <text x="252" y="133" text-anchor="end" class="fill-amber-700 dark:fill-amber-300 text-[10px] font-bold">MC</text>
+          <text x="148" y="182" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[10px] font-semibold">銷售量 Q</text>
         </svg>
       </div>
 
-      <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4 min-w-0">
-        <div class="text-xs font-bold text-slate-700 mb-1.5">
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4 min-w-0">
+        <div class="text-xs font-bold text-slate-700 dark:text-stone-300 mb-1.5">
           (b) 完全差別定價：DWL 歸零、總剩餘最大，但 CS 全部轉為利潤
         </div>
         <svg viewBox="0 0 280 190" class="w-full h-auto max-w-full select-none" role="img" aria-label="完全差別定價福利圖">
           <polygon points="36,24 36,138 207,138" fill="#10b981" fill-opacity="0.28" />
 
-          <line x1="36" y1="18" x2="36" y2="164" stroke="#475569" stroke-width="1.5" />
-          <line x1="36" y1="164" x2="262" y2="164" stroke="#475569" stroke-width="1.5" />
+          <line x1="36" y1="18" x2="36" y2="164" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+          <line x1="36" y1="164" x2="262" y2="164" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
           <line x1="36" y1="24" x2="246" y2="164" stroke="#2563eb" stroke-width="2.2" />
           <line x1="36" y1="138" x2="256" y2="138" stroke="#d97706" stroke-width="2" />
 
-          <text x="72" y="108" class="fill-emerald-800 text-[11px] font-bold">全部剩餘皆歸獨佔利潤</text>
-          <text x="72" y="124" class="fill-emerald-700 text-[10px]">（CS = $0，DWL = $0）</text>
-          <text x="252" y="133" text-anchor="end" class="fill-amber-700 text-[10px] font-bold">MC</text>
-          <text x="148" y="182" text-anchor="middle" class="fill-slate-600 text-[10px] font-semibold">銷售量 Q（達社會最適）</text>
+          <text x="72" y="108" class="fill-emerald-800 dark:fill-emerald-300 text-[11px] font-bold">全部剩餘皆歸獨佔利潤</text>
+          <text x="72" y="124" class="fill-emerald-700 dark:fill-emerald-300 text-[10px]">（CS = $0，DWL = $0）</text>
+          <text x="252" y="133" text-anchor="end" class="fill-amber-700 dark:fill-amber-300 text-[10px] font-bold">MC</text>
+          <text x="148" y="182" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[10px] font-semibold">銷售量 Q（達社會最適）</text>
         </svg>
       </div>
     </div>
 
     <!-- Interactive 2: 5 Real-World Examples -->
-    <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-4 space-y-3">
-      <div class="text-sm font-bold text-slate-900">
+    <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 space-y-3">
+      <div class="text-sm font-bold text-slate-900 dark:text-stone-100">
         生活無所不在的差別定價：廠商如何辨識你的願付價格？
       </div>
       <UTabs v-model="exampleTab" :items="exampleTabs" color="primary" @update:model-value="markDone">
         <template #content>
-          <div class="pt-3 rounded-xl border border-stone-200 bg-white p-4 space-y-2">
-            <div class="text-sm font-bold text-indigo-900">{{ currentExample.title }}</div>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="pt-3 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 space-y-2">
+            <div class="text-sm font-bold text-indigo-900 dark:text-indigo-200">{{ currentExample.title }}</div>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">
               <strong>運作方式：</strong>{{ currentExample.how }}
             </p>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">
               <strong>經濟學原理：</strong>{{ currentExample.why }}
             </p>
           </div>

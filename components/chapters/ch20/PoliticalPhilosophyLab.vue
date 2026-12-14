@@ -116,13 +116,13 @@ const scenarioEval = computed(() =>
 </script>
 
 <template>
-  <section id="sec-philosophy" class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-6">
+  <section id="sec-philosophy" class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-6">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <UBadge color="secondary" variant="subtle" size="sm" class="mb-1.5">
           規範分析 · 三大政治哲學
         </UBadge>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           三、政府該如何重分配？漏水桶實驗室與三大政治哲學
         </h2>
       </div>
@@ -137,8 +137,8 @@ const scenarioEval = computed(() =>
       </UButton>
     </div>
 
-    <div class="rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+    <div class="rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 沙漠綠洲中的 Peter 與 Paul
       </div>
       經濟學數據只能告訴我們「世界現在是什麼樣子」（實證分析），無法單獨決定「政府應該怎麼做」（規範分析）。想像 Peter 與 Paul 是受困沙漠的旅人：Peter 的綠洲有很多水（年所得 $80,000），Paul 只有一點點水（年所得 $20,000）。如果政府想把水從 Peter 搬給 Paul，但手邊只有一個<strong>會漏水的水桶</strong>（象徵課稅與補助扭曲工作誘因造成的效率損失），到底該搬多少？或者根本不該搬？
@@ -146,12 +146,12 @@ const scenarioEval = computed(() =>
 
     <!-- Part A: Utilitarian Leaky Bucket Lab -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
-      <div class="lg:col-span-5 min-w-0 rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-4">
+      <div class="lg:col-span-5 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-4">
         <div>
-          <h3 class="text-sm font-bold text-slate-900">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-stone-100">
             功利主義（Utilitarianism）漏水桶模擬器
           </h3>
-          <p class="text-xs text-slate-600 mt-0.5">
+          <p class="text-xs text-slate-600 dark:text-stone-400 mt-0.5">
             創始者邊沁與彌爾主張政府應極大化全體社會的<strong>總效用（Total Utility）</strong>。因為<strong>邊際效用遞減</strong>，多 1 美元帶給窮人的快樂大於富人；但重分配會扭曲誘因（水桶漏水）。
           </p>
         </div>
@@ -159,16 +159,16 @@ const scenarioEval = computed(() =>
         <div class="space-y-3">
           <div class="space-y-1.5">
             <div class="flex justify-between text-xs sm:text-sm">
-              <span class="font-medium text-slate-700">向 Peter 課稅移轉金額</span>
-              <span class="font-mono font-bold text-indigo-700">{{ formatUSD(transferAmount) }}</span>
+              <span class="font-medium text-slate-700 dark:text-stone-300">向 Peter 課稅移轉金額</span>
+              <span class="font-mono font-bold text-indigo-700 dark:text-indigo-300">{{ formatUSD(transferAmount) }}</span>
             </div>
             <USlider v-model="transferAmount" :min="0" :max="35000" :step="1000" color="primary" @update:model-value="onInteract" />
           </div>
 
           <div class="space-y-1.5">
             <div class="flex justify-between text-xs sm:text-sm">
-              <span class="font-medium text-slate-700">水桶漏水率（誘因扭曲損失）</span>
-              <span class="font-mono font-bold text-rose-700">{{ leakRatePct }}%</span>
+              <span class="font-medium text-slate-700 dark:text-stone-300">水桶漏水率（誘因扭曲損失）</span>
+              <span class="font-mono font-bold text-rose-700 dark:text-rose-300">{{ leakRatePct }}%</span>
             </div>
             <USlider v-model="leakRatePct" :min="0" :max="55" :step="5" color="error" @update:model-value="onInteract" />
           </div>
@@ -187,23 +187,23 @@ const scenarioEval = computed(() =>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5 text-xs">
-          <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-            <div class="text-slate-500">Peter 稅後所得</div>
-            <div class="font-mono font-bold text-slate-900 text-sm">{{ formatUSD(bucket.peterFinal) }}</div>
-            <div class="text-slate-500 mt-0.5">每 $1k 邊際效用：{{ marginalUtilityDemo.muPeter }}</div>
+          <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+            <div class="text-slate-500 dark:text-stone-400">Peter 稅後所得</div>
+            <div class="font-mono font-bold text-slate-900 dark:text-stone-100 text-sm">{{ formatUSD(bucket.peterFinal) }}</div>
+            <div class="text-slate-500 dark:text-stone-400 mt-0.5">每 $1k 邊際效用：{{ marginalUtilityDemo.muPeter }}</div>
           </div>
-          <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-            <div class="text-slate-500">Paul 補貼後所得</div>
-            <div class="font-mono font-bold text-emerald-700 text-sm">{{ formatUSD(bucket.paulFinal) }}</div>
-            <div class="text-slate-500 mt-0.5">每 $1k 邊際效用：{{ marginalUtilityDemo.muPaul }}</div>
+          <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+            <div class="text-slate-500 dark:text-stone-400">Paul 補貼後所得</div>
+            <div class="font-mono font-bold text-emerald-700 dark:text-emerald-300 text-sm">{{ formatUSD(bucket.paulFinal) }}</div>
+            <div class="text-slate-500 dark:text-stone-400 mt-0.5">每 $1k 邊際效用：{{ marginalUtilityDemo.muPaul }}</div>
           </div>
-          <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-            <div class="text-slate-500">途中漏掉的水（效率損失）</div>
-            <div class="font-mono font-bold text-rose-700 text-sm">{{ formatUSD(bucket.waterLost) }}</div>
+          <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+            <div class="text-slate-500 dark:text-stone-400">途中漏掉的水（效率損失）</div>
+            <div class="font-mono font-bold text-rose-700 dark:text-rose-300 text-sm">{{ formatUSD(bucket.waterLost) }}</div>
           </div>
-          <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-            <div class="text-slate-500">社會總效用淨變化</div>
-            <div class="font-mono font-bold text-sm" :class="bucket.netUtilityGain >= 0 ? 'text-emerald-700' : 'text-rose-700'">
+          <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+            <div class="text-slate-500 dark:text-stone-400">社會總效用淨變化</div>
+            <div class="font-mono font-bold text-sm" :class="bucket.netUtilityGain >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'">
               {{ bucket.netUtilityGain >= 0 ? '+' : '' }}{{ bucket.netUtilityGain }}
             </div>
           </div>
@@ -211,9 +211,9 @@ const scenarioEval = computed(() =>
       </div>
 
       <!-- Total Utility SVG -->
-      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-4 space-y-3">
+      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="text-sm font-bold text-slate-800">
+          <div class="text-sm font-bold text-slate-800 dark:text-stone-200">
             移轉金額 vs. 社會總效用（Peter ＋ Paul）
           </div>
           <UBadge :color="bucket.netUtilityGain >= 0 ? 'success' : 'error'" variant="soft">
@@ -221,11 +221,11 @@ const scenarioEval = computed(() =>
           </UBadge>
         </div>
 
-        <div class="rounded-xl border border-stone-200 bg-white p-3 sm:p-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3 sm:p-4">
           <svg viewBox="0 0 440 205" class="w-full h-auto max-w-full select-none" role="img" aria-label="移轉金額與社會總效用曲線圖">
-            <line x1="48" y1="175" x2="420" y2="175" stroke="#a8a29e" />
-            <line x1="48" y1="25" x2="48" y2="175" stroke="#a8a29e" />
-            <text x="16" y="100" transform="rotate(-90 16 100)" text-anchor="middle" class="fill-slate-600 text-[11px] font-medium">
+            <line x1="48" y1="175" x2="420" y2="175" stroke="var(--econ-svg-muted)" />
+            <line x1="48" y1="25" x2="48" y2="175" stroke="var(--econ-svg-muted)" />
+            <text x="16" y="100" transform="rotate(-90 16 100)" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[11px] font-medium">
               社會總效用
             </text>
 
@@ -245,19 +245,19 @@ const scenarioEval = computed(() =>
               :x="Math.min(370, Math.max(85, utilityCurvePoints.optX))"
               :y="Math.max(22, utilityCurvePoints.optY - 10)"
               text-anchor="middle"
-              class="fill-emerald-700 text-[11px] font-bold"
+              class="fill-emerald-700 dark:fill-emerald-300 text-[11px] font-bold"
             >
               最適點 {{ formatUSD(bucket.optimalTransfer) }}
             </text>
 
             <!-- Current point -->
-            <circle :cx="utilityCurvePoints.currentX" :cy="utilityCurvePoints.currentY" r="6" fill="#f59e0b" stroke="#ffffff" stroke-width="2" />
+            <circle :cx="utilityCurvePoints.currentX" :cy="utilityCurvePoints.currentY" r="6" fill="#f59e0b" stroke="var(--econ-svg-point-stroke)" stroke-width="2" />
 
             <!-- X axis ticks -->
-            <text x="48" y="193" text-anchor="middle" class="fill-slate-500 text-[11px] font-mono">$0</text>
-            <text x="154" y="193" text-anchor="middle" class="fill-slate-500 text-[11px] font-mono">$10k</text>
-            <text x="261" y="193" text-anchor="middle" class="fill-slate-500 text-[11px] font-mono">$20k</text>
-            <text x="367" y="193" text-anchor="middle" class="fill-slate-500 text-[11px] font-mono">$30k</text>
+            <text x="48" y="193" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400 text-[11px] font-mono">$0</text>
+            <text x="154" y="193" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400 text-[11px] font-mono">$10k</text>
+            <text x="261" y="193" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400 text-[11px] font-mono">$20k</text>
+            <text x="367" y="193" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400 text-[11px] font-mono">$30k</text>
           </svg>
         </div>
 
@@ -272,9 +272,9 @@ const scenarioEval = computed(() =>
     </div>
 
     <!-- Part B: Three Political Philosophies Decision Sandbox -->
-    <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-4 space-y-4">
+    <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 space-y-4">
       <div class="space-y-2">
-        <h3 class="text-base font-bold text-slate-900">
+        <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">
           三大政治哲學決策沙盒：功利主義 vs. 自由主義（羅爾斯）vs. 自由至上主義（諾齊克）
         </h3>
         <div class="flex flex-wrap gap-2">
@@ -291,18 +291,18 @@ const scenarioEval = computed(() =>
         </div>
       </div>
 
-      <div class="rounded-xl bg-white border border-stone-200 p-3.5 space-y-2 text-xs sm:text-sm">
-        <div class="font-bold text-slate-900">{{ currentScenario.subtitle }}</div>
+      <div class="rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3.5 space-y-2 text-xs sm:text-sm">
+        <div class="font-bold text-slate-900 dark:text-stone-100">{{ currentScenario.subtitle }}</div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-          <div class="rounded-lg bg-stone-50 border border-stone-200 p-2.5">
-            <div class="font-semibold text-indigo-800">{{ currentScenario.distALabel }}</div>
-            <div class="text-slate-600 mt-1 font-mono">
+          <div class="rounded-lg bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-800 p-2.5">
+            <div class="font-semibold text-indigo-800 dark:text-indigo-300">{{ currentScenario.distALabel }}</div>
+            <div class="text-slate-600 dark:text-stone-400 mt-1 font-mono">
               最底層：{{ formatUSD(scenarioEval.minIncomeA) }} ｜ 總效用：{{ scenarioEval.totalUtilityA }}
             </div>
           </div>
-          <div class="rounded-lg bg-stone-50 border border-stone-200 p-2.5">
-            <div class="font-semibold text-amber-800">{{ currentScenario.distBLabel }}</div>
-            <div class="text-slate-600 mt-1 font-mono">
+          <div class="rounded-lg bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-800 p-2.5">
+            <div class="font-semibold text-amber-800 dark:text-amber-300">{{ currentScenario.distBLabel }}</div>
+            <div class="text-slate-600 dark:text-stone-400 mt-1 font-mono">
               最底層：{{ formatUSD(scenarioEval.minIncomeB) }} ｜ 總效用：{{ scenarioEval.totalUtilityB }}
             </div>
           </div>
@@ -310,31 +310,31 @@ const scenarioEval = computed(() =>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div class="rounded-xl bg-white border border-indigo-200 p-3.5 space-y-2">
+        <div class="rounded-xl bg-white dark:bg-stone-900 border border-indigo-200 dark:border-indigo-800/70 p-3.5 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-sm font-bold text-indigo-900">功利主義</span>
+            <span class="text-sm font-bold text-indigo-900 dark:text-indigo-200">功利主義</span>
             <UBadge color="primary" variant="subtle" size="xs">極大化總效用</UBadge>
           </div>
-          <div class="text-xs text-slate-500">代表：邊沁、彌爾</div>
-          <p class="text-xs text-slate-700 leading-relaxed">{{ currentScenario.utilitarianNote }}</p>
+          <div class="text-xs text-slate-500 dark:text-stone-400">代表：邊沁、彌爾</div>
+          <p class="text-xs text-slate-700 dark:text-stone-300 leading-relaxed">{{ currentScenario.utilitarianNote }}</p>
         </div>
 
-        <div class="rounded-xl bg-white border border-emerald-200 p-3.5 space-y-2">
+        <div class="rounded-xl bg-white dark:bg-stone-900 border border-emerald-200 dark:border-emerald-800/70 p-3.5 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-sm font-bold text-emerald-900">自由主義（無知之幕）</span>
+            <span class="text-sm font-bold text-emerald-900 dark:text-emerald-200">自由主義（無知之幕）</span>
             <UBadge color="success" variant="subtle" size="xs">Maximin 準則</UBadge>
           </div>
-          <div class="text-xs text-slate-500">代表：約翰·羅爾斯</div>
-          <p class="text-xs text-slate-700 leading-relaxed">{{ currentScenario.rawlsNote }}</p>
+          <div class="text-xs text-slate-500 dark:text-stone-400">代表：約翰·羅爾斯</div>
+          <p class="text-xs text-slate-700 dark:text-stone-300 leading-relaxed">{{ currentScenario.rawlsNote }}</p>
         </div>
 
-        <div class="rounded-xl bg-white border border-amber-200 p-3.5 space-y-2">
+        <div class="rounded-xl bg-white dark:bg-stone-900 border border-amber-200 dark:border-amber-800/70 p-3.5 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-sm font-bold text-amber-900">自由至上主義</span>
+            <span class="text-sm font-bold text-amber-900 dark:text-amber-200">自由至上主義</span>
             <UBadge color="secondary" variant="subtle" size="xs">程序正義優先</UBadge>
           </div>
-          <div class="text-xs text-slate-500">代表：羅伯特·諾齊克</div>
-          <p class="text-xs text-slate-700 leading-relaxed">{{ currentScenario.nozickNote }}</p>
+          <div class="text-xs text-slate-500 dark:text-stone-400">代表：羅伯特·諾齊克</div>
+          <p class="text-xs text-slate-700 dark:text-stone-300 leading-relaxed">{{ currentScenario.nozickNote }}</p>
         </div>
       </div>
     </div>

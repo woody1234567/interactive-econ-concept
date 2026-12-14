@@ -96,7 +96,7 @@ const failureReasons = [
 <template>
   <section
     id="sec-coase"
-    class="bg-white border border-stone-200 rounded-2xl shadow-sm p-4 sm:p-6 space-y-5"
+    class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-sm p-4 sm:p-6 space-y-5"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -106,7 +106,7 @@ const failureReasons = [
             {{ coase.isEfficient ? '達成社會效率' : '談判失敗（無效率）' }}
           </UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           不用政府出手也行？私人解方與寇斯定理（Coase Theorem）
         </h2>
       </div>
@@ -121,8 +121,8 @@ const failureReasons = [
       </UButton>
     </div>
 
-    <div class="rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+    <div class="rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
         背景故事 · Dick 的愛犬 Spot 與失眠鄰居 Jane
       </div>
       Dick 養了一隻叫 Spot 的狗，每天陪他散步帶來極大快樂；但 Spot 半夜愛叫，讓隔壁鄰居 Jane 徹夜難眠。
@@ -148,9 +148,9 @@ const failureReasons = [
 
     <!-- Interactive Bargaining Workbench -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
-      <div class="lg:col-span-5 rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-4 min-w-0">
+      <div class="lg:col-span-5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-4 min-w-0">
         <div class="space-y-2">
-          <div class="text-xs sm:text-sm font-semibold text-slate-800">初始法律權利歸屬（Initial Property Rights）</div>
+          <div class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-stone-200">初始法律權利歸屬（Initial Property Rights）</div>
           <div class="flex flex-wrap gap-2">
             <UButton
               size="xs"
@@ -175,8 +175,8 @@ const failureReasons = [
 
         <div class="space-y-1.5">
           <div class="flex items-center justify-between text-xs sm:text-sm">
-            <span class="font-semibold text-indigo-800">Dick 養狗的利益</span>
-            <span class="font-mono font-bold text-indigo-700">${{ dickBenefit }}</span>
+            <span class="font-semibold text-indigo-800 dark:text-indigo-300">Dick 養狗的利益</span>
+            <span class="font-mono font-bold text-indigo-700 dark:text-indigo-300">${{ dickBenefit }}</span>
           </div>
           <USlider
             v-model="dickBenefit"
@@ -190,8 +190,8 @@ const failureReasons = [
 
         <div class="space-y-1.5">
           <div class="flex items-center justify-between text-xs sm:text-sm">
-            <span class="font-semibold text-rose-800">Jane 承受狗叫的成本</span>
-            <span class="font-mono font-bold text-rose-700">${{ janeCost }}</span>
+            <span class="font-semibold text-rose-800 dark:text-rose-300">Jane 承受狗叫的成本</span>
+            <span class="font-mono font-bold text-rose-700 dark:text-rose-300">${{ janeCost }}</span>
           </div>
           <USlider
             v-model="janeCost"
@@ -203,10 +203,10 @@ const failureReasons = [
           />
         </div>
 
-        <div class="space-y-1.5 pt-2 border-t border-stone-200">
+        <div class="space-y-1.5 pt-2 border-t border-stone-200 dark:border-stone-800">
           <div class="flex items-center justify-between text-xs sm:text-sm">
-            <span class="font-semibold text-amber-800">交易成本（律師／翻譯／協調費）</span>
-            <span class="font-mono font-bold text-amber-700">${{ transactionCost }}</span>
+            <span class="font-semibold text-amber-800 dark:text-amber-300">交易成本（律師／翻譯／協調費）</span>
+            <span class="font-mono font-bold text-amber-700 dark:text-amber-300">${{ transactionCost }}</span>
           </div>
           <USlider
             v-model="transactionCost"
@@ -222,9 +222,9 @@ const failureReasons = [
       <!-- Right Bargaining Result Visualization -->
       <div class="lg:col-span-7 space-y-4 min-w-0">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="rounded-xl border border-stone-200 bg-white p-3.5">
-            <div class="text-xs text-slate-500">社會最適結果（效率標準）</div>
-            <div class="text-base font-bold text-slate-900 mt-0.5">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3.5">
+            <div class="text-xs text-slate-500 dark:text-stone-400">社會最適結果（效率標準）</div>
+            <div class="text-base font-bold text-slate-900 dark:text-stone-100 mt-0.5">
               {{
                 coase.efficientOutcome === 'keep'
                   ? 'Dick 繼續養 Spot（利益 > 成本）'
@@ -236,14 +236,14 @@ const failureReasons = [
           </div>
           <div
             class="rounded-xl border p-3.5"
-            :class="coase.isEfficient ? 'border-emerald-200 bg-emerald-50/50' : 'border-rose-200 bg-rose-50/50'"
+            :class="coase.isEfficient ? 'border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/50 dark:bg-emerald-950/30' : 'border-rose-200 dark:border-rose-800/70 bg-rose-50/50 dark:bg-rose-950/30'"
           >
-            <div class="text-xs" :class="coase.isEfficient ? 'text-emerald-800' : 'text-rose-800'">
+            <div class="text-xs" :class="coase.isEfficient ? 'text-emerald-800 dark:text-emerald-300' : 'text-rose-800 dark:text-rose-300'">
               實際談判結果
             </div>
             <div
               class="text-base font-bold mt-0.5"
-              :class="coase.isEfficient ? 'text-emerald-900' : 'text-rose-900'"
+              :class="coase.isEfficient ? 'text-emerald-900 dark:text-emerald-200' : 'text-rose-900 dark:text-rose-200'"
             >
               {{ coase.actualOutcome === 'keep' ? 'Dick 留下 Spot' : 'Spot 被送走' }}
               <span class="text-xs font-medium">
@@ -254,19 +254,19 @@ const failureReasons = [
         </div>
 
         <!-- Visual Bargaining Range Number Line -->
-        <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-3">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="font-bold text-slate-800">可成交談判區間數線（$0 – $1,500）</span>
-            <span v-if="coase.minPrice !== null && coase.maxPrice !== null" class="font-mono font-bold text-emerald-700">
+            <span class="font-bold text-slate-800 dark:text-stone-200">可成交談判區間數線（$0 – $1,500）</span>
+            <span v-if="coase.minPrice !== null && coase.maxPrice !== null" class="font-mono font-bold text-emerald-700 dark:text-emerald-300">
               雙贏價格帶：${{ coase.minPrice }} ～ ${{ coase.maxPrice }}
             </span>
-            <span v-else class="text-slate-500">
+            <span v-else class="text-slate-500 dark:text-stone-400">
               {{ coase.bargainNeeded ? '交易成本過高，無雙贏成交區間' : '初始狀態已有效率，無需付費交易' }}
             </span>
           </div>
 
           <div class="relative h-12 pt-4">
-            <div class="h-2 w-full rounded-full bg-stone-200 relative">
+            <div class="h-2 w-full rounded-full bg-stone-200 dark:bg-stone-700 relative">
               <!-- Bargaining Window Highlight -->
               <div
                 v-if="coase.minPrice !== null && coase.maxPrice !== null"
@@ -281,8 +281,8 @@ const failureReasons = [
                 class="absolute -top-1.5 -translate-x-1/2 flex flex-col items-center"
                 :style="{ left: toPct(dickBenefit) }"
               >
-                <div class="w-4 h-4 rounded-full bg-indigo-600 border-2 border-white shadow" />
-                <span class="text-[11px] font-mono font-semibold text-indigo-700 mt-0.5 whitespace-nowrap">
+                <div class="w-4 h-4 rounded-full bg-indigo-600 border-2 border-white dark:border-stone-900 shadow" />
+                <span class="text-[11px] font-mono font-semibold text-indigo-700 dark:text-indigo-300 mt-0.5 whitespace-nowrap">
                   Dick ${{ dickBenefit }}
                 </span>
               </div>
@@ -291,8 +291,8 @@ const failureReasons = [
                 class="absolute -top-1.5 -translate-x-1/2 flex flex-col items-center"
                 :style="{ left: toPct(janeCost) }"
               >
-                <div class="w-4 h-4 rounded-full bg-rose-600 border-2 border-white shadow" />
-                <span class="text-[11px] font-mono font-semibold text-rose-700 mt-5 whitespace-nowrap">
+                <div class="w-4 h-4 rounded-full bg-rose-600 border-2 border-white dark:border-stone-900 shadow" />
+                <span class="text-[11px] font-mono font-semibold text-rose-700 dark:text-rose-300 mt-5 whitespace-nowrap">
                   Jane ${{ janeCost }}
                 </span>
               </div>
@@ -324,29 +324,29 @@ const failureReasons = [
     </div>
 
     <!-- 4 Types of Private Solutions -->
-    <div class="pt-3 border-t border-stone-200 space-y-3">
-      <h3 class="text-sm sm:text-base font-bold text-slate-800">
+    <div class="pt-3 border-t border-stone-200 dark:border-stone-800 space-y-3">
+      <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-stone-200">
         現實中的四大私人解決方案
       </h3>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div
           v-for="sol in privateSolutions"
           :key="sol.title"
-          class="rounded-xl border border-stone-200 bg-stone-50/40 p-3.5 space-y-1"
+          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3.5 space-y-1"
         >
-          <div class="flex items-center gap-2 font-bold text-xs sm:text-sm text-slate-900">
-            <UIcon :name="sol.icon" class="size-4 text-emerald-600 shrink-0" />
+          <div class="flex items-center gap-2 font-bold text-xs sm:text-sm text-slate-900 dark:text-stone-100">
+            <UIcon :name="sol.icon" class="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <span>{{ sol.title }}</span>
           </div>
-          <p class="text-xs text-slate-600 leading-relaxed">{{ sol.desc }}</p>
+          <p class="text-xs text-slate-600 dark:text-stone-400 leading-relaxed">{{ sol.desc }}</p>
         </div>
       </div>
     </div>
 
     <!-- Why Private Solutions Fail -->
-    <div class="pt-2 border-t border-stone-100 space-y-2">
-      <h3 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
-        <UIcon name="i-lucide-shield-alert" class="size-4 text-rose-600" />
+    <div class="pt-2 border-t border-stone-100 dark:border-stone-800/80 space-y-2">
+      <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-stone-200 flex items-center gap-2">
+        <UIcon name="i-lucide-shield-alert" class="size-4 text-rose-600 dark:text-rose-400" />
         為什麼私人協商不是每次都有效？
       </h3>
       <UAccordion :items="failureReasons" />

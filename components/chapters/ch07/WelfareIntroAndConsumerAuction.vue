@@ -96,7 +96,7 @@ function onInteract() {
 <template>
   <section
     id="sec-consumer-auction"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-5"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-5"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div class="space-y-1">
@@ -104,7 +104,7 @@ function onInteract() {
           <UBadge color="primary" variant="subtle" size="sm">核心概念 · 福利經濟學與消費者剩餘</UBadge>
           <UBadge color="neutral" variant="soft" size="sm">階梯需求曲線拍賣室</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           願付價格與消費者剩餘（Consumer Surplus）
         </h2>
       </div>
@@ -120,8 +120,8 @@ function onInteract() {
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 space-y-2">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800">
+    <div class="rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300 space-y-2">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300">
         背景故事 · 從感恩節火雞到貓王絕版黑膠拍賣會
       </div>
       <p>
@@ -134,7 +134,7 @@ function onInteract() {
 
     <!-- Preset Buttons -->
     <div class="flex flex-wrap items-center gap-2">
-      <span class="text-xs font-medium text-slate-500">快速拍賣情境：</span>
+      <span class="text-xs font-medium text-slate-500 dark:text-stone-400">快速拍賣情境：</span>
       <UButton
         size="xs"
         :variant="marketPrice === 80 ? 'solid' : 'soft'"
@@ -173,10 +173,10 @@ function onInteract() {
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <!-- Left Controls -->
       <div class="lg:col-span-5 min-w-0 space-y-4">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 space-y-3">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <label class="text-sm font-semibold text-slate-800">市場成交價格（Price）</label>
-            <span class="text-base font-bold text-indigo-700">{{ formatCurrency(marketPrice) }}</span>
+            <label class="text-sm font-semibold text-slate-800 dark:text-stone-200">市場成交價格（Price）</label>
+            <span class="text-base font-bold text-indigo-700 dark:text-indigo-300">{{ formatCurrency(marketPrice) }}</span>
           </div>
           <USlider
             v-model="marketPrice"
@@ -186,18 +186,18 @@ function onInteract() {
             color="primary"
             @update:model-value="onInteract"
           />
-          <p class="text-xs text-slate-600 leading-relaxed">
+          <p class="text-xs text-slate-600 dark:text-stone-400 leading-relaxed">
             規則：願付價格 <strong>高於</strong> 成交價的買家會買下唱片並獲得剩餘；剛好等於成交價的買家為<strong>無差異（Indifferent）</strong>的邊際買家（剩餘為 $0）。
           </p>
         </div>
 
         <!-- Editable Buyers List -->
-        <div class="rounded-xl border border-stone-200 bg-white p-4 space-y-3">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-stone-400">
               四位買家願付價格（可微調）
             </h3>
-            <span class="text-xs text-slate-500">WTP − P = CS</span>
+            <span class="text-xs text-slate-500 dark:text-stone-400">WTP − P = CS</span>
           </div>
 
           <div class="space-y-3">
@@ -207,9 +207,9 @@ function onInteract() {
               class="space-y-1"
             >
               <div class="flex items-center justify-between text-xs">
-                <span class="font-semibold text-slate-800">{{ buyer.name }}</span>
+                <span class="font-semibold text-slate-800 dark:text-stone-200">{{ buyer.name }}</span>
                 <div class="flex items-center gap-2">
-                  <span class="text-slate-600">願付 {{ formatCurrency(buyer.wtp) }}</span>
+                  <span class="text-slate-600 dark:text-stone-400">願付 {{ formatCurrency(buyer.wtp) }}</span>
                   <UBadge
                     v-if="buyer.wtp > marketPrice"
                     color="primary"
@@ -246,21 +246,21 @@ function onInteract() {
 
         <!-- KPI Summary -->
         <div class="grid grid-cols-2 gap-3">
-          <div class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3">
-            <div class="text-xs text-indigo-700 font-medium">成交數量（Q）</div>
-            <div class="text-xl font-bold text-indigo-900 mt-0.5">
+          <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/50 dark:bg-indigo-950/35 p-3">
+            <div class="text-xs text-indigo-700 dark:text-indigo-300 font-medium">成交數量（Q）</div>
+            <div class="text-xl font-bold text-indigo-900 dark:text-indigo-200 mt-0.5">
               {{ auctionResult.quantityDemanded }} 張
             </div>
-            <div class="text-[11px] text-slate-600 mt-0.5">
+            <div class="text-[11px] text-slate-600 dark:text-stone-400 mt-0.5">
               邊際買家：{{ auctionResult.marginalBuyerName ?? '無' }}
             </div>
           </div>
-          <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3">
-            <div class="text-xs text-emerald-700 font-medium">總消費者剩餘（Total CS）</div>
-            <div class="text-xl font-bold text-emerald-900 mt-0.5">
+          <div class="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/50 dark:bg-emerald-950/30 p-3">
+            <div class="text-xs text-emerald-700 dark:text-emerald-300 font-medium">總消費者剩餘（Total CS）</div>
+            <div class="text-xl font-bold text-emerald-900 dark:text-emerald-200 mt-0.5">
               {{ formatCurrency(auctionResult.totalConsumerSurplus) }}
             </div>
-            <div class="text-[11px] text-slate-600 mt-0.5">
+            <div class="text-[11px] text-slate-600 dark:text-stone-400 mt-0.5">
               需求曲線下、價格線上面積
             </div>
           </div>
@@ -269,7 +269,7 @@ function onInteract() {
 
       <!-- Right SVG + Schedule -->
       <div class="lg:col-span-7 min-w-0 space-y-4">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
           <svg
             :viewBox="`0 0 ${svgW} ${svgH}`"
             class="w-full h-auto max-w-full select-none"
@@ -283,14 +283,14 @@ function onInteract() {
                 :x2="svgW - padR"
                 :y1="yOfP(tick)"
                 :y2="yOfP(tick)"
-                stroke="#e7e5e4"
+                stroke="var(--econ-svg-grid)"
                 stroke-dasharray="3 3"
               />
               <text
                 :x="padL - 8"
                 :y="yOfP(tick) + 4"
                 text-anchor="end"
-                class="fill-slate-500 text-[11px]"
+                class="fill-slate-500 dark:fill-stone-400 text-[11px]"
               >
                 ${{ tick }}
               </text>
@@ -313,15 +313,15 @@ function onInteract() {
                 :x="rect.x + rect.w / 2"
                 :y="rect.y + rect.h / 2 + 4"
                 text-anchor="middle"
-                class="fill-indigo-900 text-[11px] font-bold"
+                class="fill-indigo-900 dark:fill-indigo-200 text-[11px] font-bold"
               >
                 {{ rect.name }} ${{ rect.surplus }}
               </text>
             </g>
 
             <!-- Axes -->
-            <line :x1="padL" :y1="padT" :x2="padL" :y2="svgH - padB" stroke="#475569" stroke-width="1.5" />
-            <line :x1="padL" :y1="svgH - padB" :x2="svgW - padR" :y2="svgH - padB" stroke="#475569" stroke-width="1.5" />
+            <line :x1="padL" :y1="padT" :x2="padL" :y2="svgH - padB" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+            <line :x1="padL" :y1="svgH - padB" :x2="svgW - padR" :y2="svgH - padB" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
 
             <!-- Step Demand Curve -->
             <path
@@ -338,7 +338,7 @@ function onInteract() {
                 :x="xOfQ(idx) + (xOfQ(idx + 1) - xOfQ(idx)) / 2"
                 :y="yOfP(buyer.wtp) - 5"
                 text-anchor="middle"
-                class="fill-slate-700 text-[11px] font-medium"
+                class="fill-slate-700 dark:fill-stone-200 text-[11px] font-medium"
               >
                 {{ buyer.name }} (${{ buyer.wtp }})
               </text>
@@ -350,7 +350,7 @@ function onInteract() {
               :x2="svgW - padR"
               :y1="yOfP(marketPrice)"
               :y2="yOfP(marketPrice)"
-              stroke="#0f172a"
+              stroke="var(--econ-svg-axis)"
               stroke-width="1.8"
               stroke-dasharray="5 4"
             />
@@ -360,7 +360,7 @@ function onInteract() {
               width="70"
               height="16"
               rx="4"
-              fill="#0f172a"
+              fill="var(--econ-svg-text)"
             />
             <text
               :x="svgW - padR - 37"
@@ -378,13 +378,13 @@ function onInteract() {
                 :x2="xOfQ(q)"
                 :y1="svgH - padB"
                 :y2="svgH - padB + 5"
-                stroke="#475569"
+                stroke="var(--econ-svg-axis)"
               />
               <text
                 :x="xOfQ(q)"
                 :y="svgH - padB + 18"
                 text-anchor="middle"
-                class="fill-slate-600 text-[11px]"
+                class="fill-slate-600 dark:fill-stone-300 text-[11px]"
               >
                 {{ q }}
               </text>
@@ -395,7 +395,7 @@ function onInteract() {
               :x="padL + plotW / 2"
               :y="svgH - 6"
               text-anchor="middle"
-              class="fill-slate-700 text-[12px] font-semibold"
+              class="fill-slate-700 dark:fill-stone-200 text-[12px] font-semibold"
             >
               唱片數量（Quantity of Albums）
             </text>
@@ -404,7 +404,7 @@ function onInteract() {
               :y="padT + plotH / 2"
               text-anchor="middle"
               :transform="`rotate(-90 16 ${padT + plotH / 2})`"
-              class="fill-slate-700 text-[12px] font-semibold"
+              class="fill-slate-700 dark:fill-stone-200 text-[12px] font-semibold"
             >
               價格（Price）
             </text>
@@ -412,20 +412,20 @@ function onInteract() {
         </div>
 
         <!-- Demand Schedule Table -->
-        <div class="w-full overflow-x-auto rounded-xl border border-stone-200">
+        <div class="w-full overflow-x-auto rounded-xl border border-stone-200 dark:border-stone-800">
           <table class="w-full text-xs sm:text-sm text-left border-collapse">
-            <thead class="bg-stone-50 text-slate-600 border-b border-stone-200">
+            <thead class="bg-stone-50 dark:bg-stone-800/60 text-slate-600 dark:text-stone-400 border-b border-stone-200 dark:border-stone-800">
               <tr>
                 <th class="px-3 py-2 font-semibold">價格區間</th>
                 <th class="px-3 py-2 font-semibold">願意購買者</th>
                 <th class="px-3 py-2 font-semibold text-right">需求量（張）</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-stone-100">
+            <tbody class="divide-y divide-stone-100 dark:divide-stone-800">
               <tr
                 v-for="row in scheduleRows"
                 :key="row.quantity"
-                :class="row.quantity === auctionResult.quantityDemanded ? 'bg-indigo-50/70 font-semibold text-indigo-900' : 'text-slate-700'"
+                :class="row.quantity === auctionResult.quantityDemanded ? 'bg-indigo-50/70 dark:bg-indigo-950/40 font-semibold text-indigo-900 dark:text-indigo-200' : 'text-slate-700 dark:text-stone-300'"
               >
                 <td class="px-3 py-2">{{ row.priceRange }}</td>
                 <td class="px-3 py-2">{{ row.participants }}</td>

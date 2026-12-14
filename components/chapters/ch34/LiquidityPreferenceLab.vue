@@ -66,15 +66,15 @@ const mdLine = computed(() => ({
 <template>
   <section
     id="sec-liquidity-preference"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="primary" variant="subtle" size="sm">核心概念 · 短期利率決定</UBadge>
-          <span class="text-xs font-medium text-stone-500">Theory of Liquidity Preference</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">Theory of Liquidity Preference</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           流動性偏好與貨幣市場均衡
         </h2>
       </div>
@@ -91,8 +91,8 @@ const mdLine = computed(() => ({
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="mt-4 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+    <div class="mt-4 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 央行決策委員的開場難題
       </div>
       想像你是中央銀行利率決策委員會的新成員，剛在新聞上得知國會與政府達成共識，準備提高全國稅率。
@@ -104,10 +104,10 @@ const mdLine = computed(() => ({
     <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <!-- Controls & Diagnostics -->
       <div class="lg:col-span-5 min-w-0 space-y-4">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-4">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <label class="text-xs sm:text-sm font-semibold text-stone-800">
+              <label class="text-xs sm:text-sm font-semibold text-stone-800 dark:text-stone-200">
                 測試市場利率（Interest Rate, r）
               </label>
               <UBadge color="primary" variant="solid" size="sm">
@@ -135,16 +135,16 @@ const mdLine = computed(() => ({
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-3 pt-2 border-t border-stone-200">
-            <div class="rounded-lg bg-white border border-stone-200 p-3">
-              <div class="text-xs text-stone-500">央行固定貨幣供給 (MS)</div>
-              <div class="text-base font-bold text-amber-700 mt-0.5">
+          <div class="grid grid-cols-2 gap-3 pt-2 border-t border-stone-200 dark:border-stone-800">
+            <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3">
+              <div class="text-xs text-stone-500 dark:text-stone-400">央行固定貨幣供給 (MS)</div>
+              <div class="text-base font-bold text-amber-700 dark:text-amber-300 mt-0.5">
                 ${{ mm.moneySupply }}B
               </div>
             </div>
-            <div class="rounded-lg bg-white border border-stone-200 p-3">
-              <div class="text-xs text-stone-500">民眾想持有的貨幣量 (MD)</div>
-              <div class="text-base font-bold text-indigo-700 mt-0.5">
+            <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3">
+              <div class="text-xs text-stone-500 dark:text-stone-400">民眾想持有的貨幣量 (MD)</div>
+              <div class="text-base font-bold text-indigo-700 dark:text-indigo-300 mt-0.5">
                 ${{ mm.moneyDemandedAtTestRate }}B
               </div>
             </div>
@@ -176,17 +176,17 @@ const mdLine = computed(() => ({
           :description="`利率正好落在 ${mm.equilibriumRate}%，民眾願意持有的貨幣量（$${mm.moneyDemandedAtTestRate}B）與央行決定的貨幣供給完全相等，市場不再有調整壓力。`"
         />
 
-        <div class="rounded-xl border border-stone-200 bg-white p-3.5 text-xs text-stone-600 leading-relaxed">
-          <strong class="text-stone-800">為什麼不用區分名目與實質利率？</strong>
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3.5 text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
+          <strong class="text-stone-800 dark:text-stone-200">為什麼不用區分名目與實質利率？</strong>
           名目利率 = 實質利率 + 預期通膨率。短期內人們的預期通膨通常相當穩定，因此當名目利率上升或下降時，實質利率也會朝<strong>相同方向</strong>同步變動。
         </div>
       </div>
 
       <!-- Money Market SVG -->
-      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="text-xs font-semibold text-stone-700">貨幣市場均衡圖（Money Market）</span>
-          <span class="text-xs text-stone-500">MS 垂直固定 · MD 負斜率</span>
+          <span class="text-xs font-semibold text-stone-700 dark:text-stone-300">貨幣市場均衡圖（Money Market）</span>
+          <span class="text-xs text-stone-500 dark:text-stone-400">MS 垂直固定 · MD 負斜率</span>
         </div>
         <svg
           viewBox="0 0 420 280"
@@ -202,19 +202,19 @@ const mdLine = computed(() => ({
             :y1="mapY(rTick)"
             :x2="plot.right"
             :y2="mapY(rTick)"
-            stroke="#e7e5e4"
+            stroke="var(--econ-svg-grid)"
             stroke-dasharray="3 3"
           />
 
           <!-- Axes -->
-          <line :x1="plot.left" :y1="plot.top" :x2="plot.left" :y2="plot.bottom" stroke="#44403c" stroke-width="2" />
-          <line :x1="plot.left" :y1="plot.bottom" :x2="plot.right" :y2="plot.bottom" stroke="#44403c" stroke-width="2" />
+          <line :x1="plot.left" :y1="plot.top" :x2="plot.left" :y2="plot.bottom" stroke="var(--econ-svg-axis)" stroke-width="2" />
+          <line :x1="plot.left" :y1="plot.bottom" :x2="plot.right" :y2="plot.bottom" stroke="var(--econ-svg-axis)" stroke-width="2" />
 
           <!-- Axis Labels -->
-          <text :x="plot.left - 8" :y="plot.top - 6" text-anchor="middle" font-size="11" font-weight="700" fill="#44403c">
+          <text :x="plot.left - 8" :y="plot.top - 6" text-anchor="middle" font-size="11" font-weight="700" fill="var(--econ-svg-text)">
             利率 r (%)
           </text>
-          <text :x="plot.right" :y="plot.bottom + 36" text-anchor="end" font-size="11" font-weight="700" fill="#44403c">
+          <text :x="plot.right" :y="plot.bottom + 36" text-anchor="end" font-size="11" font-weight="700" fill="var(--econ-svg-text)">
             貨幣數量 ($B)
           </text>
 
@@ -225,7 +225,7 @@ const mdLine = computed(() => ({
               :y="mapY(rTick) + 4"
               text-anchor="end"
               font-size="11"
-              fill="#57534e"
+              fill="var(--econ-svg-muted)"
             >
               {{ rTick }}%
             </text>
@@ -259,7 +259,7 @@ const mdLine = computed(() => ({
             :y="plot.top + 20"
             font-size="11"
             font-weight="700"
-            fill="#b45309"
+            fill="var(--econ-svg-amber-text)"
           >
             貨幣供給 MS
           </text>
@@ -279,7 +279,7 @@ const mdLine = computed(() => ({
             text-anchor="end"
             font-size="11"
             font-weight="700"
-            fill="#4338ca"
+            fill="var(--econ-svg-indigo-text)"
           >
             貨幣需求 MD
           </text>
@@ -299,7 +299,7 @@ const mdLine = computed(() => ({
             :cy="mapY(mm.equilibriumRate)"
             r="5.5"
             fill="#10b981"
-            stroke="#ffffff"
+            stroke="var(--econ-svg-point-stroke)"
             stroke-width="2"
           />
           <text
@@ -307,7 +307,7 @@ const mdLine = computed(() => ({
             :y="mapY(mm.equilibriumRate) - 6"
             font-size="11"
             font-weight="700"
-            fill="#047857"
+            fill="var(--econ-svg-emerald-text)"
           >
             均衡 E (5%)
           </text>
@@ -348,7 +348,7 @@ const mdLine = computed(() => ({
               :cy="mapY(testRate)"
               r="5"
               fill="#4f46e5"
-              stroke="#ffffff"
+              stroke="var(--econ-svg-point-stroke)"
               stroke-width="1.8"
             />
             <text
@@ -367,13 +367,13 @@ const mdLine = computed(() => ({
     </div>
 
     <!-- Reconciling Short-Run vs Long-Run Interest Rate Theories -->
-    <div class="mt-6 pt-5 border-t border-stone-200">
+    <div class="mt-6 pt-5 border-t border-stone-200 dark:border-stone-800">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
         <div>
-          <h3 class="text-sm sm:text-base font-bold text-stone-900">
+          <h3 class="text-sm sm:text-base font-bold text-stone-900 dark:text-stone-100">
             觀念對照：短期利率 vs. 長期利率是如何決定的？
           </h3>
-          <p class="text-xs text-stone-500 mt-0.5">
+          <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
             兩套利率理論並不衝突，而是分別回答「短期波動」與「長期趨勢」，因果順序正好相反。
           </p>
         </div>
@@ -388,42 +388,42 @@ const mdLine = computed(() => ({
       />
 
       <div v-if="theoryTab === 'short-run'" class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div class="rounded-xl border border-indigo-200 bg-indigo-50/40 p-3.5">
-          <div class="text-xs font-bold text-indigo-700 mb-1">步驟 1 · 物價水準先固定</div>
-          <p class="text-xs text-stone-700 leading-relaxed">
+        <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/30 p-3.5">
+          <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300 mb-1">步驟 1 · 物價水準先固定</div>
+          <p class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
             短期內（數週到數季），許多商品標價與薪資具有僵固性，物價水準無法立刻自動調整。
           </p>
         </div>
-        <div class="rounded-xl border border-indigo-200 bg-indigo-50/40 p-3.5">
-          <div class="text-xs font-bold text-indigo-700 mb-1">步驟 2 · 利率平衡貨幣市場</div>
-          <p class="text-xs text-stone-700 leading-relaxed">
+        <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/30 p-3.5">
+          <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300 mb-1">步驟 2 · 利率平衡貨幣市場</div>
+          <p class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
             在固定物價下，必須靠「利率」快速升降來平衡央行貨幣供給與民眾貨幣需求。
           </p>
         </div>
-        <div class="rounded-xl border border-indigo-200 bg-indigo-50/40 p-3.5">
-          <div class="text-xs font-bold text-indigo-700 mb-1">步驟 3 · 利率決定總需求與產出</div>
-          <p class="text-xs text-stone-700 leading-relaxed">
+        <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/30 p-3.5">
+          <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300 mb-1">步驟 3 · 利率決定總需求與產出</div>
+          <p class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
             這個利率會影響投資與借貸意願，進而改變總合需求，使短期產出偏離長期自然水準。
           </p>
         </div>
       </div>
 
       <div v-else class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-3.5">
-          <div class="text-xs font-bold text-amber-800 mb-1">步驟 1 · 產出由生產力決定</div>
-          <p class="text-xs text-stone-700 leading-relaxed">
+        <div class="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/40 dark:bg-amber-950/30 p-3.5">
+          <div class="text-xs font-bold text-amber-800 dark:text-amber-300 mb-1">步驟 1 · 產出由生產力決定</div>
+          <p class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
             長期來看，一國產出取決於勞動、資本存量與技術水準（自然產出水準），不受貨幣數量影響。
           </p>
         </div>
-        <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-3.5">
-          <div class="text-xs font-bold text-amber-800 mb-1">步驟 2 · 利率平衡儲蓄與投資</div>
-          <p class="text-xs text-stone-700 leading-relaxed">
+        <div class="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/40 dark:bg-amber-950/30 p-3.5">
+          <div class="text-xs font-bold text-amber-800 dark:text-amber-300 mb-1">步驟 2 · 利率平衡儲蓄與投資</div>
+          <p class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
             在自然產出下，實質利率由「可貸資金市場」決定，負責平衡國民儲蓄與企業投資意願。
           </p>
         </div>
-        <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-3.5">
-          <div class="text-xs font-bold text-amber-800 mb-1">步驟 3 · 物價平衡貨幣市場</div>
-          <p class="text-xs text-stone-700 leading-relaxed">
+        <div class="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/40 dark:bg-amber-950/30 p-3.5">
+          <div class="text-xs font-bold text-amber-800 dark:text-amber-300 mb-1">步驟 3 · 物價平衡貨幣市場</div>
+          <p class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
             當產出與利率已定，長期由「物價水準」調整來平衡貨幣供需，貨幣供給增加只會等比例推升物價。
           </p>
         </div>

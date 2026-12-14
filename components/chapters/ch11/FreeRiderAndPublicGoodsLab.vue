@@ -111,7 +111,7 @@ function resetLab() {
 <template>
   <section
     id="sec-public-goods"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-5"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-5"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -119,7 +119,7 @@ function resetLab() {
           <UBadge color="success" variant="subtle" size="sm">公共財 · 搭便車問題</UBadge>
           <UBadge color="neutral" variant="soft" size="sm">Free-Rider Problem</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           大家都想看煙火，為什麼私人企業卻辦不成？
         </h2>
       </div>
@@ -135,8 +135,8 @@ function resetLab() {
     </div>
 
     <!-- Background story -->
-    <div class="rounded-xl border-l-4 border-emerald-400 bg-emerald-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+    <div class="rounded-xl border-l-4 border-emerald-400 bg-emerald-50/60 dark:bg-emerald-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
         背景故事 · 小鎮國慶煙火與創業者 Ellen 的難題
       </div>
       小鎮（Smalltown）的 500 位居民都非常期待國慶夜的煙火秀，每人心中都覺得這場表演值 <strong>$10</strong>（全鎮總價值高達 <strong>$5,000</strong>），而施放煙火的成本只要 <strong>$1,000</strong>。從社會整體來看，花 $1,000 換取 $5,000 效益簡直超划算！但當當地創業者 <strong>Ellen</strong> 試圖賣票舉辦煙火秀時，居民心想：「煙火打在天上，我不買票走出家門一樣看得到！」結果幾乎沒人買票。這種「享受好處卻不願付費」的行為，稱為<strong>搭便車（Free Rider）</strong>。
@@ -160,43 +160,43 @@ function resetLab() {
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
             <!-- Controls -->
-            <div class="lg:col-span-5 space-y-4 min-w-0 rounded-xl border border-stone-200 bg-stone-50/50 p-4">
+            <div class="lg:col-span-5 space-y-4 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4">
               <div class="space-y-1.5">
-                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700 dark:text-stone-300">
                   <span>小鎮居民人數</span>
-                  <span class="font-bold text-indigo-700">{{ residents }} 人</span>
+                  <span class="font-bold text-indigo-700 dark:text-indigo-300">{{ residents }} 人</span>
                 </div>
                 <USlider v-model="residents" :min="100" :max="1000" :step="50" color="primary" @update:model-value="onInteract" />
               </div>
 
               <div class="space-y-1.5">
-                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700 dark:text-stone-300">
                   <span>每人對煙火的願付價值</span>
-                  <span class="font-bold text-indigo-700">{{ formatCh11Currency(valuePerResident) }}</span>
+                  <span class="font-bold text-indigo-700 dark:text-indigo-300">{{ formatCh11Currency(valuePerResident) }}</span>
                 </div>
                 <USlider v-model="valuePerResident" :min="2" :max="20" :step="1" color="primary" @update:model-value="onInteract" />
               </div>
 
               <div class="space-y-1.5">
-                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700 dark:text-stone-300">
                   <span>煙火施放總成本</span>
-                  <span class="font-bold text-amber-700">{{ formatCh11Currency(fireworksCost) }}</span>
+                  <span class="font-bold text-amber-700 dark:text-amber-300">{{ formatCh11Currency(fireworksCost) }}</span>
                 </div>
                 <USlider v-model="fireworksCost" :min="500" :max="5000" :step="250" color="secondary" @update:model-value="onInteract" />
               </div>
 
               <div class="space-y-1.5">
-                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700 dark:text-stone-300">
                   <span>Ellen 訂定的私人票價</span>
-                  <span class="font-bold text-slate-800">{{ formatCh11Currency(ticketPrice) }}</span>
+                  <span class="font-bold text-slate-800 dark:text-stone-200">{{ formatCh11Currency(ticketPrice) }}</span>
                 </div>
                 <USlider v-model="ticketPrice" :min="1" :max="15" :step="1" color="neutral" @update:model-value="onInteract" />
               </div>
 
               <div class="space-y-1.5">
-                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700 dark:text-stone-300">
                   <span>搭便車比例（不買票偷看）</span>
-                  <span class="font-bold text-rose-700">{{ freeRiderPct }}%</span>
+                  <span class="font-bold text-rose-700 dark:text-rose-300">{{ freeRiderPct }}%</span>
                 </div>
                 <USlider v-model="freeRiderPct" :min="0" :max="100" :step="5" color="error" @update:model-value="onInteract" />
               </div>
@@ -204,7 +204,7 @@ function resetLab() {
 
             <!-- SVG + KPIs -->
             <div class="lg:col-span-7 space-y-4 min-w-0">
-              <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+              <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
                 <svg
                   viewBox="0 0 420 220"
                   class="w-full h-auto max-w-full select-none"
@@ -212,7 +212,7 @@ function resetLab() {
                   aria-label="煙火社會效益、施放成本與私人門票收入比較圖"
                 >
                   <!-- Baseline -->
-                  <line x1="40" y1="175" x2="395" y2="175" stroke="#94a3b8" stroke-width="1.5" />
+                  <line x1="40" y1="175" x2="395" y2="175" stroke="var(--econ-svg-muted-slate)" stroke-width="1.5" />
 
                   <!-- Bar 1: Total Social Benefit -->
                   <rect
@@ -227,12 +227,12 @@ function resetLab() {
                     x="104"
                     :y="168 - barHeight(fw.totalSocialBenefit)"
                     text-anchor="middle"
-                    class="fill-emerald-800 font-bold"
+                    class="fill-emerald-800 dark:fill-emerald-300 font-bold"
                     font-size="11"
                   >
                     {{ formatCh11Currency(fw.totalSocialBenefit) }}
                   </text>
-                  <text x="104" y="194" text-anchor="middle" class="fill-slate-700 font-semibold" font-size="11">
+                  <text x="104" y="194" text-anchor="middle" class="fill-slate-700 dark:fill-stone-200 font-semibold" font-size="11">
                     社會總效益
                   </text>
 
@@ -249,12 +249,12 @@ function resetLab() {
                     x="212"
                     :y="168 - barHeight(fireworksCost)"
                     text-anchor="middle"
-                    class="fill-amber-800 font-bold"
+                    class="fill-amber-800 dark:fill-amber-300 font-bold"
                     font-size="11"
                   >
                     {{ formatCh11Currency(fireworksCost) }}
                   </text>
-                  <text x="212" y="194" text-anchor="middle" class="fill-slate-700 font-semibold" font-size="11">
+                  <text x="212" y="194" text-anchor="middle" class="fill-slate-700 dark:fill-stone-200 font-semibold" font-size="11">
                     煙火總成本
                   </text>
 
@@ -271,15 +271,15 @@ function resetLab() {
                     x="320"
                     :y="168 - barHeight(fw.privateRevenue)"
                     text-anchor="middle"
-                    :class="fw.privateProvides ? 'fill-indigo-800 font-bold' : 'fill-rose-700 font-bold'"
+                    :class="fw.privateProvides ? 'fill-indigo-800 dark:fill-indigo-300 font-bold' : 'fill-rose-700 dark:fill-rose-300 font-bold'"
                     font-size="11"
                   >
                     {{ formatCh11Currency(fw.privateRevenue) }}
                   </text>
-                  <text x="320" y="194" text-anchor="middle" class="fill-slate-700 font-semibold" font-size="11">
+                  <text x="320" y="194" text-anchor="middle" class="fill-slate-700 dark:fill-stone-200 font-semibold" font-size="11">
                     私人售票收入
                   </text>
-                  <text x="320" y="209" text-anchor="middle" class="fill-slate-500" font-size="10">
+                  <text x="320" y="209" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400" font-size="10">
                     ({{ fw.willingBuyers }} 人購票)
                   </text>
                 </svg>
@@ -289,16 +289,16 @@ function resetLab() {
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div
                   class="rounded-xl border p-3.5"
-                  :class="fw.privateProvides ? 'border-indigo-200 bg-indigo-50/40' : 'border-rose-200 bg-rose-50/40'"
+                  :class="fw.privateProvides ? 'border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/30' : 'border-rose-200 dark:border-rose-800/70 bg-rose-50/40 dark:bg-rose-950/30'"
                 >
-                  <div class="text-xs text-slate-600 mb-1">私人市場結果（Ellen 售票）</div>
+                  <div class="text-xs text-slate-600 dark:text-stone-400 mb-1">私人市場結果（Ellen 售票）</div>
                   <div
                     class="text-base font-bold"
-                    :class="fw.privateProvides ? 'text-indigo-700' : 'text-rose-700'"
+                    :class="fw.privateProvides ? 'text-indigo-700 dark:text-indigo-300' : 'text-rose-700 dark:text-rose-300'"
                   >
                     利潤 {{ formatCh11Currency(fw.privateProfit) }}
                   </div>
-                  <p class="text-xs text-slate-600 mt-1">
+                  <p class="text-xs text-slate-600 dark:text-stone-400 mt-1">
                     {{
                       fw.privateProvides
                         ? '收入足以覆蓋成本，私人企業願意提供煙火秀。'
@@ -309,14 +309,14 @@ function resetLab() {
 
                 <div
                   class="rounded-xl border p-3.5"
-                  :class="fw.governmentImprovesWelfare ? 'border-emerald-200 bg-emerald-50/40' : 'border-stone-200 bg-stone-50'"
+                  :class="fw.governmentImprovesWelfare ? 'border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/30' : 'border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/60'"
                 >
-                  <div class="text-xs text-slate-600 mb-1">政府稅收方案（每人課稅）</div>
-                  <div class="text-base font-bold text-emerald-700">
+                  <div class="text-xs text-slate-600 dark:text-stone-400 mb-1">政府稅收方案（每人課稅）</div>
+                  <div class="text-base font-bold text-emerald-700 dark:text-emerald-300">
                     每人稅額 {{ formatCh11Currency(fw.taxPerResident, 2) }} → 淨賺
                     {{ formatCh11Currency(fw.netGainPerResidentWithTax, 2) }}
                   </div>
-                  <p class="text-xs text-slate-600 mt-1">
+                  <p class="text-xs text-slate-600 dark:text-stone-400 mt-1">
                     {{
                       fw.governmentImprovesWelfare
                         ? `社會淨剩餘 ${formatCh11Currency(fw.netSocialSurplus)}，鎮議會收稅聘請 Ellen 施放，人人皆大歡喜！`
@@ -331,43 +331,43 @@ function resetLab() {
 
         <!-- TAB 2: Roommates Movie Rental -->
         <div v-else-if="item.value === 'roommates'" class="pt-4 space-y-4">
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">
             四位大學室友週末想在宿舍合租經典電影來看。在宿舍裡，電影放映屬於<strong>小型公共財</strong>（看片無法排除同房室友，且一起看不會減少他人樂趣）。調整每部片的租金，觀察社會最適片數與「平均分攤費用」引發的矛盾：
           </p>
 
-          <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700 dark:text-stone-300">
               <span>每部電影租片成本</span>
-              <span class="font-bold text-indigo-700">{{ formatCh11Currency(movieRentalCost) }} / 部</span>
+              <span class="font-bold text-indigo-700 dark:text-indigo-300">{{ formatCh11Currency(movieRentalCost) }} / 部</span>
             </div>
             <USlider v-model="movieRentalCost" :min="4" :max="16" :step="1" color="primary" @update:model-value="onInteract" />
           </div>
 
-          <div class="w-full overflow-x-auto rounded-xl border border-stone-200">
+          <div class="w-full overflow-x-auto rounded-xl border border-stone-200 dark:border-stone-800">
             <table class="w-full text-xs sm:text-sm text-left border-collapse">
-              <thead class="bg-stone-100 text-slate-700">
+              <thead class="bg-stone-100 dark:bg-stone-800 text-slate-700 dark:text-stone-300">
                 <tr>
                   <th class="px-3 py-2.5 font-semibold">電影場次</th>
                   <th v-for="r in ROOMMATE_WTPS" :key="r.name" class="px-3 py-2.5 font-semibold">
                     {{ r.name }}
                   </th>
-                  <th class="px-3 py-2.5 font-semibold text-indigo-700">四人願付總和（社會效益）</th>
-                  <th class="px-3 py-2.5 font-semibold text-amber-700">租片成本</th>
+                  <th class="px-3 py-2.5 font-semibold text-indigo-700 dark:text-indigo-300">四人願付總和（社會效益）</th>
+                  <th class="px-3 py-2.5 font-semibold text-amber-700 dark:text-amber-300">租片成本</th>
                   <th class="px-3 py-2.5 font-semibold">是否該租？</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-stone-200 bg-white">
+              <tbody class="divide-y divide-stone-200 dark:divide-stone-800 bg-white dark:bg-stone-900">
                 <tr
                   v-for="(row, idx) in moviesResult.rows"
                   :key="row.movieNumber"
-                  :class="row.shouldRent ? 'bg-emerald-50/40' : ''"
+                  :class="row.shouldRent ? 'bg-emerald-50/40 dark:bg-emerald-950/30' : ''"
                 >
-                  <td class="px-3 py-2 font-medium text-slate-800">第 {{ row.movieNumber }} 部</td>
-                  <td v-for="r in ROOMMATE_WTPS" :key="r.name" class="px-3 py-2 text-slate-600">
+                  <td class="px-3 py-2 font-medium text-slate-800 dark:text-stone-200">第 {{ row.movieNumber }} 部</td>
+                  <td v-for="r in ROOMMATE_WTPS" :key="r.name" class="px-3 py-2 text-slate-600 dark:text-stone-400">
                     ${{ r.wtp[idx] }}
                   </td>
-                  <td class="px-3 py-2 font-bold text-indigo-700">${{ row.marginalSocialBenefit }}</td>
-                  <td class="px-3 py-2 text-amber-700">${{ row.marginalCost }}</td>
+                  <td class="px-3 py-2 font-bold text-indigo-700 dark:text-indigo-300">${{ row.marginalSocialBenefit }}</td>
+                  <td class="px-3 py-2 text-amber-700 dark:text-amber-300">${{ row.marginalCost }}</td>
                   <td class="px-3 py-2">
                     <UBadge :color="row.shouldRent ? 'success' : 'neutral'" variant="subtle" size="xs">
                       {{ row.shouldRent ? `值得（+${formatCh11Currency(row.marginalSurplus)}）` : '不值得' }}
@@ -383,15 +383,15 @@ function resetLab() {
               v-for="person in moviesResult.equalSplitOutcomes"
               :key="person.name"
               class="rounded-xl border p-3"
-              :class="person.netSurplus < 0 ? 'border-rose-200 bg-rose-50/50' : 'border-stone-200 bg-white'"
+              :class="person.netSurplus < 0 ? 'border-rose-200 dark:border-rose-800/70 bg-rose-50/50 dark:bg-rose-950/30' : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900'"
             >
-              <div class="text-xs font-bold text-slate-800">{{ person.name }}</div>
-              <div class="text-xs text-slate-500 mt-1">
+              <div class="text-xs font-bold text-slate-800 dark:text-stone-200">{{ person.name }}</div>
+              <div class="text-xs text-slate-500 dark:text-stone-400 mt-1">
                 總效益 ${{ person.totalBenefit }} − 均攤 ${{ person.equalCostShare.toFixed(1) }}
               </div>
               <div
                 class="text-base font-bold mt-1"
-                :class="person.netSurplus < 0 ? 'text-rose-700' : 'text-emerald-700'"
+                :class="person.netSurplus < 0 ? 'text-rose-700 dark:text-rose-300' : 'text-emerald-700 dark:text-emerald-300'"
               >
                 淨剩餘 {{ formatCh11Currency(person.netSurplus, 1) }}
               </div>
@@ -409,7 +409,7 @@ function resetLab() {
 
         <!-- TAB 3: Three Important Public Goods -->
         <div v-else class="pt-4 space-y-3">
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">
             現實世界中，哪些最具代表性的服務屬於公共財？點擊下方卡片展開各類公共財的經濟邏輯與制度轉折：
           </p>
           <UAccordion :items="publicGoodsAccordion" type="multiple" />

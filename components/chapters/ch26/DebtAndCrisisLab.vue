@@ -106,19 +106,19 @@ const currentCrisisStage = computed(() => crisisStages[activeStage.value - 1] ??
 <template>
   <section
     id="sec-debt-crisis"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div>
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
         歷史實證與風險 · 政府債務與金融危機
       </div>
-      <h2 class="mt-1 text-lg sm:text-xl font-bold text-slate-900">
+      <h2 class="mt-1 text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
         百年國債軌跡與金融危機六階段骨牌
       </h2>
     </div>
 
-    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         背景故事 · 政府負債一定很可怕嗎？金融體系失靈又會怎樣？
       </div>
       衡量一個政府負債沉不沉重，經濟學家最常看的是<strong>「政府債務占 GDP 比率（Debt-to-GDP Ratio）」</strong>——因為 GDP 大致代表國家的稅基規模。回顧超過兩百年的美國國債歷史，你會發現戰爭、減稅與經濟衰退如何大幅改寫財政軌跡；而當金融體系本身陷入危機時，儲蓄流向投資的橋樑甚至會突然中斷。
@@ -140,8 +140,8 @@ const currentCrisisStage = computed(() => crisisStages[activeStage.value - 1] ??
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
-        <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
-          <div class="text-xs font-bold text-slate-700 mb-2">
+        <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
+          <div class="text-xs font-bold text-slate-700 dark:text-stone-300 mb-2">
             美國聯邦政府債務占 GDP 比率（1790–2012，點擊圓點切換時期）
           </div>
           <svg :viewBox="`0 0 ${svg.w} ${svg.h}`" class="w-full h-auto max-w-full select-none" role="img" aria-label="美國聯邦政府債務占GDP比率歷史走勢圖">
@@ -152,17 +152,17 @@ const currentCrisisStage = computed(() => crisisStages[activeStage.value - 1] ??
                 :y1="toY(pct)"
                 :x2="svg.w - svg.padR"
                 :y2="toY(pct)"
-                stroke="#e2e8f0"
+                stroke="var(--econ-svg-grid-slate)"
                 stroke-width="1"
               />
-              <text :x="svg.padL - 8" :y="toY(pct) + 4" text-anchor="end" font-size="11" fill="#64748b">
+              <text :x="svg.padL - 8" :y="toY(pct) + 4" text-anchor="end" font-size="11" fill="var(--econ-svg-muted-slate)">
                 {{ pct }}%
               </text>
             </g>
 
             <!-- Year ticks -->
             <g v-for="yr in [1790, 1830, 1870, 1910, 1950, 1990, 2010]" :key="yr">
-              <text :x="toX(yr)" :y="svg.h - 10" text-anchor="middle" font-size="11" fill="#64748b">
+              <text :x="toX(yr)" :y="svg.h - 10" text-anchor="middle" font-size="11" fill="var(--econ-svg-muted-slate)">
                 {{ yr }}
               </text>
             </g>
@@ -195,7 +195,7 @@ const currentCrisisStage = computed(() => crisisStages[activeStage.value - 1] ??
               text-anchor="middle"
               font-size="11"
               font-weight="700"
-              fill="#312e81"
+              fill="var(--econ-svg-indigo-text)"
             >
               {{ selectedMilestone.year }}：{{ selectedMilestone.debtToGdpPct }}%
             </text>
@@ -203,22 +203,22 @@ const currentCrisisStage = computed(() => crisisStages[activeStage.value - 1] ??
         </div>
 
         <div class="lg:col-span-5 space-y-3">
-          <div class="rounded-xl border border-indigo-200 bg-indigo-50/40 p-4 space-y-2">
+          <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/30 p-4 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <UBadge color="primary" variant="solid" size="sm">
                 {{ selectedMilestone.year }} 年
               </UBadge>
-              <span class="font-mono text-sm font-extrabold text-rose-700">
+              <span class="font-mono text-sm font-extrabold text-rose-700 dark:text-rose-300">
                 債務／GDP ≈ {{ selectedMilestone.debtToGdpPct }}%
               </span>
             </div>
-            <h3 class="text-sm sm:text-base font-bold text-slate-900">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100">
               {{ selectedMilestone.label }}
             </h3>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">
               {{ selectedMilestone.summary }}
             </p>
-            <div class="rounded-lg bg-white border border-indigo-100 p-2.5 text-xs text-indigo-900 leading-relaxed">
+            <div class="rounded-lg bg-white dark:bg-stone-900 border border-indigo-100 dark:border-indigo-900/60 p-2.5 text-xs text-indigo-900 dark:text-indigo-200 leading-relaxed">
               <strong>經濟學啟示：</strong>{{ selectedMilestone.lesson }}
             </div>
           </div>
@@ -235,13 +235,13 @@ const currentCrisisStage = computed(() => crisisStages[activeStage.value - 1] ??
     </div>
 
     <!-- Part B: Financial Crisis 6-Stage Vicious Circle -->
-    <div class="mt-6 rounded-xl border border-rose-200 bg-rose-50/30 p-4 space-y-4">
+    <div class="mt-6 rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/30 dark:bg-rose-950/25 p-4 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-rose-700">
+          <div class="text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300">
             系統性風險 · 金融危機（Financial Crises）
           </div>
-          <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100 mt-0.5">
             金融危機六階段惡性循環
           </h3>
         </div>
@@ -264,41 +264,41 @@ const currentCrisisStage = computed(() => crisisStages[activeStage.value - 1] ??
           class="text-left rounded-xl border p-3 transition-all cursor-pointer"
           :class="
             activeStage === stage.step
-              ? 'border-rose-500 bg-white shadow-sm ring-2 ring-rose-200'
-              : 'border-stone-200 bg-white/70 hover:border-rose-300'
+              ? 'border-rose-500 bg-white dark:bg-stone-900 shadow-sm ring-2 ring-rose-200 dark:ring-rose-800'
+              : 'border-stone-200 dark:border-stone-800 bg-white/70 dark:bg-stone-900/70 hover:border-rose-300 dark:hover:border-rose-700'
           "
           @click="setStage(stage.step)"
         >
           <div class="flex items-center gap-2">
             <span
               class="inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold shrink-0"
-              :class="activeStage === stage.step ? 'bg-rose-600 text-white' : 'bg-stone-200 text-slate-700'"
+              :class="activeStage === stage.step ? 'bg-rose-600 text-white' : 'bg-stone-200 dark:bg-stone-700 text-slate-700 dark:text-stone-300'"
             >
               {{ stage.step }}
             </span>
-            <span class="text-xs sm:text-sm font-bold text-slate-900">
+            <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-stone-100">
               {{ stage.title }}
             </span>
           </div>
-          <div class="mt-1 text-[11px] text-slate-500 pl-8">
+          <div class="mt-1 text-[11px] text-slate-500 dark:text-stone-400 pl-8">
             {{ stage.titleEn }}
           </div>
         </button>
       </div>
 
-      <div class="rounded-xl border border-rose-200 bg-white p-4 space-y-2">
+      <div class="rounded-xl border border-rose-200 dark:border-rose-800/70 bg-white dark:bg-stone-900 p-4 space-y-2">
         <div class="flex flex-wrap items-center gap-2">
           <UBadge color="error" variant="solid" size="sm">
             階段 {{ currentCrisisStage.step }} / 6
           </UBadge>
-          <span class="text-sm font-bold text-slate-900">
+          <span class="text-sm font-bold text-slate-900 dark:text-stone-100">
             {{ currentCrisisStage.title }}（{{ currentCrisisStage.titleEn }}）
           </span>
         </div>
-        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <p class="text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">
           {{ currentCrisisStage.description }}
         </p>
-        <div class="rounded-lg bg-rose-50/70 border border-rose-100 p-2.5 text-xs text-rose-900 leading-relaxed">
+        <div class="rounded-lg bg-rose-50/70 dark:bg-rose-950/35 border border-rose-100 dark:border-rose-900/60 p-2.5 text-xs text-rose-900 dark:text-rose-200 leading-relaxed">
           <strong>2008–2009 金融海嘯實例：</strong>{{ currentCrisisStage.example2008 }}
         </div>
       </div>

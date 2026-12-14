@@ -219,14 +219,14 @@ const applicationProblems = [
 <template>
   <section
     id="sec-assessment"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-6"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-6"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1">
           <UBadge color="success" variant="subtle" size="sm">綜合評量 · 複習與實戰</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           核心字卡、隨堂選擇題與實戰應用題
         </h2>
       </div>
@@ -238,8 +238,8 @@ const applicationProblems = [
     <!-- 1. Key Concepts Flashcards -->
     <div class="space-y-3">
       <div>
-        <h3 class="text-base font-bold text-slate-900">1. 核心概念翻轉字卡（點擊卡片查看定義與實例）</h3>
-        <p class="text-xs sm:text-sm text-slate-600">先試著用自己的話說出定義，再點擊翻面核對。</p>
+        <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">1. 核心概念翻轉字卡（點擊卡片查看定義與實例）</h3>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-stone-400">先試著用自己的話說出定義，再點擊翻面核對。</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
@@ -250,25 +250,25 @@ const applicationProblems = [
           class="text-left rounded-xl border p-4 transition-all cursor-pointer min-h-[124px] flex flex-col justify-between"
           :class="
             flippedIds[card.id]
-              ? 'border-indigo-300 bg-indigo-50/50'
-              : 'border-stone-200 bg-stone-50/50 hover:border-indigo-300 hover:bg-white'
+              ? 'border-indigo-300 dark:border-indigo-700 bg-indigo-50/50 dark:bg-indigo-950/35'
+              : 'border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-white dark:hover:bg-stone-900'
           "
           @click="toggleCard(card.id)"
         >
           <div v-if="!flippedIds[card.id]" class="space-y-1">
-            <div class="text-xs font-semibold uppercase tracking-wide text-indigo-600">
+            <div class="text-xs font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
               {{ card.termEn }}
             </div>
-            <div class="text-base font-extrabold text-slate-900">{{ card.termZh }}</div>
-            <div class="pt-3 text-xs text-slate-400 flex items-center gap-1">
+            <div class="text-base font-extrabold text-slate-900 dark:text-stone-100">{{ card.termZh }}</div>
+            <div class="pt-3 text-xs text-slate-400 dark:text-stone-500 flex items-center gap-1">
               <UIcon name="i-lucide-refresh-cw" class="w-3.5 h-3.5" />
               點擊翻面看定義
             </div>
           </div>
           <div v-else class="space-y-1.5">
-            <div class="text-xs font-bold text-indigo-800">{{ card.termZh }}（{{ card.termEn }}）</div>
-            <p class="text-xs leading-relaxed text-slate-700">{{ card.definition }}</p>
-            <p class="text-xs leading-relaxed text-emerald-800 bg-emerald-50/70 rounded px-2 py-1">
+            <div class="text-xs font-bold text-indigo-800 dark:text-indigo-300">{{ card.termZh }}（{{ card.termEn }}）</div>
+            <p class="text-xs leading-relaxed text-slate-700 dark:text-stone-300">{{ card.definition }}</p>
+            <p class="text-xs leading-relaxed text-emerald-800 dark:text-emerald-300 bg-emerald-50/70 dark:bg-emerald-950/35 rounded px-2 py-1">
               例：{{ card.example }}
             </p>
           </div>
@@ -277,19 +277,19 @@ const applicationProblems = [
     </div>
 
     <!-- 2. Quick Check Multiple Choice -->
-    <div class="border-t border-stone-200 pt-5 space-y-4">
+    <div class="border-t border-stone-200 dark:border-stone-800 pt-5 space-y-4">
       <div>
-        <h3 class="text-base font-bold text-slate-900">2. 隨堂選擇題（自動儲存作答進度）</h3>
-        <p class="text-xs sm:text-sm text-slate-600">點選答案即可獲得即時解析，檢驗對 GDP 衡量與平減指數的掌握度。</p>
+        <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">2. 隨堂選擇題（自動儲存作答進度）</h3>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-stone-400">點選答案即可獲得即時解析，檢驗對 GDP 衡量與平減指數的掌握度。</p>
       </div>
 
       <div class="space-y-4">
         <div
           v-for="(q, idx) in quizQuestions"
           :key="q.id"
-          class="rounded-xl border border-stone-200 bg-stone-50/40 p-4 space-y-3"
+          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 space-y-3"
         >
-          <div class="text-sm font-bold text-slate-900">
+          <div class="text-sm font-bold text-slate-900 dark:text-stone-100">
             Q{{ idx + 1 }}. {{ q.question }}
           </div>
 
@@ -320,8 +320,8 @@ const applicationProblems = [
             class="rounded-lg p-3 text-xs sm:text-sm leading-relaxed"
             :class="
               selectedAnswers[q.id] === q.correctId
-                ? 'bg-emerald-50 text-emerald-900 border border-emerald-200'
-                : 'bg-rose-50 text-rose-900 border border-rose-200'
+                ? 'bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/70'
+                : 'bg-rose-50 dark:bg-rose-950/35 text-rose-900 dark:text-rose-200 border border-rose-200 dark:border-rose-800/70'
             "
           >
             <strong>{{ selectedAnswers[q.id] === q.correctId ? '答對了！' : '再確認一下：' }}</strong>
@@ -332,10 +332,10 @@ const applicationProblems = [
     </div>
 
     <!-- 3. Problems & Applications -->
-    <div class="border-t border-stone-200 pt-5 space-y-3">
+    <div class="border-t border-stone-200 dark:border-stone-800 pt-5 space-y-3">
       <div>
-        <h3 class="text-base font-bold text-slate-900">3. 實戰計算與應用題（展開核對逐步解析）</h3>
-        <p class="text-xs sm:text-sm text-slate-600">先自行試算或推論，再點擊展開查看完整解題步驟。</p>
+        <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">3. 實戰計算與應用題（展開核對逐步解析）</h3>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-stone-400">先自行試算或推論，再點擊展開查看完整解題步驟。</p>
       </div>
 
       <UAccordion :items="applicationProblems" />

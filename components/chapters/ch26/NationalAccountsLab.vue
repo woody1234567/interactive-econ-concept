@@ -124,14 +124,14 @@ function resetAll() {
 <template>
   <section
     id="sec-accounts"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
-        <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
           會計恆等式 · 國民所得帳（National Income Accounts）
         </div>
-        <h2 class="mt-1 text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="mt-1 text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           國民儲蓄與投資恆等式（S = I）
         </h2>
       </div>
@@ -146,8 +146,8 @@ function resetAll() {
       </UButton>
     </div>
 
-    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 幫整個國家記帳的會計師
       </div>
       為了看清金融市場如何運作，經濟學家先假設一個不與外國進出口或借貸的<strong>封閉經濟體（Closed Economy）</strong>，此時淨出口為零，國內生產毛額（GDP，記為 <em>Y</em>）全部流向消費（<em>C</em>）、投資（<em>I</em>）與政府購買（<em>G</em>），也就是 <code>Y = C + I + G</code>。把 <em>C</em> 與 <em>G</em> 移到等號左邊，會發現整個經濟體未消費掉的剩餘所得 <code>S = Y - C - G</code> 必然等於全社會的投資 <code>I</code>！
@@ -184,32 +184,32 @@ function resetAll() {
 
     <!-- Interactive Identity Builder -->
     <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
-      <div class="lg:col-span-5 space-y-4 rounded-xl border border-stone-200 bg-stone-50/60 p-4">
+      <div class="lg:col-span-5 space-y-4 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4">
         <div>
-          <div class="flex items-center justify-between text-xs font-semibold text-slate-700 mb-1">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-stone-300 mb-1">
             <span>GDP 總所得（Y）</span>
-            <span class="font-mono text-indigo-700">${{ Y.toLocaleString() }}</span>
+            <span class="font-mono text-indigo-700 dark:text-indigo-300">${{ Y.toLocaleString() }}</span>
           </div>
           <USlider v-model="Y" :min="6000" :max="14000" :step="200" color="primary" @update:model-value="emit('complete')" />
         </div>
         <div>
-          <div class="flex items-center justify-between text-xs font-semibold text-slate-700 mb-1">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-stone-300 mb-1">
             <span>民間消費（C）</span>
-            <span class="font-mono text-indigo-700">${{ C.toLocaleString() }}</span>
+            <span class="font-mono text-indigo-700 dark:text-indigo-300">${{ C.toLocaleString() }}</span>
           </div>
           <USlider v-model="C" :min="3000" :max="9000" :step="100" color="primary" @update:model-value="emit('complete')" />
         </div>
         <div>
-          <div class="flex items-center justify-between text-xs font-semibold text-slate-700 mb-1">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-stone-300 mb-1">
             <span>政府淨稅收（T = 稅收 − 移轉支付）</span>
-            <span class="font-mono text-emerald-700">${{ T.toLocaleString() }}</span>
+            <span class="font-mono text-emerald-700 dark:text-emerald-300">${{ T.toLocaleString() }}</span>
           </div>
           <USlider v-model="T" :min="500" :max="3500" :step="100" color="success" @update:model-value="emit('complete')" />
         </div>
         <div>
-          <div class="flex items-center justify-between text-xs font-semibold text-slate-700 mb-1">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-stone-300 mb-1">
             <span>政府購買支出（G）</span>
-            <span class="font-mono text-amber-700">${{ G.toLocaleString() }}</span>
+            <span class="font-mono text-amber-700 dark:text-amber-300">${{ G.toLocaleString() }}</span>
           </div>
           <USlider v-model="G" :min="500" :max="3500" :step="100" color="secondary" @update:model-value="emit('complete')" />
         </div>
@@ -218,9 +218,9 @@ function resetAll() {
       <div class="lg:col-span-7 min-w-0 space-y-3">
         <!-- KPI Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="rounded-xl border border-indigo-200 bg-indigo-50/40 p-3">
-            <div class="text-xs text-slate-500">民間儲蓄 (Y - T - C)</div>
-            <div class="mt-1 font-mono text-lg font-extrabold" :class="accounts.privateSaving >= 0 ? 'text-indigo-700' : 'text-rose-600'">
+          <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/30 p-3">
+            <div class="text-xs text-slate-500 dark:text-stone-400">民間儲蓄 (Y - T - C)</div>
+            <div class="mt-1 font-mono text-lg font-extrabold" :class="accounts.privateSaving >= 0 ? 'text-indigo-700 dark:text-indigo-300' : 'text-rose-600 dark:text-rose-400'">
               ${{ accounts.privateSaving.toLocaleString() }}
             </div>
           </div>
@@ -228,13 +228,13 @@ function resetAll() {
             class="rounded-xl border p-3"
             :class="
               accounts.budgetStatus === 'surplus'
-                ? 'border-emerald-200 bg-emerald-50/50'
+                ? 'border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/50 dark:bg-emerald-950/30'
                 : accounts.budgetStatus === 'deficit'
-                  ? 'border-rose-200 bg-rose-50/50'
-                  : 'border-stone-200 bg-stone-50'
+                  ? 'border-rose-200 dark:border-rose-800/70 bg-rose-50/50 dark:bg-rose-950/30'
+                  : 'border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/60'
             "
           >
-            <div class="flex items-center justify-between gap-1 text-xs text-slate-500">
+            <div class="flex items-center justify-between gap-1 text-xs text-slate-500 dark:text-stone-400">
               <span>公共儲蓄 (T - G)</span>
               <UBadge
                 size="xs"
@@ -260,30 +260,30 @@ function resetAll() {
               class="mt-1 font-mono text-lg font-extrabold"
               :class="
                 accounts.publicSaving > 0
-                  ? 'text-emerald-700'
+                  ? 'text-emerald-700 dark:text-emerald-300'
                   : accounts.publicSaving < 0
-                    ? 'text-rose-600'
-                    : 'text-slate-700'
+                    ? 'text-rose-600 dark:text-rose-400'
+                    : 'text-slate-700 dark:text-stone-300'
               "
             >
               {{ accounts.publicSaving >= 0 ? '' : '-' }}${{ Math.abs(accounts.publicSaving).toLocaleString() }}
             </div>
           </div>
-          <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-3">
-            <div class="text-xs text-slate-500">國民儲蓄 S = 投資 I</div>
-            <div class="mt-1 font-mono text-lg font-extrabold text-amber-800">
+          <div class="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/50 dark:bg-amber-950/30 p-3">
+            <div class="text-xs text-slate-500 dark:text-stone-400">國民儲蓄 S = 投資 I</div>
+            <div class="mt-1 font-mono text-lg font-extrabold text-amber-800 dark:text-amber-300">
               ${{ accounts.nationalSaving.toLocaleString() }}
             </div>
-            <div class="text-[11px] text-slate-500">儲蓄率 {{ accounts.savingRatePct }}%</div>
+            <div class="text-[11px] text-slate-500 dark:text-stone-400">儲蓄率 {{ accounts.savingRatePct }}%</div>
           </div>
         </div>
 
         <!-- SVG Accounting Bar Chart -->
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
           <svg viewBox="0 0 420 215" class="w-full h-auto max-w-full select-none" role="img" aria-label="國民儲蓄拆解與投資恆等圖">
             <!-- Zero line -->
-            <line x1="25" :y1="chartBars.zeroY" x2="395" :y2="chartBars.zeroY" stroke="#94a3b8" stroke-width="1.5" />
-            <text x="20" :y="chartBars.zeroY + 4" text-anchor="end" font-size="11" fill="#64748b">0</text>
+            <line x1="25" :y1="chartBars.zeroY" x2="395" :y2="chartBars.zeroY" stroke="var(--econ-svg-muted-slate)" stroke-width="1.5" />
+            <text x="20" :y="chartBars.zeroY + 4" text-anchor="end" font-size="11" fill="var(--econ-svg-muted-slate)">0</text>
 
             <!-- Bar 1: Private Saving -->
             <rect
@@ -294,13 +294,13 @@ function resetAll() {
               rx="4"
               fill="#6366f1"
             />
-            <text x="77" :y="accounts.privateSaving >= 0 ? chartBars.priv.y - 6 : chartBars.priv.y + chartBars.priv.h + 13" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">
+            <text x="77" :y="accounts.privateSaving >= 0 ? chartBars.priv.y - 6 : chartBars.priv.y + chartBars.priv.h + 13" text-anchor="middle" font-size="11" font-weight="700" fill="var(--econ-svg-indigo-text)">
               {{ accounts.privateSaving.toLocaleString() }}
             </text>
-            <text x="77" y="198" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">民間儲蓄</text>
+            <text x="77" y="198" text-anchor="middle" font-size="11" fill="var(--econ-svg-text)" font-weight="600">民間儲蓄</text>
 
             <!-- Plus sign -->
-            <text x="124" y="138" text-anchor="middle" font-size="16" font-weight="700" fill="#64748b">+</text>
+            <text x="124" y="138" text-anchor="middle" font-size="16" font-weight="700" fill="var(--econ-svg-muted-slate)">+</text>
 
             <!-- Bar 2: Public Saving -->
             <rect
@@ -321,10 +321,10 @@ function resetAll() {
             >
               {{ accounts.publicSaving.toLocaleString() }}
             </text>
-            <text x="173" y="198" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">公共儲蓄</text>
+            <text x="173" y="198" text-anchor="middle" font-size="11" fill="var(--econ-svg-text)" font-weight="600">公共儲蓄</text>
 
             <!-- Equals sign -->
-            <text x="220" y="138" text-anchor="middle" font-size="16" font-weight="700" fill="#64748b">=</text>
+            <text x="220" y="138" text-anchor="middle" font-size="16" font-weight="700" fill="var(--econ-svg-muted-slate)">=</text>
 
             <!-- Bar 3: National Saving -->
             <rect
@@ -335,13 +335,13 @@ function resetAll() {
               rx="4"
               fill="#f59e0b"
             />
-            <text x="269" :y="accounts.nationalSaving >= 0 ? chartBars.nat.y - 6 : chartBars.nat.y + chartBars.nat.h + 13" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">
+            <text x="269" :y="accounts.nationalSaving >= 0 ? chartBars.nat.y - 6 : chartBars.nat.y + chartBars.nat.h + 13" text-anchor="middle" font-size="11" font-weight="700" fill="var(--econ-svg-amber-text)">
               {{ accounts.nationalSaving.toLocaleString() }}
             </text>
-            <text x="269" y="198" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">國民儲蓄 S</text>
+            <text x="269" y="198" text-anchor="middle" font-size="11" fill="var(--econ-svg-text)" font-weight="600">國民儲蓄 S</text>
 
             <!-- Equals sign -->
-            <text x="314" y="138" text-anchor="middle" font-size="16" font-weight="700" fill="#64748b">=</text>
+            <text x="314" y="138" text-anchor="middle" font-size="16" font-weight="700" fill="var(--econ-svg-muted-slate)">=</text>
 
             <!-- Bar 4: Investment -->
             <rect
@@ -352,23 +352,23 @@ function resetAll() {
               rx="4"
               fill="#0ea5e9"
             />
-            <text x="359" :y="accounts.investment >= 0 ? chartBars.inv.y - 6 : chartBars.inv.y + chartBars.inv.h + 13" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">
+            <text x="359" :y="accounts.investment >= 0 ? chartBars.inv.y - 6 : chartBars.inv.y + chartBars.inv.h + 13" text-anchor="middle" font-size="11" font-weight="700" fill="var(--econ-svg-sky-text)">
               {{ accounts.investment.toLocaleString() }}
             </text>
-            <text x="359" y="198" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">總投資 I</text>
+            <text x="359" y="198" text-anchor="middle" font-size="11" fill="var(--econ-svg-text)" font-weight="600">總投資 I</text>
           </svg>
         </div>
       </div>
     </div>
 
     <!-- Saving vs Investment Interactive Classifier -->
-    <div class="mt-6 rounded-xl border border-stone-200 bg-stone-50/60 p-4">
+    <div class="mt-6 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
         <div>
-          <h3 class="text-sm font-bold text-slate-900">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-stone-100">
             互動辨析：總體經濟學中的「儲蓄」vs.「投資」
           </h3>
-          <p class="text-xs text-slate-600 mt-0.5">
+          <p class="text-xs text-slate-600 dark:text-stone-400 mt-0.5">
             日常口語常混用兩者，但總體經濟學嚴格區分：<strong>投資專指購買新實體資本（廠房、設備、新住宅）</strong>。請判斷以下 5 種情境：
           </p>
         </div>
@@ -381,9 +381,9 @@ function resetAll() {
         <div
           v-for="card in classificationCards"
           :key="card.id"
-          class="rounded-xl border border-stone-200 bg-white p-3.5 space-y-2.5"
+          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3.5 space-y-2.5"
         >
-          <p class="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed">
+          <p class="text-xs sm:text-sm font-medium text-slate-800 dark:text-stone-200 leading-relaxed">
             {{ card.scenario }}
           </p>
           <div class="flex flex-wrap gap-2">
@@ -421,8 +421,8 @@ function resetAll() {
             class="rounded-lg p-2.5 text-xs leading-relaxed"
             :class="
               userChoices[card.id] === card.answer
-                ? 'bg-emerald-50 text-emerald-900 border border-emerald-200'
-                : 'bg-rose-50 text-rose-900 border border-rose-200'
+                ? 'bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/70'
+                : 'bg-rose-50 dark:bg-rose-950/35 text-rose-900 dark:text-rose-200 border border-rose-200 dark:border-rose-800/70'
             "
           >
             <strong>{{ userChoices[card.id] === card.answer ? '判斷正確！' : '再想一下：' }}</strong>

@@ -100,14 +100,14 @@ const chooseScenario = (id: string, choice: string) => {
 </script>
 
 <template>
-  <section id="sec-cpi-bias" class="bg-white border border-stone-200 rounded-2xl shadow-sm p-4 sm:p-6">
+  <section id="sec-cpi-bias" class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-sm p-4 sm:p-6">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1">
           <UBadge color="warning" variant="subtle" size="sm">衡量限制 · 高估偏誤</UBadge>
           <UBadge color="neutral" variant="soft" size="sm">三大偏誤 &amp; 網路物價追蹤</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           二、為什麼 CPI 往往會「高估」真實生活成本？
         </h2>
       </div>
@@ -123,29 +123,29 @@ const chooseScenario = (id: string, choice: string) => {
     </div>
 
     <!-- Self-Contained Narrative Story -->
-    <div class="mt-4 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+    <div class="mt-4 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 拿著剪貼板的物價偵探與聰明的消費者
       </div>
-      每個月，政府統計人員都會走訪全美 90 座城市、超過 23,000 家商店，鉅細靡遺記錄從飯店海景房到一包運動襪的價格，每年耗資逾 2 億美元。然而經濟學家卻指出：因為 CPI 採用「固定購物籃」，它往往會把生活成本的漲幅<strong class="text-slate-900">高估約 0.5 到 1 個百分點</strong>。理由很簡單——現實中的消費者比固定購物籃聰明得多！
+      每個月，政府統計人員都會走訪全美 90 座城市、超過 23,000 家商店，鉅細靡遺記錄從飯店海景房到一包運動襪的價格，每年耗資逾 2 億美元。然而經濟學家卻指出：因為 CPI 採用「固定購物籃」，它往往會把生活成本的漲幅<strong class="text-slate-900 dark:text-stone-100">高估約 0.5 到 1 個百分點</strong>。理由很簡單——現實中的消費者比固定購物籃聰明得多！
     </div>
 
     <!-- Interactive Substitution Bias Sandbox -->
     <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
-      <div class="lg:col-span-5 rounded-xl border border-stone-200 bg-stone-50/70 p-4 space-y-4 min-w-0">
-        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-          <UIcon name="i-lucide-apple" class="w-4 h-4 text-rose-600" />
+      <div class="lg:col-span-5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-4 space-y-4 min-w-0">
+        <h3 class="text-sm font-bold text-slate-900 dark:text-stone-100 flex items-center gap-1.5">
+          <UIcon name="i-lucide-apple" class="w-4 h-4 text-rose-600 dark:text-rose-400" />
           互動實驗：蘋果漲價、改買水梨（替代偏誤）
         </h3>
-        <p class="text-xs text-slate-600 leading-relaxed">
+        <p class="text-xs text-slate-600 dark:text-stone-400 leading-relaxed">
           基期（第 1 年）：蘋果 $1、水梨 $2，因為蘋果便宜，家庭買 <strong>8 顆蘋果 + 2 顆水梨 = $12</strong>（共 10 顆水果）。第 2 年價格反轉，觀察固定購物籃與真實消費的差距：
         </p>
 
         <div class="space-y-3">
           <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700 mb-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700 dark:text-stone-300 mb-1">
               <span>第 2 年蘋果價格（原 $1.00）</span>
-              <span class="font-bold text-rose-600">${{ applePriceY2.toFixed(2) }}</span>
+              <span class="font-bold text-rose-600 dark:text-rose-400">${{ applePriceY2.toFixed(2) }}</span>
             </div>
             <USlider
               v-model="applePriceY2"
@@ -158,9 +158,9 @@ const chooseScenario = (id: string, choice: string) => {
           </div>
 
           <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700 mb-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700 dark:text-stone-300 mb-1">
               <span>第 2 年水梨價格（原 $2.00）</span>
-              <span class="font-bold text-emerald-700">${{ pearPriceY2.toFixed(2) }}</span>
+              <span class="font-bold text-emerald-700 dark:text-emerald-300">${{ pearPriceY2.toFixed(2) }}</span>
             </div>
             <USlider
               v-model="pearPriceY2"
@@ -173,9 +173,9 @@ const chooseScenario = (id: string, choice: string) => {
           </div>
 
           <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700 mb-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700 dark:text-stone-300 mb-1">
               <span>消費者轉買便宜水果的替代比例</span>
-              <span class="font-bold text-indigo-700">{{ substitutionSharePct }}%</span>
+              <span class="font-bold text-indigo-700 dark:text-indigo-300">{{ substitutionSharePct }}%</span>
             </div>
             <USlider
               v-model="substitutionSharePct"
@@ -188,27 +188,27 @@ const chooseScenario = (id: string, choice: string) => {
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-200 text-xs">
-          <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-            <div class="text-slate-500">CPI 假設購買</div>
-            <div class="font-bold text-slate-900 mt-0.5">8 蘋果 + 2 水梨</div>
-            <div class="text-rose-600 font-semibold">${{ subResult.fixedBasketCost.toFixed(2) }}</div>
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-200 dark:border-stone-800 text-xs">
+          <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+            <div class="text-slate-500 dark:text-stone-400">CPI 假設購買</div>
+            <div class="font-bold text-slate-900 dark:text-stone-100 mt-0.5">8 蘋果 + 2 水梨</div>
+            <div class="text-rose-600 dark:text-rose-400 font-semibold">${{ subResult.fixedBasketCost.toFixed(2) }}</div>
           </div>
-          <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-            <div class="text-slate-500">消費者實際購買</div>
-            <div class="font-bold text-slate-900 mt-0.5">
+          <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+            <div class="text-slate-500 dark:text-stone-400">消費者實際購買</div>
+            <div class="font-bold text-slate-900 dark:text-stone-100 mt-0.5">
               {{ subResult.actualAppleQty.toFixed(1) }} 蘋果 + {{ subResult.actualPearQty.toFixed(1) }} 水梨
             </div>
-            <div class="text-emerald-700 font-semibold">${{ subResult.actualBasketCost.toFixed(2) }}</div>
+            <div class="text-emerald-700 dark:text-emerald-300 font-semibold">${{ subResult.actualBasketCost.toFixed(2) }}</div>
           </div>
         </div>
       </div>
 
       <!-- SVG Comparison Chart -->
       <div class="lg:col-span-7 space-y-4 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <h3 class="text-sm font-bold text-slate-900">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-stone-100">
               固定購物籃 CPI 漲幅 vs. 真實生活成本漲幅
             </h3>
             <UBadge :color="subResult.overstatementPctPoints > 0.1 ? 'error' : 'success'" variant="subtle" size="sm">
@@ -223,10 +223,10 @@ const chooseScenario = (id: string, choice: string) => {
             aria-label="固定購物籃 CPI 與實際生活成本漲幅比較圖"
           >
             <!-- Baseline -->
-            <line x1="130" y1="24" x2="130" y2="160" stroke="#a8a29e" stroke-width="1.5" />
+            <line x1="130" y1="24" x2="130" y2="160" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
 
             <!-- CPI Bar -->
-            <text x="122" y="64" text-anchor="end" class="fill-slate-800 text-[12px] font-bold">固定籃子 CPI</text>
+            <text x="122" y="64" text-anchor="end" class="fill-slate-800 dark:fill-stone-200 text-[12px] font-bold">固定籃子 CPI</text>
             <rect
               x="130"
               y="44"
@@ -238,13 +238,13 @@ const chooseScenario = (id: string, choice: string) => {
             <text
               :x="138 + Math.max(6, (Math.max(0, subResult.cpiInflationPct) / maxBarInflation) * 260)"
               y="64"
-              class="fill-rose-700 text-[12px] font-extrabold"
+              class="fill-rose-700 dark:fill-rose-300 text-[12px] font-extrabold"
             >
               {{ subResult.cpiInflationPct >= 0 ? '+' : '' }}{{ subResult.cpiInflationPct.toFixed(1) }}%
             </text>
 
             <!-- Actual Cost Bar -->
-            <text x="122" y="124" text-anchor="end" class="fill-slate-800 text-[12px] font-bold">實際替代後成本</text>
+            <text x="122" y="124" text-anchor="end" class="fill-slate-800 dark:fill-stone-200 text-[12px] font-bold">實際替代後成本</text>
             <rect
               x="130"
               y="104"
@@ -256,25 +256,25 @@ const chooseScenario = (id: string, choice: string) => {
             <text
               :x="138 + Math.max(6, (Math.max(0, subResult.actualInflationPct) / maxBarInflation) * 260)"
               y="124"
-              class="fill-emerald-700 text-[12px] font-extrabold"
+              class="fill-emerald-700 dark:fill-emerald-300 text-[12px] font-extrabold"
             >
               {{ subResult.actualInflationPct >= 0 ? '+' : '' }}{{ subResult.actualInflationPct.toFixed(1) }}%
             </text>
 
             <!-- Footer caption -->
-            <text x="230" y="178" text-anchor="middle" class="fill-slate-500 text-[11px]">
+            <text x="230" y="178" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400 text-[11px]">
               當消費者把部分支出從變貴的商品移往相對便宜的替代品時，實際成本增幅低於 CPI
             </text>
           </svg>
         </div>
 
         <!-- Three Biases Tabs -->
-        <div class="rounded-xl border border-stone-200 p-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 p-4">
           <UTabs v-model="activeBiasTab" :items="biasTabs" size="sm" @update:model-value="markInteracted" />
-          <div class="mt-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="mt-3 text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">
             <template v-if="activeBiasTab === 'substitution'">
               <p>
-                <strong>替代偏誤（Substitution Bias）</strong>：不同商品的漲幅不會完全一致。消費者自然會少買大漲的商品、改買漲幅較小或降價的商品。但固定購物籃假設消費者的購買比例完全僵化，因而<strong class="text-rose-600">高估生活成本增幅</strong>。
+                <strong>替代偏誤（Substitution Bias）</strong>：不同商品的漲幅不會完全一致。消費者自然會少買大漲的商品、改買漲幅較小或降價的商品。但固定購物籃假設消費者的購買比例完全僵化，因而<strong class="text-rose-600 dark:text-rose-400">高估生活成本增幅</strong>。
               </p>
             </template>
             <template v-else-if="activeBiasTab === 'new-goods'">
@@ -293,11 +293,11 @@ const chooseScenario = (id: string, choice: string) => {
     </div>
 
     <!-- Classification Mini-Game -->
-    <div class="mt-6 pt-6 border-t border-stone-200">
-      <h3 class="text-base font-bold text-slate-900 mb-1">
+    <div class="mt-6 pt-6 border-t border-stone-200 dark:border-stone-800">
+      <h3 class="text-base font-bold text-slate-900 dark:text-stone-100 mb-1">
         即時分類挑戰：這五種生活現象屬於哪一種 CPI 衡量偏誤？
       </h3>
-      <p class="text-xs sm:text-sm text-slate-600 mb-3">
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-stone-400 mb-3">
         點擊每個情境下方的分類按鈕，檢查你的經濟直覺：
       </p>
 
@@ -305,9 +305,9 @@ const chooseScenario = (id: string, choice: string) => {
         <div
           v-for="item in scenarios"
           :key="item.id"
-          class="rounded-xl border border-stone-200 bg-stone-50/60 p-3.5 space-y-2.5"
+          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-3.5 space-y-2.5"
         >
-          <div class="text-xs sm:text-sm font-semibold text-slate-900">
+          <div class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-stone-100">
             {{ item.text }}
           </div>
           <div class="flex flex-wrap gap-1.5">
@@ -335,7 +335,7 @@ const chooseScenario = (id: string, choice: string) => {
           <div
             v-if="selectedAnswers[item.id]"
             class="text-xs rounded-lg p-2.5 leading-relaxed"
-            :class="selectedAnswers[item.id] === item.correct ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200'"
+            :class="selectedAnswers[item.id] === item.correct ? 'bg-emerald-50 dark:bg-emerald-950/35 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70' : 'bg-rose-50 dark:bg-rose-950/35 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70'"
           >
             <strong>{{ selectedAnswers[item.id] === item.correct ? '答對了！' : '再想一下：' }}</strong>
             {{ item.explanation }}
@@ -345,21 +345,21 @@ const chooseScenario = (id: string, choice: string) => {
     </div>
 
     <!-- Policy Impact + Internet Age Inflation Tracking -->
-    <div class="mt-6 pt-6 border-t border-stone-200 grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 space-y-3 min-w-0">
-        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-          <UIcon name="i-lucide-landmark" class="w-4 h-4 text-amber-600" />
+    <div class="mt-6 pt-6 border-t border-stone-200 dark:border-stone-800 grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-4 space-y-3 min-w-0">
+        <h3 class="text-sm font-bold text-slate-900 dark:text-stone-100 flex items-center gap-1.5">
+          <UIcon name="i-lucide-landmark" class="w-4 h-4 text-amber-600 dark:text-amber-400" />
           為什麼 0.5%～1% 的偏誤事關重大？
         </h3>
-        <p class="text-xs text-slate-600 leading-relaxed">
+        <p class="text-xs text-slate-600 dark:text-stone-400 leading-relaxed">
           許多政府福利（如社會安全退休金）每年依 CPI 自動調漲。假設起始年給付 $20,000、真實通膨 2%，觀察 CPI 每年高估所造成的複利預算差異：
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <div class="flex justify-between text-xs text-slate-700 mb-1">
+            <div class="flex justify-between text-xs text-slate-700 dark:text-stone-300 mb-1">
               <span>CPI 年高估幅度</span>
-              <span class="font-bold text-rose-600">+{{ biasPctPoints.toFixed(1) }}%</span>
+              <span class="font-bold text-rose-600 dark:text-rose-400">+{{ biasPctPoints.toFixed(1) }}%</span>
             </div>
             <USlider
               v-model="biasPctPoints"
@@ -371,9 +371,9 @@ const chooseScenario = (id: string, choice: string) => {
             />
           </div>
           <div>
-            <div class="flex justify-between text-xs text-slate-700 mb-1">
+            <div class="flex justify-between text-xs text-slate-700 dark:text-stone-300 mb-1">
               <span>累積年數</span>
-              <span class="font-bold text-indigo-700">{{ compoundingYears }} 年</span>
+              <span class="font-bold text-indigo-700 dark:text-indigo-300">{{ compoundingYears }} 年</span>
             </div>
             <USlider
               v-model="compoundingYears"
@@ -387,15 +387,15 @@ const chooseScenario = (id: string, choice: string) => {
         </div>
 
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-            <div class="text-slate-500">按真實通膨（2%）</div>
-            <div class="text-sm font-bold text-slate-900 mt-0.5">
+          <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+            <div class="text-slate-500 dark:text-stone-400">按真實通膨（2%）</div>
+            <div class="text-sm font-bold text-slate-900 dark:text-stone-100 mt-0.5">
               {{ formatCh24Currency(fiscalImpact.trueBenefitAfterYears) }} / 年
             </div>
           </div>
-          <div class="rounded-lg bg-white border border-stone-200 p-2.5">
-            <div class="text-slate-500">按偏誤 CPI 調漲</div>
-            <div class="text-sm font-bold text-rose-600 mt-0.5">
+          <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2.5">
+            <div class="text-slate-500 dark:text-stone-400">按偏誤 CPI 調漲</div>
+            <div class="text-sm font-bold text-rose-600 dark:text-rose-400 mt-0.5">
               {{ formatCh24Currency(fiscalImpact.cpiBenefitAfterYears) }} / 年
             </div>
             <div class="text-[11px] text-rose-500">
@@ -405,12 +405,12 @@ const chooseScenario = (id: string, choice: string) => {
         </div>
       </div>
 
-      <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 space-y-3 min-w-0">
-        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-          <UIcon name="i-lucide-globe" class="w-4 h-4 text-indigo-600" />
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-4 space-y-3 min-w-0">
+        <h3 class="text-sm font-bold text-slate-900 dark:text-stone-100 flex items-center gap-1.5">
+          <UIcon name="i-lucide-globe" class="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
           網路時代的物價監測：大數據能取代官方 CPI 嗎？
         </h3>
-        <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
+        <ul class="space-y-2 text-xs text-slate-700 dark:text-stone-300 leading-relaxed">
           <li>
             <strong>MIT 十億價格計畫（Billion Prices Project, BPP）</strong>：每日自動爬取全球 300 家電商、500 萬件商品售價，即時性極高，但僅涵蓋網購商品且未依家戶支出加權。
           </li>

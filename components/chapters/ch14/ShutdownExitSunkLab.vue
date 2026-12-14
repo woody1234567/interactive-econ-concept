@@ -132,14 +132,14 @@ const resetDefaults = () => {
 <template>
   <section
     id="sec-shutdown-sunk"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-5"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-5"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
-        <div class="text-xs font-bold uppercase tracking-wider text-rose-600 mb-1">
+        <div class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-1">
           關鍵決策 · 歇業點、退出點與沉沒成本
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           3. 虧錢就要立刻關門嗎？短期歇業、長期退出與沉沒成本
         </h2>
       </div>
@@ -155,8 +155,8 @@ const resetDefaults = () => {
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="rounded-xl border-l-4 border-rose-400 bg-rose-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 mb-1">
+    <div class="rounded-xl border-l-4 border-rose-400 bg-rose-50/50 dark:bg-rose-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300 mb-1">
         背景故事 · 為什麼空蕩蕩的餐廳中午還開著？
       </div>
       走進一家平常午餐時段幾乎沒人的餐廳，你可能會疑惑：「客人這麼少，怎麼可能賺回房租？」關鍵在於區分<strong>短期暫時歇業（Shutdown）</strong>與<strong>長期永久退出（Exit）</strong>：短期內店租與廚房設備已經簽約付了，關門也拿不回來——經濟學稱之為<strong>沉沒成本（Sunk Cost）</strong>。既然房租怎麼樣都得付，只要午餐收入高於額外食材與時薪（變動成本），開門反而能少虧一點！
@@ -165,9 +165,9 @@ const resetDefaults = () => {
     <!-- Interactive 1: Short-run vs Long-run Supply Curve Simulator -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <div class="lg:col-span-5 space-y-4 min-w-0">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-3.5 space-y-3">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-3.5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold text-slate-700">切換供給曲線視角</span>
+            <span class="text-xs font-bold text-slate-700 dark:text-stone-300">切換供給曲線視角</span>
             <div class="flex flex-wrap gap-1.5">
               <UButton
                 size="xs"
@@ -190,8 +190,8 @@ const resetDefaults = () => {
 
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-              <span class="font-semibold text-slate-700">市場價格 P</span>
-              <span class="font-bold text-indigo-700">{{ formatCh14Currency(price, 2) }}</span>
+              <span class="font-semibold text-slate-700 dark:text-stone-300">市場價格 P</span>
+              <span class="font-bold text-indigo-700 dark:text-indigo-300">{{ formatCh14Currency(price, 2) }}</span>
             </div>
             <USlider
               v-model="price"
@@ -220,21 +220,21 @@ const resetDefaults = () => {
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
-          <div class="rounded-xl border border-stone-200 bg-white p-3">
-            <div class="text-xs text-slate-500">短期繼續生產利潤</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+            <div class="text-xs text-slate-500 dark:text-stone-400">短期繼續生產利潤</div>
             <div
               class="text-base font-bold mt-0.5"
-              :class="decision.profitIfProduce >= 0 ? 'text-emerald-700' : 'text-amber-700'"
+              :class="decision.profitIfProduce >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300'"
             >
               {{ formatCh14Currency(decision.profitIfProduce, 2) }}
             </div>
           </div>
-          <div class="rounded-xl border border-stone-200 bg-white p-3">
-            <div class="text-xs text-slate-500">短期暫時歇業利潤</div>
-            <div class="text-base font-bold text-rose-600 mt-0.5">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+            <div class="text-xs text-slate-500 dark:text-stone-400">短期暫時歇業利潤</div>
+            <div class="text-base font-bold text-rose-600 dark:text-rose-400 mt-0.5">
               {{ formatCh14Currency(decision.profitIfShutdown, 2) }}
             </div>
-            <div class="text-xs text-slate-500">（仍需付固定成本 $40）</div>
+            <div class="text-xs text-slate-500 dark:text-stone-400">（仍需付固定成本 $40）</div>
           </div>
         </div>
 
@@ -248,8 +248,8 @@ const resetDefaults = () => {
       </div>
 
       <!-- SVG Supply Curve Diagram -->
-      <div class="lg:col-span-7 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4 min-w-0">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 mb-2">
+      <div class="lg:col-span-7 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-stone-400 mb-2">
           <span class="font-semibold">
             {{ horizon === 'short' ? '粗紅線：短期供給曲線（MC 在 AVC 以上）' : '粗靛線：長期供給曲線（MC 在 ATC 以上）' }}
           </span>
@@ -263,19 +263,19 @@ const resetDefaults = () => {
         >
           <!-- Grid -->
           <g v-for="p in [4, 8, 12, 16]" :key="p">
-            <line :x1="svgBox.left" :x2="svgBox.right" :y1="mapPY(p)" :y2="mapPY(p)" stroke="#e7e5e4" stroke-dasharray="3 3" />
-            <text :x="svgBox.left - 6" :y="mapPY(p) + 4" text-anchor="end" class="fill-slate-500 text-[11px]">${{ p }}</text>
+            <line :x1="svgBox.left" :x2="svgBox.right" :y1="mapPY(p)" :y2="mapPY(p)" stroke="var(--econ-svg-grid)" stroke-dasharray="3 3" />
+            <text :x="svgBox.left - 6" :y="mapPY(p) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400 text-[11px]">${{ p }}</text>
           </g>
 
           <!-- Axes -->
-          <line :x1="svgBox.left" :y1="svgBox.top" :x2="svgBox.left" :y2="svgBox.bottom" stroke="#475569" stroke-width="1.5" />
-          <line :x1="svgBox.left" :y1="svgBox.bottom" :x2="svgBox.right" :y2="svgBox.bottom" stroke="#475569" stroke-width="1.5" />
+          <line :x1="svgBox.left" :y1="svgBox.top" :x2="svgBox.left" :y2="svgBox.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+          <line :x1="svgBox.left" :y1="svgBox.bottom" :x2="svgBox.right" :y2="svgBox.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
 
           <!-- X ticks -->
           <g v-for="q in [2, 6, 10, 14]" :key="q">
-            <text :x="mapQX(q)" :y="svgBox.bottom + 15" text-anchor="middle" class="fill-slate-500 text-[11px]">{{ q }}</text>
+            <text :x="mapQX(q)" :y="svgBox.bottom + 15" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400 text-[11px]">{{ q }}</text>
           </g>
-          <text :x="(svgBox.left + svgBox.right) / 2" y="248" text-anchor="middle" class="fill-slate-600 text-[11px] font-semibold">
+          <text :x="(svgBox.left + svgBox.right) / 2" y="248" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[11px] font-semibold">
             產量 Q（單位）
           </text>
 
@@ -330,11 +330,11 @@ const resetDefaults = () => {
 
           <!-- Key Threshold Dots -->
           <circle :cx="mapQX(thresholds.shutdownQ)" :cy="mapPY(thresholds.shutdownPrice)" r="4" fill="#d97706" />
-          <text :x="mapQX(thresholds.shutdownQ) + 6" :y="mapPY(thresholds.shutdownPrice) + 12" class="fill-amber-700 text-[10px] font-bold">
+          <text :x="mapQX(thresholds.shutdownQ) + 6" :y="mapPY(thresholds.shutdownPrice) + 12" class="fill-amber-700 dark:fill-amber-300 text-[10px] font-bold">
             歇業點 (min AVC)
           </text>
           <circle :cx="mapQX(thresholds.efficientScaleQ)" :cy="mapPY(thresholds.breakEvenPrice)" r="4" fill="#2563eb" />
-          <text :x="mapQX(thresholds.efficientScaleQ) + 6" :y="mapPY(thresholds.breakEvenPrice) + 12" class="fill-blue-700 text-[10px] font-bold">
+          <text :x="mapQX(thresholds.efficientScaleQ) + 6" :y="mapPY(thresholds.breakEvenPrice) + 12" class="fill-blue-700 dark:fill-blue-300 text-[10px] font-bold">
             退出點 (min ATC)
           </text>
 
@@ -344,7 +344,7 @@ const resetDefaults = () => {
             :x2="svgBox.right - 10"
             :y1="mapPY(price)"
             :y2="mapPY(price)"
-            stroke="#0f172a"
+            stroke="var(--econ-svg-axis)"
             stroke-width="1.8"
             stroke-dasharray="5 3"
           />
@@ -369,21 +369,21 @@ const resetDefaults = () => {
                   ? '#4f46e5'
                   : '#e11d48'
             "
-            stroke="#ffffff"
+            stroke="var(--econ-svg-point-stroke)"
             stroke-width="2"
           />
 
           <!-- Curve labels -->
-          <text :x="mapQX(13.2)" :y="mapPY(14.8)" class="fill-red-600 text-[11px] font-bold">MC</text>
-          <text :x="mapQX(13.2)" :y="mapPY(9.6)" class="fill-blue-600 text-[11px] font-bold">ATC</text>
-          <text :x="mapQX(13.2)" :y="mapPY(6.2)" class="fill-amber-600 text-[11px] font-bold">AVC</text>
+          <text :x="mapQX(13.2)" :y="mapPY(14.8)" class="fill-red-600 dark:fill-red-400 text-[11px] font-bold">MC</text>
+          <text :x="mapQX(13.2)" :y="mapPY(9.6)" class="fill-blue-600 dark:fill-blue-400 text-[11px] font-bold">ATC</text>
+          <text :x="mapQX(13.2)" :y="mapPY(6.2)" class="fill-amber-600 dark:fill-amber-400 text-[11px] font-bold">AVC</text>
         </svg>
       </div>
     </div>
 
     <!-- Interactive 2: Sunk Cost Sandbox -->
-    <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-4 space-y-3">
-      <div class="text-sm font-bold text-slate-900">
+    <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 space-y-3">
+      <div class="text-sm font-bold text-slate-900 dark:text-stone-100">
         沉沒成本（Sunk Cost）實戰演練：別為打翻的牛奶哭泣
       </div>
       <UTabs v-model="sunkTab" :items="sunkTabItems" color="secondary" @update:model-value="markDone">
@@ -391,20 +391,20 @@ const resetDefaults = () => {
           <!-- Case 1: Lost Movie Ticket -->
           <div v-if="item.value === 'movie'" class="pt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
             <div class="lg:col-span-6 space-y-3 min-w-0">
-              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">
                 你剛花 <strong>$10</strong> 買了一張新上映電影的票，進場前卻發現票弄丟了。你應該再買一張票，還是覺得「總共花 $20 太不划算」而直接回家？
               </p>
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between text-xs sm:text-sm">
-                  <span class="font-semibold text-slate-700">你對這部電影的心理價值</span>
-                  <span class="font-bold text-indigo-700">{{ formatCh14Currency(movieValue) }}</span>
+                  <span class="font-semibold text-slate-700 dark:text-stone-300">你對這部電影的心理價值</span>
+                  <span class="font-bold text-indigo-700 dark:text-indigo-300">{{ formatCh14Currency(movieValue) }}</span>
                 </div>
                 <USlider v-model="movieValue" :min="5" :max="25" :step="1" color="primary" @update:model-value="markDone" />
               </div>
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between text-xs sm:text-sm">
-                  <span class="font-semibold text-slate-700">再買一張電影票的價格</span>
-                  <span class="font-bold text-amber-700">{{ formatCh14Currency(ticketPrice) }}</span>
+                  <span class="font-semibold text-slate-700 dark:text-stone-300">再買一張電影票的價格</span>
+                  <span class="font-bold text-amber-700 dark:text-amber-300">{{ formatCh14Currency(ticketPrice) }}</span>
                 </div>
                 <USlider v-model="ticketPrice" :min="5" :max="20" :step="1" color="warning" @update:model-value="markDone" />
               </div>
@@ -429,22 +429,22 @@ const resetDefaults = () => {
             <div class="lg:col-span-6 space-y-3 min-w-0">
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between text-xs sm:text-sm">
-                  <span class="font-semibold text-slate-700">午餐時段總營收（TR）</span>
-                  <span class="font-bold text-emerald-700">{{ formatCh14Currency(lunchRevenue) }}</span>
+                  <span class="font-semibold text-slate-700 dark:text-stone-300">午餐時段總營收（TR）</span>
+                  <span class="font-bold text-emerald-700 dark:text-emerald-300">{{ formatCh14Currency(lunchRevenue) }}</span>
                 </div>
                 <USlider v-model="lunchRevenue" :min="500" :max="3500" :step="100" color="success" @update:model-value="markDone" />
               </div>
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between text-xs sm:text-sm">
-                  <span class="font-semibold text-slate-700">午餐食材與時薪（變動成本 VC）</span>
-                  <span class="font-bold text-amber-700">{{ formatCh14Currency(lunchVariableCost) }}</span>
+                  <span class="font-semibold text-slate-700 dark:text-stone-300">午餐食材與時薪（變動成本 VC）</span>
+                  <span class="font-bold text-amber-700 dark:text-amber-300">{{ formatCh14Currency(lunchVariableCost) }}</span>
                 </div>
                 <USlider v-model="lunchVariableCost" :min="500" :max="3000" :step="100" color="warning" @update:model-value="markDone" />
               </div>
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between text-xs sm:text-sm">
-                  <span class="font-semibold text-slate-700">店面租金與設備折舊（固定成本 FC · 沉沒）</span>
-                  <span class="font-bold text-slate-700">{{ formatCh14Currency(fixedRent) }}</span>
+                  <span class="font-semibold text-slate-700 dark:text-stone-300">店面租金與設備折舊（固定成本 FC · 沉沒）</span>
+                  <span class="font-bold text-slate-700 dark:text-stone-300">{{ formatCh14Currency(fixedRent) }}</span>
                 </div>
                 <USlider v-model="fixedRent" :min="1000" :max="8000" :step="500" color="neutral" @update:model-value="markDone" />
               </div>
@@ -452,15 +452,15 @@ const resetDefaults = () => {
 
             <div class="lg:col-span-6 space-y-3 min-w-0">
               <div class="grid grid-cols-2 gap-2.5">
-                <div class="rounded-xl border border-stone-200 bg-white p-3">
-                  <div class="text-xs text-slate-500">開門營業的損益</div>
-                  <div class="text-base font-bold mt-0.5" :class="restaurantResult.profitIfOpen >= restaurantResult.profitIfClosed ? 'text-emerald-700' : 'text-rose-600'">
+                <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+                  <div class="text-xs text-slate-500 dark:text-stone-400">開門營業的損益</div>
+                  <div class="text-base font-bold mt-0.5" :class="restaurantResult.profitIfOpen >= restaurantResult.profitIfClosed ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-400'">
                     {{ formatCh14Currency(restaurantResult.profitIfOpen) }}
                   </div>
                 </div>
-                <div class="rounded-xl border border-stone-200 bg-white p-3">
-                  <div class="text-xs text-slate-500">拉下鐵門歇業的損益</div>
-                  <div class="text-base font-bold text-slate-700 mt-0.5">
+                <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+                  <div class="text-xs text-slate-500 dark:text-stone-400">拉下鐵門歇業的損益</div>
+                  <div class="text-base font-bold text-slate-700 dark:text-stone-300 mt-0.5">
                     {{ formatCh14Currency(restaurantResult.profitIfClosed) }}
                   </div>
                 </div>
@@ -494,17 +494,17 @@ const resetDefaults = () => {
               </UButton>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div class="rounded-xl border border-stone-200 bg-white p-3">
-                <div class="text-xs text-slate-500">本季營收 TR</div>
-                <div class="text-base font-bold text-slate-900 mt-0.5">{{ formatCh14Currency(selectedSeason.revenue) }}</div>
+              <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+                <div class="text-xs text-slate-500 dark:text-stone-400">本季營收 TR</div>
+                <div class="text-base font-bold text-slate-900 dark:text-stone-100 mt-0.5">{{ formatCh14Currency(selectedSeason.revenue) }}</div>
               </div>
-              <div class="rounded-xl border border-stone-200 bg-white p-3">
-                <div class="text-xs text-slate-500">本季變動成本 VC（球道維護、員工）</div>
-                <div class="text-base font-bold text-amber-700 mt-0.5">{{ formatCh14Currency(selectedSeason.vc) }}</div>
+              <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+                <div class="text-xs text-slate-500 dark:text-stone-400">本季變動成本 VC（球道維護、員工）</div>
+                <div class="text-base font-bold text-amber-700 dark:text-amber-300 mt-0.5">{{ formatCh14Currency(selectedSeason.vc) }}</div>
               </div>
-              <div class="rounded-xl border border-stone-200 bg-white p-3">
-                <div class="text-xs text-slate-500">固定成本 FC（土地與球場貸款）</div>
-                <div class="text-base font-bold text-slate-600 mt-0.5">{{ formatCh14Currency(selectedSeason.fc) }}</div>
+              <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+                <div class="text-xs text-slate-500 dark:text-stone-400">固定成本 FC（土地與球場貸款）</div>
+                <div class="text-base font-bold text-slate-600 dark:text-stone-400 mt-0.5">{{ formatCh14Currency(selectedSeason.fc) }}</div>
               </div>
             </div>
             <UAlert

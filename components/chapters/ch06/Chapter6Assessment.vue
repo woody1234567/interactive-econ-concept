@@ -196,7 +196,7 @@ const problems = [
 <template>
   <section
     id="sec-assessment"
-    class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-8"
+    class="scroll-mt-24 rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-8"
   >
     <div>
       <div class="flex items-center gap-2 mb-1">
@@ -204,15 +204,15 @@ const problems = [
           章節複習與實戰
         </UBadge>
       </div>
-      <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+      <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
         核心概念字卡、隨堂測驗與應用習題
       </h2>
     </div>
 
     <!-- 1. Flashcards -->
     <div>
-      <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
-        <UIcon name="i-lucide-layers" class="text-indigo-600" />
+      <h3 class="text-base font-bold text-slate-900 dark:text-stone-100 mb-3 flex items-center gap-2">
+        <UIcon name="i-lucide-layers" class="text-indigo-600 dark:text-indigo-400" />
         一、核心概念互動字卡（點擊翻面）
       </h3>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
@@ -222,22 +222,22 @@ const problems = [
           type="button"
           class="text-left rounded-xl border p-4 transition-all cursor-pointer min-h-[140px] flex flex-col justify-between"
           :class="flippedCards[card.id]
-            ? 'border-indigo-300 bg-indigo-50/60 shadow-sm'
-            : 'border-stone-200 bg-stone-50/60 hover:border-indigo-300 hover:bg-white'"
+            ? 'border-indigo-300 dark:border-indigo-700 bg-indigo-50/60 dark:bg-indigo-950/40 shadow-sm'
+            : 'border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-white dark:hover:bg-stone-900'"
           @click="toggleCard(card.id)"
         >
           <div v-if="!flippedCards[card.id]" class="space-y-1.5">
-            <div class="text-xs font-semibold text-indigo-600">{{ card.termEn }}</div>
-            <div class="text-base font-bold text-slate-900">{{ card.termZh }}</div>
-            <div class="pt-4 text-xs text-slate-400 flex items-center gap-1">
+            <div class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">{{ card.termEn }}</div>
+            <div class="text-base font-bold text-slate-900 dark:text-stone-100">{{ card.termZh }}</div>
+            <div class="pt-4 text-xs text-slate-400 dark:text-stone-500 flex items-center gap-1">
               <UIcon name="i-lucide-mouse-pointer-click" class="w-3.5 h-3.5" />
               點擊查看定義與例子
             </div>
           </div>
           <div v-else class="space-y-2">
-            <div class="text-xs font-bold text-indigo-800">{{ card.termZh }}（{{ card.termEn }}）</div>
-            <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">{{ card.definition }}</p>
-            <p class="text-xs text-slate-600 leading-relaxed border-t border-indigo-200/70 pt-1.5">{{ card.example }}</p>
+            <div class="text-xs font-bold text-indigo-800 dark:text-indigo-300">{{ card.termZh }}（{{ card.termEn }}）</div>
+            <p class="text-xs sm:text-sm text-slate-800 dark:text-stone-200 leading-relaxed">{{ card.definition }}</p>
+            <p class="text-xs text-slate-600 dark:text-stone-400 leading-relaxed border-t border-indigo-200/70 dark:border-indigo-800/60 pt-1.5">{{ card.example }}</p>
           </div>
         </button>
       </div>
@@ -246,8 +246,8 @@ const problems = [
     <!-- 2. Quick Check Multiple Choice -->
     <div>
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-          <UIcon name="i-lucide-check-square" class="text-emerald-600" />
+        <h3 class="text-base font-bold text-slate-900 dark:text-stone-100 flex items-center gap-2">
+          <UIcon name="i-lucide-check-square" class="text-emerald-600 dark:text-emerald-400" />
           二、隨堂觀念測驗（自動記錄作答進度）
         </h3>
         <UBadge color="success" variant="soft" size="sm">
@@ -259,9 +259,9 @@ const problems = [
         <div
           v-for="q in quizQuestions"
           :key="q.id"
-          class="rounded-xl border border-stone-200 bg-stone-50/40 p-4 space-y-3"
+          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 space-y-3"
         >
-          <div class="text-sm font-bold text-slate-900 leading-snug">{{ q.question }}</div>
+          <div class="text-sm font-bold text-slate-900 dark:text-stone-100 leading-snug">{{ q.question }}</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button
               v-for="opt in q.options"
@@ -271,9 +271,9 @@ const problems = [
               :class="[
                 progress.quizAnswers[q.id] === opt.id
                   ? opt.id === q.correctId
-                    ? 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold'
-                    : 'border-rose-500 bg-rose-50 text-rose-900 font-semibold'
-                  : 'border-stone-200 bg-white text-slate-700 hover:border-indigo-300'
+                    ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200 font-semibold'
+                    : 'border-rose-500 bg-rose-50 dark:bg-rose-950/35 text-rose-900 dark:text-rose-200 font-semibold'
+                  : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-slate-700 dark:text-stone-300 hover:border-indigo-300 dark:hover:border-indigo-700'
               ]"
               @click="selectOption(q, opt.id)"
             >
@@ -295,8 +295,8 @@ const problems = [
 
     <!-- 3. Problems and Applications -->
     <div>
-      <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
-        <UIcon name="i-lucide-pencil-ruler" class="text-amber-600" />
+      <h3 class="text-base font-bold text-slate-900 dark:text-stone-100 mb-3 flex items-center gap-2">
+        <UIcon name="i-lucide-pencil-ruler" class="text-amber-600 dark:text-amber-400" />
         三、進階應用題演練（點擊展開逐步解析）
       </h3>
       <UAccordion

@@ -207,17 +207,17 @@ const problems = [
 <template>
   <section
     id="sec-assessment"
-    class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-8"
+    class="scroll-mt-24 rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-8"
   >
     <!-- Header -->
     <div>
       <div class="flex items-center gap-2 mb-1">
         <UBadge color="success" variant="subtle" size="sm">學習檢核 · 觀念鞏固與實戰</UBadge>
       </div>
-      <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+      <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
         核心字卡、隨堂測驗與應用習題
       </h2>
-      <p class="mt-1 text-sm text-slate-600">
+      <p class="mt-1 text-sm text-slate-600 dark:text-stone-400">
         翻轉字卡複習關鍵名詞，完成 6 題即時回饋測驗，並挑戰 6 題真實情境應用題。
       </p>
     </div>
@@ -225,8 +225,8 @@ const problems = [
     <!-- Part 1: Key Concepts Flashcards -->
     <div class="space-y-3">
       <div class="flex items-center gap-2">
-        <UIcon name="i-lucide-layers" class="w-4 h-4 text-indigo-600" />
-        <h3 class="text-base font-bold text-slate-900">核心概念字卡（點擊翻面）</h3>
+        <UIcon name="i-lucide-layers" class="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+        <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">核心概念字卡（點擊翻面）</h3>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
@@ -236,27 +236,27 @@ const problems = [
           type="button"
           class="text-left rounded-xl border p-4 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-400"
           :class="flippedCards[card.id]
-            ? 'border-indigo-300 bg-indigo-50/60 shadow-sm'
-            : 'border-stone-200 bg-stone-50/40 hover:border-indigo-200 hover:bg-white'"
+            ? 'border-indigo-300 dark:border-indigo-700 bg-indigo-50/60 dark:bg-indigo-950/40 shadow-sm'
+            : 'border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 hover:border-indigo-200 dark:hover:border-indigo-800/70 hover:bg-white dark:hover:bg-stone-900'"
           @click="toggleCard(card.id)"
         >
           <div class="flex items-start justify-between gap-2">
             <div>
-              <div class="text-sm font-bold text-slate-900">{{ card.termZh }}</div>
-              <div class="text-xs font-medium text-indigo-600">{{ card.termEn }}</div>
+              <div class="text-sm font-bold text-slate-900 dark:text-stone-100">{{ card.termZh }}</div>
+              <div class="text-xs font-medium text-indigo-600 dark:text-indigo-400">{{ card.termEn }}</div>
             </div>
             <UBadge size="xs" :color="flippedCards[card.id] ? 'primary' : 'neutral'" variant="soft">
               {{ flippedCards[card.id] ? '定義' : '翻開' }}
             </UBadge>
           </div>
 
-          <div v-if="flippedCards[card.id]" class="mt-3 pt-3 border-t border-indigo-200/70 space-y-2 text-xs leading-relaxed text-slate-700">
+          <div v-if="flippedCards[card.id]" class="mt-3 pt-3 border-t border-indigo-200/70 dark:border-indigo-800/60 space-y-2 text-xs leading-relaxed text-slate-700 dark:text-stone-300">
             <p>{{ card.definition }}</p>
-            <p class="text-indigo-800/90 bg-white/80 rounded-lg p-2 border border-indigo-100">
+            <p class="text-indigo-800/90 dark:text-indigo-300 bg-white/80 dark:bg-stone-900/80 rounded-lg p-2 border border-indigo-100 dark:border-indigo-900/60">
               {{ card.example }}
             </p>
           </div>
-          <div v-else class="mt-3 text-xs text-slate-400">
+          <div v-else class="mt-3 text-xs text-slate-400 dark:text-stone-500">
             點擊查看白話定義與生活案例 →
           </div>
         </button>
@@ -267,8 +267,8 @@ const problems = [
     <div class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
-          <UIcon name="i-lucide-circle-check" class="w-4 h-4 text-emerald-600" />
-          <h3 class="text-base font-bold text-slate-900">隨堂測驗（Quick Check）</h3>
+          <UIcon name="i-lucide-circle-check" class="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+          <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">隨堂測驗（Quick Check）</h3>
         </div>
         <UBadge color="success" variant="subtle" size="sm">
           已答對 {{ correctCount }} / {{ quizQuestions.length }} 題
@@ -279,9 +279,9 @@ const problems = [
         <div
           v-for="q in quizQuestions"
           :key="q.id"
-          class="rounded-xl border border-stone-200 bg-stone-50/40 p-4 space-y-3"
+          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 space-y-3"
         >
-          <p class="text-sm font-semibold text-slate-900 leading-relaxed">{{ q.question }}</p>
+          <p class="text-sm font-semibold text-slate-900 dark:text-stone-100 leading-relaxed">{{ q.question }}</p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button
@@ -292,9 +292,9 @@ const problems = [
               :class="[
                 selectedAnswers[q.id] === opt.id
                   ? opt.id === q.correctId
-                    ? 'border-emerald-400 bg-emerald-50 text-emerald-900 font-semibold'
-                    : 'border-rose-400 bg-rose-50 text-rose-900 font-semibold'
-                  : 'border-stone-200 bg-white text-slate-700 hover:border-indigo-300'
+                    ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200 font-semibold'
+                    : 'border-rose-400 bg-rose-50 dark:bg-rose-950/35 text-rose-900 dark:text-rose-200 font-semibold'
+                  : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-slate-700 dark:text-stone-300 hover:border-indigo-300 dark:hover:border-indigo-700'
               ]"
               @click="chooseOption(q, opt.id)"
             >
@@ -306,8 +306,8 @@ const problems = [
             v-if="selectedAnswers[q.id]"
             class="rounded-lg p-3 text-xs leading-relaxed"
             :class="selectedAnswers[q.id] === q.correctId
-              ? 'bg-emerald-50 text-emerald-900 border border-emerald-200'
-              : 'bg-rose-50 text-rose-900 border border-rose-200'"
+              ? 'bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/70'
+              : 'bg-rose-50 dark:bg-rose-950/35 text-rose-900 dark:text-rose-200 border border-rose-200 dark:border-rose-800/70'"
           >
             <strong>{{ selectedAnswers[q.id] === q.correctId ? '答對了！' : '再想一下：' }}</strong>
             {{ q.explanation }}
@@ -319,13 +319,13 @@ const problems = [
     <!-- Part 3: Problems and Applications -->
     <div class="space-y-3">
       <div class="flex items-center gap-2">
-        <UIcon name="i-lucide-book-open-check" class="w-4 h-4 text-amber-600" />
-        <h3 class="text-base font-bold text-slate-900">延伸應用習題與分步詳解</h3>
+        <UIcon name="i-lucide-book-open-check" class="w-4 h-4 text-amber-600 dark:text-amber-400" />
+        <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">延伸應用習題與分步詳解</h3>
       </div>
 
       <UAccordion :items="problems" type="multiple">
         <template #content="{ item }">
-          <div class="whitespace-pre-line text-xs sm:text-sm leading-relaxed text-slate-700 bg-stone-50/70 rounded-xl p-4 border border-stone-200/80 mb-2">
+          <div class="whitespace-pre-line text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300 bg-stone-50/70 dark:bg-stone-800/60 rounded-xl p-4 border border-stone-200/80 dark:border-stone-800/80 mb-2">
             {{ item.content }}
           </div>
         </template>

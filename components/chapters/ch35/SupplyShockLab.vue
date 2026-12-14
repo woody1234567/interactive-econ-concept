@@ -89,15 +89,15 @@ const shiftedPc = computed(() => {
 <template>
   <section
     id="sec-supply-shocks"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="error" variant="subtle" size="sm">供給衝擊 · 停滯性通膨</UBadge>
-          <span class="text-xs font-medium text-stone-500">Supply Shocks & Policy Dilemma</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">Supply Shocks & Policy Dilemma</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           供給衝擊、停滯性通膨與央行的兩難抉擇
         </h2>
       </div>
@@ -114,8 +114,8 @@ const shiftedPc = computed(() => {
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="mt-3 rounded-xl border-l-4 border-rose-400 bg-rose-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-rose-400 bg-rose-50/50 dark:bg-rose-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300 mb-1">
         背景故事 · 當國際油價在一年內翻倍
       </div>
       1974 年與 1979 年，石油輸出國組織（OPEC）大幅限產使國際油價幾乎翻倍。從貨運油錢、工廠電費到輪胎塑膠，所有生產成本瞬間暴漲。
@@ -125,9 +125,9 @@ const shiftedPc = computed(() => {
 
     <!-- Controls -->
     <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4">
-      <div class="lg:col-span-6 min-w-0 rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-3">
+      <div class="lg:col-span-6 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <label class="text-sm font-semibold text-stone-800">
+          <label class="text-sm font-semibold text-stone-800 dark:text-stone-200">
             1. 供給衝擊方向與強度
           </label>
           <UBadge
@@ -161,9 +161,9 @@ const shiftedPc = computed(() => {
         </div>
       </div>
 
-      <div class="lg:col-span-6 min-w-0 rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-3">
+      <div class="lg:col-span-6 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-sm font-semibold text-stone-800">
+          <span class="text-sm font-semibold text-stone-800 dark:text-stone-200">
             2. 央行應對策略（移動總合需求 AD）
           </span>
           <UBadge color="primary" variant="soft" size="sm">
@@ -201,13 +201,13 @@ const shiftedPc = computed(() => {
         </div>
 
         <div class="grid grid-cols-2 gap-2 pt-1">
-          <div class="rounded-lg border border-stone-200 bg-white px-3 py-2">
-            <div class="text-xs text-stone-500">通膨率（基準 2.0%）</div>
-            <div class="text-base font-bold text-rose-700">{{ outcome.inflationRate.toFixed(1) }}%</div>
+          <div class="rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 px-3 py-2">
+            <div class="text-xs text-stone-500 dark:text-stone-400">通膨率（基準 2.0%）</div>
+            <div class="text-base font-bold text-rose-700 dark:text-rose-300">{{ outcome.inflationRate.toFixed(1) }}%</div>
           </div>
-          <div class="rounded-lg border border-stone-200 bg-white px-3 py-2">
-            <div class="text-xs text-stone-500">失業率（基準 5.0%）</div>
-            <div class="text-base font-bold text-amber-700">{{ outcome.unemploymentRate.toFixed(1) }}%</div>
+          <div class="rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 px-3 py-2">
+            <div class="text-xs text-stone-500 dark:text-stone-400">失業率（基準 5.0%）</div>
+            <div class="text-base font-bold text-amber-700 dark:text-amber-300">{{ outcome.unemploymentRate.toFixed(1) }}%</div>
           </div>
         </div>
       </div>
@@ -216,17 +216,17 @@ const shiftedPc = computed(() => {
     <!-- Dual SVGs -->
     <div class="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
       <!-- Left: AD-AS -->
-      <div class="min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
-        <div class="text-xs sm:text-sm font-bold text-stone-800 mb-2">
+      <div class="min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
+        <div class="text-xs sm:text-sm font-bold text-stone-800 dark:text-stone-200 mb-2">
           （左圖）AD-AS 模型：供給曲線移動
         </div>
         <svg viewBox="0 0 360 250" class="w-full h-auto max-w-full select-none">
-          <line x1="52" y1="210" x2="340" y2="210" stroke="#78716c" stroke-width="1.5" />
-          <line x1="52" y1="210" x2="52" y2="22" stroke="#78716c" stroke-width="1.5" />
-          <text x="200" y="242" text-anchor="middle" font-size="11" fill="#57534e" font-weight="600">
+          <line x1="52" y1="210" x2="340" y2="210" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
+          <line x1="52" y1="210" x2="52" y2="22" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
+          <text x="200" y="242" text-anchor="middle" font-size="11" fill="var(--econ-svg-muted)" font-weight="600">
             總產出數量（Y = {{ outcome.output.toLocaleString() }}）
           </text>
-          <text x="16" y="116" text-anchor="middle" font-size="11" fill="#57534e" font-weight="600" transform="rotate(-90 16 116)">
+          <text x="16" y="116" text-anchor="middle" font-size="11" fill="var(--econ-svg-muted)" font-weight="600" transform="rotate(-90 16 116)">
             物價水準（P）
           </text>
 
@@ -236,11 +236,11 @@ const shiftedPc = computed(() => {
             :y1="yPrice(97.2 + 1.5)"
             :x2="xOut(16800)"
             :y2="yPrice(107.2)"
-            stroke="#d6d3d1"
+            stroke="var(--econ-svg-grid)"
             stroke-width="2"
             stroke-dasharray="4 3"
           />
-          <text :x="xOut(16700)" :y="yPrice(107.6)" text-anchor="end" font-size="10.5" fill="#78716c">原 AS₁</text>
+          <text :x="xOut(16700)" :y="yPrice(107.6)" text-anchor="end" font-size="10.5" fill="var(--econ-svg-muted)">原 AS₁</text>
 
           <!-- Shifted AS2 -->
           <line
@@ -271,13 +271,13 @@ const shiftedPc = computed(() => {
             stroke="#4f46e5"
             stroke-width="2.5"
           />
-          <text :x="activeAd.x2 - 4" :y="activeAd.y2 + 14" text-anchor="end" font-size="11" fill="#4338ca" font-weight="700">
+          <text :x="activeAd.x2 - 4" :y="activeAd.y2 + 14" text-anchor="end" font-size="11" fill="var(--econ-svg-indigo-text)" font-weight="700">
             AD
           </text>
 
           <!-- Base point A -->
-          <circle :cx="xOut(baseState.output)" :cy="yPrice(baseState.priceLevel)" r="4" fill="#78716c" />
-          <text :x="xOut(baseState.output) + 8" :y="yPrice(baseState.priceLevel) + 12" font-size="11" fill="#57534e" font-weight="700">A</text>
+          <circle :cx="xOut(baseState.output)" :cy="yPrice(baseState.priceLevel)" r="4" fill="var(--econ-svg-muted)" />
+          <text :x="xOut(baseState.output) + 8" :y="yPrice(baseState.priceLevel) + 12" font-size="11" fill="var(--econ-svg-muted)" font-weight="700">A</text>
 
           <!-- Outcome point B -->
           <circle
@@ -285,7 +285,7 @@ const shiftedPc = computed(() => {
             :cy="yPrice(outcome.priceLevel)"
             r="6.5"
             :fill="shockSize >= 0 ? '#e11d48' : '#059669'"
-            stroke="#ffffff"
+            stroke="var(--econ-svg-point-stroke)"
             stroke-width="2"
           />
           <text
@@ -301,27 +301,27 @@ const shiftedPc = computed(() => {
       </div>
 
       <!-- Right: Phillips Curve -->
-      <div class="min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
-        <div class="text-xs sm:text-sm font-bold text-stone-800 mb-2">
+      <div class="min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
+        <div class="text-xs sm:text-sm font-bold text-stone-800 dark:text-stone-200 mb-2">
           （右圖）短期菲利浦曲線：整條曲線移位
         </div>
         <svg viewBox="0 0 360 250" class="w-full h-auto max-w-full select-none">
-          <line x1="52" y1="210" x2="340" y2="210" stroke="#78716c" stroke-width="1.5" />
-          <line x1="52" y1="210" x2="52" y2="22" stroke="#78716c" stroke-width="1.5" />
-          <text x="200" y="242" text-anchor="middle" font-size="11" fill="#57534e" font-weight="600">
+          <line x1="52" y1="210" x2="340" y2="210" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
+          <line x1="52" y1="210" x2="52" y2="22" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
+          <text x="200" y="242" text-anchor="middle" font-size="11" fill="var(--econ-svg-muted)" font-weight="600">
             失業率（%）
           </text>
-          <text x="16" y="116" text-anchor="middle" font-size="11" fill="#57534e" font-weight="600" transform="rotate(-90 16 116)">
+          <text x="16" y="116" text-anchor="middle" font-size="11" fill="var(--econ-svg-muted)" font-weight="600" transform="rotate(-90 16 116)">
             通貨膨脹率（%）
           </text>
 
           <g v-for="uTick in [2, 5, 8, 10]" :key="`su-${uTick}`">
-            <line :x1="xU(uTick)" y1="210" :x2="xU(uTick)" y2="215" stroke="#78716c" />
-            <text :x="xU(uTick)" y="227" text-anchor="middle" font-size="10.5" fill="#78716c">{{ uTick }}%</text>
+            <line :x1="xU(uTick)" y1="210" :x2="xU(uTick)" y2="215" stroke="var(--econ-svg-muted)" />
+            <text :x="xU(uTick)" y="227" text-anchor="middle" font-size="10.5" fill="var(--econ-svg-muted)">{{ uTick }}%</text>
           </g>
           <g v-for="pTick in [2, 5, 8, 10]" :key="`sp-${pTick}`">
-            <line x1="47" :y1="yPi(pTick)" x2="52" :y2="yPi(pTick)" stroke="#78716c" />
-            <text x="43" :y="yPi(pTick) + 4" text-anchor="end" font-size="10.5" fill="#78716c">{{ pTick }}%</text>
+            <line x1="47" :y1="yPi(pTick)" x2="52" :y2="yPi(pTick)" stroke="var(--econ-svg-muted)" />
+            <text x="43" :y="yPi(pTick) + 4" text-anchor="end" font-size="10.5" fill="var(--econ-svg-muted)">{{ pTick }}%</text>
           </g>
 
           <!-- Original PC1 -->
@@ -357,8 +357,8 @@ const shiftedPc = computed(() => {
           </text>
 
           <!-- Base point A -->
-          <circle :cx="xU(baseState.unemploymentRate)" :cy="yPi(baseState.inflationRate)" r="4" fill="#78716c" />
-          <text :x="xU(baseState.unemploymentRate) + 8" :y="yPi(baseState.inflationRate) + 12" font-size="11" fill="#57534e" font-weight="700">A</text>
+          <circle :cx="xU(baseState.unemploymentRate)" :cy="yPi(baseState.inflationRate)" r="4" fill="var(--econ-svg-muted)" />
+          <text :x="xU(baseState.unemploymentRate) + 8" :y="yPi(baseState.inflationRate) + 12" font-size="11" fill="var(--econ-svg-muted)" font-weight="700">A</text>
 
           <!-- Outcome point B -->
           <circle
@@ -366,7 +366,7 @@ const shiftedPc = computed(() => {
             :cy="yPi(outcome.inflationRate)"
             r="6.5"
             :fill="shockSize >= 0 ? '#e11d48' : '#059669'"
-            stroke="#ffffff"
+            stroke="var(--econ-svg-point-stroke)"
             stroke-width="2"
           />
           <text

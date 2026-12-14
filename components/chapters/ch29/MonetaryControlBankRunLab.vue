@@ -65,15 +65,15 @@ const maxBarScale = 20000
 <template>
   <section
     id="sec-monetary-control"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="warning" variant="subtle" size="sm">控制限制 · 行為與擠兌</UBadge>
-          <span class="text-xs font-medium text-stone-500">Imperfect Control & Bank Runs</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">Imperfect Control & Bank Runs</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           控制貨幣供給的兩大難題與銀行擠兌
         </h2>
       </div>
@@ -89,8 +89,8 @@ const maxBarScale = 20000
       </UButton>
     </div>
 
-    <div class="mt-4 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-stone-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+    <div class="mt-4 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-stone-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         背景故事 · 艾爾門丁（Elmendyn）小鎮與 1930 年代大擠兌
       </div>
       即使央行決定了準備金總量，最終貨幣供給仍受兩種人左右：<strong>① 民眾願意把多少錢存銀行，還是抱現金藏在床底下</strong>；<strong>② 銀行願意借出多少錢，還是保守地多留超額準備</strong>。在 1929–1933 年大蕭條期間，恐慌的民眾瘋狂提領存款（<strong>銀行擠兌，Bank Run</strong>），銀行也被迫提高準備率，結果在央行沒有主動緊縮的情況下，美國貨幣供給竟然大跌了 <strong>28%</strong>！
@@ -98,7 +98,7 @@ const maxBarScale = 20000
 
     <!-- Preset Elmendyn switcher -->
     <div class="mt-5 space-y-2">
-      <div class="text-xs font-bold text-stone-700">一鍵切換 Elmendyn 小鎮（基礎貨幣 $2,000）經典情境：</div>
+      <div class="text-xs font-bold text-stone-700 dark:text-stone-300">一鍵切換 Elmendyn 小鎮（基礎貨幣 $2,000）經典情境：</div>
       <div class="flex flex-wrap gap-2">
         <UButton
           v-for="s in elmendynScenarios"
@@ -116,11 +116,11 @@ const maxBarScale = 20000
     <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
       <!-- Sliders -->
       <div class="lg:col-span-5 min-w-0 space-y-4">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4 space-y-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4 space-y-4">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <label class="text-xs sm:text-sm font-bold text-stone-800">民眾現金／存款偏好（C / D）</label>
-              <span class="text-sm font-extrabold text-indigo-700">{{ currencyRatioPct >= 500 ? '幾乎全抱現金' : `${currencyRatioPct}%` }}</span>
+              <label class="text-xs sm:text-sm font-bold text-stone-800 dark:text-stone-200">民眾現金／存款偏好（C / D）</label>
+              <span class="text-sm font-extrabold text-indigo-700 dark:text-indigo-300">{{ currencyRatioPct >= 500 ? '幾乎全抱現金' : `${currencyRatioPct}%` }}</span>
             </div>
             <USlider
               v-model="currencyRatioPct"
@@ -130,13 +130,13 @@ const maxBarScale = 20000
               color="primary"
               @update:model-value="emit('complete')"
             />
-            <div class="text-[11px] text-stone-500 mt-1">0% = 全數存銀行；100% = 現金與存款各半</div>
+            <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">0% = 全數存銀行；100% = 現金與存款各半</div>
           </div>
 
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <label class="text-xs sm:text-sm font-bold text-stone-800">銀行超額準備率（Excess Reserves）</label>
-              <span class="text-sm font-extrabold text-amber-700">+{{ excessReservePct }}%</span>
+              <label class="text-xs sm:text-sm font-bold text-stone-800 dark:text-stone-200">銀行超額準備率（Excess Reserves）</label>
+              <span class="text-sm font-extrabold text-amber-700 dark:text-amber-300">+{{ excessReservePct }}%</span>
             </div>
             <USlider
               v-model="excessReservePct"
@@ -146,23 +146,23 @@ const maxBarScale = 20000
               color="secondary"
               @update:model-value="emit('complete')"
             />
-            <div class="text-[11px] text-stone-500 mt-1">法定準備率目前為 {{ requiredReservePct }}%，總準備率 {{ Math.min(100, requiredReservePct + excessReservePct) }}%</div>
+            <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">法定準備率目前為 {{ requiredReservePct }}%，總準備率 {{ Math.min(100, requiredReservePct + excessReservePct) }}%</div>
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
-          <div class="rounded-xl border border-indigo-100 bg-indigo-50/50 p-3">
-            <div class="text-xs text-indigo-700">實際貨幣乘數</div>
-            <div class="text-xl font-extrabold text-indigo-900">{{ actualResult.effectiveMultiplier.toFixed(2) }}x</div>
+          <div class="rounded-xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/35 p-3">
+            <div class="text-xs text-indigo-700 dark:text-indigo-300">實際貨幣乘數</div>
+            <div class="text-xl font-extrabold text-indigo-900 dark:text-indigo-200">{{ actualResult.effectiveMultiplier.toFixed(2) }}x</div>
           </div>
-          <div class="rounded-xl border border-emerald-100 bg-emerald-50/50 p-3">
-            <div class="text-xs text-emerald-700">實際貨幣供給</div>
-            <div class="text-xl font-extrabold text-emerald-900">${{ Math.round(actualResult.moneySupply).toLocaleString() }}</div>
+          <div class="rounded-xl border border-emerald-100 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/30 p-3">
+            <div class="text-xs text-emerald-700 dark:text-emerald-300">實際貨幣供給</div>
+            <div class="text-xl font-extrabold text-emerald-900 dark:text-emerald-200">${{ Math.round(actualResult.moneySupply).toLocaleString() }}</div>
           </div>
         </div>
 
-        <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-3.5 text-xs sm:text-sm text-stone-700 space-y-1">
-          <div class="font-bold text-stone-900">存款保險（FDIC）的利與弊</div>
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-3.5 text-xs sm:text-sm text-stone-700 dark:text-stone-300 space-y-1">
+          <div class="font-bold text-stone-900 dark:text-stone-100">存款保險（FDIC）的利與弊</div>
           <p class="leading-relaxed">
             <strong>優點：</strong>政府擔保存款安全，大幅降低擠兌恐慌，穩定金融體系。<br>
             <strong>代價：</strong>銀行因為存款受到保障，可能較缺乏動機避開高風險放款（道德風險）。
@@ -172,8 +172,8 @@ const maxBarScale = 20000
 
       <!-- Comparison chart -->
       <div class="lg:col-span-7 min-w-0 space-y-4">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
-          <div class="text-xs font-bold text-stone-700 mb-2">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
+          <div class="text-xs font-bold text-stone-700 dark:text-stone-300 mb-2">
             理想完全控制 vs. 實際貨幣供給（基礎貨幣 $2,000）
           </div>
           <svg
@@ -182,11 +182,11 @@ const maxBarScale = 20000
             role="img"
             aria-label="理想與實際貨幣供給比較長條圖"
           >
-            <line x1="65" y1="20" x2="65" y2="155" stroke="#a8a29e" stroke-width="1.5" />
-            <line x1="65" y1="155" x2="395" y2="155" stroke="#a8a29e" stroke-width="1.5" />
-            <text x="58" y="26" text-anchor="end" fill="#57534e" font-size="11">$20k</text>
-            <text x="58" y="90" text-anchor="end" fill="#57534e" font-size="11">$10k</text>
-            <text x="58" y="158" text-anchor="end" fill="#57534e" font-size="11">$0</text>
+            <line x1="65" y1="20" x2="65" y2="155" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
+            <line x1="65" y1="155" x2="395" y2="155" stroke="var(--econ-svg-muted)" stroke-width="1.5" />
+            <text x="58" y="26" text-anchor="end" fill="var(--econ-svg-muted)" font-size="11">$20k</text>
+            <text x="58" y="90" text-anchor="end" fill="var(--econ-svg-muted)" font-size="11">$10k</text>
+            <text x="58" y="158" text-anchor="end" fill="var(--econ-svg-muted)" font-size="11">$0</text>
 
             <!-- Ideal bar -->
             <rect
@@ -201,14 +201,14 @@ const maxBarScale = 20000
               x="157"
               :y="148 - Math.max(6, (idealMoneySupply / maxBarScale) * 130)"
               text-anchor="middle"
-              fill="#475569"
+              fill="var(--econ-svg-text)"
               font-size="12"
               font-weight="700"
             >
               ${{ Math.round(idealMoneySupply).toLocaleString() }}
             </text>
-            <text x="157" y="174" text-anchor="middle" fill="#44403c" font-size="11" font-weight="600">理想最大供給</text>
-            <text x="157" y="189" text-anchor="middle" fill="#78716c" font-size="10">無現金外流・無超額準備</text>
+            <text x="157" y="174" text-anchor="middle" fill="var(--econ-svg-text)" font-size="11" font-weight="600">理想最大供給</text>
+            <text x="157" y="189" text-anchor="middle" fill="var(--econ-svg-muted)" font-size="10">無現金外流・無超額準備</text>
 
             <!-- Actual bar -->
             <rect
@@ -229,8 +229,8 @@ const maxBarScale = 20000
             >
               ${{ Math.round(actualResult.moneySupply).toLocaleString() }}
             </text>
-            <text x="302" y="174" text-anchor="middle" fill="#44403c" font-size="11" font-weight="600">實際貨幣供給</text>
-            <text x="302" y="189" text-anchor="middle" fill="#78716c" font-size="10">
+            <text x="302" y="174" text-anchor="middle" fill="var(--econ-svg-text)" font-size="11" font-weight="600">實際貨幣供給</text>
+            <text x="302" y="189" text-anchor="middle" fill="var(--econ-svg-muted)" font-size="10">
               C: ${{ Math.round(actualResult.currency).toLocaleString() }} / D: ${{ Math.round(actualResult.deposits).toLocaleString() }}
             </text>
           </svg>

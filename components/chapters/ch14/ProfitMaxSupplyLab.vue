@@ -121,14 +121,14 @@ const resetDefaults = () => {
 <template>
   <section
     id="sec-profit-max"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm space-y-5"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-5"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
-        <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">
           互動實驗 · 邊際分析與供給曲線來源
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           2. 利潤極大化法則（MR = MC）與廠商供給曲線
         </h2>
       </div>
@@ -144,8 +144,8 @@ const resetDefaults = () => {
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+    <div class="rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 每天要擠幾加侖牛奶才最賺？
       </div>
       瓦卡家庭酪農場每天不管生不生產，都得先付 $3 固定成本（牛棚折舊與水電基本費）；每多擠 1 加侖牛奶，還得花額外的飼料與人力（邊際成本 MC 會越擠越高）。在每加侖售價固定的前提下，老闆該如何透過「<strong>邊際收益（MR）</strong> vs. <strong>邊際成本（MC）</strong>」找出最賺錢的產量？
@@ -157,11 +157,11 @@ const resetDefaults = () => {
         <div v-if="item.value === 'discrete'" class="pt-4 space-y-4">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
             <div class="lg:col-span-5 space-y-4 min-w-0">
-              <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-3.5 space-y-3">
+              <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-3.5 space-y-3">
                 <div class="space-y-1.5">
                   <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-                    <span class="font-semibold text-slate-700">市場牛奶售價（P = MR）</span>
-                    <span class="font-bold text-indigo-700">{{ formatCh14Currency(vacaPrice) }}</span>
+                    <span class="font-semibold text-slate-700 dark:text-stone-300">市場牛奶售價（P = MR）</span>
+                    <span class="font-bold text-indigo-700 dark:text-indigo-300">{{ formatCh14Currency(vacaPrice) }}</span>
                   </div>
                   <USlider
                     v-model="vacaPrice"
@@ -175,8 +175,8 @@ const resetDefaults = () => {
 
                 <div class="space-y-1.5">
                   <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-                    <span class="font-semibold text-slate-700">目前試產數量（Q）</span>
-                    <span class="font-bold text-emerald-700">{{ testQty }} 加侖</span>
+                    <span class="font-semibold text-slate-700 dark:text-stone-300">目前試產數量（Q）</span>
+                    <span class="font-bold text-emerald-700 dark:text-emerald-300">{{ testQty }} 加侖</span>
                   </div>
                   <USlider
                     v-model="testQty"
@@ -190,18 +190,18 @@ const resetDefaults = () => {
               </div>
 
               <div class="grid grid-cols-2 gap-2.5">
-                <div class="rounded-xl border border-stone-200 bg-white p-3">
-                  <div class="text-xs text-slate-500">目前總利潤 (TR − TC)</div>
+                <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+                  <div class="text-xs text-slate-500 dark:text-stone-400">目前總利潤 (TR − TC)</div>
                   <div
                     class="text-lg font-bold mt-0.5"
-                    :class="activeRow.profit >= 0 ? 'text-emerald-700' : 'text-rose-600'"
+                    :class="activeRow.profit >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-400'"
                   >
                     {{ formatCh14Currency(activeRow.profit) }}
                   </div>
                 </div>
-                <div class="rounded-xl border border-stone-200 bg-white p-3">
-                  <div class="text-xs text-slate-500">本價格下最高利潤</div>
-                  <div class="text-lg font-bold text-indigo-700 mt-0.5">
+                <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+                  <div class="text-xs text-slate-500 dark:text-stone-400">本價格下最高利潤</div>
+                  <div class="text-lg font-bold text-indigo-700 dark:text-indigo-300 mt-0.5">
                     {{ formatCh14Currency(vacaSummary.maxProfit) }}
                   </div>
                 </div>
@@ -217,9 +217,9 @@ const resetDefaults = () => {
             </div>
 
             <div class="lg:col-span-7 min-w-0">
-              <div class="w-full overflow-x-auto rounded-xl border border-stone-200 bg-white">
+              <div class="w-full overflow-x-auto rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900">
                 <table class="w-full text-xs text-left border-collapse">
-                  <thead class="bg-stone-100 text-slate-700">
+                  <thead class="bg-stone-100 dark:bg-stone-800 text-slate-700 dark:text-stone-300">
                     <tr>
                       <th class="px-2.5 py-2 font-semibold">產量 Q</th>
                       <th class="px-2.5 py-2 font-semibold">總收益 TR</th>
@@ -230,17 +230,17 @@ const resetDefaults = () => {
                       <th class="px-2.5 py-2 font-semibold">利潤變動</th>
                     </tr>
                   </thead>
-                  <tbody class="divide-y divide-stone-100">
+                  <tbody class="divide-y divide-stone-100 dark:divide-stone-800">
                     <tr
                       v-for="row in vacaSummary.rows"
                       :key="row.q"
                       class="cursor-pointer transition-colors"
                       :class="[
                         row.q === testQty
-                          ? 'bg-indigo-50 font-semibold text-indigo-950'
+                          ? 'bg-indigo-50 dark:bg-indigo-950/40 font-semibold text-indigo-950 dark:text-indigo-100'
                           : vacaSummary.optimalQuantities.includes(row.q)
-                            ? 'bg-emerald-50/60 text-slate-800'
-                            : 'hover:bg-stone-50 text-slate-700'
+                            ? 'bg-emerald-50/60 dark:bg-emerald-950/35 text-slate-800 dark:text-stone-200'
+                            : 'hover:bg-stone-50 dark:hover:bg-stone-800/60 text-slate-700 dark:text-stone-300'
                       ]"
                       @click="testQty = row.q; markDone()"
                     >
@@ -260,7 +260,7 @@ const resetDefaults = () => {
                       <td class="px-2.5 py-1.5">{{ formatCh14Currency(row.tc) }}</td>
                       <td
                         class="px-2.5 py-1.5 font-semibold"
-                        :class="row.profit >= 0 ? 'text-emerald-700' : 'text-rose-600'"
+                        :class="row.profit >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-400'"
                       >
                         {{ formatCh14Currency(row.profit) }}
                       </td>
@@ -270,12 +270,12 @@ const resetDefaults = () => {
                         class="px-2.5 py-1.5 font-semibold"
                         :class="
                           row.changeInProfit === null
-                            ? 'text-slate-400'
+                            ? 'text-slate-400 dark:text-stone-500'
                             : row.changeInProfit > 0
-                              ? 'text-emerald-700'
+                              ? 'text-emerald-700 dark:text-emerald-300'
                               : row.changeInProfit < 0
-                                ? 'text-rose-600'
-                                : 'text-indigo-700'
+                                ? 'text-rose-600 dark:text-rose-400'
+                                : 'text-indigo-700 dark:text-indigo-300'
                         "
                       >
                         {{
@@ -290,7 +290,7 @@ const resetDefaults = () => {
                   </tbody>
                 </table>
               </div>
-              <p class="text-xs text-slate-500 mt-2">
+              <p class="text-xs text-slate-500 dark:text-stone-400 mt-2">
                 提示：點擊任一列即可切換試產數量；綠色底紋為該價格下使利潤最大化的產量。
               </p>
             </div>
@@ -301,11 +301,11 @@ const resetDefaults = () => {
         <div v-else class="pt-4 space-y-4">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
             <div class="lg:col-span-5 space-y-4 min-w-0">
-              <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-3.5 space-y-3">
+              <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-3.5 space-y-3">
                 <div class="space-y-1.5">
                   <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-                    <span class="font-semibold text-slate-700">市場價格（P = AR = MR）</span>
-                    <span class="font-bold text-indigo-700">{{ formatCh14Currency(marketPrice, 2) }}</span>
+                    <span class="font-semibold text-slate-700 dark:text-stone-300">市場價格（P = AR = MR）</span>
+                    <span class="font-bold text-indigo-700 dark:text-indigo-300">{{ formatCh14Currency(marketPrice, 2) }}</span>
                   </div>
                   <USlider
                     v-model="marketPrice"
@@ -319,8 +319,8 @@ const resetDefaults = () => {
 
                 <div class="space-y-1.5">
                   <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-                    <span class="font-semibold text-slate-700">比較試探產量（Q₁ / Q₂）</span>
-                    <span class="font-bold text-amber-700">{{ inspectQ.toFixed(1) }} 單位</span>
+                    <span class="font-semibold text-slate-700 dark:text-stone-300">比較試探產量（Q₁ / Q₂）</span>
+                    <span class="font-bold text-amber-700 dark:text-amber-300">{{ inspectQ.toFixed(1) }} 單位</span>
                   </div>
                   <USlider
                     v-model="inspectQ"
@@ -355,12 +355,12 @@ const resetDefaults = () => {
               </div>
 
               <div class="grid grid-cols-2 gap-2.5">
-                <div class="rounded-xl border border-stone-200 bg-white p-3">
-                  <div class="text-xs text-slate-500">試探點 MC vs. P</div>
-                  <div class="text-sm font-bold text-slate-900 mt-0.5">
+                <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+                  <div class="text-xs text-slate-500 dark:text-stone-400">試探點 MC vs. P</div>
+                  <div class="text-sm font-bold text-slate-900 dark:text-stone-100 mt-0.5">
                     MC {{ formatCh14Currency(inspectCost.mc, 2) }} vs P {{ formatCh14Currency(marketPrice, 2) }}
                   </div>
-                  <div class="text-xs mt-1" :class="Math.abs(inspectCost.mc - marketPrice) < 0.4 ? 'text-emerald-700' : 'text-amber-700'">
+                  <div class="text-xs mt-1" :class="Math.abs(inspectCost.mc - marketPrice) < 0.4 ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300'">
                     {{
                       Math.abs(inspectCost.mc - marketPrice) < 0.4
                         ? '已達 MR = MC 最適點！'
@@ -370,15 +370,15 @@ const resetDefaults = () => {
                     }}
                   </div>
                 </div>
-                <div class="rounded-xl border border-stone-200 bg-white p-3">
-                  <div class="text-xs text-slate-500">最適點利潤 (P − ATC) × Q*</div>
+                <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+                  <div class="text-xs text-slate-500 dark:text-stone-400">最適點利潤 (P − ATC) × Q*</div>
                   <div
                     class="text-base font-bold mt-0.5"
-                    :class="optimalDecision.profitIfProduce >= 0 ? 'text-emerald-700' : 'text-rose-600'"
+                    :class="optimalDecision.profitIfProduce >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-400'"
                   >
                     {{ formatCh14Currency(optimalDecision.profitIfProduce, 2) }}
                   </div>
-                  <div class="text-xs text-slate-500 mt-0.5">
+                  <div class="text-xs text-slate-500 dark:text-stone-400 mt-0.5">
                     試探點利潤：{{ formatCh14Currency(inspectProfit, 2) }}
                   </div>
                 </div>
@@ -394,7 +394,7 @@ const resetDefaults = () => {
             </div>
 
             <!-- SVG Chart -->
-            <div class="lg:col-span-7 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4 min-w-0">
+            <div class="lg:col-span-7 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4 min-w-0">
               <svg
                 viewBox="0 0 420 260"
                 class="w-full h-auto max-w-full select-none"
@@ -408,10 +408,10 @@ const resetDefaults = () => {
                     :x2="svgBox.right"
                     :y1="mapPY(p)"
                     :y2="mapPY(p)"
-                    stroke="#e7e5e4"
+                    stroke="var(--econ-svg-grid)"
                     stroke-dasharray="3 3"
                   />
-                  <text :x="svgBox.left - 6" :y="mapPY(p) + 4" text-anchor="end" class="fill-slate-500 text-[11px]">
+                  <text :x="svgBox.left - 6" :y="mapPY(p) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400 text-[11px]">
                     ${{ p }}
                   </text>
                 </g>
@@ -431,19 +431,19 @@ const resetDefaults = () => {
                 />
 
                 <!-- Axes -->
-                <line :x1="svgBox.left" :y1="svgBox.top" :x2="svgBox.left" :y2="svgBox.bottom" stroke="#475569" stroke-width="1.5" />
-                <line :x1="svgBox.left" :y1="svgBox.bottom" :x2="svgBox.right" :y2="svgBox.bottom" stroke="#475569" stroke-width="1.5" />
+                <line :x1="svgBox.left" :y1="svgBox.top" :x2="svgBox.left" :y2="svgBox.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+                <line :x1="svgBox.left" :y1="svgBox.bottom" :x2="svgBox.right" :y2="svgBox.bottom" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
 
                 <!-- X ticks -->
                 <g v-for="q in [2, 6, 10, 14]" :key="q">
-                  <text :x="mapQX(q)" :y="svgBox.bottom + 15" text-anchor="middle" class="fill-slate-500 text-[11px]">
+                  <text :x="mapQX(q)" :y="svgBox.bottom + 15" text-anchor="middle" class="fill-slate-500 dark:fill-stone-400 text-[11px]">
                     {{ q }}
                   </text>
                 </g>
-                <text :x="(svgBox.left + svgBox.right) / 2" y="252" text-anchor="middle" class="fill-slate-600 text-[11px] font-semibold">
+                <text :x="(svgBox.left + svgBox.right) / 2" y="252" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[11px] font-semibold">
                   產量 Q（單位）
                 </text>
-                <text x="12" y="14" class="fill-slate-600 text-[11px] font-semibold">
+                <text x="12" y="14" class="fill-slate-600 dark:fill-stone-300 text-[11px] font-semibold">
                   價格 / 成本 ($)
                 </text>
 
@@ -453,9 +453,9 @@ const resetDefaults = () => {
                 <path :d="mcPath" fill="none" stroke="#dc2626" stroke-width="2.6" />
 
                 <!-- Curve labels -->
-                <text :x="mapQX(13.2)" :y="mapPY(14.8)" class="fill-red-600 text-[11px] font-bold">MC</text>
-                <text :x="mapQX(13.2)" :y="mapPY(9.6)" class="fill-blue-600 text-[11px] font-bold">ATC</text>
-                <text :x="mapQX(13.2)" :y="mapPY(6.2)" class="fill-amber-600 text-[11px] font-bold">AVC</text>
+                <text :x="mapQX(13.2)" :y="mapPY(14.8)" class="fill-red-600 dark:fill-red-400 text-[11px] font-bold">MC</text>
+                <text :x="mapQX(13.2)" :y="mapPY(9.6)" class="fill-blue-600 dark:fill-blue-400 text-[11px] font-bold">ATC</text>
+                <text :x="mapQX(13.2)" :y="mapPY(6.2)" class="fill-amber-600 dark:fill-amber-400 text-[11px] font-bold">AVC</text>
 
                 <!-- Horizontal Price Line P = AR = MR -->
                 <line
@@ -470,7 +470,7 @@ const resetDefaults = () => {
                   :x="svgBox.right - 14"
                   :y="mapPY(marketPrice) - 5"
                   text-anchor="end"
-                  class="fill-indigo-700 text-[11px] font-bold"
+                  class="fill-indigo-700 dark:fill-indigo-300 text-[11px] font-bold"
                 >
                   P₁ = AR = MR
                 </text>
@@ -500,13 +500,13 @@ const resetDefaults = () => {
                     :cy="mapPY(highPrice)"
                     r="4.5"
                     fill="#0d9488"
-                    stroke="#ffffff"
+                    stroke="var(--econ-svg-point-stroke)"
                     stroke-width="1.5"
                   />
                   <text
                     :x="svgBox.left + 8"
                     :y="mapPY(highPrice) - 5"
-                    class="fill-teal-700 text-[11px] font-bold"
+                    class="fill-teal-700 dark:fill-teal-300 text-[11px] font-bold"
                   >
                     P₂ = ${{ highPrice.toFixed(1) }} → Q₂ = {{ highDecision.optimalQ.toFixed(1) }}
                   </text>
@@ -527,7 +527,7 @@ const resetDefaults = () => {
                   :cy="mapPY(inspectCost.mc)"
                   r="4.5"
                   fill="#d97706"
-                  stroke="#ffffff"
+                  stroke="var(--econ-svg-point-stroke)"
                   stroke-width="1.5"
                 />
 
@@ -546,14 +546,14 @@ const resetDefaults = () => {
                   :cy="mapPY(marketPrice)"
                   r="5.5"
                   fill="#059669"
-                  stroke="#ffffff"
+                  stroke="var(--econ-svg-point-stroke)"
                   stroke-width="2"
                 />
                 <text
                   :x="mapQX(optimalDecision.optimalQ)"
                   :y="svgBox.bottom - 6"
                   text-anchor="middle"
-                  class="fill-emerald-700 text-[11px] font-bold"
+                  class="fill-emerald-700 dark:fill-emerald-300 text-[11px] font-bold"
                 >
                   Q*={{ optimalDecision.optimalQ.toFixed(1) }}
                 </text>

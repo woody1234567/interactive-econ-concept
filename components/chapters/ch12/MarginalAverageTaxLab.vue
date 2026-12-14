@@ -99,7 +99,7 @@ function handleInteract() {
 <template>
   <section
     id="sec-marginal-average"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -107,7 +107,7 @@ function handleInteract() {
           <UBadge color="primary" variant="soft" size="sm">單元 3 · 稅率結構與誘因</UBadge>
           <UBadge color="success" variant="subtle" size="sm">邊際思考與定額稅</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           邊際稅率、平均稅率與定額稅的效率之謎
         </h2>
       </div>
@@ -122,8 +122,8 @@ function handleInteract() {
       </UButton>
     </div>
 
-    <div class="mt-3 rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
         背景故事 · 「加薪跨級距會害我倒貼稅金嗎？」
       </div>
       許多上班族常擔心：「如果加薪讓我跨進更高的稅率級距，會不會整筆年薪都被重課，實拿反而變少？」
@@ -161,16 +161,16 @@ function handleInteract() {
 
     <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <!-- Left: SVG Curve -->
-      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+      <div class="lg:col-span-7 min-w-0 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="text-sm font-semibold text-slate-800">
+          <span class="text-sm font-semibold text-slate-800 dark:text-stone-200">
             邊際稅率 vs. 平均稅率曲線
           </span>
           <div class="flex flex-wrap items-center gap-3 text-xs">
-            <span class="inline-flex items-center gap-1.5 text-rose-700 font-medium">
+            <span class="inline-flex items-center gap-1.5 text-rose-700 dark:text-rose-300 font-medium">
               <span class="h-2.5 w-2.5 rounded-full bg-rose-600" />邊際稅率（決定扭曲）
             </span>
-            <span class="inline-flex items-center gap-1.5 text-indigo-700 font-medium">
+            <span class="inline-flex items-center gap-1.5 text-indigo-700 dark:text-indigo-300 font-medium">
               <span class="h-2.5 w-2.5 rounded-full bg-indigo-600" />平均稅率（衡量犧牲）
             </span>
           </div>
@@ -183,8 +183,8 @@ function handleInteract() {
           aria-label="邊際稅率與平均稅率對照圖"
         >
           <g v-for="r in [0, 0.1, 0.2, 0.3, 0.4, 0.5]" :key="r">
-            <line :x1="pL" :y1="yRate(r)" :x2="svgW - pR" :y2="yRate(r)" stroke="#e7e5e4" />
-            <text :x="pL - 6" :y="yRate(r) + 4" text-anchor="end" class="fill-slate-500 text-[10px]">
+            <line :x1="pL" :y1="yRate(r)" :x2="svgW - pR" :y2="yRate(r)" stroke="var(--econ-svg-grid)" />
+            <text :x="pL - 6" :y="yRate(r) + 4" text-anchor="end" class="fill-slate-500 dark:fill-stone-400 text-[10px]">
               {{ Math.round(r * 100) }}%
             </text>
           </g>
@@ -195,7 +195,7 @@ function handleInteract() {
             :y1="pT"
             :x2="xInc(income)"
             :y2="svgH - pB"
-            stroke="#94a3b8"
+            stroke="var(--econ-svg-muted-slate)"
             stroke-dasharray="4 3"
           />
 
@@ -210,7 +210,7 @@ function handleInteract() {
               :x="xInc(maxIncome * frac)"
               :y="svgH - 8"
               text-anchor="middle"
-              class="fill-slate-600 text-[10px]"
+              class="fill-slate-600 dark:fill-stone-300 text-[10px]"
             >
               ${{ Math.round((maxIncome * frac) / 1000) }}k
             </text>
@@ -221,7 +221,7 @@ function handleInteract() {
         <div class="mt-3 w-full overflow-x-auto">
           <table class="w-full text-xs text-left border-collapse">
             <thead>
-              <tr class="border-b border-stone-200 text-slate-500">
+              <tr class="border-b border-stone-200 dark:border-stone-800 text-slate-500 dark:text-stone-400">
                 <th class="py-1.5 pr-2">課稅所得區間</th>
                 <th class="py-1.5 px-2 text-right">該段金額</th>
                 <th class="py-1.5 px-2 text-right">適用稅率</th>
@@ -232,7 +232,7 @@ function handleInteract() {
               <tr
                 v-for="(slice, idx) in taxResult.breakdown"
                 :key="idx"
-                class="border-b border-stone-100 text-slate-700"
+                class="border-b border-stone-100 dark:border-stone-800/80 text-slate-700 dark:text-stone-300"
               >
                 <td class="py-1.5 pr-2 whitespace-nowrap">
                   ${{ slice.from.toLocaleString() }} – ${{ slice.to.toLocaleString() }}
@@ -240,7 +240,7 @@ function handleInteract() {
                 <td class="py-1.5 px-2 text-right whitespace-nowrap">
                   ${{ Math.round(slice.taxableAmount).toLocaleString() }}
                 </td>
-                <td class="py-1.5 px-2 text-right font-semibold text-rose-700 whitespace-nowrap">
+                <td class="py-1.5 px-2 text-right font-semibold text-rose-700 dark:text-rose-300 whitespace-nowrap">
                   {{ taxMode === 'lump-sum' ? '定額（邊際 0%）' : `${(slice.rate * 100).toFixed(1)}%` }}
                 </td>
                 <td class="py-1.5 pl-2 text-right font-semibold whitespace-nowrap">
@@ -254,11 +254,11 @@ function handleInteract() {
 
       <!-- Right: Controls & KPIs -->
       <div class="lg:col-span-5 min-w-0 space-y-4">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-3">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-3">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-1">
-              <span class="font-medium text-slate-700">納稅人年所得</span>
-              <span class="text-base font-bold text-slate-900">${{ income.toLocaleString() }}</span>
+              <span class="font-medium text-slate-700 dark:text-stone-300">納稅人年所得</span>
+              <span class="text-base font-bold text-slate-900 dark:text-stone-100">${{ income.toLocaleString() }}</span>
             </div>
             <USlider
               v-model="income"
@@ -272,8 +272,8 @@ function handleInteract() {
 
           <div v-if="taxMode === 'lump-sum'">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-1">
-              <span class="font-medium text-slate-700">每人固定稅額（Lump-Sum）</span>
-              <span class="font-bold text-amber-700">${{ lumpSumAmount.toLocaleString() }}</span>
+              <span class="font-medium text-slate-700 dark:text-stone-300">每人固定稅額（Lump-Sum）</span>
+              <span class="font-bold text-amber-700 dark:text-amber-300">${{ lumpSumAmount.toLocaleString() }}</span>
             </div>
             <USlider
               v-model="lumpSumAmount"
@@ -305,28 +305,28 @@ function handleInteract() {
         </div>
 
         <div class="grid grid-cols-2 gap-3">
-          <div class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3">
-            <div class="text-xs text-indigo-700">平均稅率（衡量犧牲）</div>
-            <div class="text-xl font-extrabold text-indigo-900 mt-0.5">
+          <div class="rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/50 dark:bg-indigo-950/35 p-3">
+            <div class="text-xs text-indigo-700 dark:text-indigo-300">平均稅率（衡量犧牲）</div>
+            <div class="text-xl font-extrabold text-indigo-900 dark:text-indigo-200 mt-0.5">
               {{ (taxResult.averageRate * 100).toFixed(1) }}%
             </div>
-            <div class="text-xs text-slate-600 mt-0.5">
+            <div class="text-xs text-slate-600 dark:text-stone-400 mt-0.5">
               總稅額 ${{ Math.round(taxResult.totalTax).toLocaleString() }}
             </div>
           </div>
-          <div class="rounded-xl border border-rose-200 bg-rose-50/50 p-3">
-            <div class="text-xs text-rose-700">邊際稅率（衡量扭曲）</div>
-            <div class="text-xl font-extrabold text-rose-900 mt-0.5">
+          <div class="rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/50 dark:bg-rose-950/30 p-3">
+            <div class="text-xs text-rose-700 dark:text-rose-300">邊際稅率（衡量扭曲）</div>
+            <div class="text-xl font-extrabold text-rose-900 dark:text-rose-200 mt-0.5">
               {{ (taxResult.marginalRate * 100).toFixed(1) }}%
             </div>
-            <div class="text-xs text-slate-600 mt-0.5">
+            <div class="text-xs text-slate-600 dark:text-stone-400 mt-0.5">
               多賺 $100 須繳 ${{ taxResult.extra100Tax.toFixed(1) }}
             </div>
           </div>
         </div>
 
-        <div class="rounded-xl border border-amber-200 bg-amber-50/60 p-3.5 text-xs leading-relaxed text-slate-700">
-          <div class="font-bold text-amber-900 mb-1">
+        <div class="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/60 dark:bg-amber-950/35 p-3.5 text-xs leading-relaxed text-slate-700 dark:text-stone-300">
+          <div class="font-bold text-amber-900 dark:text-amber-200 mb-1">
             加班決策視角：多賺 $100 實際進口袋 ${{ taxResult.extra100Keep.toFixed(1) }}
           </div>
           <template v-if="taxMode === 'lump-sum'">

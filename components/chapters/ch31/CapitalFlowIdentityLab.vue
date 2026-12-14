@@ -63,15 +63,15 @@ function formatDelta(val: number, unit: string): string {
 <template>
   <section
     id="sec-capital-identity"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="primary" variant="subtle" size="sm">核心恆等式 · 國際資本流</UBadge>
-          <span class="text-xs font-medium text-stone-500">Net Capital Outflow &amp; NCO = NX</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">Net Capital Outflow &amp; NCO = NX</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           國際資本流動與 NCO = NX 會計恆等式
         </h2>
       </div>
@@ -87,8 +87,8 @@ function formatDelta(val: number, unit: string): string {
       </UButton>
     </div>
 
-    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 軟體工程師手上的 10,000 日圓去哪了？
       </div>
       想像你是一位本國軟體工程師，今天寫了一套程式賣給日本消費者，對方付給你 10,000 日圓。這筆交易讓本國「出口」增加了 10,000 日圓。接下來你會怎麼處理這筆日圓？塞進床墊、買日本股票、買一台日本遊戲機，還是拿去銀行換回本幣？不論你怎麼選，經濟學裡有一條絕不會被打破的會計恆等式：<strong>淨資本流出（NCO）永遠等於淨出口（NX）</strong>。
@@ -140,17 +140,17 @@ function formatDelta(val: number, unit: string): string {
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
         <div class="lg:col-span-7 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
             <svg viewBox="0 0 460 220" class="w-full h-auto max-w-full select-none">
               <!-- Goods Market Box -->
-              <rect x="16" y="20" width="185" height="115" rx="12" fill="#eef2ff" stroke="#818cf8" stroke-width="1.5" />
-              <text x="108" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#312e81">
+              <rect x="16" y="20" width="185" height="115" rx="12" fill="var(--econ-svg-area-indigo)" stroke="#818cf8" stroke-width="1.5" />
+              <text x="108" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--econ-svg-indigo-text)">
                 世界商品市場（NX）
               </text>
-              <text x="28" y="68" font-size="11" fill="#475569">
+              <text x="28" y="68" font-size="11" fill="var(--econ-svg-text)">
                 Δ 出口 EX：{{ formatDelta(activeScenario.deltaExports, activeScenario.unit) }}
               </text>
-              <text x="28" y="88" font-size="11" fill="#475569">
+              <text x="28" y="88" font-size="11" fill="var(--econ-svg-text)">
                 Δ 進口 IM：{{ formatDelta(activeScenario.deltaImports, activeScenario.unit) }}
               </text>
               <line x1="28" y1="100" x2="188" y2="100" stroke="#c7d2fe" />
@@ -159,18 +159,18 @@ function formatDelta(val: number, unit: string): string {
               </text>
 
               <!-- Equals Sign in Center -->
-              <circle cx="230" cy="78" r="20" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
-              <text x="230" y="84" text-anchor="middle" font-size="18" font-weight="800" fill="#047857">=</text>
+              <circle cx="230" cy="78" r="20" fill="var(--econ-svg-area-emerald)" stroke="#10b981" stroke-width="2" />
+              <text x="230" y="84" text-anchor="middle" font-size="18" font-weight="800" fill="var(--econ-svg-emerald-text)">=</text>
 
               <!-- Financial Market Box -->
-              <rect x="259" y="20" width="185" height="115" rx="12" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.5" />
-              <text x="351" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">
+              <rect x="259" y="20" width="185" height="115" rx="12" fill="var(--econ-svg-area-amber)" stroke="#fbbf24" stroke-width="1.5" />
+              <text x="351" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--econ-svg-amber-text)">
                 世界金融市場（NCO）
               </text>
-              <text x="271" y="68" font-size="11" fill="#475569">
+              <text x="271" y="68" font-size="11" fill="var(--econ-svg-text)">
                 買外國資產：{{ formatDelta(activeScenario.deltaDomesticForeignAssets, activeScenario.unit) }}
               </text>
-              <text x="271" y="88" font-size="11" fill="#475569">
+              <text x="271" y="88" font-size="11" fill="var(--econ-svg-text)">
                 外資買本國：{{ formatDelta(activeScenario.deltaForeignDomesticAssets, activeScenario.unit) }}
               </text>
               <line x1="271" y1="100" x2="432" y2="100" stroke="#fde68a" />
@@ -179,11 +179,11 @@ function formatDelta(val: number, unit: string): string {
               </text>
 
               <!-- Bottom Identity Verification Banner -->
-              <rect x="16" y="156" width="428" height="48" rx="10" fill="#f0fdf4" stroke="#34d399" stroke-width="1.5" />
-              <text x="230" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">
+              <rect x="16" y="156" width="428" height="48" rx="10" fill="var(--econ-svg-area-emerald)" stroke="#34d399" stroke-width="1.5" />
+              <text x="230" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="var(--econ-svg-emerald-text)">
                 恆等式檢核：ΔNCO ({{ activeScenario.deltaNco }}) = ΔNX ({{ activeScenario.deltaNx }}) ✓
               </text>
-              <text x="230" y="194" text-anchor="middle" font-size="11" fill="#047857">
+              <text x="230" y="194" text-anchor="middle" font-size="11" fill="var(--econ-svg-emerald-text)">
                 國際商品流與國際資本流永遠是同一枚硬幣的兩面
               </text>
             </svg>
@@ -191,16 +191,16 @@ function formatDelta(val: number, unit: string): string {
         </div>
 
         <div class="lg:col-span-5 space-y-3 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-3 text-xs sm:text-sm">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-3 text-xs sm:text-sm">
             <div>
               <UBadge color="primary" variant="subtle" size="xs" class="mb-1">第一步 · 交易發生</UBadge>
-              <p class="text-stone-700 leading-relaxed">{{ activeScenario.step1Text }}</p>
+              <p class="text-stone-700 dark:text-stone-300 leading-relaxed">{{ activeScenario.step1Text }}</p>
             </div>
             <div>
               <UBadge color="warning" variant="subtle" size="xs" class="mb-1">第二步 · 外幣去向</UBadge>
-              <p class="text-stone-700 leading-relaxed">{{ activeScenario.step2Text }}</p>
+              <p class="text-stone-700 dark:text-stone-300 leading-relaxed">{{ activeScenario.step2Text }}</p>
             </div>
-            <div class="rounded-lg bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900 leading-relaxed">
+            <div class="rounded-lg bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70 p-3 text-xs text-emerald-900 dark:text-emerald-200 leading-relaxed">
               <strong>關鍵結論：</strong>{{ activeScenario.takeaway }}
             </div>
           </div>
@@ -212,11 +212,11 @@ function formatDelta(val: number, unit: string): string {
     <div v-else class="mt-5 space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
         <div class="lg:col-span-6 space-y-4 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-4">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-4">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 text-sm mb-1.5">
-                <span class="font-semibold text-indigo-700">本國居民購買外國資產</span>
-                <span class="font-mono font-bold text-indigo-700">${{ domesticBuyForeign }}B</span>
+                <span class="font-semibold text-indigo-700 dark:text-indigo-300">本國居民購買外國資產</span>
+                <span class="font-mono font-bold text-indigo-700 dark:text-indigo-300">${{ domesticBuyForeign }}B</span>
               </div>
               <USlider
                 v-model="domesticBuyForeign"
@@ -230,8 +230,8 @@ function formatDelta(val: number, unit: string): string {
 
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 text-sm mb-1.5">
-                <span class="font-semibold text-amber-700">外國人購買本國資產</span>
-                <span class="font-mono font-bold text-amber-700">${{ foreignBuyDomestic }}B</span>
+                <span class="font-semibold text-amber-700 dark:text-amber-300">外國人購買本國資產</span>
+                <span class="font-mono font-bold text-amber-700 dark:text-amber-300">${{ foreignBuyDomestic }}B</span>
               </div>
               <USlider
                 v-model="foreignBuyDomestic"
@@ -243,12 +243,12 @@ function formatDelta(val: number, unit: string): string {
               />
             </div>
 
-            <div class="rounded-lg bg-white border border-stone-200 p-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div class="text-xs text-stone-500">淨資本流出（NCO）</div>
+                <div class="text-xs text-stone-500 dark:text-stone-400">淨資本流出（NCO）</div>
                 <div
                   class="text-xl font-mono font-bold"
-                  :class="ncoResult.nco > 0 ? 'text-emerald-600' : ncoResult.nco < 0 ? 'text-rose-600' : 'text-stone-700'"
+                  :class="ncoResult.nco > 0 ? 'text-emerald-600 dark:text-emerald-400' : ncoResult.nco < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-stone-700 dark:text-stone-300'"
                 >
                   {{ ncoResult.nco >= 0 ? '+' : '' }}${{ ncoResult.nco }}B
                 </div>
@@ -272,19 +272,19 @@ function formatDelta(val: number, unit: string): string {
         </div>
 
         <div class="lg:col-span-6 space-y-3 min-w-0">
-          <div class="text-xs font-bold text-stone-700">
+          <div class="text-xs font-bold text-stone-700 dark:text-stone-300">
             互動辨識：直接投資（FDI，主動經營）vs. 證券投資（FPI，被動持股）
           </div>
           <div class="space-y-2.5">
             <div
               v-for="item in CAPITAL_FLOW_CASES"
               :key="item.id"
-              class="rounded-xl border border-stone-200 bg-white p-3.5 transition-colors hover:border-indigo-300"
+              class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3.5 transition-colors hover:border-indigo-300 dark:hover:border-indigo-700"
             >
               <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 <div>
-                  <div class="text-sm font-bold text-stone-800">{{ item.title }}</div>
-                  <p class="text-xs text-stone-500 mt-0.5">{{ item.description }}</p>
+                  <div class="text-sm font-bold text-stone-800 dark:text-stone-200">{{ item.title }}</div>
+                  <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">{{ item.description }}</p>
                 </div>
                 <UButton
                   size="xs"
@@ -296,7 +296,7 @@ function formatDelta(val: number, unit: string): string {
                   {{ revealedCases[item.id] ? '隱藏解析' : '揭曉分類' }}
                 </UButton>
               </div>
-              <div v-if="revealedCases[item.id]" class="mt-2.5 pt-2.5 border-t border-stone-100 space-y-1.5">
+              <div v-if="revealedCases[item.id]" class="mt-2.5 pt-2.5 border-t border-stone-100 dark:border-stone-800/80 space-y-1.5">
                 <div class="flex flex-wrap gap-1.5">
                   <UBadge :color="item.investmentType === 'fdi' ? 'primary' : 'warning'" variant="subtle" size="xs">
                     {{ item.investmentType === 'fdi' ? '外人直接投資（FDI）' : '外人證券投資（FPI）' }}
@@ -305,7 +305,7 @@ function formatDelta(val: number, unit: string): string {
                     {{ item.ncoDirection === 'increase' ? '本國 NCO ↑（資本流出）' : '本國 NCO ↓（資本流入）' }}
                   </UBadge>
                 </div>
-                <p class="text-xs text-stone-600 leading-relaxed">{{ item.explanation }}</p>
+                <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">{{ item.explanation }}</p>
               </div>
             </div>
           </div>

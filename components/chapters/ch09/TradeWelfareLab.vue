@@ -95,14 +95,14 @@ function resetDefaults() {
 </script>
 
 <template>
-  <section id="sec-winners-losers" class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm">
+  <section id="sec-winners-losers" class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1">
           <UBadge color="success" variant="subtle" size="sm">互動實驗 · 貿易福利分析</UBadge>
           <UBadge color="neutral" variant="soft" size="sm">小國假設（價格接受者）</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           貿易的贏家與輸家：出口國與進口國福利拆解
         </h2>
       </div>
@@ -118,8 +118,8 @@ function resetDefaults() {
       </UButton>
     </div>
 
-    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 開放之後，誰笑著數錢、誰苦著臉抗議？
       </div>
       假設孤島國在世界經濟中只是個「小國（Small Economy）」，無論它買或賣多少紡織品，都不會撼動全球行情，因此只能當世界市場的<strong>價格接受者（Price Taker）</strong>。一旦開放貿易，國內價格立刻與世界價格接軌——然而價格一動，買家與賣家的荷包就呈現一消一長。我們用<strong>消費者剩餘（CS）</strong>與<strong>生產者剩餘（PS）</strong>，精準算清楚國家整體究竟是賺還是賠。
@@ -138,12 +138,12 @@ function resetDefaults() {
     <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <!-- SVG Graph -->
       <div class="lg:col-span-7 min-w-0 space-y-3">
-        <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="text-xs font-semibold text-slate-700">
+            <span class="text-xs font-semibold text-slate-700 dark:text-stone-300">
               {{ mode === 'exporter' ? '出口國開放貿易的剩餘面積變化' : '進口國開放貿易的剩餘面積變化' }}
             </span>
-            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-stone-400">
               <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-400/50 inline-block" /> 區域 A</span>
               <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-400/50 inline-block" /> 轉移 B</span>
               <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400/50 inline-block" /> 區域 C</span>
@@ -159,26 +159,26 @@ function resetDefaults() {
             <polygon :points="polyD" fill="#10b981" fill-opacity="0.42" stroke="#059669" stroke-width="1.2" />
 
             <!-- Axes -->
-            <line :x1="PAD_L" :y1="PAD_T" :x2="PAD_L" :y2="H - PAD_B" stroke="#475569" stroke-width="1.5" />
-            <line :x1="PAD_L" :y1="H - PAD_B" :x2="W - PAD_R" :y2="H - PAD_B" stroke="#475569" stroke-width="1.5" />
+            <line :x1="PAD_L" :y1="PAD_T" :x2="PAD_L" :y2="H - PAD_B" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
+            <line :x1="PAD_L" :y1="H - PAD_B" :x2="W - PAD_R" :y2="H - PAD_B" stroke="var(--econ-svg-axis)" stroke-width="1.5" />
 
             <!-- Ticks -->
-            <g fill="#64748b" font-size="11" text-anchor="end">
+            <g fill="var(--econ-svg-muted-slate)" font-size="11" text-anchor="end">
               <text v-for="p in [20, 40, 60, 80, 100]" :key="`tp2-${p}`" :x="PAD_L - 6" :y="yOf(p) + 4">${{ p }}</text>
             </g>
-            <g fill="#64748b" font-size="11" text-anchor="middle">
+            <g fill="var(--econ-svg-muted-slate)" font-size="11" text-anchor="middle">
               <text v-for="q in [0, 20, 40, 60, 80]" :key="`tq2-${q}`" :x="xOf(q)" :y="H - PAD_B + 16">{{ q }}</text>
             </g>
-            <text :x="PAD_L - 8" :y="PAD_T - 8" fill="#334155" font-size="11" font-weight="600">價格 (P)</text>
-            <text :x="W - PAD_R" :y="H - 6" fill="#334155" font-size="11" font-weight="600" text-anchor="end">數量 (Q)</text>
+            <text :x="PAD_L - 8" :y="PAD_T - 8" fill="var(--econ-svg-text)" font-size="11" font-weight="600">價格 (P)</text>
+            <text :x="W - PAD_R" :y="H - 6" fill="var(--econ-svg-text)" font-size="11" font-weight="600" text-anchor="end">數量 (Q)</text>
 
             <!-- Curves -->
             <line :x1="xOf(0)" :y1="yOf(100)" :x2="xOf(80)" :y2="yOf(20)" stroke="#4f46e5" stroke-width="2.5" />
             <line :x1="xOf(0)" :y1="yOf(20)" :x2="xOf(80)" :y2="yOf(100)" stroke="#d97706" stroke-width="2.5" />
 
             <!-- Autarky price guide -->
-            <line :x1="PAD_L" :y1="yOf(eqP)" :x2="xOf(eqQ)" :y2="yOf(eqP)" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3" />
-            <circle :cx="xOf(eqQ)" :cy="yOf(eqP)" r="4" fill="#0f172a" />
+            <line :x1="PAD_L" :y1="yOf(eqP)" :x2="xOf(eqQ)" :y2="yOf(eqP)" stroke="var(--econ-svg-muted-slate)" stroke-width="1.3" stroke-dasharray="4 3" />
+            <circle :cx="xOf(eqQ)" :cy="yOf(eqP)" r="4" fill="var(--econ-svg-text)" />
 
             <!-- World Price line -->
             <line :x1="PAD_L" :y1="yOf(pw)" :x2="W - PAD_R" :y2="yOf(pw)" stroke="#e11d48" stroke-width="2.2" />
@@ -190,40 +190,40 @@ function resetDefaults() {
               <text
                 :x="xOf(mode === 'exporter' ? qd * 0.35 : eqQ * 0.35)"
                 :y="yOf(mode === 'exporter' ? (100 + pw) / 2 - 2 : (100 + eqP) / 2 - 2)"
-                fill="#3730a3"
+                fill="var(--econ-svg-indigo-text)"
               >A</text>
               <text
                 :x="xOf(mode === 'exporter' ? (qd + eqQ) * 0.25 : (qs + eqQ) * 0.25)"
                 :y="yOf((pw + eqP) / 2 + 1)"
-                fill="#0369a1"
+                fill="var(--econ-svg-sky-text)"
               >B</text>
               <text
                 :x="xOf(mode === 'exporter' ? eqQ * 0.35 : qs * 0.35)"
                 :y="yOf(mode === 'exporter' ? (20 + eqP) / 2 + 2 : (20 + pw) / 2 + 2)"
-                fill="#b45309"
+                fill="var(--econ-svg-amber-text)"
               >C</text>
               <text
                 :x="xOf(eqQ)"
                 :y="yOf(mode === 'exporter' ? eqP + (pw - eqP) * 0.68 : eqP - (eqP - pw) * 0.68)"
-                fill="#065f46"
+                fill="var(--econ-svg-emerald-text)"
               >D</text>
             </g>
 
             <!-- World price badge -->
-            <rect :x="W - PAD_R - 74" :y="yOf(pw) - 18" width="72" height="16" rx="4" fill="#fff1f2" stroke="#fda4af" />
-            <text :x="W - PAD_R - 38" :y="yOf(pw) - 6" fill="#be123c" font-size="11" font-weight="700" text-anchor="middle">
+            <rect :x="W - PAD_R - 74" :y="yOf(pw) - 18" width="72" height="16" rx="4" fill="var(--econ-svg-area-rose)" stroke="#fda4af" />
+            <text :x="W - PAD_R - 38" :y="yOf(pw) - 6" fill="var(--econ-svg-rose-text)" font-size="11" font-weight="700" text-anchor="middle">
               Pw = ${{ pw }}
             </text>
           </svg>
         </div>
 
         <!-- Slider control -->
-        <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-4">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-            <span class="text-xs sm:text-sm font-semibold text-slate-800">
+            <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-stone-200">
               調整世界價格（P<sub>W</sub>）觀察貿易利得 D 的大小
             </span>
-            <span class="text-sm font-bold text-rose-700 tabular-nums">
+            <span class="text-sm font-bold text-rose-700 dark:text-rose-300 tabular-nums">
               {{ formatMoney(pw) }}（與國內均衡差 {{ formatMoney(Math.abs(pw - eqP)) }}）
             </span>
           </div>
@@ -240,14 +240,14 @@ function resetDefaults() {
 
       <!-- Right Welfare Accounting Table & Key Takeaways -->
       <div class="lg:col-span-5 min-w-0 space-y-4">
-        <div class="rounded-xl border border-stone-200 bg-white overflow-hidden">
-          <div class="bg-stone-50 px-4 py-2.5 border-b border-stone-200 flex items-center justify-between">
-            <span class="text-xs sm:text-sm font-bold text-slate-800">福利變化對照表</span>
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 overflow-hidden">
+          <div class="bg-stone-50 dark:bg-stone-800/60 px-4 py-2.5 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between">
+            <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-stone-200">福利變化對照表</span>
             <UBadge color="success" variant="soft" size="xs">淨貿易利得 +D = {{ formatMoney(res.gainsFromTrade) }}</UBadge>
           </div>
           <div class="w-full overflow-x-auto">
             <table class="w-full text-xs sm:text-sm text-left">
-              <thead class="bg-stone-50/70 text-slate-600 border-b border-stone-200">
+              <thead class="bg-stone-50/70 dark:bg-stone-800/60 text-slate-600 dark:text-stone-400 border-b border-stone-200 dark:border-stone-800">
                 <tr>
                   <th class="py-2.5 px-3 font-semibold">項目</th>
                   <th class="py-2.5 px-3 font-semibold">貿易前</th>
@@ -255,54 +255,54 @@ function resetDefaults() {
                   <th class="py-2.5 px-3 font-semibold">變動</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-stone-100 tabular-nums">
+              <tbody class="divide-y divide-stone-100 dark:divide-stone-800 tabular-nums">
                 <tr>
-                  <td class="py-2.5 px-3 font-medium text-indigo-800">消費者剩餘 (CS)</td>
-                  <td class="py-2.5 px-3 text-slate-600">
+                  <td class="py-2.5 px-3 font-medium text-indigo-800 dark:text-indigo-300">消費者剩餘 (CS)</td>
+                  <td class="py-2.5 px-3 text-slate-600 dark:text-stone-400">
                     {{ mode === 'exporter' ? 'A + B' : 'A' }}<br>
-                    <span class="text-xs text-slate-400">{{ formatMoney(res.consumerSurplusBefore) }}</span>
+                    <span class="text-xs text-slate-400 dark:text-stone-500">{{ formatMoney(res.consumerSurplusBefore) }}</span>
                   </td>
-                  <td class="py-2.5 px-3 text-slate-700">
+                  <td class="py-2.5 px-3 text-slate-700 dark:text-stone-300">
                     {{ mode === 'exporter' ? 'A' : 'A + B + D' }}<br>
-                    <span class="text-xs text-slate-500">{{ formatMoney(res.consumerSurplusAfter) }}</span>
+                    <span class="text-xs text-slate-500 dark:text-stone-400">{{ formatMoney(res.consumerSurplusAfter) }}</span>
                   </td>
                   <td
                     class="py-2.5 px-3 font-bold"
-                    :class="res.consumerSurplusChange >= 0 ? 'text-emerald-700' : 'text-rose-600'"
+                    :class="res.consumerSurplusChange >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-400'"
                   >
                     {{ mode === 'exporter' ? '−B' : '+(B + D)' }}<br>
                     <span class="text-xs">{{ formatSignedMoney(res.consumerSurplusChange) }}</span>
                   </td>
                 </tr>
                 <tr>
-                  <td class="py-2.5 px-3 font-medium text-amber-800">生產者剩餘 (PS)</td>
-                  <td class="py-2.5 px-3 text-slate-600">
+                  <td class="py-2.5 px-3 font-medium text-amber-800 dark:text-amber-300">生產者剩餘 (PS)</td>
+                  <td class="py-2.5 px-3 text-slate-600 dark:text-stone-400">
                     {{ mode === 'exporter' ? 'C' : 'B + C' }}<br>
-                    <span class="text-xs text-slate-400">{{ formatMoney(res.producerSurplusBefore) }}</span>
+                    <span class="text-xs text-slate-400 dark:text-stone-500">{{ formatMoney(res.producerSurplusBefore) }}</span>
                   </td>
-                  <td class="py-2.5 px-3 text-slate-700">
+                  <td class="py-2.5 px-3 text-slate-700 dark:text-stone-300">
                     {{ mode === 'exporter' ? 'B + C + D' : 'C' }}<br>
-                    <span class="text-xs text-slate-500">{{ formatMoney(res.producerSurplusAfter) }}</span>
+                    <span class="text-xs text-slate-500 dark:text-stone-400">{{ formatMoney(res.producerSurplusAfter) }}</span>
                   </td>
                   <td
                     class="py-2.5 px-3 font-bold"
-                    :class="res.producerSurplusChange >= 0 ? 'text-emerald-700' : 'text-rose-600'"
+                    :class="res.producerSurplusChange >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-400'"
                   >
                     {{ mode === 'exporter' ? '+(B + D)' : '−B' }}<br>
                     <span class="text-xs">{{ formatSignedMoney(res.producerSurplusChange) }}</span>
                   </td>
                 </tr>
-                <tr class="bg-emerald-50/50">
-                  <td class="py-2.5 px-3 font-bold text-slate-900">總剩餘 (TS)</td>
-                  <td class="py-2.5 px-3 text-slate-700">
+                <tr class="bg-emerald-50/50 dark:bg-emerald-950/30">
+                  <td class="py-2.5 px-3 font-bold text-slate-900 dark:text-stone-100">總剩餘 (TS)</td>
+                  <td class="py-2.5 px-3 text-slate-700 dark:text-stone-300">
                     A + B + C<br>
-                    <span class="text-xs text-slate-500">{{ formatMoney(res.totalSurplusBefore) }}</span>
+                    <span class="text-xs text-slate-500 dark:text-stone-400">{{ formatMoney(res.totalSurplusBefore) }}</span>
                   </td>
-                  <td class="py-2.5 px-3 font-semibold text-slate-900">
+                  <td class="py-2.5 px-3 font-semibold text-slate-900 dark:text-stone-100">
                     A + B + C + D<br>
-                    <span class="text-xs text-slate-600">{{ formatMoney(res.totalSurplusAfter) }}</span>
+                    <span class="text-xs text-slate-600 dark:text-stone-400">{{ formatMoney(res.totalSurplusAfter) }}</span>
                   </td>
-                  <td class="py-2.5 px-3 font-bold text-emerald-700">
+                  <td class="py-2.5 px-3 font-bold text-emerald-700 dark:text-emerald-300">
                     +D<br>
                     <span class="text-xs">{{ formatSignedMoney(res.gainsFromTrade) }}</span>
                   </td>
@@ -324,8 +324,8 @@ function resetDefaults() {
           "
         />
 
-        <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-          <div class="font-bold text-amber-900 mb-1 flex items-center gap-1.5">
+        <div class="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/50 dark:bg-amber-950/30 p-3.5 text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">
+          <div class="font-bold text-amber-900 dark:text-amber-200 mb-1 flex items-center gap-1.5">
             <UIcon name="i-lucide-megaphone" class="w-4 h-4" />
             為什麼大餅變大了，貿易政策卻常引爆政治抗爭？
           </div>

@@ -86,15 +86,15 @@ const scaleTiltDeg = computed(() => {
 <template>
   <section
     id="sec-exchange-rates"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="primary" variant="subtle" size="sm">國際價格 · 匯率機制</UBadge>
-          <span class="text-xs font-medium text-stone-500">Nominal &amp; Real Exchange Rates</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">Nominal &amp; Real Exchange Rates</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           名目與實質匯率實驗室
         </h2>
       </div>
@@ -110,8 +110,8 @@ const scaleTiltDeg = computed(() => {
       </UButton>
     </div>
 
-    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         背景故事 · 邁阿密還是坎昆？美國米還是日本米？
       </div>
       當食品公司決定要採購美國米（每蒲式耳 $100）還是日本米（每蒲式耳 16,000 日圓），或者你正在比較邁阿密（美元計價）與坎昆（披索計價）的海邊飯店時，單看銀行的<strong>名目匯率（Nominal Exchange Rate）</strong>並不夠，必須把兩國商品換算成同一種貨幣來比較——這就是決定一國商品競爭力的<strong>實質匯率（Real Exchange Rate）</strong>。
@@ -144,13 +144,13 @@ const scaleTiltDeg = computed(() => {
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
         <div class="lg:col-span-6 space-y-4 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-4">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-4">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-1.5">
-                <span class="font-semibold text-indigo-700">
+                <span class="font-semibold text-indigo-700 dark:text-indigo-300">
                   名目匯率 e（{{ activePreset.foreignCurrency }} / {{ activePreset.domesticCurrency }}）
                 </span>
-                <span class="font-mono font-bold text-indigo-700">{{ realNominalRate }}</span>
+                <span class="font-mono font-bold text-indigo-700 dark:text-indigo-300">{{ realNominalRate }}</span>
               </div>
               <USlider
                 v-model="realNominalRate"
@@ -164,8 +164,8 @@ const scaleTiltDeg = computed(() => {
 
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-1.5">
-                <span class="font-semibold text-emerald-700">{{ activePreset.domesticItem }}（P）</span>
-                <span class="font-mono font-bold text-emerald-700">
+                <span class="font-semibold text-emerald-700 dark:text-emerald-300">{{ activePreset.domesticItem }}（P）</span>
+                <span class="font-mono font-bold text-emerald-700 dark:text-emerald-300">
                   {{ domesticPrice }} {{ activePreset.domesticCurrency }}
                 </span>
               </div>
@@ -181,8 +181,8 @@ const scaleTiltDeg = computed(() => {
 
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-1.5">
-                <span class="font-semibold text-amber-700">{{ activePreset.foreignItem }}（P*）</span>
-                <span class="font-mono font-bold text-amber-700">
+                <span class="font-semibold text-amber-700 dark:text-amber-300">{{ activePreset.foreignItem }}（P*）</span>
+                <span class="font-mono font-bold text-amber-700 dark:text-amber-300">
                   {{ foreignPrice.toLocaleString() }} {{ activePreset.foreignCurrency }}
                 </span>
               </div>
@@ -207,48 +207,48 @@ const scaleTiltDeg = computed(() => {
         </div>
 
         <div class="lg:col-span-6 space-y-4 min-w-0">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-4">
-            <div class="text-xs font-bold text-stone-700 mb-2">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4">
+            <div class="text-xs font-bold text-stone-700 dark:text-stone-300 mb-2">
               公式：實質匯率 ε = (e × P) / P*
             </div>
 
-            <div class="rounded-lg bg-white border border-stone-200 p-3 text-center space-y-1 mb-3">
-              <div class="text-xs text-stone-500 font-mono">
+            <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3 text-center space-y-1 mb-3">
+              <div class="text-xs text-stone-500 dark:text-stone-400 font-mono">
                 ({{ realNominalRate }} × {{ domesticPrice }}) / {{ foreignPrice.toLocaleString() }}
                 = {{ realResult.domesticPriceInForeignCurrency.toLocaleString() }} / {{ foreignPrice.toLocaleString() }}
               </div>
-              <div class="text-2xl font-mono font-bold text-indigo-700">
+              <div class="text-2xl font-mono font-bold text-indigo-700 dark:text-indigo-300">
                 ε = {{ realResult.realExchangeRate }}
               </div>
-              <div class="text-xs text-stone-600">{{ activePreset.unitLabel }}</div>
+              <div class="text-xs text-stone-600 dark:text-stone-400">{{ activePreset.unitLabel }}</div>
             </div>
 
             <!-- Interactive Balance Scale SVG -->
             <svg viewBox="0 0 360 155" class="w-full h-auto max-w-full select-none">
-              <polygon points="180,126 164,148 196,148" fill="#78716c" />
+              <polygon points="180,126 164,148 196,148" fill="var(--econ-svg-muted)" />
               <g :transform="`rotate(${scaleTiltDeg} 180 96)`">
-                <line x1="65" y1="96" x2="295" y2="96" stroke="#334155" stroke-width="4" stroke-linecap="round" />
+                <line x1="65" y1="96" x2="295" y2="96" stroke="var(--econ-svg-axis)" stroke-width="4" stroke-linecap="round" />
                 <circle cx="180" cy="96" r="6" fill="#4f46e5" />
 
                 <!-- Left pan: Domestic item converted to foreign currency -->
-                <rect x="30" y="42" width="110" height="44" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5" />
-                <text x="85" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#312e81">
+                <rect x="30" y="42" width="110" height="44" rx="8" fill="var(--econ-svg-area-indigo)" stroke="#6366f1" stroke-width="1.5" />
+                <text x="85" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="var(--econ-svg-indigo-text)">
                   本國商品折合外幣
                 </text>
-                <text x="85" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#4338ca">
+                <text x="85" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="var(--econ-svg-indigo-text)">
                   {{ realResult.domesticPriceInForeignCurrency.toLocaleString() }} {{ activePreset.foreignCurrency }}
                 </text>
 
                 <!-- Right pan: Foreign item -->
-                <rect x="220" y="42" width="110" height="44" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
-                <text x="275" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">
+                <rect x="220" y="42" width="110" height="44" rx="8" fill="var(--econ-svg-area-amber)" stroke="#f59e0b" stroke-width="1.5" />
+                <text x="275" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="var(--econ-svg-amber-text)">
                   外國商品價格
                 </text>
-                <text x="275" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">
+                <text x="275" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="var(--econ-svg-amber-text)">
                   {{ foreignPrice.toLocaleString() }} {{ activePreset.foreignCurrency }}
                 </text>
               </g>
-              <text x="180" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#57534e">
+              <text x="180" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="var(--econ-svg-muted)">
                 {{ realResult.realExchangeRate < 1 ? '本國商品較便宜（ε < 1）' : realResult.realExchangeRate > 1 ? '本國商品較昂貴（ε > 1）' : '兩國商品實質等價（ε = 1）' }}
               </text>
             </svg>
@@ -259,9 +259,9 @@ const scaleTiltDeg = computed(() => {
 
     <!-- Tab 2: Nominal Exchange Rate & Appreciation/Depreciation -->
     <div v-else-if="activeTab === 'nominal'" class="mt-5 space-y-4">
-      <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4 space-y-4">
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-sm font-bold text-stone-800">
+          <span class="text-sm font-bold text-stone-800 dark:text-stone-200">
             調整名目匯率（基準值：80 日圓／美元）
           </span>
           <div class="flex flex-wrap gap-1.5">
@@ -282,8 +282,8 @@ const scaleTiltDeg = computed(() => {
 
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-1.5">
-            <span class="font-semibold text-indigo-700">1 美元可兌換日圓數（e）</span>
-            <span class="font-mono font-bold text-indigo-700">{{ yenPerDollar }} 日圓 / 美元</span>
+            <span class="font-semibold text-indigo-700 dark:text-indigo-300">1 美元可兌換日圓數（e）</span>
+            <span class="font-mono font-bold text-indigo-700 dark:text-indigo-300">{{ yenPerDollar }} 日圓 / 美元</span>
           </div>
           <USlider
             v-model="yenPerDollar"
@@ -296,41 +296,41 @@ const scaleTiltDeg = computed(() => {
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="rounded-lg bg-white border border-stone-200 p-3">
-            <div class="text-xs text-stone-500">美元狀態</div>
-            <div class="mt-1 text-sm font-bold text-indigo-700">{{ nominalAnalysis.domesticStatusZh }}</div>
-            <div class="text-xs text-stone-500 font-mono mt-0.5">
+          <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3">
+            <div class="text-xs text-stone-500 dark:text-stone-400">美元狀態</div>
+            <div class="mt-1 text-sm font-bold text-indigo-700 dark:text-indigo-300">{{ nominalAnalysis.domesticStatusZh }}</div>
+            <div class="text-xs text-stone-500 dark:text-stone-400 font-mono mt-0.5">
               較基準 {{ nominalAnalysis.pctChangeFromBase >= 0 ? '+' : '' }}{{ nominalAnalysis.pctChangeFromBase }}%
             </div>
           </div>
-          <div class="rounded-lg bg-white border border-stone-200 p-3">
-            <div class="text-xs text-stone-500">日圓狀態（必然相反）</div>
-            <div class="mt-1 text-sm font-bold text-amber-700">{{ nominalAnalysis.foreignStatusZh }}</div>
-            <div class="text-xs text-stone-500 mt-0.5">一種貨幣升值，另一種必貶值</div>
+          <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3">
+            <div class="text-xs text-stone-500 dark:text-stone-400">日圓狀態（必然相反）</div>
+            <div class="mt-1 text-sm font-bold text-amber-700 dark:text-amber-300">{{ nominalAnalysis.foreignStatusZh }}</div>
+            <div class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">一種貨幣升值，另一種必貶值</div>
           </div>
-          <div class="rounded-lg bg-white border border-stone-200 p-3">
-            <div class="text-xs text-stone-500">倒數報價（美元 / 日圓）</div>
-            <div class="mt-1 text-base font-mono font-bold text-stone-800">
+          <div class="rounded-lg bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-3">
+            <div class="text-xs text-stone-500 dark:text-stone-400">倒數報價（美元 / 日圓）</div>
+            <div class="mt-1 text-base font-mono font-bold text-stone-800 dark:text-stone-200">
               ${{ nominalAnalysis.rateDomesticPerForeign }}
             </div>
-            <div class="text-xs text-stone-500 mt-0.5">1 / {{ yenPerDollar }} 美元可換 1 日圓</div>
+            <div class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">1 / {{ yenPerDollar }} 美元可換 1 日圓</div>
           </div>
         </div>
       </div>
 
       <div>
-        <h3 class="text-sm font-bold text-stone-800 mb-2">匯率變動時，不同群體誰開心、誰煩惱？</h3>
+        <h3 class="text-sm font-bold text-stone-800 dark:text-stone-200 mb-2">匯率變動時，不同群體誰開心、誰煩惱？</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div
             v-for="s in stakeholderEffects"
             :key="s.group"
-            class="rounded-xl border border-stone-200 bg-white p-3.5"
+            class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3.5"
           >
             <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="text-sm font-bold text-stone-800">{{ s.group }}</span>
+              <span class="text-sm font-bold text-stone-800 dark:text-stone-200">{{ s.group }}</span>
               <UBadge :color="s.color" variant="subtle" size="xs">{{ s.mood }}</UBadge>
             </div>
-            <p class="text-xs text-stone-600 leading-relaxed">{{ s.note }}</p>
+            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">{{ s.note }}</p>
           </div>
         </div>
       </div>
@@ -339,23 +339,23 @@ const scaleTiltDeg = computed(() => {
     <!-- Tab 3: Common Currency Trade-off (The Euro) -->
     <div v-else class="mt-5 space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-2">
-          <div class="flex items-center gap-2 text-emerald-800 font-bold text-sm">
+        <div class="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/30 p-4 space-y-2">
+          <div class="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-bold text-sm">
             <UIcon name="i-lucide-check-circle-2" class="size-4" />
             採用共同貨幣（如歐元）的好處
           </div>
-          <ul class="space-y-1.5 text-xs sm:text-sm text-stone-700 list-disc pl-4 leading-relaxed">
+          <ul class="space-y-1.5 text-xs sm:text-sm text-stone-700 dark:text-stone-300 list-disc pl-4 leading-relaxed">
             <li>消除跨國換匯手續費與匯率波動不確定性，大幅促進區域內貿易（如同美國 50 州共用美元）。</li>
             <li>有助於深化歐洲各國的經濟整合與共同政治認同。</li>
           </ul>
         </div>
 
-        <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-4 space-y-2">
-          <div class="flex items-center gap-2 text-rose-800 font-bold text-sm">
+        <div class="rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/40 dark:bg-rose-950/30 p-4 space-y-2">
+          <div class="flex items-center gap-2 text-rose-800 dark:text-rose-300 font-bold text-sm">
             <UIcon name="i-lucide-alert-triangle" class="size-4" />
             採用共同貨幣的代價
           </div>
-          <ul class="space-y-1.5 text-xs sm:text-sm text-stone-700 list-disc pl-4 leading-relaxed">
+          <ul class="space-y-1.5 text-xs sm:text-sm text-stone-700 dark:text-stone-300 list-disc pl-4 leading-relaxed">
             <li>整個歐元區只能有<strong>單一貨幣政策</strong>（由歐洲央行 ECB 統一決定），無法針對單一國家量身調整利率或匯率。</li>
             <li>2010–2012 年希臘主權債務危機時，因缺乏本國獨立貨幣與貶值空間，被迫採取劇烈加稅與刪減支出的財政緊縮。</li>
           </ul>

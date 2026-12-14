@@ -106,15 +106,15 @@ function resetDefaults() {
 <template>
   <section
     id="sec-budget-deficit"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-1.5">
           <UBadge color="error" variant="subtle" size="sm">政策衝擊一 · 財政與儲蓄</UBadge>
-          <span class="text-xs font-medium text-stone-500">Government Budget Deficits & Twin Deficits</span>
+          <span class="text-xs font-medium text-stone-500 dark:text-stone-400">Government Budget Deficits & Twin Deficits</span>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-stone-900">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100">
           財政政策與「雙赤字」模擬器
         </h2>
       </div>
@@ -130,8 +130,8 @@ function resetDefaults() {
       </UButton>
     </div>
 
-    <div class="mt-4 rounded-xl border-l-4 border-rose-400 bg-rose-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 mb-1">
+    <div class="mt-4 rounded-xl border-l-4 border-rose-400 bg-rose-50/50 dark:bg-rose-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-rose-800 dark:text-rose-300 mb-1">
         背景故事 · 1980 年代的「雙赤字」之謎
       </div>
       1980 年代初，美國雷根政府實施大規模減稅，卻未同步削減政府支出，聯邦預算赤字迅速膨脹。令人意外的是，原本看似屬於「國內財政」的預算赤字，竟同步引爆了龐大的<strong>貿易逆差</strong>，經濟學家因此將兩者合稱為<strong>雙赤字（Twin Deficits）</strong>。為什麼政府借錢花費，最後會變成進出口失衡？切換下方三種財政情境並點選五步驟因果骨牌，親眼追蹤傳導鏈！
@@ -162,9 +162,9 @@ function resetDefaults() {
     <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
       <div class="lg:col-span-5 space-y-4 min-w-0">
         <!-- Magnitude slider -->
-        <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 space-y-3">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs sm:text-sm font-semibold text-slate-800">政策衝擊規模</span>
+            <span class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-stone-200">政策衝擊規模</span>
             <UBadge color="primary" variant="solid" size="sm" class="font-mono">
               ${{ magnitude }}B
             </UBadge>
@@ -178,55 +178,55 @@ function resetDefaults() {
             class="w-full"
             @update:model-value="emit('complete')"
           />
-          <p class="text-xs leading-relaxed text-slate-600">
+          <p class="text-xs leading-relaxed text-slate-600 dark:text-stone-400">
             {{ scenarios[activeScenario].summary }}
           </p>
         </div>
 
         <!-- Before / After KPI Grid -->
         <div class="grid grid-cols-2 gap-2.5">
-          <div class="rounded-xl border border-stone-200 bg-white p-3">
-            <div class="text-[11px] font-semibold text-stone-500">實質利率 r</div>
-            <div class="mt-0.5 text-base font-bold font-mono text-slate-900">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+            <div class="text-[11px] font-semibold text-stone-500 dark:text-stone-400">實質利率 r</div>
+            <div class="mt-0.5 text-base font-bold font-mono text-slate-900 dark:text-stone-100">
               {{ eqBase.r.toFixed(1) }}% → {{ eqNow.r.toFixed(2) }}%
             </div>
-            <div class="text-[11px] font-mono" :class="delta.r > 0 ? 'text-rose-600' : 'text-emerald-600'">
+            <div class="text-[11px] font-mono" :class="delta.r > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'">
               {{ formatSigned(delta.r, 2, '%') }}
             </div>
           </div>
-          <div class="rounded-xl border border-stone-200 bg-white p-3">
-            <div class="text-[11px] font-semibold text-stone-500">實質匯率 E</div>
-            <div class="mt-0.5 text-base font-bold font-mono text-slate-900">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+            <div class="text-[11px] font-semibold text-stone-500 dark:text-stone-400">實質匯率 E</div>
+            <div class="mt-0.5 text-base font-bold font-mono text-slate-900 dark:text-stone-100">
               {{ eqBase.e.toFixed(2) }} → {{ eqNow.e.toFixed(2) }}
             </div>
-            <div class="text-[11px] font-mono" :class="delta.e > 0 ? 'text-indigo-600' : 'text-amber-600'">
+            <div class="text-[11px] font-mono" :class="delta.e > 0 ? 'text-indigo-600 dark:text-indigo-400' : 'text-amber-600 dark:text-amber-400'">
               {{ delta.e > 0 ? '升值' : '貶值' }} {{ formatSigned(delta.e, 2) }}
             </div>
           </div>
-          <div class="rounded-xl border border-stone-200 bg-white p-3">
-            <div class="text-[11px] font-semibold text-stone-500">國內投資 I</div>
-            <div class="mt-0.5 text-base font-bold font-mono text-slate-900">${{ eqNow.investment }}B</div>
-            <div class="text-[11px] font-mono" :class="delta.investment >= 0 ? 'text-emerald-600' : 'text-rose-600'">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+            <div class="text-[11px] font-semibold text-stone-500 dark:text-stone-400">國內投資 I</div>
+            <div class="mt-0.5 text-base font-bold font-mono text-slate-900 dark:text-stone-100">${{ eqNow.investment }}B</div>
+            <div class="text-[11px] font-mono" :class="delta.investment >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'">
               {{ formatSigned(delta.investment, 0, 'B') }}
             </div>
           </div>
-          <div class="rounded-xl border border-stone-200 bg-white p-3">
-            <div class="text-[11px] font-semibold text-stone-500">淨出口 NX (=NCO)</div>
-            <div class="mt-0.5 text-base font-bold font-mono text-slate-900">${{ eqNow.nx }}B</div>
-            <div class="text-[11px] font-mono" :class="delta.nx >= 0 ? 'text-emerald-600' : 'text-rose-600'">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3">
+            <div class="text-[11px] font-semibold text-stone-500 dark:text-stone-400">淨出口 NX (=NCO)</div>
+            <div class="mt-0.5 text-base font-bold font-mono text-slate-900 dark:text-stone-100">${{ eqNow.nx }}B</div>
+            <div class="text-[11px] font-mono" :class="delta.nx >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'">
               {{ formatSigned(delta.nx, 0, 'B') }}
             </div>
           </div>
         </div>
 
         <!-- 5-Step Causal Chain Stepper -->
-        <div class="rounded-xl border border-stone-200 bg-white p-3.5 space-y-2">
+        <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3.5 space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-800">五步驟因果傳導（點選高亮對應圖表）</span>
+            <span class="text-xs font-bold text-slate-800 dark:text-stone-200">五步驟因果傳導（點選高亮對應圖表）</span>
             <button
               v-if="activeStep !== 0"
               type="button"
-              class="text-[11px] text-indigo-600 hover:underline cursor-pointer"
+              class="text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
               @click="activeStep = 0"
             >
               顯示全部
@@ -238,12 +238,12 @@ function resetDefaults() {
             type="button"
             class="w-full text-left rounded-lg border p-2.5 transition-colors cursor-pointer"
             :class="activeStep === idx + 1
-              ? 'border-indigo-400 bg-indigo-50/70'
-              : 'border-stone-200 bg-stone-50/40 hover:bg-stone-100/60'"
+              ? 'border-indigo-400 bg-indigo-50/70 dark:bg-indigo-950/40'
+              : 'border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 hover:bg-stone-100/60 dark:hover:bg-stone-800/60'"
             @click="selectStep(idx + 1)"
           >
-            <div class="text-xs font-bold text-slate-800">{{ step.title }}</div>
-            <p class="mt-0.5 text-[11px] leading-relaxed text-slate-600">{{ step.detail }}</p>
+            <div class="text-xs font-bold text-slate-800 dark:text-stone-200">{{ step.title }}</div>
+            <p class="mt-0.5 text-[11px] leading-relaxed text-slate-600 dark:text-stone-400">{{ step.detail }}</p>
           </button>
         </div>
       </div>

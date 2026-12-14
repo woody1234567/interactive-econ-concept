@@ -98,7 +98,7 @@ function resetDefaults() {
 <template>
   <section
     id="sec-gdp-measurement"
-    class="rounded-2xl border border-stone-200 bg-white p-4 sm:p-6 shadow-sm"
+    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
   >
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
@@ -106,7 +106,7 @@ function resetDefaults() {
           <UBadge color="primary" variant="subtle" size="sm">核心定義 · GDP 衡量規則</UBadge>
           <UBadge color="secondary" variant="soft" size="sm">附加價值與所得階梯</UBadge>
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
           哪些交易算進 GDP？拆解定義、存貨特例與五大所得指標
         </h2>
       </div>
@@ -122,8 +122,8 @@ function resetDefaults() {
     </div>
 
     <!-- Self-contained Background Story -->
-    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
         背景故事 · 統計局新人的難題與「結婚讓 GDP 下降」的悖論
       </div>
       假設你是國家統計局的新進分析師，任務是算出全國一整年的經濟產出。你立刻遇到一連串棘手問題：蘋果和柳丁怎麼相加？二手車轉售算不算？小琳和阿德結婚後，阿德依然每週幫家裡割草但不再收費，這筆服務還算 GDP 嗎？答案全藏在 GDP 的精確定義裡：<strong>在特定期間內、一國境內所生產之所有最終財貨與勞務的市場價值</strong>（每季公布的 GDP 通常會「年化 × 4」並做季節調整，以消除年底購物旺季干擾）。
@@ -135,7 +135,7 @@ function resetDefaults() {
           <!-- TAB 1: 7-Phrase GDP Inclusion Checker -->
           <div v-if="item.value === 'definition'" class="pt-4 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-              <p class="text-xs sm:text-sm text-slate-600">
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-stone-400">
                 逐一審核以下 9 個生活情境，判斷該筆活動是否計入<strong>本國當期 GDP</strong>（存貨增加請選「計入 GDP」）：
               </p>
               <UBadge :color="correctCaseCount === GDP_INCLUSION_CASES.length ? 'success' : 'primary'" variant="subtle">
@@ -150,16 +150,16 @@ function resetDefaults() {
                 class="rounded-xl border p-3.5 flex flex-col justify-between gap-3 transition-colors"
                 :class="
                   !userDecisions[c.id]
-                    ? 'border-stone-200 bg-stone-50/40'
+                    ? 'border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40'
                     : (c.includedInGdp === 'excluded' ? userDecisions[c.id] === 'excluded' : userDecisions[c.id] === 'included')
-                      ? 'border-emerald-300 bg-emerald-50/40'
-                      : 'border-rose-300 bg-rose-50/40'
+                      ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50/40 dark:bg-emerald-950/30'
+                      : 'border-rose-300 dark:border-rose-700 bg-rose-50/40 dark:bg-rose-950/30'
                 "
               >
                 <div class="space-y-1.5">
                   <UBadge color="neutral" variant="soft" size="xs">{{ c.phraseLabel }}</UBadge>
-                  <div class="text-sm font-bold text-slate-900">{{ c.title }}</div>
-                  <p class="text-xs text-slate-600 leading-relaxed">{{ c.scenario }}</p>
+                  <div class="text-sm font-bold text-slate-900 dark:text-stone-100">{{ c.title }}</div>
+                  <p class="text-xs text-slate-600 dark:text-stone-400 leading-relaxed">{{ c.scenario }}</p>
                 </div>
 
                 <div class="space-y-2">
@@ -186,8 +186,8 @@ function resetDefaults() {
                     class="text-xs leading-relaxed"
                     :class="
                       (c.includedInGdp === 'excluded' ? userDecisions[c.id] === 'excluded' : userDecisions[c.id] === 'included')
-                        ? 'text-emerald-800'
-                        : 'text-rose-800'
+                        ? 'text-emerald-800 dark:text-emerald-300'
+                        : 'text-rose-800 dark:text-rose-300'
                     "
                   >
                     {{ c.explanation }}
@@ -200,15 +200,15 @@ function resetDefaults() {
           <!-- TAB 2: Value Added vs Double Counting -->
           <div v-else-if="item.value === 'value-added'" class="pt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
             <div class="lg:col-span-5 min-w-0 space-y-4">
-              <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 space-y-4">
-                <div class="text-sm font-bold text-slate-800">
+              <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-4 space-y-4">
+                <div class="text-sm font-bold text-slate-800 dark:text-stone-200">
                   小麥 → 麵粉 → 麵包：調整各階段售價
                 </div>
 
                 <div class="space-y-1.5">
                   <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-                    <span class="font-medium text-slate-700">1. 小麥農夫賣給麵粉廠</span>
-                    <span class="font-bold text-amber-700">{{ formatCh23Usd(wheatPrice) }}</span>
+                    <span class="font-medium text-slate-700 dark:text-stone-300">1. 小麥農夫賣給麵粉廠</span>
+                    <span class="font-bold text-amber-700 dark:text-amber-300">{{ formatCh23Usd(wheatPrice) }}</span>
                   </div>
                   <USlider
                     v-model="wheatPrice"
@@ -222,8 +222,8 @@ function resetDefaults() {
 
                 <div class="space-y-1.5">
                   <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-                    <span class="font-medium text-slate-700">2. 麵粉廠賣給麵包店</span>
-                    <span class="font-bold text-indigo-700">{{ formatCh23Usd(flourPrice) }}</span>
+                    <span class="font-medium text-slate-700 dark:text-stone-300">2. 麵粉廠賣給麵包店</span>
+                    <span class="font-bold text-indigo-700 dark:text-indigo-300">{{ formatCh23Usd(flourPrice) }}</span>
                   </div>
                   <USlider
                     v-model="flourPrice"
@@ -237,8 +237,8 @@ function resetDefaults() {
 
                 <div class="space-y-1.5">
                   <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-                    <span class="font-medium text-slate-700">3. 麵包店賣給消費者（最終財）</span>
-                    <span class="font-bold text-emerald-700">{{ formatCh23Usd(breadPrice) }}</span>
+                    <span class="font-medium text-slate-700 dark:text-stone-300">3. 麵包店賣給消費者（最終財）</span>
+                    <span class="font-bold text-emerald-700 dark:text-emerald-300">{{ formatCh23Usd(breadPrice) }}</span>
                   </div>
                   <USlider
                     v-model="breadPrice"
@@ -252,19 +252,19 @@ function resetDefaults() {
               </div>
 
               <div class="grid grid-cols-2 gap-3">
-                <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3">
-                  <div class="text-xs font-medium text-emerald-700">正確 GDP（附加價值總和）</div>
-                  <div class="mt-1 text-xl font-extrabold text-emerald-900">
+                <div class="rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/60 dark:bg-emerald-950/35 p-3">
+                  <div class="text-xs font-medium text-emerald-700 dark:text-emerald-300">正確 GDP（附加價值總和）</div>
+                  <div class="mt-1 text-xl font-extrabold text-emerald-900 dark:text-emerald-200">
                     {{ formatCh23Usd(valueAddedSummary.totalValueAdded) }}
                   </div>
-                  <div class="text-xs text-emerald-700/80">= 最終麵包售價</div>
+                  <div class="text-xs text-emerald-700/80 dark:text-emerald-300/80">= 最終麵包售價</div>
                 </div>
-                <div class="rounded-xl border border-rose-200 bg-rose-50/60 p-3">
-                  <div class="text-xs font-medium text-rose-700">錯誤直接加總（重複計算）</div>
-                  <div class="mt-1 text-xl font-extrabold text-rose-900">
+                <div class="rounded-xl border border-rose-200 dark:border-rose-800/70 bg-rose-50/60 dark:bg-rose-950/35 p-3">
+                  <div class="text-xs font-medium text-rose-700 dark:text-rose-300">錯誤直接加總（重複計算）</div>
+                  <div class="mt-1 text-xl font-extrabold text-rose-900 dark:text-rose-200">
                     {{ formatCh23Usd(valueAddedSummary.naiveDoubleCountedSum) }}
                   </div>
-                  <div class="text-xs text-rose-700/80">
+                  <div class="text-xs text-rose-700/80 dark:text-rose-300/80">
                     高估 {{ formatCh23Usd(valueAddedSummary.overcountAmount) }}
                   </div>
                 </div>
@@ -272,8 +272,8 @@ function resetDefaults() {
             </div>
 
             <div class="lg:col-span-7 min-w-0 space-y-3">
-              <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-3 sm:p-4">
-                <div class="text-xs font-semibold text-slate-600 mb-2">
+              <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-3 sm:p-4">
+                <div class="text-xs font-semibold text-slate-600 dark:text-stone-400 mb-2">
                   附加價值（Value Added = 產出售價 − 中間投入成本）堆疊圖
                 </div>
                 <svg
@@ -283,7 +283,7 @@ function resetDefaults() {
                   aria-label="三階段生產附加價值堆疊對照圖"
                 >
                   <!-- Stacked Final GDP Bar -->
-                  <text x="16" y="34" class="fill-slate-800 font-bold" style="font-size: 12px;">
+                  <text x="16" y="34" class="fill-slate-800 dark:fill-stone-200 font-bold" style="font-size: 12px;">
                     正確計法：各階段附加價值相加 = {{ formatCh23Usd(valueAddedSummary.finalGdp) }}
                   </text>
                   <g transform="translate(16, 46)">
@@ -316,26 +316,26 @@ function resetDefaults() {
                   <!-- Legend -->
                   <g transform="translate(16, 98)">
                     <rect x="0" y="0" width="12" height="12" rx="2" fill="#f59e0b" />
-                    <text x="18" y="10" class="fill-slate-700" style="font-size: 11px;">
+                    <text x="18" y="10" class="fill-slate-700 dark:fill-stone-200" style="font-size: 11px;">
                       農夫 +{{ formatCh23Usd(valueAddedSummary.stages[0].valueAdded) }}
                     </text>
 
                     <rect x="130" y="0" width="12" height="12" rx="2" fill="#6366f1" />
-                    <text x="148" y="10" class="fill-slate-700" style="font-size: 11px;">
+                    <text x="148" y="10" class="fill-slate-700 dark:fill-stone-200" style="font-size: 11px;">
                       麵粉廠 +{{ formatCh23Usd(valueAddedSummary.stages[1].valueAdded) }}
                     </text>
 
                     <rect x="275" y="0" width="12" height="12" rx="2" fill="#10b981" />
-                    <text x="293" y="10" class="fill-slate-700" style="font-size: 11px;">
+                    <text x="293" y="10" class="fill-slate-700 dark:fill-stone-200" style="font-size: 11px;">
                       麵包店 +{{ formatCh23Usd(valueAddedSummary.stages[2].valueAdded) }}
                     </text>
                   </g>
 
                   <!-- Naive bar comparison -->
-                  <text x="16" y="138" class="fill-rose-700 font-bold" style="font-size: 12px;">
+                  <text x="16" y="138" class="fill-rose-700 dark:fill-rose-300 font-bold" style="font-size: 12px;">
                     若把中間財全加總：{{ formatCh23Usd(wheatPrice) }} + {{ formatCh23Usd(flourPrice) }} + {{ formatCh23Usd(breadPrice) }} = {{ formatCh23Usd(valueAddedSummary.naiveDoubleCountedSum) }}（重複計算！）
                   </text>
-                  <rect x="16" y="148" width="408" height="24" rx="4" fill="#ffe4e6" stroke="#fb7185" stroke-width="1.5" />
+                  <rect x="16" y="148" width="408" height="24" rx="4" fill="var(--econ-svg-area-rose)" stroke="#fb7185" stroke-width="1.5" />
                   <rect
                     x="16"
                     y="148"
@@ -345,7 +345,7 @@ function resetDefaults() {
                     fill="#10b981"
                   />
                   <text x="24" y="164" class="fill-white font-bold" style="font-size: 11px;">真實 GDP</text>
-                  <text x="416" y="164" text-anchor="end" class="fill-rose-700 font-bold" style="font-size: 11px;">
+                  <text x="416" y="164" text-anchor="end" class="fill-rose-700 dark:fill-rose-300 font-bold" style="font-size: 11px;">
                     重複灌水 {{ formatCh23Usd(valueAddedSummary.overcountAmount) }}
                   </text>
                 </svg>
@@ -354,7 +354,7 @@ function resetDefaults() {
               <div class="w-full overflow-x-auto">
                 <table class="w-full text-left text-xs sm:text-sm border-collapse">
                   <thead>
-                    <tr class="border-b border-stone-200 text-slate-500">
+                    <tr class="border-b border-stone-200 dark:border-stone-800 text-slate-500 dark:text-stone-400">
                       <th class="py-2 pr-3 font-semibold">階段與生產者</th>
                       <th class="py-2 px-3 font-semibold text-right">產出售價</th>
                       <th class="py-2 px-3 font-semibold text-right">中間投入</th>
@@ -365,12 +365,12 @@ function resetDefaults() {
                     <tr
                       v-for="s in valueAddedSummary.stages"
                       :key="s.stage"
-                      class="border-b border-stone-100"
+                      class="border-b border-stone-100 dark:border-stone-800/80"
                     >
-                      <td class="py-2 pr-3 font-medium text-slate-800">{{ s.producer }}</td>
-                      <td class="py-2 px-3 text-right text-slate-700">{{ formatCh23Usd(s.outputPrice) }}</td>
-                      <td class="py-2 px-3 text-right text-slate-500">{{ formatCh23Usd(s.intermediateCost) }}</td>
-                      <td class="py-2 pl-3 text-right font-bold text-emerald-700">{{ formatCh23Usd(s.valueAdded) }}</td>
+                      <td class="py-2 pr-3 font-medium text-slate-800 dark:text-stone-200">{{ s.producer }}</td>
+                      <td class="py-2 px-3 text-right text-slate-700 dark:text-stone-300">{{ formatCh23Usd(s.outputPrice) }}</td>
+                      <td class="py-2 px-3 text-right text-slate-500 dark:text-stone-400">{{ formatCh23Usd(s.intermediateCost) }}</td>
+                      <td class="py-2 pl-3 text-right font-bold text-emerald-700 dark:text-emerald-300">{{ formatCh23Usd(s.valueAdded) }}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -381,50 +381,50 @@ function resetDefaults() {
           <!-- TAB 3: Other Measures of Income Waterfall -->
           <div v-else class="pt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
             <div class="lg:col-span-5 min-w-0 space-y-3">
-              <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-4 space-y-3.5">
-                <div class="text-sm font-bold text-slate-800">
+              <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-4 space-y-3.5">
+                <div class="text-sm font-bold text-slate-800 dark:text-stone-200">
                   巴瑞理髮店一日帳本（調整各項扣除額）
                 </div>
-                <p class="text-xs text-slate-600">
+                <p class="text-xs text-slate-600 dark:text-stone-400">
                   理髮師巴瑞一天收了 {{ formatCh23Usd(barryGdp) }} 剪髮費，觀察從 GDP 一路扣減到「真正能自由花用的可支配個人所得」的過程：
                 </p>
 
                 <div class="space-y-1">
                   <div class="flex flex-wrap justify-between text-xs">
-                    <span class="text-slate-700">單日理髮營收（GDP）</span>
-                    <span class="font-bold text-indigo-700">{{ formatCh23Usd(barryGdp) }}</span>
+                    <span class="text-slate-700 dark:text-stone-300">單日理髮營收（GDP）</span>
+                    <span class="font-bold text-indigo-700 dark:text-indigo-300">{{ formatCh23Usd(barryGdp) }}</span>
                   </div>
                   <USlider v-model="barryGdp" :min="200" :max="600" :step="20" color="primary" @update:model-value="emit('complete')" />
                 </div>
 
                 <div class="space-y-1">
                   <div class="flex flex-wrap justify-between text-xs">
-                    <span class="text-slate-700">設備折舊（Depreciation）</span>
-                    <span class="font-bold text-slate-700">-{{ formatCh23Usd(barryDepreciation) }}</span>
+                    <span class="text-slate-700 dark:text-stone-300">設備折舊（Depreciation）</span>
+                    <span class="font-bold text-slate-700 dark:text-stone-300">-{{ formatCh23Usd(barryDepreciation) }}</span>
                   </div>
                   <USlider v-model="barryDepreciation" :min="0" :max="120" :step="10" color="neutral" @update:model-value="emit('complete')" />
                 </div>
 
                 <div class="space-y-1">
                   <div class="flex flex-wrap justify-between text-xs">
-                    <span class="text-slate-700">銷售稅／間接營業稅</span>
-                    <span class="font-bold text-slate-700">-{{ formatCh23Usd(barrySalesTax) }}</span>
+                    <span class="text-slate-700 dark:text-stone-300">銷售稅／間接營業稅</span>
+                    <span class="font-bold text-slate-700 dark:text-stone-300">-{{ formatCh23Usd(barrySalesTax) }}</span>
                   </div>
                   <USlider v-model="barrySalesTax" :min="0" :max="80" :step="10" color="neutral" @update:model-value="emit('complete')" />
                 </div>
 
                 <div class="space-y-1">
                   <div class="flex flex-wrap justify-between text-xs">
-                    <span class="text-slate-700">企業保留盈餘（留待買新設備）</span>
-                    <span class="font-bold text-slate-700">-{{ formatCh23Usd(barryRetained) }}</span>
+                    <span class="text-slate-700 dark:text-stone-300">企業保留盈餘（留待買新設備）</span>
+                    <span class="font-bold text-slate-700 dark:text-stone-300">-{{ formatCh23Usd(barryRetained) }}</span>
                   </div>
                   <USlider v-model="barryRetained" :min="0" :max="150" :step="10" color="neutral" @update:model-value="emit('complete')" />
                 </div>
 
                 <div class="space-y-1">
                   <div class="flex flex-wrap justify-between text-xs">
-                    <span class="text-slate-700">個人所得稅（Personal Taxes）</span>
-                    <span class="font-bold text-amber-700">-{{ formatCh23Usd(barryPersonalTax) }}</span>
+                    <span class="text-slate-700 dark:text-stone-300">個人所得稅（Personal Taxes）</span>
+                    <span class="font-bold text-amber-700 dark:text-amber-300">-{{ formatCh23Usd(barryPersonalTax) }}</span>
                   </div>
                   <USlider v-model="barryPersonalTax" :min="0" :max="120" :step="10" color="secondary" @update:model-value="emit('complete')" />
                 </div>
@@ -432,20 +432,20 @@ function resetDefaults() {
             </div>
 
             <div class="lg:col-span-7 min-w-0 space-y-3">
-              <div class="rounded-xl border border-stone-200 bg-stone-50/40 p-4 space-y-3">
-                <div class="text-xs font-semibold text-slate-600">
+              <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 space-y-3">
+                <div class="text-xs font-semibold text-slate-600 dark:text-stone-400">
                   國民所得會計五大指標階梯（從大到小）
                 </div>
 
                 <div v-for="bar in waterfallBars" :key="bar.label" class="space-y-1">
                   <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-                    <span class="font-semibold text-slate-800">{{ bar.label }}</span>
-                    <span class="font-bold text-slate-900">
+                    <span class="font-semibold text-slate-800 dark:text-stone-200">{{ bar.label }}</span>
+                    <span class="font-bold text-slate-900 dark:text-stone-100">
                       {{ formatCh23Usd(bar.value) }}
-                      <span class="text-xs font-normal text-slate-500 ml-1">({{ bar.note }})</span>
+                      <span class="text-xs font-normal text-slate-500 dark:text-stone-400 ml-1">({{ bar.note }})</span>
                     </span>
                   </div>
-                  <div class="h-4 w-full rounded-full bg-stone-200 overflow-hidden">
+                  <div class="h-4 w-full rounded-full bg-stone-200 dark:bg-stone-700 overflow-hidden">
                     <div
                       class="h-full rounded-full transition-all duration-300"
                       :style="{ width: `${bar.widthPct}%`, backgroundColor: bar.color }"
