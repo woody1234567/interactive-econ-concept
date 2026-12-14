@@ -167,35 +167,35 @@ const activeAdviser = computed(() => advisers.find((a) => a.id === selectedAdvis
 </script>
 
 <template>
-  <section id="sec-roles" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
-    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
+  <section id="sec-roles" class="scroll-mt-24 rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 shadow-sm sm:p-6 lg:p-8">
+    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
       <Scale class="h-4 w-4" />
       <span>經濟學分支與政策顧問 · Subfields &amp; Policy Adviser</span>
     </div>
-    <h2 class="mt-1 text-2xl font-bold text-slate-900">
+    <h2 class="mt-1 text-2xl font-bold text-slate-900 dark:text-stone-100">
       個體 vs. 總體、實證 vs. 規範，以及白宮裡的經濟學家
     </h2>
 
-    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/50 dark:bg-amber-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         情境故事 · 一場關於「最低工資」的對話：Polly 與 Norm 的差別
       </div>
       想像你在咖啡廳聽見兩位經濟學家討論最低工資。<strong>Polly</strong> 說：「最低工資法會導致失業。」她像一位<strong>科學家</strong>，只描述客觀因果，原則上可以靠歷史數據驗證真假——這叫<strong>實證陳述（Positive Statement）</strong>。接著 <strong>Norm</strong> 說：「政府應該調高最低工資。」他像一位<strong>政策顧問</strong>，加上了「應該」的價值判斷，無法單靠數據決定對錯——這叫<strong>規範陳述（Normative Statement）</strong>。
     </div>
 
-    <p class="mt-3 text-sm leading-relaxed text-slate-600">
+    <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-stone-400">
       此外，經濟學也像攝影鏡頭一樣分為兩種視角：<strong>個體經濟學（Microeconomics）</strong>用放大鏡觀察個別家庭、廠商與單一市場；<strong>總體經濟學（Macroeconomics）</strong>則拉高到衛星視角，研究全國的通膨、失業與經濟成長。透過下方三個分頁完成分類挑戰並看看經濟學家在白宮裡扮演什麼角色：
     </p>
 
     <!-- Mode Switcher Tabs -->
-    <div class="mt-5 flex flex-wrap gap-2 border-b border-stone-200 pb-3">
+    <div class="mt-5 flex flex-wrap gap-2 border-b border-stone-200 dark:border-stone-800 pb-3">
       <button
         type="button"
         class="rounded-lg px-3.5 py-2 text-xs font-bold transition-all"
         :class="
           activeTab === 'micro-macro'
             ? 'bg-indigo-600 text-white shadow-sm'
-            : 'bg-stone-100 text-slate-700 hover:bg-stone-200/70'
+            : 'bg-stone-100 dark:bg-stone-800 text-slate-700 dark:text-stone-300 hover:bg-stone-200/70 dark:hover:bg-stone-700/70'
         "
         @click="activeTab = 'micro-macro'"
       >
@@ -207,7 +207,7 @@ const activeAdviser = computed(() => advisers.find((a) => a.id === selectedAdvis
         :class="
           activeTab === 'positive-normative'
             ? 'bg-indigo-600 text-white shadow-sm'
-            : 'bg-stone-100 text-slate-700 hover:bg-stone-200/70'
+            : 'bg-stone-100 dark:bg-stone-800 text-slate-700 dark:text-stone-300 hover:bg-stone-200/70 dark:hover:bg-stone-700/70'
         "
         @click="activeTab = 'positive-normative'"
       >
@@ -219,7 +219,7 @@ const activeAdviser = computed(() => advisers.find((a) => a.id === selectedAdvis
         :class="
           activeTab === 'washington'
             ? 'bg-indigo-600 text-white shadow-sm'
-            : 'bg-stone-100 text-slate-700 hover:bg-stone-200/70'
+            : 'bg-stone-100 dark:bg-stone-800 text-slate-700 dark:text-stone-300 hover:bg-stone-200/70 dark:hover:bg-stone-700/70'
         "
         @click="activeTab = 'washington'; emit('complete')"
       >
@@ -232,9 +232,9 @@ const activeAdviser = computed(() => advisers.find((a) => a.id === selectedAdvis
       <div
         v-for="item in microMacroItems"
         :key="item.id"
-        class="rounded-xl border border-stone-200 bg-stone-50/50 p-4"
+        class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4"
       >
-        <p class="text-xs sm:text-sm font-semibold text-slate-900">{{ item.text }}</p>
+        <p class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-stone-100">{{ item.text }}</p>
         <div class="mt-3 flex gap-2">
           <button
             type="button"
@@ -242,9 +242,9 @@ const activeAdviser = computed(() => advisers.find((a) => a.id === selectedAdvis
             :class="
               microMacroAnswers[item.id] === 'micro'
                 ? item.answer === 'micro'
-                  ? 'border-emerald-400 bg-emerald-50 text-emerald-800'
-                  : 'border-rose-400 bg-rose-50 text-rose-800'
-                : 'border-stone-200 bg-white text-slate-700 hover:border-indigo-300'
+                  ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-800 dark:text-emerald-300'
+                  : 'border-rose-400 bg-rose-50 dark:bg-rose-950/35 text-rose-800 dark:text-rose-300'
+                : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-slate-700 dark:text-stone-300 hover:border-indigo-300 dark:hover:border-indigo-700'
             "
             @click="chooseMicroMacro(item.id, 'micro')"
           >
@@ -256,9 +256,9 @@ const activeAdviser = computed(() => advisers.find((a) => a.id === selectedAdvis
             :class="
               microMacroAnswers[item.id] === 'macro'
                 ? item.answer === 'macro'
-                  ? 'border-emerald-400 bg-emerald-50 text-emerald-800'
-                  : 'border-rose-400 bg-rose-50 text-rose-800'
-                : 'border-stone-200 bg-white text-slate-700 hover:border-amber-300'
+                  ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-800 dark:text-emerald-300'
+                  : 'border-rose-400 bg-rose-50 dark:bg-rose-950/35 text-rose-800 dark:text-rose-300'
+                : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-slate-700 dark:text-stone-300 hover:border-amber-300 dark:hover:border-amber-700'
             "
             @click="chooseMicroMacro(item.id, 'macro')"
           >
@@ -271,12 +271,12 @@ const activeAdviser = computed(() => advisers.find((a) => a.id === selectedAdvis
           class="mt-2.5 flex items-start gap-1.5 rounded-lg p-2 text-[11px] leading-relaxed"
           :class="
             microMacroAnswers[item.id] === item.answer
-              ? 'bg-emerald-50 text-emerald-900'
-              : 'bg-rose-50 text-rose-900'
+              ? 'bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200'
+              : 'bg-rose-50 dark:bg-rose-950/35 text-rose-900 dark:text-rose-200'
           "
         >
-          <CheckCircle2 v-if="microMacroAnswers[item.id] === item.answer" class="h-3.5 w-3.5 shrink-0 mt-0.5 text-emerald-600" />
-          <XCircle v-else class="h-3.5 w-3.5 shrink-0 mt-0.5 text-rose-600" />
+          <CheckCircle2 v-if="microMacroAnswers[item.id] === item.answer" class="h-3.5 w-3.5 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />
+          <XCircle v-else class="h-3.5 w-3.5 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
           <span>{{ item.reason }}</span>
         </div>
       </div>
@@ -287,12 +287,12 @@ const activeAdviser = computed(() => advisers.find((a) => a.id === selectedAdvis
       <div
         v-for="item in posNormItems"
         :key="item.id"
-        class="rounded-xl border border-stone-200 bg-stone-50/50 p-4"
+        class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4"
       >
-        <div v-if="item.speaker" class="text-[11px] font-bold text-indigo-600 mb-1">
+        <div v-if="item.speaker" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 mb-1">
           {{ item.speaker }}
         </div>
-        <p class="text-xs sm:text-sm font-semibold text-slate-900">{{ item.text }}</p>
+        <p class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-stone-100">{{ item.text }}</p>
         <div class="mt-3 flex gap-2">
           <button
             type="button"
@@ -300,9 +300,9 @@ const activeAdviser = computed(() => advisers.find((a) => a.id === selectedAdvis
             :class="
               posNormAnswers[item.id] === 'positive'
                 ? item.answer === 'positive'
-                  ? 'border-emerald-400 bg-emerald-50 text-emerald-800'
-                  : 'border-rose-400 bg-rose-50 text-rose-800'
-                : 'border-stone-200 bg-white text-slate-700 hover:border-indigo-300'
+                  ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-800 dark:text-emerald-300'
+                  : 'border-rose-400 bg-rose-50 dark:bg-rose-950/35 text-rose-800 dark:text-rose-300'
+                : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-slate-700 dark:text-stone-300 hover:border-indigo-300 dark:hover:border-indigo-700'
             "
             @click="choosePosNorm(item.id, 'positive')"
           >
@@ -314,9 +314,9 @@ const activeAdviser = computed(() => advisers.find((a) => a.id === selectedAdvis
             :class="
               posNormAnswers[item.id] === 'normative'
                 ? item.answer === 'normative'
-                  ? 'border-emerald-400 bg-emerald-50 text-emerald-800'
-                  : 'border-rose-400 bg-rose-50 text-rose-800'
-                : 'border-stone-200 bg-white text-slate-700 hover:border-amber-300'
+                  ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-800 dark:text-emerald-300'
+                  : 'border-rose-400 bg-rose-50 dark:bg-rose-950/35 text-rose-800 dark:text-rose-300'
+                : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-slate-700 dark:text-stone-300 hover:border-amber-300 dark:hover:border-amber-700'
             "
             @click="choosePosNorm(item.id, 'normative')"
           >
@@ -329,12 +329,12 @@ const activeAdviser = computed(() => advisers.find((a) => a.id === selectedAdvis
           class="mt-2.5 flex items-start gap-1.5 rounded-lg p-2 text-[11px] leading-relaxed"
           :class="
             posNormAnswers[item.id] === item.answer
-              ? 'bg-emerald-50 text-emerald-900'
-              : 'bg-rose-50 text-rose-900'
+              ? 'bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200'
+              : 'bg-rose-50 dark:bg-rose-950/35 text-rose-900 dark:text-rose-200'
           "
         >
-          <CheckCircle2 v-if="posNormAnswers[item.id] === item.answer" class="h-3.5 w-3.5 shrink-0 mt-0.5 text-emerald-600" />
-          <XCircle v-else class="h-3.5 w-3.5 shrink-0 mt-0.5 text-rose-600" />
+          <CheckCircle2 v-if="posNormAnswers[item.id] === item.answer" class="h-3.5 w-3.5 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />
+          <XCircle v-else class="h-3.5 w-3.5 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
           <span>{{ item.reason }}</span>
         </div>
       </div>
@@ -342,8 +342,8 @@ const activeAdviser = computed(() => advisers.find((a) => a.id === selectedAdvis
 
     <!-- Tab 3: Economists in Washington -->
     <div v-else class="mt-5 space-y-4">
-      <div class="rounded-xl border border-indigo-100 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-indigo-950">
-        <div class="flex items-center gap-2 font-bold text-indigo-800 mb-1">
+      <div class="rounded-xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-indigo-950 dark:text-indigo-100">
+        <div class="flex items-center gap-2 font-bold text-indigo-800 dark:text-indigo-300 mb-1">
           <Building2 class="h-4 w-4" />
           <span>為什麼總統不總是採納經濟學家的建議？（杜魯門的「獨臂經濟學家」笑話）</span>
         </div>
@@ -359,7 +359,7 @@ const activeAdviser = computed(() => advisers.find((a) => a.id === selectedAdvis
           :class="
             selectedAdviser === adv.id
               ? 'border-indigo-500 bg-indigo-600 text-white'
-              : 'border-stone-200 bg-white text-slate-700 hover:border-indigo-300'
+              : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-slate-700 dark:text-stone-300 hover:border-indigo-300 dark:hover:border-indigo-700'
           "
           @click="selectedAdviser = adv.id"
         >
@@ -367,17 +367,17 @@ const activeAdviser = computed(() => advisers.find((a) => a.id === selectedAdvis
         </button>
       </div>
 
-      <div class="rounded-xl border border-stone-200 bg-stone-50/60 p-4">
-        <div class="text-xs font-bold uppercase tracking-wider text-amber-700">
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
           核心關注：{{ activeAdviser.focus }}
         </div>
-        <div class="mt-1 text-base font-bold text-slate-900">{{ activeAdviser.role }}</div>
-        <p class="mt-2 text-xs sm:text-sm leading-relaxed text-slate-700">
+        <div class="mt-1 text-base font-bold text-slate-900 dark:text-stone-100">{{ activeAdviser.role }}</div>
+        <p class="mt-2 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
           {{ activeAdviser.detail }}
         </p>
       </div>
 
-      <blockquote class="rounded-xl border-l-4 border-indigo-500 bg-stone-50 p-4 text-xs leading-relaxed text-slate-700 italic">
+      <blockquote class="rounded-xl border-l-4 border-indigo-500 bg-stone-50 dark:bg-stone-800/60 p-4 text-xs leading-relaxed text-slate-700 dark:text-stone-300 italic">
         「經濟學家與政治哲學家的思想，不論對錯，其力量都比一般人所理解的更為強大。實際上，世界正是由此主宰。自以為完全不受知識影響的實務人士，往往正是某位已故經濟學家的奴隸。」—— John Maynard Keynes (1935)
       </blockquote>
     </div>

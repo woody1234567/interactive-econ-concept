@@ -43,7 +43,7 @@ function handleReset() {
   <div>
     <!-- Sticky Mobile/Tablet Chapter Bar -->
     <div
-      class="sticky top-[53px] sm:top-[61px] z-30 border-b border-stone-200 bg-white/95 backdrop-blur lg:hidden"
+      class="sticky top-[53px] sm:top-[61px] z-30 border-b border-stone-200 bg-white/95 dark:border-stone-800 dark:bg-stone-900/95 backdrop-blur lg:hidden"
     >
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:px-6">
         <USlideover
@@ -66,7 +66,7 @@ function handleReset() {
               <div
                 v-for="sec in sections"
                 :key="sec.id"
-                class="flex items-center justify-between rounded-lg px-2.5 py-2.5 text-sm font-medium text-slate-700 hover:bg-indigo-50/70 hover:text-indigo-700 transition-colors"
+                class="flex items-center justify-between rounded-lg px-2.5 py-2.5 text-sm font-medium text-slate-700 hover:bg-indigo-50/70 hover:text-indigo-700 dark:text-stone-300 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-300 transition-colors"
               >
                 <a
                   :href="`#${sec.id}`"
@@ -89,7 +89,7 @@ function handleReset() {
                   <UIcon
                     v-else
                     name="i-lucide-circle"
-                    class="h-5 w-5 text-slate-300 hover:text-indigo-400"
+                    class="h-5 w-5 text-slate-300 hover:text-indigo-400 dark:text-stone-600 dark:hover:text-indigo-400"
                   />
                 </button>
               </div>
@@ -105,7 +105,7 @@ function handleReset() {
               size="xs"
             />
           </div>
-          <span class="font-mono text-xs font-semibold text-indigo-700 shrink-0">
+          <span class="font-mono text-xs font-semibold text-indigo-700 dark:text-indigo-300 shrink-0">
             {{ completionPercent }}%
           </span>
           <UButton
@@ -137,7 +137,7 @@ function handleReset() {
           </UButton>
         </div>
 
-        <div class="lg:mt-3 flex flex-col justify-between gap-4 rounded-2xl bg-gradient-to-r from-indigo-950 to-slate-900 p-4 text-white sm:flex-row sm:items-center sm:p-6 lg:p-8">
+        <div class="lg:mt-3 flex flex-col justify-between gap-4 rounded-2xl bg-gradient-to-r from-indigo-950 to-slate-900 p-4 text-white sm:flex-row sm:items-center sm:p-6 lg:p-8 dark:ring-1 dark:ring-white/10">
           <div class="min-w-0">
             <div class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-amber-300">
               {{ partLabel }}
@@ -180,15 +180,15 @@ function handleReset() {
       <!-- Main Layout: Sticky Desktop Sidebar + Interactive Sections -->
       <div class="grid gap-6 lg:gap-8 lg:grid-cols-[240px_1fr] lg:items-start">
         <aside class="hidden lg:block lg:sticky lg:top-24">
-          <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 px-2 mb-2">
+          <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm dark:border-stone-800 dark:bg-stone-900">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-stone-500 px-2 mb-2">
               章節導覽
             </div>
             <nav class="space-y-1">
               <div
                 v-for="sec in sections"
                 :key="sec.id"
-                class="flex items-center justify-between rounded-lg px-2 py-2 text-xs font-medium text-slate-700 hover:bg-indigo-50/70 hover:text-indigo-700 transition-colors"
+                class="flex items-center justify-between rounded-lg px-2 py-2 text-xs font-medium text-slate-700 hover:bg-indigo-50/70 hover:text-indigo-700 dark:text-stone-300 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-300 transition-colors"
               >
                 <a :href="`#${sec.id}`" class="flex-1 truncate pr-2">
                   {{ sec.label }}
@@ -207,7 +207,7 @@ function handleReset() {
                     <UIcon
                       v-else
                       name="i-lucide-circle"
-                      class="h-4 w-4 text-slate-300 hover:text-indigo-400"
+                      class="h-4 w-4 text-slate-300 hover:text-indigo-400 dark:text-stone-600 dark:hover:text-indigo-400"
                     />
                   </button>
                 </UTooltip>

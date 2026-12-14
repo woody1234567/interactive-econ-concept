@@ -223,12 +223,12 @@ function toggleProblem(id: string) {
 <template>
   <section id="sec-assessment" class="scroll-mt-24 space-y-8">
     <!-- Part A: Key Concepts Flashcards -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
-      <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
+    <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 shadow-sm sm:p-6 lg:p-8">
+      <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
         <Layers class="h-4 w-4" />
         <span>Key Concepts · 核心名詞互動字卡（點擊翻面）</span>
       </div>
-      <h2 class="mt-1 text-2xl font-bold text-slate-900">
+      <h2 class="mt-1 text-2xl font-bold text-slate-900 dark:text-stone-100">
         本章 5 大核心經濟學名詞
       </h2>
 
@@ -240,25 +240,25 @@ function toggleProblem(id: string) {
           class="group relative flex min-h-[140px] flex-col justify-between rounded-xl border p-4 text-left transition-all"
           :class="
             flippedCards[card.id]
-              ? 'border-indigo-400 bg-indigo-50/70'
-              : 'border-stone-200 bg-stone-50/50 hover:border-indigo-300 hover:bg-white'
+              ? 'border-indigo-400 bg-indigo-50/70 dark:bg-indigo-950/40'
+              : 'border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-white dark:hover:bg-stone-900'
           "
           @click="toggleCard(card.id)"
         >
-          <div class="flex w-full items-center justify-between text-[11px] font-mono text-slate-400">
+          <div class="flex w-full items-center justify-between text-[11px] font-mono text-slate-400 dark:text-stone-500">
             <span class="font-sans">核心名詞</span>
-            <span class="text-indigo-600 font-sans font-semibold">
+            <span class="text-indigo-600 dark:text-indigo-400 font-sans font-semibold">
               {{ flippedCards[card.id] ? '點擊看名詞' : '點擊看定義' }}
             </span>
           </div>
 
           <div v-if="!flippedCards[card.id]" class="my-auto py-2">
-            <div class="text-lg font-bold text-slate-900">{{ card.termZh }}</div>
-            <div class="text-xs font-semibold text-indigo-600">{{ card.termEn }}</div>
+            <div class="text-lg font-bold text-slate-900 dark:text-stone-100">{{ card.termZh }}</div>
+            <div class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">{{ card.termEn }}</div>
           </div>
 
-          <div v-else class="my-auto py-2 text-xs sm:text-sm leading-relaxed text-slate-800">
-            <div class="font-bold text-indigo-900 mb-1">{{ card.termZh }} ({{ card.termEn }})</div>
+          <div v-else class="my-auto py-2 text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-stone-200">
+            <div class="font-bold text-indigo-900 dark:text-indigo-200 mb-1">{{ card.termZh }} ({{ card.termEn }})</div>
             {{ card.definition }}
           </div>
         </button>
@@ -266,20 +266,20 @@ function toggleProblem(id: string) {
     </div>
 
     <!-- Part B: Quick Check Multiple Choice -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
+    <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
             <Award class="h-4 w-4" />
             <span>隨堂測驗 · 觀念選擇題</span>
           </div>
-          <h2 class="mt-1 text-2xl font-bold text-slate-900">
+          <h2 class="mt-1 text-2xl font-bold text-slate-900 dark:text-stone-100">
             即時隨堂測驗（共 6 題）
           </h2>
         </div>
 
         <div class="flex items-center gap-3">
-          <div class="rounded-xl bg-indigo-50 px-3.5 py-2 text-xs font-bold text-indigo-800">
+          <div class="rounded-xl bg-indigo-50 dark:bg-indigo-950/40 px-3.5 py-2 text-xs font-bold text-indigo-800 dark:text-indigo-300">
             目前得分：{{ correctCount }} / {{ quizQuestions.length }}（已作答 {{ answeredCount }} 題）
           </div>
         </div>
@@ -289,9 +289,9 @@ function toggleProblem(id: string) {
         <div
           v-for="q in quizQuestions"
           :key="q.id"
-          class="rounded-xl border border-stone-200 bg-stone-50/40 p-4 sm:p-5"
+          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 sm:p-5"
         >
-          <p class="text-sm font-bold text-slate-900 leading-relaxed">{{ q.question }}</p>
+          <p class="text-sm font-bold text-slate-900 dark:text-stone-100 leading-relaxed">{{ q.question }}</p>
 
           <div class="mt-3 grid gap-2">
             <button
@@ -302,31 +302,31 @@ function toggleProblem(id: string) {
               :class="
                 selectedAnswers[q.id] === opt.id
                   ? opt.id === q.correctId
-                    ? 'border-emerald-400 bg-emerald-50 font-semibold text-emerald-900'
-                    : 'border-rose-400 bg-rose-50 font-semibold text-rose-900'
+                    ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/35 font-semibold text-emerald-900 dark:text-emerald-200'
+                    : 'border-rose-400 bg-rose-50 dark:bg-rose-950/35 font-semibold text-rose-900 dark:text-rose-200'
                   : selectedAnswers[q.id] && opt.id === q.correctId
-                    ? 'border-emerald-300 bg-emerald-50/50 text-emerald-800'
-                    : 'border-stone-200 bg-white text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/30'
+                    ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50/50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300'
+                    : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-slate-700 dark:text-stone-300 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-indigo-50/30 dark:hover:bg-indigo-950/30'
               "
               @click="chooseOption(q.id, opt.id)"
             >
               <span>{{ opt.text }}</span>
               <CheckCircle2
                 v-if="selectedAnswers[q.id] && opt.id === q.correctId"
-                class="h-4 w-4 shrink-0 text-emerald-600"
+                class="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
               />
               <XCircle
                 v-else-if="selectedAnswers[q.id] === opt.id && opt.id !== q.correctId"
-                class="h-4 w-4 shrink-0 text-rose-600"
+                class="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400"
               />
             </button>
           </div>
 
           <div
             v-if="selectedAnswers[q.id]"
-            class="mt-3 rounded-lg bg-white p-3 text-xs leading-relaxed text-slate-700 border border-stone-200"
+            class="mt-3 rounded-lg bg-white dark:bg-stone-900 p-3 text-xs leading-relaxed text-slate-700 dark:text-stone-300 border border-stone-200 dark:border-stone-800"
           >
-            <strong :class="selectedAnswers[q.id] === q.correctId ? 'text-emerald-700' : 'text-rose-700'">
+            <strong :class="selectedAnswers[q.id] === q.correctId ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'">
               {{ selectedAnswers[q.id] === q.correctId ? '答對了！' : '再想想看：' }}
             </strong>
             {{ q.explanation }}
@@ -336,14 +336,14 @@ function toggleProblem(id: string) {
     </div>
 
     <!-- Part C: Problems and Applications -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">
+    <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 shadow-sm sm:p-6 lg:p-8">
+      <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
         進階練習 · 計算與應用題
       </div>
-      <h2 class="mt-1 text-2xl font-bold text-slate-900">
+      <h2 class="mt-1 text-2xl font-bold text-slate-900 dark:text-stone-100">
         精選習題與應用解析
       </h2>
-      <p class="mt-1 text-sm text-slate-600">
+      <p class="mt-1 text-sm text-slate-600 dark:text-stone-400">
         先試著自己動筆算算看，再展開步驟解析核對答案！
       </p>
 
@@ -351,30 +351,30 @@ function toggleProblem(id: string) {
         <div
           v-for="prob in problems"
           :key="prob.id"
-          class="rounded-xl border border-stone-200 bg-stone-50/40 overflow-hidden"
+          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 overflow-hidden"
         >
           <button
             type="button"
-            class="flex w-full items-center justify-between px-4 py-3.5 text-left hover:bg-stone-100/60 transition-colors"
+            class="flex w-full items-center justify-between px-4 py-3.5 text-left hover:bg-stone-100/60 dark:hover:bg-stone-800/60 transition-colors"
             @click="toggleProblem(prob.id)"
           >
             <div class="flex items-center gap-2.5">
-              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-indigo-100 text-xs font-bold text-indigo-700">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-indigo-100 dark:bg-indigo-950/60 text-xs font-bold text-indigo-700 dark:text-indigo-300">
                 Q{{ prob.number }}
               </span>
-              <span class="text-sm font-bold text-slate-900">{{ prob.title }}</span>
+              <span class="text-sm font-bold text-slate-900 dark:text-stone-100">{{ prob.title }}</span>
             </div>
-            <ChevronUp v-if="openProblems[prob.id]" class="h-4 w-4 text-slate-500" />
-            <ChevronDown v-else class="h-4 w-4 text-slate-500" />
+            <ChevronUp v-if="openProblems[prob.id]" class="h-4 w-4 text-slate-500 dark:text-stone-400" />
+            <ChevronDown v-else class="h-4 w-4 text-slate-500 dark:text-stone-400" />
           </button>
 
-          <div class="px-4 pb-4 text-xs sm:text-sm text-slate-700">
+          <div class="px-4 pb-4 text-xs sm:text-sm text-slate-700 dark:text-stone-300">
             <p class="leading-relaxed">{{ prob.prompt }}</p>
             <div
               v-if="openProblems[prob.id]"
-              class="mt-3 rounded-lg border border-indigo-100 bg-white p-3.5 space-y-1.5 text-xs leading-relaxed text-slate-700"
+              class="mt-3 rounded-lg border border-indigo-100 dark:border-indigo-900/60 bg-white dark:bg-stone-900 p-3.5 space-y-1.5 text-xs leading-relaxed text-slate-700 dark:text-stone-300"
             >
-              <div class="font-bold text-indigo-700 mb-1">解題步驟：</div>
+              <div class="font-bold text-indigo-700 dark:text-indigo-300 mb-1">解題步驟：</div>
               <p v-for="(step, idx) in prob.solution" :key="idx">• {{ step }}</p>
             </div>
           </div>

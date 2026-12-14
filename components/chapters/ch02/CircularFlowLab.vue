@@ -111,23 +111,23 @@ const correctActivityCount = computed(() =>
 </script>
 
 <template>
-  <section id="sec-circular-flow" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
-    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
+  <section id="sec-circular-flow" class="scroll-mt-24 rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 shadow-sm sm:p-6 lg:p-8">
+    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
       <ArrowRightLeft class="h-4 w-4" />
       <span>經濟模型一 · 循環流程圖 (Circular-Flow Diagram)</span>
     </div>
-    <h2 class="mt-1 text-2xl font-bold text-slate-900">
+    <h2 class="mt-1 text-2xl font-bold text-slate-900 dark:text-stone-100">
       第一個經濟模型：循環流程圖（Circular-Flow Diagram）
     </h2>
 
-    <div class="mt-3 rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
         情境故事 · 你花在星巴克的 1 美元，最後跑去哪裡了？
       </div>
       每天早上你走進咖啡店買一杯咖啡，手上的鈔票交給店員後並沒有從世界上消失——它成為咖啡店的營收，接著變成店員的薪水、房東的租金與老闆的利潤，最後又回到某個家庭的錢包裡，準備去買下一杯咖啡或一頓晚餐。為了看清整個社會的金錢與商品怎麼流動，經濟學家刻意省略政府與國際貿易，建立了一個只有「家戶」與「廠商」的精簡模型。
     </div>
 
-    <p class="mt-3 text-sm leading-relaxed text-slate-600">
+    <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-stone-400">
       <strong>循環流程圖（Circular-Flow Diagram）</strong>將經濟體分為兩類決策者——<strong>家戶（Households）</strong>與<strong>廠商（Firms）</strong>，以及兩大市場——<strong>商品與服務市場</strong>（買賣咖啡、食物、理髮等成品）與<strong>生產要素市場</strong>（買賣用來生產商品的三大投入：<strong>勞動 Labor、土地 Land、資本 Capital</strong>，例如廠房與機器）。外圈代表<strong>貨幣流向</strong>，內圈代表<strong>實物與要素流向</strong>。點擊下方「追蹤 1 美元的旅程」跟著鈔票走一圈！
     </p>
 
@@ -140,7 +140,7 @@ const correctActivityCount = computed(() =>
           :class="
             activeLayer === 'both'
               ? 'border-indigo-500 bg-indigo-600 text-white'
-              : 'border-stone-200 bg-stone-50 text-slate-700 hover:border-indigo-300'
+              : 'border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/60 text-slate-700 dark:text-stone-300 hover:border-indigo-300 dark:hover:border-indigo-700'
           "
           @click="activeLayer = 'both'; emit('complete')"
         >
@@ -152,7 +152,7 @@ const correctActivityCount = computed(() =>
           :class="
             activeLayer === 'dollars'
               ? 'border-emerald-600 bg-emerald-600 text-white'
-              : 'border-stone-200 bg-stone-50 text-slate-700 hover:border-emerald-300'
+              : 'border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/60 text-slate-700 dark:text-stone-300 hover:border-emerald-300 dark:hover:border-emerald-700'
           "
           @click="activeLayer = 'dollars'; emit('complete')"
         >
@@ -164,7 +164,7 @@ const correctActivityCount = computed(() =>
           :class="
             activeLayer === 'goods'
               ? 'border-amber-600 bg-amber-600 text-white'
-              : 'border-stone-200 bg-stone-50 text-slate-700 hover:border-amber-300'
+              : 'border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/60 text-slate-700 dark:text-stone-300 hover:border-amber-300 dark:hover:border-amber-700'
           "
           @click="activeLayer = 'goods'; emit('complete')"
         >
@@ -184,7 +184,7 @@ const correctActivityCount = computed(() =>
         <button
           v-if="activeTourIndex !== null || activeLayer !== 'both'"
           type="button"
-          class="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-stone-50"
+          class="inline-flex items-center gap-1 rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-stone-400 hover:bg-stone-50 dark:hover:bg-stone-800/60"
           @click="resetTour"
         >
           <RefreshCw class="h-3 w-3" />
@@ -194,7 +194,7 @@ const correctActivityCount = computed(() =>
     </div>
 
     <!-- Interactive SVG Circular-Flow Diagram -->
-    <div class="mt-4 rounded-xl border border-stone-200 bg-stone-50/50 p-4">
+    <div class="mt-4 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4">
       <svg viewBox="0 0 680 390" class="w-full h-auto select-none">
         <defs>
           <marker id="arrow-dollar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -218,7 +218,7 @@ const correctActivityCount = computed(() =>
             :stroke-width="currentTourStep?.segment === 'spending' ? 4.5 : 2.5"
             :marker-end="currentTourStep?.segment === 'spending' ? 'url(#arrow-dollar-hi)' : 'url(#arrow-dollar)'"
           />
-          <text x="515" y="42" text-anchor="middle" class="fill-emerald-700 text-[11px] font-bold">
+          <text x="515" y="42" text-anchor="middle" class="fill-emerald-700 dark:fill-emerald-300 text-[11px] font-bold">
             支出 (Spending)
           </text>
 
@@ -230,7 +230,7 @@ const correctActivityCount = computed(() =>
             :stroke-width="currentTourStep?.segment === 'revenue' ? 4.5 : 2.5"
             :marker-end="currentTourStep?.segment === 'revenue' ? 'url(#arrow-dollar-hi)' : 'url(#arrow-dollar)'"
           />
-          <text x="165" y="42" text-anchor="middle" class="fill-emerald-700 text-[11px] font-bold">
+          <text x="165" y="42" text-anchor="middle" class="fill-emerald-700 dark:fill-emerald-300 text-[11px] font-bold">
             營收 (Revenue)
           </text>
 
@@ -242,7 +242,7 @@ const correctActivityCount = computed(() =>
             :stroke-width="currentTourStep?.segment === 'wages' ? 4.5 : 2.5"
             :marker-end="currentTourStep?.segment === 'wages' ? 'url(#arrow-dollar-hi)' : 'url(#arrow-dollar)'"
           />
-          <text x="160" y="355" text-anchor="middle" class="fill-emerald-700 text-[11px] font-bold">
+          <text x="160" y="355" text-anchor="middle" class="fill-emerald-700 dark:fill-emerald-300 text-[11px] font-bold">
             工資、租金與利潤
           </text>
 
@@ -254,7 +254,7 @@ const correctActivityCount = computed(() =>
             :stroke-width="currentTourStep?.segment === 'income' ? 4.5 : 2.5"
             :marker-end="currentTourStep?.segment === 'income' ? 'url(#arrow-dollar-hi)' : 'url(#arrow-dollar)'"
           />
-          <text x="520" y="355" text-anchor="middle" class="fill-emerald-700 text-[11px] font-bold">
+          <text x="520" y="355" text-anchor="middle" class="fill-emerald-700 dark:fill-emerald-300 text-[11px] font-bold">
             所得 (Income)
           </text>
         </g>
@@ -269,7 +269,7 @@ const correctActivityCount = computed(() =>
             stroke-width="2.5"
             marker-end="url(#arrow-goods)"
           />
-          <text x="188" y="112" text-anchor="middle" class="fill-amber-700 text-[10px] font-semibold">
+          <text x="188" y="112" text-anchor="middle" class="fill-amber-700 dark:fill-amber-300 text-[10px] font-semibold">
             售出商品與服務
           </text>
 
@@ -281,7 +281,7 @@ const correctActivityCount = computed(() =>
             stroke-width="2.5"
             marker-end="url(#arrow-goods)"
           />
-          <text x="492" y="112" text-anchor="middle" class="fill-amber-700 text-[10px] font-semibold">
+          <text x="492" y="112" text-anchor="middle" class="fill-amber-700 dark:fill-amber-300 text-[10px] font-semibold">
             購入商品與服務
           </text>
 
@@ -293,7 +293,7 @@ const correctActivityCount = computed(() =>
             stroke-width="2.5"
             marker-end="url(#arrow-goods)"
           />
-          <text x="488" y="288" text-anchor="middle" class="fill-amber-700 text-[10px] font-semibold">
+          <text x="488" y="288" text-anchor="middle" class="fill-amber-700 dark:fill-amber-300 text-[10px] font-semibold">
             勞動、土地與資本
           </text>
 
@@ -305,73 +305,73 @@ const correctActivityCount = computed(() =>
             stroke-width="2.5"
             marker-end="url(#arrow-goods)"
           />
-          <text x="190" y="288" text-anchor="middle" class="fill-amber-700 text-[10px] font-semibold">
+          <text x="190" y="288" text-anchor="middle" class="fill-amber-700 dark:fill-amber-300 text-[10px] font-semibold">
             生產要素投入
           </text>
         </g>
 
         <!-- TOP NODE: Markets for Goods and Services -->
-        <rect x="235" y="24" width="210" height="82" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="2" />
-        <text x="340" y="48" text-anchor="middle" class="fill-indigo-900 text-[12px] font-bold">
+        <rect x="235" y="24" width="210" height="82" rx="14" fill="var(--econ-svg-area-indigo)" stroke="#6366f1" stroke-width="2" />
+        <text x="340" y="48" text-anchor="middle" class="fill-indigo-900 dark:fill-indigo-200 text-[12px] font-bold">
           商品與服務市場
         </text>
-        <text x="340" y="64" text-anchor="middle" class="fill-indigo-600 text-[10px] font-semibold">
+        <text x="340" y="64" text-anchor="middle" class="fill-indigo-600 dark:fill-indigo-400 text-[10px] font-semibold">
           Markets for Goods and Services
         </text>
-        <text x="340" y="83" text-anchor="middle" class="fill-slate-600 text-[10px]">
+        <text x="340" y="83" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[10px]">
           廠商賣出 · 家戶買入
         </text>
 
         <!-- BOTTOM NODE: Markets for Factors of Production -->
-        <rect x="235" y="284" width="210" height="82" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" />
-        <text x="340" y="308" text-anchor="middle" class="fill-amber-900 text-[12px] font-bold">
+        <rect x="235" y="284" width="210" height="82" rx="14" fill="var(--econ-svg-area-amber)" stroke="#f59e0b" stroke-width="2" />
+        <text x="340" y="308" text-anchor="middle" class="fill-amber-900 dark:fill-amber-200 text-[12px] font-bold">
           生產要素市場
         </text>
-        <text x="340" y="324" text-anchor="middle" class="fill-amber-700 text-[10px] font-semibold">
+        <text x="340" y="324" text-anchor="middle" class="fill-amber-700 dark:fill-amber-300 text-[10px] font-semibold">
           Markets for Factors of Production
         </text>
-        <text x="340" y="343" text-anchor="middle" class="fill-slate-600 text-[10px]">
+        <text x="340" y="343" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[10px]">
           家戶賣出 · 廠商買入
         </text>
 
         <!-- LEFT NODE: Firms -->
-        <rect x="36" y="150" width="160" height="95" rx="14" fill="#ffffff" stroke="#334155" stroke-width="2" />
-        <text x="116" y="176" text-anchor="middle" class="fill-slate-900 text-[13px] font-bold">
+        <rect x="36" y="150" width="160" height="95" rx="14" fill="var(--econ-svg-surface)" stroke="var(--econ-svg-axis)" stroke-width="2" />
+        <text x="116" y="176" text-anchor="middle" class="fill-slate-900 dark:fill-stone-100 text-[13px] font-bold">
           廠商 (Firms)
         </text>
-        <text x="116" y="198" text-anchor="middle" class="fill-slate-600 text-[10px]">
+        <text x="116" y="198" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[10px]">
           • 生產並銷售商品與服務
         </text>
-        <text x="116" y="216" text-anchor="middle" class="fill-slate-600 text-[10px]">
+        <text x="116" y="216" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[10px]">
           • 雇用並使用生產要素
         </text>
 
         <!-- RIGHT NODE: Households -->
-        <rect x="484" y="150" width="160" height="95" rx="14" fill="#ffffff" stroke="#334155" stroke-width="2" />
-        <text x="564" y="176" text-anchor="middle" class="fill-slate-900 text-[13px] font-bold">
+        <rect x="484" y="150" width="160" height="95" rx="14" fill="var(--econ-svg-surface)" stroke="var(--econ-svg-axis)" stroke-width="2" />
+        <text x="564" y="176" text-anchor="middle" class="fill-slate-900 dark:fill-stone-100 text-[13px] font-bold">
           家戶 (Households)
         </text>
-        <text x="564" y="198" text-anchor="middle" class="fill-slate-600 text-[10px]">
+        <text x="564" y="198" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[10px]">
           • 購買並消費商品與服務
         </text>
-        <text x="564" y="216" text-anchor="middle" class="fill-slate-600 text-[10px]">
+        <text x="564" y="216" text-anchor="middle" class="fill-slate-600 dark:fill-stone-300 text-[10px]">
           • 擁有並出售生產要素
         </text>
 
         <!-- CENTER LEGEND -->
-        <rect x="255" y="168" width="170" height="58" rx="10" fill="#ffffff" stroke="#e7e5e4" />
+        <rect x="255" y="168" width="170" height="58" rx="10" fill="var(--econ-svg-surface)" stroke="var(--econ-svg-grid)" />
         <line x1="270" y1="188" x2="298" y2="188" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-dollar)" />
-        <text x="308" y="192" class="fill-slate-700 text-[10px] font-semibold">外圈：貨幣流向</text>
+        <text x="308" y="192" class="fill-slate-700 dark:fill-stone-200 text-[10px] font-semibold">外圈：貨幣流向</text>
         <line x1="270" y1="210" x2="298" y2="210" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrow-goods)" />
-        <text x="308" y="214" class="fill-slate-700 text-[10px] font-semibold">內圈：實物與要素流向</text>
+        <text x="308" y="214" class="fill-slate-700 dark:fill-stone-200 text-[10px] font-semibold">內圈：實物與要素流向</text>
       </svg>
 
       <!-- Active Dollar Tour Banner -->
       <div
         v-if="currentTourStep"
-        class="mt-3 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs sm:text-sm text-emerald-900"
+        class="mt-3 flex items-start gap-3 rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50 dark:bg-emerald-950/35 p-3.5 text-xs sm:text-sm text-emerald-900 dark:text-emerald-200"
       >
-        <Coins class="h-5 w-5 shrink-0 text-emerald-600 mt-0.5" />
+        <Coins class="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5" />
         <div>
           <div class="font-bold">{{ currentTourStep.title }}</div>
           <p class="mt-0.5 leading-relaxed">{{ currentTourStep.description }}</p>
@@ -380,17 +380,17 @@ const correctActivityCount = computed(() =>
     </div>
 
     <!-- Interactive Mini-Game: Problem 1 (p. 35) -->
-    <div class="mt-6 rounded-xl border border-stone-200 bg-stone-50/60 p-5">
+    <div class="mt-6 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 class="text-sm font-bold text-slate-900">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-stone-100">
             即時演練：判斷日常交易發生在哪個市場？
           </h3>
-          <p class="text-xs text-slate-500 mt-0.5">
+          <p class="text-xs text-slate-500 dark:text-stone-400 mt-0.5">
             點擊判斷以下 4 個日常活動屬於「商品與服務市場」還是「生產要素市場」。
           </p>
         </div>
-        <span class="rounded-full bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-700">
+        <span class="rounded-full bg-indigo-100 dark:bg-indigo-950/60 px-3 py-1 text-xs font-bold text-indigo-700 dark:text-indigo-300">
           答對：{{ correctActivityCount }} / {{ activities.length }}
         </span>
       </div>
@@ -399,9 +399,9 @@ const correctActivityCount = computed(() =>
         <div
           v-for="act in activities"
           :key="act.id"
-          class="rounded-xl border border-stone-200 bg-white p-3.5"
+          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-3.5"
         >
-          <p class="text-xs sm:text-sm font-semibold text-slate-800">{{ act.prompt }}</p>
+          <p class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-stone-200">{{ act.prompt }}</p>
           <div class="mt-2.5 flex gap-2">
             <button
               type="button"
@@ -409,9 +409,9 @@ const correctActivityCount = computed(() =>
               :class="
                 userAnswers[act.id] === 'goods'
                   ? act.correctMarket === 'goods'
-                    ? 'border-emerald-400 bg-emerald-50 text-emerald-800'
-                    : 'border-rose-400 bg-rose-50 text-rose-800'
-                  : 'border-stone-200 bg-stone-50 text-slate-700 hover:border-indigo-300'
+                    ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-800 dark:text-emerald-300'
+                    : 'border-rose-400 bg-rose-50 dark:bg-rose-950/35 text-rose-800 dark:text-rose-300'
+                  : 'border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/60 text-slate-700 dark:text-stone-300 hover:border-indigo-300 dark:hover:border-indigo-700'
               "
               @click="answerActivity(act.id, 'goods')"
             >
@@ -423,9 +423,9 @@ const correctActivityCount = computed(() =>
               :class="
                 userAnswers[act.id] === 'factors'
                   ? act.correctMarket === 'factors'
-                    ? 'border-emerald-400 bg-emerald-50 text-emerald-800'
-                    : 'border-rose-400 bg-rose-50 text-rose-800'
-                  : 'border-stone-200 bg-stone-50 text-slate-700 hover:border-amber-300'
+                    ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-800 dark:text-emerald-300'
+                    : 'border-rose-400 bg-rose-50 dark:bg-rose-950/35 text-rose-800 dark:text-rose-300'
+                  : 'border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/60 text-slate-700 dark:text-stone-300 hover:border-amber-300 dark:hover:border-amber-700'
               "
               @click="answerActivity(act.id, 'factors')"
             >
@@ -438,12 +438,12 @@ const correctActivityCount = computed(() =>
             class="mt-2.5 flex items-start gap-1.5 rounded-lg p-2 text-[11px] leading-relaxed"
             :class="
               userAnswers[act.id] === act.correctMarket
-                ? 'bg-emerald-50 text-emerald-900'
-                : 'bg-rose-50 text-rose-900'
+                ? 'bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200'
+                : 'bg-rose-50 dark:bg-rose-950/35 text-rose-900 dark:text-rose-200'
             "
           >
-            <CheckCircle2 v-if="userAnswers[act.id] === act.correctMarket" class="h-3.5 w-3.5 shrink-0 mt-0.5 text-emerald-600" />
-            <XCircle v-else class="h-3.5 w-3.5 shrink-0 mt-0.5 text-rose-600" />
+            <CheckCircle2 v-if="userAnswers[act.id] === act.correctMarket" class="h-3.5 w-3.5 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />
+            <XCircle v-else class="h-3.5 w-3.5 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
             <span>{{ act.explanation }}</span>
           </div>
         </div>

@@ -102,15 +102,15 @@ function onCostChange() {
 <template>
   <section id="sec-tradeoffs" class="scroll-mt-24 space-y-6">
     <!-- Principle 1 Card -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
+    <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
           <Scale class="h-4 w-4" />
           <span>原理 1 · People Face Trade-offs</span>
         </div>
         <button
           type="button"
-          class="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-stone-100"
+          class="inline-flex items-center gap-1 rounded-lg border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/60 px-2.5 py-1 text-xs font-semibold text-slate-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800"
           @click="resetPie"
         >
           <RotateCcw class="h-3 w-3" />
@@ -118,24 +118,24 @@ function onCostChange() {
         </button>
       </div>
 
-      <h2 class="mt-1 text-2xl font-bold text-slate-900">
+      <h2 class="mt-1 text-2xl font-bold text-slate-900 dark:text-stone-100">
         天下沒有白吃的午餐：效率（Efficiency）與公平（Equality）的權衡
       </h2>
 
-      <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-        <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 mb-1">
+      <div class="mt-3 rounded-xl border-l-4 border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
           背景故事 · 為什麼得到一樣東西，總得放棄另一樣？
         </div>
         想想一個大學生的週末：多花 1 小時讀經濟學，就少 1 小時讀心理學、打工或睡覺。放大到國家層級也是如此：政府常面臨經典的<strong>「大砲與奶油（Guns and Butter）」</strong>取捨——花越多預算買國防武器（大砲），能用來改善民生消費（奶油）的資源就越少；同樣地，嚴格的環保法規能換來乾淨空氣，卻也可能提高企業成本、壓低薪資與利潤。
       </div>
 
-      <p class="mt-3 text-sm leading-relaxed text-slate-600">
-        在所有社會取捨中，最常引發政策辯論的是<strong class="text-indigo-700">效率（Efficiency）</strong>與<strong class="text-emerald-700">公平（Equality）</strong>：把整個經濟想像成一塊大餅，<strong>效率</strong>決定大餅能烤得多大，而<strong>公平</strong>決定大餅切得多均勻。當政府課徵高額累進所得稅、再發放福利補貼給低收入者時，雖然能把餅切得更平均，卻可能降低人們加班與投資的意願——<strong>切得越平均，整塊大餅往往會跟著縮水</strong>。試著拖曳下方滑桿感受這個權衡：
+      <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-stone-400">
+        在所有社會取捨中，最常引發政策辯論的是<strong class="text-indigo-700 dark:text-indigo-300">效率（Efficiency）</strong>與<strong class="text-emerald-700 dark:text-emerald-300">公平（Equality）</strong>：把整個經濟想像成一塊大餅，<strong>效率</strong>決定大餅能烤得多大，而<strong>公平</strong>決定大餅切得多均勻。當政府課徵高額累進所得稅、再發放福利補貼給低收入者時，雖然能把餅切得更平均，卻可能降低人們加班與投資的意願——<strong>切得越平均，整塊大餅往往會跟著縮水</strong>。試著拖曳下方滑桿感受這個權衡：
       </p>
 
       <div class="mt-6 grid gap-6 lg:grid-cols-[240px_1fr] lg:items-center">
         <!-- SVG Pie Visualization -->
-        <div class="flex flex-col items-center rounded-xl border border-stone-200 bg-stone-50/70 p-4">
+        <div class="flex flex-col items-center rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-4">
           <svg viewBox="0 0 220 220" class="w-48 h-48 select-none">
             <!-- Reference max pie outline -->
             <circle
@@ -143,7 +143,7 @@ function onCostChange() {
               cy="110"
               r="90"
               fill="none"
-              stroke="#cbd5e1"
+              stroke="var(--econ-svg-grid-slate)"
               stroke-width="1.5"
               stroke-dasharray="4 4"
             />
@@ -151,7 +151,7 @@ function onCostChange() {
               <path
                 :d="slice.d"
                 :fill="slice.color"
-                stroke="#ffffff"
+                stroke="var(--econ-svg-point-stroke)"
                 stroke-width="2"
                 class="transition-all duration-200"
               />
@@ -166,20 +166,20 @@ function onCostChange() {
               </text>
             </g>
           </svg>
-          <div class="mt-1 text-[11px] text-slate-500 text-center">
+          <div class="mt-1 text-[11px] text-slate-500 dark:text-stone-400 text-center">
             虛線圓＝最大潛在經濟大餅（100）
           </div>
         </div>
 
         <!-- Controls & Metrics -->
         <div class="space-y-4">
-          <div class="rounded-xl border border-stone-200 bg-stone-50/50 p-4">
-            <div class="flex items-center justify-between text-xs font-bold text-slate-800">
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-800 dark:text-stone-200">
               <span class="flex items-center gap-1.5">
-                <PieChart class="h-4 w-4 text-indigo-600" />
+                <PieChart class="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                 所得重分配政策強度（累進稅與社會福利）
               </span>
-              <span class="font-mono text-indigo-700">{{ redistributionLevel }}%</span>
+              <span class="font-mono text-indigo-700 dark:text-indigo-300">{{ redistributionLevel }}%</span>
             </div>
             <input
               v-model.number="redistributionLevel"
@@ -190,7 +190,7 @@ function onCostChange() {
               class="econ-slider mt-3 w-full"
               @input="onPieChange"
             />
-            <div class="mt-1 flex justify-between text-[11px] text-slate-500">
+            <div class="mt-1 flex justify-between text-[11px] text-slate-500 dark:text-stone-400">
               <span>0%（純市場分配）</span>
               <span>50%（中度福利國家）</span>
               <span>100%（高度平均主義）</span>
@@ -198,24 +198,24 @@ function onCostChange() {
           </div>
 
           <div class="grid gap-3 sm:grid-cols-2">
-            <div class="rounded-xl border border-indigo-100 bg-indigo-50/60 p-3.5">
-              <div class="text-xs font-semibold text-indigo-700">效率指標（經濟大餅總量）</div>
+            <div class="rounded-xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/60 dark:bg-indigo-950/40 p-3.5">
+              <div class="text-xs font-semibold text-indigo-700 dark:text-indigo-300">效率指標（經濟大餅總量）</div>
               <div class="mt-1 flex items-baseline gap-2">
-                <span class="text-2xl font-extrabold font-mono text-indigo-950">{{ pieModel.pieSize }}</span>
-                <span class="text-xs text-indigo-600">/ 100</span>
+                <span class="text-2xl font-extrabold font-mono text-indigo-950 dark:text-indigo-100">{{ pieModel.pieSize }}</span>
+                <span class="text-xs text-indigo-600 dark:text-indigo-400">/ 100</span>
               </div>
-              <div class="mt-2 h-1.5 w-full rounded-full bg-indigo-200/60 overflow-hidden">
+              <div class="mt-2 h-1.5 w-full rounded-full bg-indigo-200/60 dark:bg-indigo-900/40 overflow-hidden">
                 <div class="h-full bg-indigo-600 transition-all" :style="{ width: `${pieModel.pieSize}%` }" />
               </div>
             </div>
 
-            <div class="rounded-xl border border-emerald-100 bg-emerald-50/60 p-3.5">
-              <div class="text-xs font-semibold text-emerald-700">公平指標（分配均勻度）</div>
+            <div class="rounded-xl border border-emerald-100 dark:border-emerald-900/60 bg-emerald-50/60 dark:bg-emerald-950/35 p-3.5">
+              <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">公平指標（分配均勻度）</div>
               <div class="mt-1 flex items-baseline gap-2">
-                <span class="text-2xl font-extrabold font-mono text-emerald-950">{{ pieModel.equalityIndex }}</span>
-                <span class="text-xs text-emerald-600">/ 100</span>
+                <span class="text-2xl font-extrabold font-mono text-emerald-950 dark:text-emerald-100">{{ pieModel.equalityIndex }}</span>
+                <span class="text-xs text-emerald-600 dark:text-emerald-400">/ 100</span>
               </div>
-              <div class="mt-2 h-1.5 w-full rounded-full bg-emerald-200/60 overflow-hidden">
+              <div class="mt-2 h-1.5 w-full rounded-full bg-emerald-200/60 dark:bg-emerald-900/40 overflow-hidden">
                 <div class="h-full bg-emerald-600 transition-all" :style="{ width: `${pieModel.equalityIndex}%` }" />
               </div>
             </div>
@@ -225,14 +225,14 @@ function onCostChange() {
             <div
               v-for="(slice, idx) in piePaths"
               :key="idx"
-              class="rounded-lg border border-stone-200 bg-white p-2.5 text-center"
+              class="rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-2.5 text-center"
             >
-              <div class="flex items-center justify-center gap-1.5 text-[11px] font-semibold text-slate-600">
+              <div class="flex items-center justify-center gap-1.5 text-[11px] font-semibold text-slate-600 dark:text-stone-400">
                 <span class="h-2 w-2 rounded-full" :style="{ backgroundColor: slice.color }" />
                 <span>{{ slice.label }}</span>
               </div>
-              <div class="mt-1 font-mono text-sm font-bold text-slate-900">{{ slice.value }}</div>
-              <div class="text-[10px] text-slate-400">占比 {{ slice.share }}%</div>
+              <div class="mt-1 font-mono text-sm font-bold text-slate-900 dark:text-stone-100">{{ slice.value }}</div>
+              <div class="text-[10px] text-slate-400 dark:text-stone-500">占比 {{ slice.share }}%</div>
             </div>
           </div>
         </div>
@@ -240,9 +240,9 @@ function onCostChange() {
     </div>
 
     <!-- Principle 2 Card -->
-    <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
+    <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 shadow-sm sm:p-6 lg:p-8">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600">
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
           <GraduationCap class="h-4 w-4" />
           <span>原理 2 · Opportunity Cost 機會成本</span>
         </div>
@@ -250,7 +250,7 @@ function onCostChange() {
           <button
             type="button"
             class="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors"
-            :class="!isAthletePreset ? 'border-indigo-300 bg-indigo-50 text-indigo-700' : 'border-stone-200 bg-stone-50 text-slate-600 hover:bg-stone-100'"
+            :class="!isAthletePreset ? 'border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300' : 'border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/60 text-slate-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800'"
             @click="applyCollegePreset('default')"
           >
             <RotateCcw class="h-3 w-3" />
@@ -259,7 +259,7 @@ function onCostChange() {
           <button
             type="button"
             class="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors"
-            :class="isAthletePreset ? 'border-amber-400 bg-amber-50 text-amber-800' : 'border-stone-200 bg-stone-50 text-slate-600 hover:bg-amber-50'"
+            :class="isAthletePreset ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/35 text-amber-800 dark:text-amber-300' : 'border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/60 text-slate-600 dark:text-stone-400 hover:bg-amber-50 dark:hover:bg-amber-950/35'"
             @click="applyCollegePreset('athlete')"
           >
             <Trophy class="h-3 w-3" />
@@ -268,62 +268,62 @@ function onCostChange() {
         </div>
       </div>
 
-      <h2 class="mt-1 text-2xl font-bold text-slate-900">
+      <h2 class="mt-1 text-2xl font-bold text-slate-900 dark:text-stone-100">
         讀一年大學的真實代價：機會成本（Opportunity Cost）計算機
       </h2>
 
-      <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/50 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-        <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+      <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/50 dark:bg-amber-950/30 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
           背景故事 · 為什麼頂尖籃球新秀常常直接棄學進 NBA？
         </div>
         當一位高中畢業生思考「要不要花四年讀大學」時，直覺上會先算學費、書本費與宿舍食宿費。但如果只看帳單，你可能完全算錯了！一方面，就算不去讀大學，你一樣得吃飯睡覺，所以基本生活費本來就要花；另一方面，坐在教室裡聽課意味著你放棄了一整年全職工作的薪水。對像 LeBron James 或 Kobe Bryant 這樣的頂尖運動員而言，不讀大學就能立刻簽下數百萬美元合約——這讓他們讀大學的真實代價高得驚人。
       </div>
 
-      <p class="mt-3 text-sm leading-relaxed text-slate-600">
-        經濟學將這種「為了得到某樣東西而必須放棄的一切」稱為<strong class="text-slate-900">機會成本（Opportunity Cost）</strong>。試著調整下方各項金額，或切換「職業運動員新秀」情境，比較一般人常算錯的帳面支出與真實機會成本：
+      <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-stone-400">
+        經濟學將這種「為了得到某樣東西而必須放棄的一切」稱為<strong class="text-slate-900 dark:text-stone-100">機會成本（Opportunity Cost）</strong>。試著調整下方各項金額，或切換「職業運動員新秀」情境，比較一般人常算錯的帳面支出與真實機會成本：
       </p>
 
       <div class="mt-6 grid gap-6 lg:grid-cols-2">
         <!-- Sliders -->
-        <div class="space-y-4 rounded-xl border border-stone-200 bg-stone-50/50 p-4">
+        <div class="space-y-4 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 p-4">
           <div>
-            <div class="flex justify-between text-xs font-semibold text-slate-700">
+            <div class="flex justify-between text-xs font-semibold text-slate-700 dark:text-stone-300">
               <span>學費（Tuition）</span>
-              <span class="font-mono text-slate-900">{{ formatUsd(tuition) }}</span>
+              <span class="font-mono text-slate-900 dark:text-stone-100">{{ formatUsd(tuition) }}</span>
             </div>
             <input v-model.number="tuition" type="range" min="2000" max="50000" step="1000" class="econ-slider mt-1.5 w-full" @input="onCostChange" />
           </div>
 
           <div>
-            <div class="flex justify-between text-xs font-semibold text-slate-700">
+            <div class="flex justify-between text-xs font-semibold text-slate-700 dark:text-stone-300">
               <span>書籍與雜費（Books）</span>
-              <span class="font-mono text-slate-900">{{ formatUsd(books) }}</span>
+              <span class="font-mono text-slate-900 dark:text-stone-100">{{ formatUsd(books) }}</span>
             </div>
             <input v-model.number="books" type="range" min="0" max="4000" step="200" class="econ-slider mt-1.5 w-full" @input="onCostChange" />
           </div>
 
           <div class="grid gap-3 sm:grid-cols-2">
             <div>
-              <div class="flex justify-between text-xs font-semibold text-slate-700">
+              <div class="flex justify-between text-xs font-semibold text-slate-700 dark:text-stone-300">
                 <span>在校住宿與伙食</span>
-                <span class="font-mono text-slate-900">{{ formatUsd(collegeRoomBoard) }}</span>
+                <span class="font-mono text-slate-900 dark:text-stone-100">{{ formatUsd(collegeRoomBoard) }}</span>
               </div>
               <input v-model.number="collegeRoomBoard" type="range" min="4000" max="20000" step="500" class="econ-slider mt-1.5 w-full" @input="onCostChange" />
             </div>
 
             <div>
-              <div class="flex justify-between text-xs font-semibold text-slate-700">
+              <div class="flex justify-between text-xs font-semibold text-slate-700 dark:text-stone-300">
                 <span>若不讀書原本的食宿費</span>
-                <span class="font-mono text-slate-900">{{ formatUsd(homeRoomBoard) }}</span>
+                <span class="font-mono text-slate-900 dark:text-stone-100">{{ formatUsd(homeRoomBoard) }}</span>
               </div>
               <input v-model.number="homeRoomBoard" type="range" min="4000" max="20000" step="500" class="econ-slider-emerald mt-1.5 w-full" @input="onCostChange" />
             </div>
           </div>
 
           <div>
-            <div class="flex justify-between text-xs font-semibold text-amber-800">
+            <div class="flex justify-between text-xs font-semibold text-amber-800 dark:text-amber-300">
               <span>放棄的工作年薪（Forgone Wages）</span>
-              <span class="font-mono font-bold text-amber-700">{{ formatUsd(forgoneWages) }}</span>
+              <span class="font-mono font-bold text-amber-700 dark:text-amber-300">{{ formatUsd(forgoneWages) }}</span>
             </div>
             <input
               v-model.number="forgoneWages"
@@ -340,46 +340,46 @@ function onCostChange() {
         <!-- Comparison Breakdown -->
         <div class="flex flex-col justify-between gap-4">
           <div class="grid gap-3 sm:grid-cols-2">
-            <div class="rounded-xl border border-stone-200 bg-stone-50 p-4">
-              <div class="text-xs font-semibold text-slate-500">直覺帳面支出（會計成本）</div>
-              <div class="mt-1 text-2xl font-extrabold font-mono text-slate-800">
+            <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/60 p-4">
+              <div class="text-xs font-semibold text-slate-500 dark:text-stone-400">直覺帳面支出（會計成本）</div>
+              <div class="mt-1 text-2xl font-extrabold font-mono text-slate-800 dark:text-stone-200">
                 {{ formatUsd(collegeCost.accountingOutlay) }}
               </div>
-              <p class="mt-1 text-[11px] text-slate-500">
+              <p class="mt-1 text-[11px] text-slate-500 dark:text-stone-400">
                 誤將原本就要花的食宿 {{ formatUsd(collegeCost.nonEconomicRoomBoard) }} 計入，卻漏算了時間成本。
               </p>
             </div>
 
-            <div class="rounded-xl border border-amber-300 bg-amber-50/80 p-4">
-              <div class="text-xs font-bold text-amber-800">真實經濟機會成本</div>
-              <div class="mt-1 text-2xl font-extrabold font-mono text-amber-950">
+            <div class="rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50/80 dark:bg-amber-950/40 p-4">
+              <div class="text-xs font-bold text-amber-800 dark:text-amber-300">真實經濟機會成本</div>
+              <div class="mt-1 text-2xl font-extrabold font-mono text-amber-950 dark:text-amber-100">
                 {{ formatUsd(collegeCost.trueOpportunityCost) }}
               </div>
-              <p class="mt-1 text-[11px] text-amber-800">
+              <p class="mt-1 text-[11px] text-amber-800 dark:text-amber-300">
                 其中「放棄的工作年薪」占總機會成本的 <strong>{{ collegeCost.forgoneWagesSharePct }}%</strong>！
               </p>
             </div>
           </div>
 
           <!-- Stacked breakdown bar -->
-          <div class="rounded-xl border border-stone-200 bg-white p-4">
-            <div class="text-xs font-bold text-slate-800 mb-2">真實機會成本結構拆解</div>
+          <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4">
+            <div class="text-xs font-bold text-slate-800 dark:text-stone-200 mb-2">真實機會成本結構拆解</div>
             <div class="space-y-2 text-xs">
               <div class="flex items-center justify-between">
-                <span class="text-slate-600">學費 + 書籍</span>
-                <span class="font-mono font-semibold text-slate-800">{{ formatUsd(tuition + books) }}</span>
+                <span class="text-slate-600 dark:text-stone-400">學費 + 書籍</span>
+                <span class="font-mono font-semibold text-slate-800 dark:text-stone-200">{{ formatUsd(tuition + books) }}</span>
               </div>
               <div class="flex items-center justify-between">
-                <span class="text-slate-600">額外食宿差額（max(0, 在校 − 原本)）</span>
-                <span class="font-mono font-semibold text-indigo-700">{{ formatUsd(collegeCost.extraRoomBoard) }}</span>
+                <span class="text-slate-600 dark:text-stone-400">額外食宿差額（max(0, 在校 − 原本)）</span>
+                <span class="font-mono font-semibold text-indigo-700 dark:text-indigo-300">{{ formatUsd(collegeCost.extraRoomBoard) }}</span>
               </div>
               <div class="flex items-center justify-between">
-                <span class="text-amber-700 font-semibold">放棄的工作薪資（最大隱性成本）</span>
-                <span class="font-mono font-bold text-amber-700">{{ formatUsd(forgoneWages) }}</span>
+                <span class="text-amber-700 dark:text-amber-300 font-semibold">放棄的工作薪資（最大隱性成本）</span>
+                <span class="font-mono font-bold text-amber-700 dark:text-amber-300">{{ formatUsd(forgoneWages) }}</span>
               </div>
             </div>
 
-            <div v-if="isAthletePreset" class="mt-3 rounded-lg bg-amber-50 p-2.5 text-xs text-amber-900 border border-amber-200">
+            <div v-if="isAthletePreset" class="mt-3 rounded-lg bg-amber-50 dark:bg-amber-950/35 p-2.5 text-xs text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800/70">
               <strong>關鍵洞見：</strong>像 NBA / MLB 頂尖運動員若棄學可年賺數百萬美元，讀大學的機會成本極高，因此他們選擇提前投入職業聯盟完全符合經濟理性！
             </div>
           </div>

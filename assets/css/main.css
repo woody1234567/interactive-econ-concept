@@ -1,6 +1,38 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
+:root {
+  --econ-svg-axis: #334155;
+  --econ-svg-grid: #e7e5e4;
+  --econ-svg-grid-slate: #e2e8f0;
+  --econ-svg-text: #334155;
+  --econ-svg-muted: #57534e;
+  --econ-svg-muted-slate: #64748b;
+  --econ-svg-point-stroke: #ffffff;
+  --econ-svg-surface: #ffffff;
+  --econ-svg-surface-alt: #f8fafc;
+  --econ-svg-area-indigo: #e0e7ff;
+  --econ-svg-area-amber: #fef3c7;
+  --econ-svg-area-emerald: #d1fae5;
+  --econ-svg-area-rose: #ffe4e6;
+}
+
+.dark {
+  --econ-svg-axis: #94a3b8;
+  --econ-svg-grid: #292524;
+  --econ-svg-grid-slate: #334155;
+  --econ-svg-text: #e7e5e4;
+  --econ-svg-muted: #a8a29e;
+  --econ-svg-muted-slate: #94a3b8;
+  --econ-svg-point-stroke: #1c1917;
+  --econ-svg-surface: #1c1917;
+  --econ-svg-surface-alt: #292524;
+  --econ-svg-area-indigo: #312e81;
+  --econ-svg-area-amber: #78350f;
+  --econ-svg-area-emerald: #064e3b;
+  --econ-svg-area-rose: #881337;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -8,7 +40,7 @@
   }
 
   body {
-    @apply bg-stone-50 text-slate-900 antialiased;
+    @apply bg-stone-50 text-slate-900 dark:bg-stone-950 dark:text-stone-100 antialiased;
     overflow-x: clip;
   }
 
@@ -32,13 +64,13 @@ input[type='range'].econ-slider-emerald {
 }
 
 input[type='range'].econ-slider {
-  @apply h-2.5 sm:h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-indigo-600;
+  @apply h-2.5 sm:h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 dark:bg-stone-700 accent-indigo-600 dark:accent-indigo-400;
 }
 
 input[type='range'].econ-slider-amber {
-  @apply h-2.5 sm:h-2 w-full cursor-pointer appearance-none rounded-lg bg-amber-100 accent-amber-600;
+  @apply h-2.5 sm:h-2 w-full cursor-pointer appearance-none rounded-lg bg-amber-100 dark:bg-amber-950/60 accent-amber-600 dark:accent-amber-400;
 }
 
 input[type='range'].econ-slider-emerald {
-  @apply h-2.5 sm:h-2 w-full cursor-pointer appearance-none rounded-lg bg-emerald-100 accent-emerald-600;
+  @apply h-2.5 sm:h-2 w-full cursor-pointer appearance-none rounded-lg bg-emerald-100 dark:bg-emerald-950/60 accent-emerald-600 dark:accent-emerald-400;
 }

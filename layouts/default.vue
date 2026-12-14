@@ -1,7 +1,7 @@
 <template>
-  <div class="min-h-screen flex flex-col bg-stone-50 text-slate-900">
+  <div class="min-h-screen flex flex-col bg-stone-50 text-slate-900 dark:bg-stone-950 dark:text-stone-100">
     <header
-      class="sticky top-0 z-40 border-b border-stone-200 bg-white/90 backdrop-blur"
+      class="sticky top-0 z-40 border-b border-stone-200 bg-white/90 dark:border-stone-800 dark:bg-stone-900/90 backdrop-blur"
     >
       <div
         class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3 lg:px-8"
@@ -14,11 +14,11 @@
           </div>
           <div class="min-w-0">
             <div
-              class="truncate text-sm font-bold tracking-tight text-slate-900 sm:text-base"
+              class="truncate text-sm font-bold tracking-tight text-slate-900 dark:text-stone-100 sm:text-base"
             >
               互動式經濟學原理
             </div>
-            <div class="hidden text-xs text-slate-500 sm:block">Interactive Economics</div>
+            <div class="hidden text-xs text-slate-500 dark:text-stone-400 sm:block">Interactive Economics</div>
           </div>
         </NuxtLink>
 
@@ -34,6 +34,7 @@
             章節目錄
           </UButton>
           <ChapterQuickNav />
+          <ColorModeToggle />
         </nav>
       </div>
     </header>
@@ -43,7 +44,7 @@
     </main>
 
     <footer
-      class="border-t border-stone-200 bg-white py-8 text-center text-xs text-slate-500"
+      class="border-t border-stone-200 bg-white py-8 text-center text-xs text-slate-500 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-400"
     >
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p>

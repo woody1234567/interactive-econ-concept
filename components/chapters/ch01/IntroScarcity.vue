@@ -120,47 +120,47 @@ function setGroup(group: 'all' | 'decisions' | 'interact' | 'economy') {
 </script>
 
 <template>
-  <section id="sec-intro" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
-    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
+  <section id="sec-intro" class="scroll-mt-24 rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 shadow-sm sm:p-6 lg:p-8">
+    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
       <BookOpen class="h-4 w-4" />
       <span>Introduction · 導論與十大原理總覽</span>
     </div>
-    <h2 class="mt-1 text-2xl font-bold text-slate-900">
+    <h2 class="mt-1 text-2xl font-bold text-slate-900 dark:text-stone-100">
       從「家庭管理」出發：為什麼我們需要經濟學？
     </h2>
 
     <!-- Self-contained Opening Story -->
-    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         背景故事 · 每天晚上都在上演的分配難題
       </div>
       想像星期五晚上，全家人剛結束忙碌的一週回到家：冰箱裡只剩最後一塊蛋糕，客廳只有一台電視，家裡也只有一輛車，但每個人都想要不同的東西；同時，晚餐得有人煮、碗盤得有人洗。即使沒有任何人上過經濟學課，每個家庭每天其實都在解決同一個問題——<strong>如何在有限的時間、金錢與資源下，安排誰做什麼、誰得到什麼</strong>。整個國家與社會，只不過是把這個家庭難題放大了幾百萬倍。
     </div>
 
-    <p class="mt-3 text-sm leading-relaxed text-slate-600">
-      這正是為什麼英文的 <strong class="text-slate-900">Economy</strong> 源自希臘文 <em class="font-serif text-indigo-700">oikonomos</em>，意為「管理家庭的人」。無論是一個家庭或整個社會，都面臨相同的基本限制——<strong class="text-slate-900">稀少性（Scarcity）</strong>：資源有限，無法滿足人們所有的慾望。因此，<strong class="text-slate-900">經濟學（Economics）</strong>就是研究社會如何管理其稀少資源的學問，而本章將用十個核心原理，帶你一次掌握經濟學家看世界的基本框架。
+    <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-stone-400">
+      這正是為什麼英文的 <strong class="text-slate-900 dark:text-stone-100">Economy</strong> 源自希臘文 <em class="font-serif text-indigo-700 dark:text-indigo-300">oikonomos</em>，意為「管理家庭的人」。無論是一個家庭或整個社會，都面臨相同的基本限制——<strong class="text-slate-900 dark:text-stone-100">稀少性（Scarcity）</strong>：資源有限，無法滿足人們所有的慾望。因此，<strong class="text-slate-900 dark:text-stone-100">經濟學（Economics）</strong>就是研究社會如何管理其稀少資源的學問，而本章將用十個核心原理，帶你一次掌握經濟學家看世界的基本框架。
     </p>
 
     <!-- Household vs Society analogy -->
     <div class="mt-5 grid gap-4 sm:grid-cols-2">
-      <div class="rounded-xl border border-indigo-100 bg-indigo-50/50 p-4">
-        <div class="flex items-center gap-2 text-sm font-bold text-indigo-900">
-          <Home class="h-4 w-4 text-indigo-600" />
+      <div class="rounded-xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/35 p-4">
+        <div class="flex items-center gap-2 text-sm font-bold text-indigo-900 dark:text-indigo-200">
+          <Home class="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
           <span>家庭管理（Household）</span>
         </div>
-        <ul class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-700">
+        <ul class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-700 dark:text-stone-300">
           <li>• 誰負責煮晚餐？誰負責洗衣服？</li>
           <li>• 誰可以得到多出來的那份甜點？誰今天可以開車？</li>
           <li>• 必須將有限的時間、預算與資源，依成員能力與需求進行分配。</li>
         </ul>
       </div>
 
-      <div class="rounded-xl border border-amber-100 bg-amber-50/50 p-4">
-        <div class="flex items-center gap-2 text-sm font-bold text-amber-900">
-          <Globe class="h-4 w-4 text-amber-600" />
+      <div class="rounded-xl border border-amber-100 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/30 p-4">
+        <div class="flex items-center gap-2 text-sm font-bold text-amber-900 dark:text-amber-200">
+          <Globe class="h-4 w-4 text-amber-600 dark:text-amber-400" />
           <span>社會經濟（Society）</span>
         </div>
-        <ul class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-700">
+        <ul class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-700 dark:text-stone-300">
           <li>• 誰去種糧食、誰製衣、誰設計電腦軟體？</li>
           <li>• 誰吃魚子醬、誰吃馬鈴薯？誰開法拉利、誰搭公車？</li>
           <li>• 大多數社會並非由獨裁者分配，而是透過數百萬家庭與企業的互動決定。</li>
@@ -169,10 +169,10 @@ function setGroup(group: 'all' | 'decisions' | 'interact' | 'economy') {
     </div>
 
     <!-- Interactive Table 1 Map -->
-    <div class="mt-6 rounded-xl border border-stone-200 bg-stone-50/60 p-4 sm:p-5">
+    <div class="mt-6 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 p-4 sm:p-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2 text-xs font-bold text-slate-800">
-          <Compass class="h-4 w-4 text-indigo-600" />
+        <div class="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-stone-200">
+          <Compass class="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
           <span>互動地圖：經濟學十大原理（點擊原理探索重點）</span>
         </div>
 
@@ -180,7 +180,7 @@ function setGroup(group: 'all' | 'decisions' | 'interact' | 'economy') {
           <button
             type="button"
             class="rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors"
-            :class="activeGroup === 'all' ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 border border-stone-200 hover:bg-indigo-50'"
+            :class="activeGroup === 'all' ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-stone-900 text-slate-600 dark:text-stone-400 border border-stone-200 dark:border-stone-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/40'"
             @click="setGroup('all')"
           >
             全部 (10)
@@ -188,7 +188,7 @@ function setGroup(group: 'all' | 'decisions' | 'interact' | 'economy') {
           <button
             type="button"
             class="rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors"
-            :class="activeGroup === 'decisions' ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 border border-stone-200 hover:bg-indigo-50'"
+            :class="activeGroup === 'decisions' ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-stone-900 text-slate-600 dark:text-stone-400 border border-stone-200 dark:border-stone-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/40'"
             @click="setGroup('decisions')"
           >
             1–4 個人決策
@@ -196,7 +196,7 @@ function setGroup(group: 'all' | 'decisions' | 'interact' | 'economy') {
           <button
             type="button"
             class="rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors"
-            :class="activeGroup === 'interact' ? 'bg-amber-600 text-white' : 'bg-white text-slate-600 border border-stone-200 hover:bg-amber-50'"
+            :class="activeGroup === 'interact' ? 'bg-amber-600 text-white' : 'bg-white dark:bg-stone-900 text-slate-600 dark:text-stone-400 border border-stone-200 dark:border-stone-800 hover:bg-amber-50 dark:hover:bg-amber-950/35'"
             @click="setGroup('interact')"
           >
             5–7 人們互動
@@ -204,7 +204,7 @@ function setGroup(group: 'all' | 'decisions' | 'interact' | 'economy') {
           <button
             type="button"
             class="rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors"
-            :class="activeGroup === 'economy' ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600 border border-stone-200 hover:bg-emerald-50'"
+            :class="activeGroup === 'economy' ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-stone-900 text-slate-600 dark:text-stone-400 border border-stone-200 dark:border-stone-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/35'"
             @click="setGroup('economy')"
           >
             8–10 整體經濟
@@ -220,8 +220,8 @@ function setGroup(group: 'all' | 'decisions' | 'interact' | 'economy') {
           class="flex items-start gap-2.5 rounded-xl border p-3 text-left transition-all"
           :class="
             selectedPrinciple.num === p.num
-              ? 'border-indigo-400 bg-white shadow-sm ring-1 ring-indigo-200'
-              : 'border-stone-200 bg-white/70 hover:border-indigo-300 hover:bg-white'
+              ? 'border-indigo-400 bg-white dark:bg-stone-900 shadow-sm ring-1 ring-indigo-200 dark:ring-indigo-800'
+              : 'border-stone-200 dark:border-stone-800 bg-white/70 dark:bg-stone-900/70 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-white dark:hover:bg-stone-900'
           "
           @click="selectPrinciple(p)"
         >
@@ -238,22 +238,22 @@ function setGroup(group: 'all' | 'decisions' | 'interact' | 'economy') {
             {{ p.num }}
           </span>
           <div class="min-w-0">
-            <div class="text-xs font-bold text-slate-900">{{ p.titleZh }}</div>
-            <div class="truncate text-[11px] text-slate-500">{{ p.titleEn }}</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-stone-100">{{ p.titleZh }}</div>
+            <div class="truncate text-[11px] text-slate-500 dark:text-stone-400">{{ p.titleEn }}</div>
           </div>
         </button>
       </div>
 
       <!-- Selected Principle Detail Bar -->
-      <div class="mt-4 flex flex-col justify-between gap-3 rounded-xl border border-indigo-200 bg-white p-4 sm:flex-row sm:items-center">
+      <div class="mt-4 flex flex-col justify-between gap-3 rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-white dark:bg-stone-900 p-4 sm:flex-row sm:items-center">
         <div>
-          <div class="flex items-center gap-2 text-xs font-bold text-indigo-700">
+          <div class="flex items-center gap-2 text-xs font-bold text-indigo-700 dark:text-indigo-300">
             <Layers v-if="selectedPrinciple.group === 'decisions'" class="h-3.5 w-3.5" />
-            <Users v-else-if="selectedPrinciple.group === 'interact'" class="h-3.5 w-3.5 text-amber-600" />
-            <Globe v-else class="h-3.5 w-3.5 text-emerald-600" />
+            <Users v-else-if="selectedPrinciple.group === 'interact'" class="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+            <Globe v-else class="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
             <span>原理 {{ selectedPrinciple.num }}：{{ selectedPrinciple.titleZh }}（{{ selectedPrinciple.titleEn }}）</span>
           </div>
-          <p class="mt-1 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <p class="mt-1 text-xs sm:text-sm text-slate-700 dark:text-stone-300 leading-relaxed">
             {{ selectedPrinciple.hook }}
           </p>
         </div>

@@ -96,39 +96,39 @@ const currentCase = computed(() => cases.find((c) => c.id === activeCase.value) 
 </script>
 
 <template>
-  <section id="sec-scientific" class="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8">
-    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
+  <section id="sec-scientific" class="scroll-mt-24 rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 shadow-sm sm:p-6 lg:p-8">
+    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
       <Beaker class="h-4 w-4" />
       <span>經濟學的科學方法 · The Economist as Scientist</span>
     </div>
-    <h2 class="mt-1 text-2xl font-bold text-slate-900">
+    <h2 class="mt-1 text-2xl font-bold text-slate-900 dark:text-stone-100">
       經濟學家作為科學家：科學方法、假設藝術與經濟模型
     </h2>
 
     <!-- Self-contained Chapter Opening Story -->
-    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 p-4 text-xs sm:text-sm leading-relaxed text-slate-700">
-      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">
+    <div class="mt-3 rounded-xl border-l-4 border-amber-400 bg-amber-50/60 dark:bg-amber-950/35 p-4 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
+      <div class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
         背景故事 · 為什麼每個領域都有自己的「思考方式」？
       </div>
       數學家談論公理與積分，心理學家談論自我與認知失調，而經濟學家則會用供給、需求、彈性與機會成本來看世界。乍聽之下這套語言很陌生，但它的核心其實和牛頓看到蘋果落地並提出萬有引力一樣——<strong>先觀察現象、建立理論，再蒐集真實數據檢驗</strong>。差別只在於：物理學家可以在實驗室重複丟球，經濟學家卻不能為了做實驗而隨便把一個國家的貨幣印多一倍！
     </div>
 
-    <p class="mt-3 text-sm leading-relaxed text-slate-600">
+    <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-stone-400">
       因此，經濟學家仰賴兩大工具來理解龐大複雜的真實世界：一是<strong>假設（Assumptions）</strong>，刻意省略次要細節、聚焦核心機制（就像生物課的塑膠人體模型省略了微血管，卻能讓人一眼看清主要器官）；二是<strong>經濟模型（Models）</strong>，透過簡化圖表推演因果關係。先試試下面兩個「做假設」的小實驗：
     </p>
 
     <!-- Interactive Lab 1: The Art of Assumptions -->
     <div class="mt-6 grid gap-6 lg:grid-cols-2">
       <!-- Physics Analogy -->
-      <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-5">
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-5">
         <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2 text-sm font-bold text-slate-900">
+          <div class="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-stone-100">
             <Lightbulb class="h-4 w-4 text-amber-500" />
             <span>假設實驗 1：十層樓墜落物（物理類比）</span>
           </div>
         </div>
 
-        <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+        <p class="mt-2 text-xs text-slate-600 dark:text-stone-400 leading-relaxed">
           想像你站在十層樓高的屋頂，要預測物體掉落到地面的時間。物理學家常假設「在真空中墜落（忽略空氣阻力）」，但這個假設對所有物體都適用嗎？切換物體與假設試試看：
         </p>
 
@@ -139,7 +139,7 @@ const currentCase = computed(() => cases.find((c) => c.id === activeCase.value) 
             :class="
               selectedObject === 'marble'
                 ? 'border-indigo-500 bg-indigo-600 text-white'
-                : 'border-stone-200 bg-white text-slate-700 hover:border-indigo-300'
+                : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-slate-700 dark:text-stone-300 hover:border-indigo-300 dark:hover:border-indigo-700'
             "
             @click="selectPhysicsObject('marble')"
           >
@@ -151,7 +151,7 @@ const currentCase = computed(() => cases.find((c) => c.id === activeCase.value) 
             :class="
               selectedObject === 'beachball'
                 ? 'border-indigo-500 bg-indigo-600 text-white'
-                : 'border-stone-200 bg-white text-slate-700 hover:border-indigo-300'
+                : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-slate-700 dark:text-stone-300 hover:border-indigo-300 dark:hover:border-indigo-700'
             "
             @click="selectPhysicsObject('beachball')"
           >
@@ -162,8 +162,8 @@ const currentCase = computed(() => cases.find((c) => c.id === activeCase.value) 
             class="ml-auto rounded-lg border px-3 py-2 text-xs font-semibold transition-all"
             :class="
               assumeVacuum
-                ? 'border-amber-400 bg-amber-50 text-amber-800'
-                : 'border-slate-300 bg-white text-slate-700'
+                ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/35 text-amber-800 dark:text-amber-300'
+                : 'border-slate-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-slate-700 dark:text-stone-300'
             "
             @click="toggleVacuum"
           >
@@ -175,10 +175,10 @@ const currentCase = computed(() => cases.find((c) => c.id === activeCase.value) 
           class="mt-4 rounded-xl border p-4 text-xs leading-relaxed"
           :class="
             physicsFeedback.tone === 'emerald'
-              ? 'border-emerald-200 bg-emerald-50/70 text-emerald-900'
+              ? 'border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200'
               : physicsFeedback.tone === 'rose'
-                ? 'border-rose-200 bg-rose-50/70 text-rose-900'
-                : 'border-amber-200 bg-amber-50/70 text-amber-900'
+                ? 'border-rose-200 dark:border-rose-800/70 bg-rose-50/70 dark:bg-rose-950/35 text-rose-900 dark:text-rose-200'
+                : 'border-amber-200 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/35 text-amber-900 dark:text-amber-200'
           "
         >
           <div class="font-bold mb-1">{{ physicsFeedback.badge }}</div>
@@ -187,15 +187,15 @@ const currentCase = computed(() => cases.find((c) => c.id === activeCase.value) 
       </div>
 
       <!-- Economics Analogy: Short-run vs Long-run Prices -->
-      <div class="rounded-xl border border-stone-200 bg-stone-50/70 p-5">
+      <div class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/70 dark:bg-stone-800/60 p-5">
         <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2 text-sm font-bold text-slate-900">
-            <Compass class="h-4 w-4 text-indigo-600" />
+          <div class="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-stone-100">
+            <Compass class="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
             <span>假設實驗 2：貨幣供給變動的價格假設</span>
           </div>
         </div>
 
-        <p class="mt-2 text-xs text-slate-600">
+        <p class="mt-2 text-xs text-slate-600 dark:text-stone-400">
           當政府改變流通貨幣數量時，不同時間尺度需要不同的假設（如雜誌報攤售價往往數年才調整一次）：
         </p>
 
@@ -206,7 +206,7 @@ const currentCase = computed(() => cases.find((c) => c.id === activeCase.value) 
             :class="
               selectedHorizon === 'short-run'
                 ? 'border-indigo-500 bg-indigo-600 text-white'
-                : 'border-stone-200 bg-white text-slate-700 hover:border-indigo-300'
+                : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-slate-700 dark:text-stone-300 hover:border-indigo-300 dark:hover:border-indigo-700'
             "
             @click="selectHorizon('short-run')"
           >
@@ -218,7 +218,7 @@ const currentCase = computed(() => cases.find((c) => c.id === activeCase.value) 
             :class="
               selectedHorizon === 'long-run'
                 ? 'border-indigo-500 bg-indigo-600 text-white'
-                : 'border-stone-200 bg-white text-slate-700 hover:border-indigo-300'
+                : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-slate-700 dark:text-stone-300 hover:border-indigo-300 dark:hover:border-indigo-700'
             "
             @click="selectHorizon('long-run')"
           >
@@ -226,9 +226,9 @@ const currentCase = computed(() => cases.find((c) => c.id === activeCase.value) 
           </button>
         </div>
 
-        <div class="mt-4 rounded-xl border border-indigo-100 bg-white p-4 text-xs leading-relaxed text-slate-700">
+        <div class="mt-4 rounded-xl border border-indigo-100 dark:border-indigo-900/60 bg-white dark:bg-stone-900 p-4 text-xs leading-relaxed text-slate-700 dark:text-stone-300">
           <template v-if="selectedHorizon === 'short-run'">
-            <div class="font-bold text-indigo-700 mb-1">
+            <div class="font-bold text-indigo-700 dark:text-indigo-300 mb-1">
               合理假設：所有物價完全固定（Prices are Fixed）
             </div>
             <p>
@@ -236,7 +236,7 @@ const currentCase = computed(() => cases.find((c) => c.id === activeCase.value) 
             </p>
           </template>
           <template v-else>
-            <div class="font-bold text-amber-700 mb-1">
+            <div class="font-bold text-amber-700 dark:text-amber-300 mb-1">
               合理假設：所有物價完全具彈性（Prices are Flexible）
             </div>
             <p>
@@ -248,10 +248,10 @@ const currentCase = computed(() => cases.find((c) => c.id === activeCase.value) 
     </div>
 
     <!-- Natural Experiments & In the News -->
-    <div class="mt-6 rounded-xl border border-stone-200 bg-gradient-to-br from-slate-50 to-indigo-50/40 p-5">
+    <div class="mt-6 rounded-xl border border-stone-200 dark:border-stone-800 bg-gradient-to-br from-slate-50 dark:from-stone-900 to-indigo-50/40 dark:to-indigo-950/30 p-5">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 text-sm font-bold text-slate-900">
-          <Gamepad2 class="h-4 w-4 text-indigo-600" />
+        <div class="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-stone-100">
+          <Gamepad2 class="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
           <span>沒有實驗室怎麼辦？自然實驗與虛擬遊戲經濟</span>
         </div>
         <div class="flex flex-wrap gap-1.5">
@@ -263,7 +263,7 @@ const currentCase = computed(() => cases.find((c) => c.id === activeCase.value) 
             :class="
               activeCase === c.id
                 ? 'bg-indigo-600 text-white shadow-sm'
-                : 'bg-white text-slate-600 border border-stone-200 hover:border-indigo-300'
+                : 'bg-white dark:bg-stone-900 text-slate-600 dark:text-stone-400 border border-stone-200 dark:border-stone-800 hover:border-indigo-300 dark:hover:border-indigo-700'
             "
             @click="activeCase = c.id; recordInteraction()"
           >
@@ -272,16 +272,16 @@ const currentCase = computed(() => cases.find((c) => c.id === activeCase.value) 
         </div>
       </div>
 
-      <div class="mt-4 rounded-xl border border-stone-200 bg-white p-4">
-        <div class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-700">
+      <div class="mt-4 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4">
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 dark:bg-amber-950/35 px-2.5 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-300">
           <Sparkles class="h-3 w-3" />
           {{ currentCase.tag }}
         </div>
-        <h3 class="mt-2 text-base font-bold text-slate-900">{{ currentCase.title }}</h3>
-        <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-700">
+        <h3 class="mt-2 text-base font-bold text-slate-900 dark:text-stone-100">{{ currentCase.title }}</h3>
+        <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300">
           {{ currentCase.summary }}
         </p>
-        <div class="mt-3 rounded-lg bg-indigo-50/70 px-3 py-2 text-xs font-medium text-indigo-900">
+        <div class="mt-3 rounded-lg bg-indigo-50/70 dark:bg-indigo-950/40 px-3 py-2 text-xs font-medium text-indigo-900 dark:text-indigo-200">
           {{ currentCase.takeaway }}
         </div>
       </div>

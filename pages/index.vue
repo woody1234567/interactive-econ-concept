@@ -30,7 +30,7 @@ function getCompletionRate(chNumber: number, totalSections = 6) {
   <div>
     <!-- Hero Section -->
     <section
-      class="relative overflow-hidden border-b border-stone-200 bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white"
+      class="relative overflow-hidden border-b border-stone-200 dark:border-stone-800 bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white"
     >
       <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div class="max-w-3xl">
@@ -83,10 +83,10 @@ function getCompletionRate(chNumber: number, totalSections = 6) {
     >
       <div class="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end sm:gap-4">
         <div>
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-stone-100">
             章節互動地圖
           </h2>
-          <p class="mt-1 text-xs sm:text-sm text-slate-600">
+          <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-stone-400">
             依循 Mankiw 教材架構逐步建置，目標擴充至全書 36 章互動教學。
           </p>
         </div>
@@ -102,8 +102,8 @@ function getCompletionRate(chNumber: number, totalSections = 6) {
           class="relative flex flex-col justify-between rounded-2xl border p-4 sm:p-6 transition-all"
           :class="
             ch.status === 'available'
-              ? 'border-indigo-200 bg-white shadow-md shadow-indigo-900/5 hover:border-indigo-400 hover:shadow-lg'
-              : 'border-stone-200 bg-stone-100/60 opacity-75'
+              ? 'border-indigo-200 bg-white shadow-md shadow-indigo-900/5 hover:border-indigo-400 hover:shadow-lg dark:border-indigo-900/60 dark:bg-stone-900 dark:shadow-none dark:hover:border-indigo-500'
+              : 'border-stone-200 bg-stone-100/60 dark:border-stone-800 dark:bg-stone-900/40 opacity-75'
           "
         >
           <div>
@@ -138,24 +138,24 @@ function getCompletionRate(chNumber: number, totalSections = 6) {
               </UBadge>
             </div>
 
-            <div class="mt-3 text-xs font-medium text-slate-500">
+            <div class="mt-3 text-xs font-medium text-slate-500 dark:text-stone-400">
               {{ ch.part }}
             </div>
-            <h3 class="mt-1 text-lg font-bold text-slate-900">
+            <h3 class="mt-1 text-lg font-bold text-slate-900 dark:text-stone-100">
               {{ ch.titleZh }}
             </h3>
-            <div class="text-xs font-medium text-slate-500">
+            <div class="text-xs font-medium text-slate-500 dark:text-stone-400">
               {{ ch.titleEn }}
             </div>
-            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-stone-300">
               {{ ch.description }}
             </p>
           </div>
 
-          <div class="mt-6 pt-4 border-t border-stone-100">
+          <div class="mt-6 pt-4 border-t border-stone-100 dark:border-stone-800">
             <template v-if="ch.status === 'available'">
               <div
-                class="mb-3 flex items-center justify-between text-xs text-slate-500"
+                class="mb-3 flex items-center justify-between text-xs text-slate-500 dark:text-stone-400"
               >
                 <span class="inline-flex items-center gap-1">
                   <UIcon name="i-lucide-clock" class="h-3.5 w-3.5" /> 約
@@ -176,7 +176,7 @@ function getCompletionRate(chNumber: number, totalSections = 6) {
                 class="mb-4"
               >
                 <div
-                  class="flex justify-between text-xs font-medium text-indigo-700 mb-1"
+                  class="flex justify-between text-xs font-medium text-indigo-700 dark:text-indigo-400 mb-1"
                 >
                   <span>本機學習進度</span>
                   <span
@@ -211,7 +211,7 @@ function getCompletionRate(chNumber: number, totalSections = 6) {
               </UButton>
             </template>
             <template v-else>
-              <div class="text-center text-xs font-medium text-slate-400 py-2">
+              <div class="text-center text-xs font-medium text-slate-400 dark:text-stone-500 py-2">
                 待後續章節轉換開放
               </div>
             </template>

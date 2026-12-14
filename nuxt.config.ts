@@ -12,7 +12,7 @@ export default defineNuxtConfig({
   modules: ['@nuxt/ui'],
   css: ['~/assets/css/main.css'],
   colorMode: {
-    preference: 'light',
+    preference: 'system',
     fallback: 'light'
   },
   icon: {

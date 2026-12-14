@@ -87,7 +87,7 @@ onKeyStroke('k', (e) => {
     <template #body>
       <!-- Search and Scope Filters -->
       <div
-        class="sticky -top-4 sm:-top-6 z-10 -mx-4 sm:-mx-6 mb-5 border-b border-stone-800 bg-stone-900/95 px-4 py-3 sm:px-6 backdrop-blur"
+        class="sticky -top-4 sm:-top-6 z-10 -mx-4 sm:-mx-6 mb-5 border-b border-stone-200 bg-white/95 dark:border-stone-800 dark:bg-stone-900/95 px-4 py-3 sm:px-6 backdrop-blur"
       >
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <UInput
@@ -129,13 +129,13 @@ onKeyStroke('k', (e) => {
       <!-- Empty State -->
       <div
         v-if="groupedParts.length === 0"
-        class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-stone-300 bg-stone-50 py-12 text-center"
+        class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-stone-300 bg-stone-50 dark:border-stone-700 dark:bg-stone-900/60 py-12 text-center"
       >
-        <UIcon name="i-lucide-search-x" class="h-10 w-10 text-slate-400" />
-        <p class="mt-3 text-sm font-semibold text-slate-700">
+        <UIcon name="i-lucide-search-x" class="h-10 w-10 text-slate-400 dark:text-stone-500" />
+        <p class="mt-3 text-sm font-semibold text-slate-700 dark:text-stone-200">
           找不到符合「{{ searchQuery }}」的章節
         </p>
-        <p class="mt-1 text-xs text-slate-500">
+        <p class="mt-1 text-xs text-slate-500 dark:text-stone-400">
           可嘗試輸入章節數字（1–36）或關鍵字（例如：彈性、GDP、貨幣）
         </p>
         <UButton
@@ -156,11 +156,11 @@ onKeyStroke('k', (e) => {
           :key="group.part"
           class="space-y-2.5"
         >
-          <div class="flex items-center justify-between gap-2 border-b border-stone-100 pb-1.5">
-            <h3 class="text-xs font-bold uppercase tracking-wide text-indigo-700">
+          <div class="flex items-center justify-between gap-2 border-b border-stone-100 dark:border-stone-800 pb-1.5">
+            <h3 class="text-xs font-bold uppercase tracking-wide text-indigo-700 dark:text-indigo-400">
               {{ group.part }}
             </h3>
-            <span class="text-[11px] font-medium text-slate-400 tabular-nums">
+            <span class="text-[11px] font-medium text-slate-400 dark:text-stone-500 tabular-nums">
               {{ group.chapters.length }} 章
             </span>
           </div>
@@ -173,8 +173,8 @@ onKeyStroke('k', (e) => {
               class="group flex items-start gap-2.5 rounded-xl border p-2.5 transition-all"
               :class="
                 currentChapterNumber === ch.number
-                  ? 'border-indigo-500 bg-indigo-50/90 ring-1 ring-indigo-500'
-                  : 'border-stone-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/40 hover:shadow-sm'
+                  ? 'border-indigo-500 bg-indigo-50/90 ring-1 ring-indigo-500 dark:bg-indigo-950/60 dark:border-indigo-400'
+                  : 'border-stone-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/40 hover:shadow-sm dark:border-stone-800 dark:bg-stone-900 dark:hover:border-indigo-700 dark:hover:bg-indigo-950/40'
               "
               @click="handleSelectChapter"
             >
@@ -183,22 +183,22 @@ onKeyStroke('k', (e) => {
                 :class="
                   currentChapterNumber === ch.number
                     ? 'bg-indigo-600 text-white'
-                    : 'bg-indigo-50 text-indigo-700 group-hover:bg-indigo-600 group-hover:text-white'
+                    : 'bg-indigo-50 text-indigo-700 group-hover:bg-indigo-600 group-hover:text-white dark:bg-indigo-950/70 dark:text-indigo-300'
                 "
               >
                 Ch {{ ch.number }}
               </span>
               <div class="min-w-0 flex-1">
-                <div class="truncate text-sm font-semibold text-slate-900">
+                <div class="truncate text-sm font-semibold text-slate-900 dark:text-stone-100">
                   {{ ch.titleZh }}
                 </div>
-                <div class="truncate text-[11px] text-slate-500">
+                <div class="truncate text-[11px] text-slate-500 dark:text-stone-400">
                   {{ ch.titleEn }}
                 </div>
               </div>
               <UIcon
                 name="i-lucide-chevron-right"
-                class="mt-1 h-4 w-4 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-indigo-500"
+                class="mt-1 h-4 w-4 shrink-0 text-slate-300 dark:text-stone-600 transition-transform group-hover:translate-x-0.5 group-hover:text-indigo-500 dark:group-hover:text-indigo-400"
               />
             </NuxtLink>
           </div>
@@ -207,15 +207,15 @@ onKeyStroke('k', (e) => {
     </template>
 
     <template #footer>
-      <div class="flex w-full items-center justify-between text-xs text-slate-500">
+      <div class="flex w-full items-center justify-between text-xs text-slate-500 dark:text-stone-400">
         <span>
-          顯示 <strong class="text-slate-800 tabular-nums">{{ filteredChapters.length }}</strong> / {{ CHAPTERS.length }} 章
+          顯示 <strong class="text-slate-800 dark:text-stone-200 tabular-nums">{{ filteredChapters.length }}</strong> / {{ CHAPTERS.length }} 章
         </span>
         <span class="hidden sm:inline-flex items-center gap-1">
           快捷鍵：
-          <kbd class="rounded border border-stone-300 bg-stone-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-700">Ctrl</kbd>
+          <kbd class="rounded border border-stone-300 bg-stone-100 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 px-1.5 py-0.5 font-mono text-[10px] text-slate-700">Ctrl</kbd>
           +
-          <kbd class="rounded border border-stone-300 bg-stone-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-700">K</kbd>
+          <kbd class="rounded border border-stone-300 bg-stone-100 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 px-1.5 py-0.5 font-mono text-[10px] text-slate-700">K</kbd>
         </span>
       </div>
     </template>
