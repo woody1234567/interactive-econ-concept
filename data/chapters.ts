@@ -299,5 +299,65 @@ export const CHAPTERS: ChapterMeta[] = [
     status: 'available',
     estimatedMinutes: 45,
     interactiveCount: 7
+  },
+  {
+    number: 30,
+    part: 'Part X: 長期的貨幣與物價 (Money and Prices in the Long Run)',
+    titleZh: '貨幣成長與通貨膨脹',
+    titleEn: 'Money Growth and Inflation',
+    description: '透過 5 美分冰淇淋複利與跨國通膨光譜、雙縱軸貨幣市場均衡與直升機撒錢、古典二分法與貨幣中立分類挑戰、披薩流通速度與數量方程式、四國惡性通膨與通膨稅、費雪效果、預期通膨代價、稅制指數化扭曲及《綠野仙蹤》銀本位解碼，全面掌握貨幣成長與通貨膨脹。',
+    status: 'available',
+    estimatedMinutes: 50,
+    interactiveCount: 10
+  },
+  {
+    number: 31,
+    part: 'Part XI: 開放經濟的總體經濟學 (The Macroeconomics of Open Economies)',
+    titleZh: '開放經濟體總體經濟學：基本概念',
+    titleEn: 'Open-Economy Macroeconomics: Basic Concepts',
+    description: '透過商品貿易與服務業新出口、NCO = NX 四路徑追蹤、儲蓄投資與三大貿易逆差歷史診斷、名目與實質匯率比價天平、購買力平價與德國惡性通膨實證，以及 12 國大麥克指數分析，全面掌握開放經濟體核心概念。',
+    status: 'available',
+    estimatedMinutes: 45,
+    interactiveCount: 7
+  },
+  {
+    number: 32,
+    part: 'Part XI: 開放經濟的總體經濟學 (The Macroeconomics of Open Economies)',
+    titleZh: '開放經濟的總體經濟理論',
+    titleEn: 'A Macroeconomic Theory of the Open Economy',
+    description: '透過可貸資金與外匯雙市場基礎、PPP 水平需求特例、三圖連動同時均衡沙盒、政府預算赤字與雙赤字五步驟推演、進口配額與出口補貼悖論及資本外逃與強勢貨幣思辨，全面掌握開放經濟總體模型。',
+    status: 'available',
+    estimatedMinutes: 40,
+    interactiveCount: 6
+  },
+  {
+    number: 33,
+    part: 'Part XII: 短期經濟波動 (Short-Run Economic Fluctuations)',
+    titleZh: '總合需求與總合供給',
+    titleEn: 'Aggregate Demand and Aggregate Supply',
+    description: '透過三合一景氣波動時間軸與投資放大器、貨幣面紗長短期對比、AD 負斜率三大傳導鏈與移動實驗室、垂直 LRAS 與跨十年成長通膨、SRAS 三大理論與預期物價沙盒，以及大蕭條／金融海嘯與停滯性通膨政策兩難模擬，全面掌握 AD-AS 模型。',
+    status: 'available',
+    estimatedMinutes: 50,
+    interactiveCount: 8
+  },
+  {
+    number: 34,
+    part: 'Part XII: 短期經濟波動 (Short-Run Economic Fluctuations)',
+    titleZh: '貨幣與財政政策對總合需求的影響',
+    titleEn: 'The Influence of Monetary and Fiscal Policy on Aggregate Demand',
+    description: '透過流動性偏好貨幣市場均衡、物價與貨幣供給雙圖連動、利率目標與零利率下限實驗室、航太採購支出乘數瀑布、排擠效果與減稅比較，以及政策時間落差與自動穩定器模擬，全面掌握短期總體需求調控。',
+    status: 'available',
+    estimatedMinutes: 45,
+    interactiveCount: 7
+  },
+  {
+    number: 35,
+    part: 'Part XII: 短期經濟波動 (Short-Run Economic Fluctuations)',
+    titleZh: '通貨膨脹與失業之間的短期權衡',
+    titleEn: 'The Short-Run Trade-off between Inflation and Unemployment',
+    description: '透過痛苦指數與 AD-AS 菲利浦曲線雙圖連動、長期垂直曲線與自然失業率政策、預期通膨移位模擬、石油供給衝擊與停滯性通膨兩難、犧牲比率與央行公信力，以及 1961–2012 五大歷史軌跡巡禮，全面掌握通膨與失業的短期與長期關係。',
+    status: 'available',
+    estimatedMinutes: 45,
+    interactiveCount: 7
   }
 ]
