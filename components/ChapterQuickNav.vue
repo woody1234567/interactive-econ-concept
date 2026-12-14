@@ -87,7 +87,7 @@ onKeyStroke('k', (e) => {
     <template #body>
       <!-- Search and Scope Filters -->
       <div
-        class="sticky -top-4 sm:-top-6 z-10 -mx-4 sm:-mx-6 mb-5 border-b border-stone-200 bg-white/95 px-4 py-3 sm:px-6 backdrop-blur"
+        class="sticky -top-4 sm:-top-6 z-10 -mx-4 sm:-mx-6 mb-5 border-b border-stone-800 bg-stone-900/95 px-4 py-3 sm:px-6 backdrop-blur"
       >
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <UInput
