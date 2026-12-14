@@ -359,5 +359,15 @@ export const CHAPTERS: ChapterMeta[] = [
     status: 'available',
     estimatedMinutes: 45,
     interactiveCount: 7
+  },
+  {
+    number: 36,
+    part: 'Part XIII: 結語與總體思辨 (Final Thoughts)',
+    titleZh: '總體經濟政策的六大辯論',
+    titleEn: 'Six Debates over Macroeconomic Policy',
+    description: '透過政策時滯景氣波形、支出與減稅乘數及 AD-AS 移位、時間不一致性菲利浦曲線賽局、反通膨犧牲率與負實質利率、20 年國債永續性與跨世代重分配、45 年複利稅負侵蝕與國民儲蓄拔河，全面思辨六大總體政策爭議。',
+    status: 'available',
+    estimatedMinutes: 45,
+    interactiveCount: 7
   }
 ]
