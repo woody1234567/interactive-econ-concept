@@ -1,19 +1,15 @@
 <script setup lang="ts">
+import type {
+  AssessmentFlashcardInput,
+  AssessmentProblemInput,
+  AssessmentQuizQuestionInput
+} from '~/utils/assessment'
+
 const emit = defineEmits<{
   (e: 'complete'): void
 }>()
 
-const { progress, saveQuizAnswer } = useLearningProgress('ch08')
-
-interface Flashcard {
-  id: string
-  termEn: string
-  termZh: string
-  definition: string
-  example: string
-}
-
-const flashcards: Flashcard[] = [
+const flashcards: AssessmentFlashcardInput[] = [
   {
     id: 'deadweight-loss',
     termEn: 'Deadweight Loss (DWL)',
@@ -65,21 +61,7 @@ const flashcards: Flashcard[] = [
   }
 ]
 
-const flippedCards = ref<Record<string, boolean>>({})
-function toggleCard(id: string) {
-  flippedCards.value[id] = !flippedCards.value[id]
-  emit('complete')
-}
-
-interface QuizQuestion {
-  id: string
-  question: string
-  options: Array<{ id: string; text: string }>
-  correctId: string
-  explanation: string
-}
-
-const quizQuestions: QuizQuestion[] = [
+const quizQuestions: AssessmentQuizQuestionInput[] = [
   {
     id: 'q1',
     question: '1. 對一項商品課稅會產生「無謂損失（Deadweight Loss）」，其條件為何？',
@@ -154,29 +136,7 @@ const quizQuestions: QuizQuestion[] = [
   }
 ]
 
-const selectedAnswers = ref<Record<string, string>>({})
-
-onMounted(() => {
-  for (const q of quizQuestions) {
-    const saved = progress.value.quizAnswers[q.id]
-    if (saved) {
-      selectedAnswers.value[q.id] = saved
-    }
-  }
-})
-
-function chooseOption(q: QuizQuestion, optId: string) {
-  selectedAnswers.value[q.id] = optId
-  const nextCorrect = quizQuestions.filter(item => selectedAnswers.value[item.id] === item.correctId).length
-  saveQuizAnswer(q.id, optId, nextCorrect)
-  emit('complete')
-}
-
-const correctCount = computed(() =>
-  quizQuestions.filter(q => selectedAnswers.value[q.id] === q.correctId).length
-)
-
-const problems = [
+const problems: AssessmentProblemInput[] = [
   {
     label: '題目 1｜小鎮旅館客房稅：$10 與 $20 的稅收與無謂損失倍數實算',
     content: '【情境】小鎮旅館原本每晚 $100、每日出租 1,000 間房。市長先課徵每房 $10 旅館稅，房價漲至 $108、出租量降至 900 間；隨後市長把稅額加倍至 $20，房價漲至 $116、出租量降至 800 間。\n\n【解答步驟】\n1. 稅額 $10 時：\n   • 稅收 = $10 × 900 = $9,000。\n   • 無謂損失 = ½ × 稅額 × 數量減少量 = ½ × $10 × (1,000 − 900) = $500。\n2. 稅額加倍至 $20 時：\n   • 稅收 = $20 × 800 = $16,000（不到原本 $9,000 的兩倍，因為出租房數進一步減少）。\n   • 無謂損失 = ½ × $20 × (1,000 − 800) = $2,000（為原本 $500 的 4 倍，遠超過兩倍，完整驗證無謂損失隨稅額平方成長的規律）。'
@@ -205,131 +165,11 @@ const problems = [
 </script>
 
 <template>
-  <section
-    id="sec-assessment"
-    class="scroll-mt-24 rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-8"
-  >
-    <!-- Header -->
-    <div>
-      <div class="flex items-center gap-2 mb-1">
-        <UBadge color="success" variant="subtle" size="sm">學習檢核 · 觀念鞏固與實戰</UBadge>
-      </div>
-      <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
-        核心字卡、隨堂測驗與應用習題
-      </h2>
-      <p class="mt-1 text-sm text-slate-600 dark:text-stone-400">
-        翻轉字卡複習關鍵名詞，完成 6 題即時回饋測驗，並挑戰 6 題真實情境應用題。
-      </p>
-    </div>
-
-    <!-- Part 1: Key Concepts Flashcards -->
-    <div class="space-y-3">
-      <div class="flex items-center gap-2">
-        <UIcon name="i-lucide-layers" class="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-        <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">核心概念字卡（點擊翻面）</h3>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
-        <button
-          v-for="card in flashcards"
-          :key="card.id"
-          type="button"
-          class="text-left rounded-xl border p-4 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-400"
-          :class="flippedCards[card.id]
-            ? 'border-indigo-300 dark:border-indigo-700 bg-indigo-50/60 dark:bg-indigo-950/40 shadow-sm'
-            : 'border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 hover:border-indigo-200 dark:hover:border-indigo-800/70 hover:bg-white dark:hover:bg-stone-900'"
-          @click="toggleCard(card.id)"
-        >
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="text-sm font-bold text-slate-900 dark:text-stone-100">{{ card.termZh }}</div>
-              <div class="text-xs font-medium text-indigo-600 dark:text-indigo-400">{{ card.termEn }}</div>
-            </div>
-            <UBadge size="xs" :color="flippedCards[card.id] ? 'primary' : 'neutral'" variant="soft">
-              {{ flippedCards[card.id] ? '定義' : '翻開' }}
-            </UBadge>
-          </div>
-
-          <div v-if="flippedCards[card.id]" class="mt-3 pt-3 border-t border-indigo-200/70 dark:border-indigo-800/60 space-y-2 text-xs leading-relaxed text-slate-700 dark:text-stone-300">
-            <p>{{ card.definition }}</p>
-            <p class="text-indigo-800/90 dark:text-indigo-300 bg-white/80 dark:bg-stone-900/80 rounded-lg p-2 border border-indigo-100 dark:border-indigo-900/60">
-              {{ card.example }}
-            </p>
-          </div>
-          <div v-else class="mt-3 text-xs text-slate-400 dark:text-stone-500">
-            點擊查看白話定義與生活案例 →
-          </div>
-        </button>
-      </div>
-    </div>
-
-    <!-- Part 2: Quick Check Multiple Choice -->
-    <div class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <UIcon name="i-lucide-circle-check" class="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-          <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">隨堂測驗（Quick Check）</h3>
-        </div>
-        <UBadge color="success" variant="subtle" size="sm">
-          已答對 {{ correctCount }} / {{ quizQuestions.length }} 題
-        </UBadge>
-      </div>
-
-      <div class="space-y-4">
-        <div
-          v-for="q in quizQuestions"
-          :key="q.id"
-          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 space-y-3"
-        >
-          <p class="text-sm font-semibold text-slate-900 dark:text-stone-100 leading-relaxed">{{ q.question }}</p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button
-              v-for="opt in q.options"
-              :key="opt.id"
-              type="button"
-              class="text-left rounded-lg border px-3 py-2.5 text-xs sm:text-sm transition-colors"
-              :class="[
-                selectedAnswers[q.id] === opt.id
-                  ? opt.id === q.correctId
-                    ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200 font-semibold'
-                    : 'border-rose-400 bg-rose-50 dark:bg-rose-950/35 text-rose-900 dark:text-rose-200 font-semibold'
-                  : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-slate-700 dark:text-stone-300 hover:border-indigo-300 dark:hover:border-indigo-700'
-              ]"
-              @click="chooseOption(q, opt.id)"
-            >
-              {{ opt.text }}
-            </button>
-          </div>
-
-          <div
-            v-if="selectedAnswers[q.id]"
-            class="rounded-lg p-3 text-xs leading-relaxed"
-            :class="selectedAnswers[q.id] === q.correctId
-              ? 'bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/70'
-              : 'bg-rose-50 dark:bg-rose-950/35 text-rose-900 dark:text-rose-200 border border-rose-200 dark:border-rose-800/70'"
-          >
-            <strong>{{ selectedAnswers[q.id] === q.correctId ? '答對了！' : '再想一下：' }}</strong>
-            {{ q.explanation }}
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Part 3: Problems and Applications -->
-    <div class="space-y-3">
-      <div class="flex items-center gap-2">
-        <UIcon name="i-lucide-book-open-check" class="w-4 h-4 text-amber-600 dark:text-amber-400" />
-        <h3 class="text-base font-bold text-slate-900 dark:text-stone-100">延伸應用習題與分步詳解</h3>
-      </div>
-
-      <UAccordion :items="problems" type="multiple">
-        <template #content="{ item }">
-          <div class="whitespace-pre-line text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300 bg-stone-50/70 dark:bg-stone-800/60 rounded-xl p-4 border border-stone-200/80 dark:border-stone-800/80 mb-2">
-            {{ item.content }}
-          </div>
-        </template>
-      </UAccordion>
-    </div>
-  </section>
+  <AssessmentSection
+    chapter-key="ch08"
+    :flashcards="flashcards"
+    :quiz-questions="quizQuestions"
+    :problems="problems"
+    @complete="emit('complete')"
+  />
 </template>

@@ -1,22 +1,16 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
 import { solveSmilingCowRobots, solveEcteniaOrchards, formatCh18Currency } from '~/utils/ch18Economy'
+import type {
+  AssessmentFlashcardInput,
+  AssessmentProblemInput,
+  AssessmentQuizQuestionInput
+} from '~/utils/assessment'
 
 const emit = defineEmits<{
   (e: 'complete'): void
 }>()
 
-const { progress, saveQuizAnswer } = useLearningProgress('ch18')
-
-interface Flashcard {
-  id: string
-  termEn: string
-  termZh: string
-  definition: string
-  example: string
-}
-
-const flashcards: Flashcard[] = [
+const flashcards: AssessmentFlashcardInput[] = [
   {
     id: 'factors-of-production',
     termEn: 'Factors of Production',
@@ -75,21 +69,7 @@ const flashcards: Flashcard[] = [
   }
 ]
 
-const flippedIds = ref<Record<string, boolean>>({})
-function toggleCard(id: string) {
-  flippedIds.value[id] = !flippedIds.value[id]
-  emit('complete')
-}
-
-interface QuizQuestion {
-  id: string
-  question: string
-  options: { id: string; text: string }[]
-  correctId: string
-  explanation: string
-}
-
-const quizQuestions: QuizQuestion[] = [
+const quizQuestions: AssessmentQuizQuestionInput[] = [
   {
     id: 'q1',
     question: '1. 在美國國民總所得中，大約有多少比例是以薪資與福利的形式支付給勞工（相對於資本與土地擁有者）？',
@@ -164,29 +144,12 @@ const quizQuestions: QuizQuestion[] = [
   }
 ]
 
-const selectedAnswers = computed(() => progress.value.quizAnswers ?? {})
-
-function selectOption(q: QuizQuestion, optionId: string) {
-  const nextAnswers = { ...selectedAnswers.value, [q.id]: optionId }
-  const nextCorrect = quizQuestions.filter(item => nextAnswers[item.id] === item.correctId).length
-  saveQuizAnswer(q.id, optionId, nextCorrect)
-  emit('complete')
-}
-
-const correctCount = computed(() =>
-  quizQuestions.filter(q => selectedAnswers.value[q.id] === q.correctId).length
-)
-
-const answeredCount = computed(() =>
-  quizQuestions.filter(q => Boolean(selectedAnswers.value[q.id])).length
-)
-
 const dairy = solveSmilingCowRobots(4, 100)
 const ecteniaBase = solveEcteniaOrchards(2, 20, 200)
 const ecteniaDoubled = solveEcteniaOrchards(4, 20, 200)
 const ecteniaHurricane = solveEcteniaOrchards(2, 10, 200)
 
-const problemItems = [
+const problemItems: AssessmentProblemInput[] = [
   {
     label: '習題 1 · 「一天一蘋果」健康法案的市場傳導',
     slot: 'p1'
@@ -211,113 +174,15 @@ const problemItems = [
 </script>
 
 <template>
-  <section id="sec-assessment" class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-sm p-4 sm:p-6 space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div class="min-w-0">
-        <div class="flex flex-wrap items-center gap-2 mb-1">
-          <UBadge color="primary" variant="subtle" size="sm">綜合評量</UBadge>
-          <UBadge color="success" variant="soft" size="sm">字卡 · 測驗 · 實戰習題</UBadge>
-        </div>
-        <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
-          核心概念字卡、隨堂測驗與應用習題
-        </h2>
-      </div>
-      <UBadge v-if="answeredCount > 0" color="success" variant="subtle" size="md" class="self-start sm:self-auto shrink-0">
-        測驗答對：{{ correctCount }} / {{ quizQuestions.length }}
-      </UBadge>
-    </div>
-
-    <!-- 1. Flashcards -->
-    <div>
-      <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100 mb-1">一、核心概念字卡（點擊翻面）</h3>
-      <p class="text-xs text-slate-500 dark:text-stone-400 mb-3">先在腦中回想定義，再點擊卡片檢視白話說明與生活實例。</p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
-        <button
-          v-for="card in flashcards"
-          :key="card.id"
-          type="button"
-          class="text-left rounded-xl border p-4 transition-all cursor-pointer min-w-0"
-          :class="flippedIds[card.id]
-            ? 'border-indigo-300 dark:border-indigo-700 bg-indigo-50/50 dark:bg-indigo-950/35 shadow-sm'
-            : 'border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-white dark:hover:bg-stone-900'"
-          @click="toggleCard(card.id)"
-        >
-          <div class="flex items-start justify-between gap-2 mb-1.5">
-            <span class="text-xs font-bold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
-              {{ flippedIds[card.id] ? '概念解析' : '點擊翻看' }}
-            </span>
-            <UIcon
-              :name="flippedIds[card.id] ? 'i-lucide-eye-off' : 'i-lucide-rotate-cw'"
-              class="w-3.5 h-3.5 text-slate-400 dark:text-stone-500 shrink-0"
-            />
-          </div>
-          <div class="text-sm font-bold text-slate-900 dark:text-stone-100">{{ card.termZh }}</div>
-          <div class="text-xs text-slate-500 dark:text-stone-400 mb-2">{{ card.termEn }}</div>
-
-          <div v-if="flippedIds[card.id]" class="space-y-1.5 pt-2 border-t border-indigo-200/70 dark:border-indigo-800/60">
-            <p class="text-xs text-slate-700 dark:text-stone-300 leading-relaxed">{{ card.definition }}</p>
-            <p class="text-xs text-indigo-700 dark:text-indigo-300 leading-relaxed">{{ card.example }}</p>
-          </div>
-        </button>
-      </div>
-    </div>
-
-    <!-- 2. Quick Check Multiple Choice -->
-    <div class="pt-4 border-t border-stone-200 dark:border-stone-800">
-      <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100 mb-1">二、隨堂檢核選擇題</h3>
-      <p class="text-xs text-slate-500 dark:text-stone-400 mb-4">點選選項立即查看解析，作答紀錄會自動儲存在瀏覽器中。</p>
-
-      <div class="space-y-4">
-        <div
-          v-for="q in quizQuestions"
-          :key="q.id"
-          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4"
-        >
-          <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-stone-100 mb-3 leading-relaxed">
-            {{ q.question }}
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button
-              v-for="opt in q.options"
-              :key="opt.id"
-              type="button"
-              class="text-left rounded-lg border px-3 py-2 text-xs sm:text-sm transition-all cursor-pointer flex items-start gap-2"
-              :class="[
-                selectedAnswers[q.id] === opt.id
-                  ? opt.id === q.correctId
-                    ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200 font-semibold'
-                    : 'border-rose-400 bg-rose-50 dark:bg-rose-950/35 text-rose-900 dark:text-rose-200 font-semibold'
-                  : selectedAnswers[q.id] && opt.id === q.correctId
-                    ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50/40 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300'
-                    : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-slate-700 dark:text-stone-300 hover:border-indigo-300 dark:hover:border-indigo-700'
-              ]"
-              @click="selectOption(q, opt.id)"
-            >
-              <span class="font-bold uppercase shrink-0">{{ opt.id }}.</span>
-              <span>{{ opt.text }}</span>
-            </button>
-          </div>
-
-          <UAlert
-            v-if="selectedAnswers[q.id]"
-            class="mt-3"
-            :color="selectedAnswers[q.id] === q.correctId ? 'success' : 'error'"
-            variant="soft"
-            :icon="selectedAnswers[q.id] === q.correctId ? 'i-lucide-check-circle-2' : 'i-lucide-x-circle'"
-            :title="selectedAnswers[q.id] === q.correctId ? '答對了！' : `再想一下（正確答案為 ${q.correctId.toUpperCase()}）`"
-            :description="q.explanation"
-          />
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. Problems and Applications -->
-    <div class="pt-4 border-t border-stone-200 dark:border-stone-800">
-      <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-stone-100 mb-1">三、實戰應用習題（點擊展開逐步詳解）</h3>
-      <p class="text-xs text-slate-500 dark:text-stone-400 mb-3">所有題目皆完整列出數據與條件，建議先自行推演再核對解答。</p>
-
-      <UAccordion :items="problemItems" type="multiple">
-        <template #p1>
+  <AssessmentSection
+    chapter-key="ch18"
+    :flashcards="flashcards"
+    :quiz-questions="quizQuestions"
+    :problems="problemItems"
+    problems-hint="所有題目皆完整列出數據與條件，建議先自行推演再核對解答。"
+    @complete="emit('complete')"
+  >
+    <template #p1>
           <div class="p-3 text-xs sm:text-sm text-slate-700 dark:text-stone-300 space-y-2 leading-relaxed">
             <p class="font-medium text-slate-900 dark:text-stone-100">
               題目：假設政府為降低醫療支出，通過一項「每天吃一顆蘋果」的強制法案。這對 (a) 蘋果的需求與均衡價格、(b) 採果工的 MPL 與 VMPL、(c) 採果工的勞動需求與均衡工資各有何影響？
@@ -417,8 +282,6 @@ const problemItems = [
               <li><strong>最低工資族群的衝擊</strong>：若現金工資已被法定最低工資卡住而無法往下調整，雇主無法透過降低現金工資來分攤 $3 福利成本，只能減少僱用，導致低技術勞工的<strong>失業人數增加</strong>。</li>
             </ol>
           </div>
-        </template>
-      </UAccordion>
-    </div>
-  </section>
+      </template>
+  </AssessmentSection>
 </template>

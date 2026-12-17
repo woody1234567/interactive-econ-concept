@@ -1,21 +1,15 @@
 <script setup lang="ts">
-import { Award, CheckCircle2, ChevronDown, ChevronUp, Layers, RotateCcw, XCircle } from 'lucide-vue-next'
+import type {
+  AssessmentFlashcardInput,
+  AssessmentProblemInput,
+  AssessmentQuizQuestionInput
+} from '~/utils/assessment'
 
 const emit = defineEmits<{
   (e: 'complete'): void
 }>()
 
-const { progress, saveQuizAnswer } = useLearningProgress('ch03')
-
-// 1. Key Concepts Flashcards
-interface Flashcard {
-  id: string
-  termEn: string
-  termZh: string
-  definition: string
-}
-
-const flashcards: Flashcard[] = [
+const flashcards: AssessmentFlashcardInput[] = [
   {
     id: 'abs',
     termEn: 'Absolute Advantage',
@@ -48,21 +42,7 @@ const flashcards: Flashcard[] = [
   }
 ]
 
-const flippedCards = ref<Record<string, boolean>>({})
-function toggleCard(id: string) {
-  flippedCards.value[id] = !flippedCards.value[id]
-}
-
-// 2. Quick Check Multiple Choice (pp. 59-60)
-interface QuizQuestion {
-  id: string
-  question: string
-  options: Array<{ id: string; text: string }>
-  correctId: string
-  explanation: string
-}
-
-const quizQuestions: QuizQuestion[] = [
+const quizQuestions: AssessmentQuizQuestionInput[] = [
   {
     id: 'q1',
     question: '1. 在 1 小時內，David 可以洗 2 輛車或割 1 塊草坪；Ron 可以洗 3 輛車或割 1 塊草坪。誰在洗車上有絕對利益？誰在割草上有絕對利益？',
@@ -137,35 +117,7 @@ const quizQuestions: QuizQuestion[] = [
   }
 ]
 
-const selectedAnswers = computed(() => progress.value.quizAnswers)
-
-const answeredCount = computed(() => Object.keys(selectedAnswers.value).length)
-const correctCount = computed(() =>
-  quizQuestions.reduce((acc, q) => acc + (selectedAnswers.value[q.id] === q.correctId ? 1 : 0), 0)
-)
-
-function chooseOption(qId: string, optionId: string) {
-  const nextAnswers = { ...selectedAnswers.value, [qId]: optionId }
-  const nextCorrect = quizQuestions.reduce(
-    (acc, q) => acc + (nextAnswers[q.id] === q.correctId ? 1 : 0),
-    0
-  )
-  saveQuizAnswer(qId, optionId, nextCorrect)
-  if (Object.keys(nextAnswers).length === quizQuestions.length) {
-    emit('complete')
-  }
-}
-
-// 3. Selected Problems & Applications (pp. 60-61)
-interface ProblemItem {
-  id: string
-  number: number
-  title: string
-  prompt: string
-  solution: string[]
-}
-
-const problems: ProblemItem[] = [
+const problems: AssessmentProblemInput[] = [
   {
     id: 'p1',
     number: 1,
@@ -213,173 +165,14 @@ const problems: ProblemItem[] = [
     ]
   }
 ]
-
-const openProblems = ref<Record<string, boolean>>({ p1: false })
-function toggleProblem(id: string) {
-  openProblems.value[id] = !openProblems.value[id]
-}
 </script>
 
 <template>
-  <section id="sec-assessment" class="scroll-mt-24 space-y-8">
-    <!-- Part A: Key Concepts Flashcards -->
-    <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 shadow-sm sm:p-6 lg:p-8">
-      <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-        <Layers class="h-4 w-4" />
-        <span>Key Concepts · 核心名詞互動字卡（點擊翻面）</span>
-      </div>
-      <h2 class="mt-1 text-2xl font-bold text-slate-900 dark:text-stone-100">
-        本章 5 大核心經濟學名詞
-      </h2>
-
-      <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <button
-          v-for="card in flashcards"
-          :key="card.id"
-          type="button"
-          class="group relative flex min-h-[140px] flex-col justify-between rounded-xl border p-4 text-left transition-all"
-          :class="
-            flippedCards[card.id]
-              ? 'border-indigo-400 bg-indigo-50/70 dark:bg-indigo-950/40'
-              : 'border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-white dark:hover:bg-stone-900'
-          "
-          @click="toggleCard(card.id)"
-        >
-          <div class="flex w-full items-center justify-between text-[11px] font-mono text-slate-400 dark:text-stone-500">
-            <span class="font-sans">核心名詞</span>
-            <span class="text-indigo-600 dark:text-indigo-400 font-sans font-semibold">
-              {{ flippedCards[card.id] ? '點擊看名詞' : '點擊看定義' }}
-            </span>
-          </div>
-
-          <div v-if="!flippedCards[card.id]" class="my-auto py-2">
-            <div class="text-lg font-bold text-slate-900 dark:text-stone-100">{{ card.termZh }}</div>
-            <div class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">{{ card.termEn }}</div>
-          </div>
-
-          <div v-else class="my-auto py-2 text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-stone-200">
-            <div class="font-bold text-indigo-900 dark:text-indigo-200 mb-1">{{ card.termZh }} ({{ card.termEn }})</div>
-            {{ card.definition }}
-          </div>
-        </button>
-      </div>
-    </div>
-
-    <!-- Part B: Quick Check Multiple Choice -->
-    <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 shadow-sm sm:p-6 lg:p-8">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-            <Award class="h-4 w-4" />
-            <span>隨堂測驗 · 觀念選擇題</span>
-          </div>
-          <h2 class="mt-1 text-2xl font-bold text-slate-900 dark:text-stone-100">
-            即時隨堂測驗（共 6 題）
-          </h2>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <div class="rounded-xl bg-indigo-50 dark:bg-indigo-950/40 px-3.5 py-2 text-xs font-bold text-indigo-800 dark:text-indigo-300">
-            目前得分：{{ correctCount }} / {{ quizQuestions.length }}（已作答 {{ answeredCount }} 題）
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-6 space-y-5">
-        <div
-          v-for="q in quizQuestions"
-          :key="q.id"
-          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 sm:p-5"
-        >
-          <p class="text-sm font-bold text-slate-900 dark:text-stone-100 leading-relaxed">{{ q.question }}</p>
-
-          <div class="mt-3 grid gap-2">
-            <button
-              v-for="opt in q.options"
-              :key="opt.id"
-              type="button"
-              class="flex items-center justify-between rounded-lg border px-3.5 py-2.5 text-left text-xs sm:text-sm transition-all"
-              :class="
-                selectedAnswers[q.id] === opt.id
-                  ? opt.id === q.correctId
-                    ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/35 font-semibold text-emerald-900 dark:text-emerald-200'
-                    : 'border-rose-400 bg-rose-50 dark:bg-rose-950/35 font-semibold text-rose-900 dark:text-rose-200'
-                  : selectedAnswers[q.id] && opt.id === q.correctId
-                    ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50/50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300'
-                    : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-slate-700 dark:text-stone-300 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-indigo-50/30 dark:hover:bg-indigo-950/30'
-              "
-              @click="chooseOption(q.id, opt.id)"
-            >
-              <span>{{ opt.text }}</span>
-              <CheckCircle2
-                v-if="selectedAnswers[q.id] && opt.id === q.correctId"
-                class="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
-              />
-              <XCircle
-                v-else-if="selectedAnswers[q.id] === opt.id && opt.id !== q.correctId"
-                class="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400"
-              />
-            </button>
-          </div>
-
-          <div
-            v-if="selectedAnswers[q.id]"
-            class="mt-3 rounded-lg bg-white dark:bg-stone-900 p-3 text-xs leading-relaxed text-slate-700 dark:text-stone-300 border border-stone-200 dark:border-stone-800"
-          >
-            <strong :class="selectedAnswers[q.id] === q.correctId ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'">
-              {{ selectedAnswers[q.id] === q.correctId ? '答對了！' : '再想想看：' }}
-            </strong>
-            {{ q.explanation }}
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Part C: Problems and Applications -->
-    <div class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 shadow-sm sm:p-6 lg:p-8">
-      <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-        進階練習 · 計算與應用題
-      </div>
-      <h2 class="mt-1 text-2xl font-bold text-slate-900 dark:text-stone-100">
-        精選習題與應用解析
-      </h2>
-      <p class="mt-1 text-sm text-slate-600 dark:text-stone-400">
-        先試著自己動筆算算看，再展開步驟解析核對答案！
-      </p>
-
-      <div class="mt-5 space-y-3">
-        <div
-          v-for="prob in problems"
-          :key="prob.id"
-          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 overflow-hidden"
-        >
-          <button
-            type="button"
-            class="flex w-full items-center justify-between px-4 py-3.5 text-left hover:bg-stone-100/60 dark:hover:bg-stone-800/60 transition-colors"
-            @click="toggleProblem(prob.id)"
-          >
-            <div class="flex items-center gap-2.5">
-              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-indigo-100 dark:bg-indigo-950/60 text-xs font-bold text-indigo-700 dark:text-indigo-300">
-                Q{{ prob.number }}
-              </span>
-              <span class="text-sm font-bold text-slate-900 dark:text-stone-100">{{ prob.title }}</span>
-            </div>
-            <ChevronUp v-if="openProblems[prob.id]" class="h-4 w-4 text-slate-500 dark:text-stone-400" />
-            <ChevronDown v-else class="h-4 w-4 text-slate-500 dark:text-stone-400" />
-          </button>
-
-          <div class="px-4 pb-4 text-xs sm:text-sm text-slate-700 dark:text-stone-300">
-            <p class="leading-relaxed">{{ prob.prompt }}</p>
-            <div
-              v-if="openProblems[prob.id]"
-              class="mt-3 rounded-lg border border-indigo-100 dark:border-indigo-900/60 bg-white dark:bg-stone-900 p-3.5 space-y-1.5 text-xs leading-relaxed text-slate-700 dark:text-stone-300"
-            >
-              <div class="font-bold text-indigo-700 dark:text-indigo-300 mb-1">解題步驟：</div>
-              <p v-for="(step, idx) in prob.solution" :key="idx">• {{ step }}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <AssessmentSection
+    chapter-key="ch03"
+    :flashcards="flashcards"
+    :quiz-questions="quizQuestions"
+    :problems="problems"
+    @complete="emit('complete')"
+  />
 </template>

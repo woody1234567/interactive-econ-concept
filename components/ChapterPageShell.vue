@@ -62,38 +62,13 @@ function handleReset() {
           </UButton>
 
           <template #body>
-            <nav class="space-y-1">
-              <div
-                v-for="sec in sections"
-                :key="sec.id"
-                class="flex items-center justify-between rounded-lg px-2.5 py-2.5 text-sm font-medium text-slate-700 hover:bg-indigo-50/70 hover:text-indigo-700 dark:text-stone-300 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-300 transition-colors"
-              >
-                <a
-                  :href="`#${sec.id}`"
-                  class="flex-1 truncate pr-2 py-0.5"
-                  @click="mobileNavOpen = false"
-                >
-                  {{ sec.label }}
-                </a>
-                <button
-                  type="button"
-                  class="p-1.5 -mr-1.5"
-                  :aria-label="isSectionComplete(sec.id) ? '標記為未完成' : '標記為已完成'"
-                  @click="toggleSectionComplete(sec.id)"
-                >
-                  <UIcon
-                    v-if="isSectionComplete(sec.id)"
-                    name="i-lucide-check-circle-2"
-                    class="h-5 w-5 text-emerald-500"
-                  />
-                  <UIcon
-                    v-else
-                    name="i-lucide-circle"
-                    class="h-5 w-5 text-slate-300 hover:text-indigo-400 dark:text-stone-600 dark:hover:text-indigo-400"
-                  />
-                </button>
-              </div>
-            </nav>
+            <ChapterSectionNavList
+              :sections="sections"
+              :is-section-complete="isSectionComplete"
+              variant="mobile"
+              @navigate="mobileNavOpen = false"
+              @toggle="toggleSectionComplete"
+            />
           </template>
         </USlideover>
 
@@ -184,35 +159,12 @@ function handleReset() {
             <div class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-stone-500 px-2 mb-2">
               章節導覽
             </div>
-            <nav class="space-y-1">
-              <div
-                v-for="sec in sections"
-                :key="sec.id"
-                class="flex items-center justify-between rounded-lg px-2 py-2 text-xs font-medium text-slate-700 hover:bg-indigo-50/70 hover:text-indigo-700 dark:text-stone-300 dark:hover:bg-indigo-950/50 dark:hover:text-indigo-300 transition-colors"
-              >
-                <a :href="`#${sec.id}`" class="flex-1 truncate pr-2">
-                  {{ sec.label }}
-                </a>
-                <UTooltip :text="isSectionComplete(sec.id) ? '標記為未完成' : '標記為已完成'">
-                  <button
-                    type="button"
-                    class="cursor-pointer flex items-center"
-                    @click="toggleSectionComplete(sec.id)"
-                  >
-                    <UIcon
-                      v-if="isSectionComplete(sec.id)"
-                      name="i-lucide-check-circle-2"
-                      class="h-4 w-4 text-emerald-500"
-                    />
-                    <UIcon
-                      v-else
-                      name="i-lucide-circle"
-                      class="h-4 w-4 text-slate-300 hover:text-indigo-400 dark:text-stone-600 dark:hover:text-indigo-400"
-                    />
-                  </button>
-                </UTooltip>
-              </div>
-            </nav>
+            <ChapterSectionNavList
+              :sections="sections"
+              :is-section-complete="isSectionComplete"
+              variant="desktop"
+              @toggle="toggleSectionComplete"
+            />
           </div>
         </aside>
 

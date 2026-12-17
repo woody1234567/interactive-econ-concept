@@ -1,28 +1,15 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import type {
+  AssessmentFlashcardInput,
+  AssessmentProblemInput,
+  AssessmentQuizQuestionInput
+} from '~/utils/assessment'
 
 const emit = defineEmits<{
   (e: 'complete'): void
 }>()
 
-const { progress, saveQuizAnswer } = useLearningProgress('ch26')
-
-const activeTab = ref('flashcards')
-const tabItems = [
-  { label: '核心概念字卡 (13)', value: 'flashcards', icon: 'i-lucide-layers' },
-  { label: '隨堂選擇題 (6)', value: 'quiz', icon: 'i-lucide-check-square' },
-  { label: '實戰應用習題 (5)', value: 'problems', icon: 'i-lucide-book-open' }
-]
-
-interface Flashcard {
-  id: string
-  termEn: string
-  termZh: string
-  definition: string
-  example: string
-}
-
-const flashcards: Flashcard[] = [
+const flashcards: AssessmentFlashcardInput[] = [
   {
     id: 'financial-system',
     termEn: 'Financial System',
@@ -116,21 +103,7 @@ const flashcards: Flashcard[] = [
   }
 ]
 
-const flippedIds = ref<Record<string, boolean>>({})
-function toggleCard(id: string) {
-  flippedIds.value[id] = !flippedIds.value[id]
-  emit('complete')
-}
-
-interface QuizQuestion {
-  id: string
-  question: string
-  options: { id: string; text: string }[]
-  correctId: string
-  explanation: string
-}
-
-const quizQuestions: QuizQuestion[] = [
+const quizQuestions: AssessmentQuizQuestionInput[] = [
   {
     id: 'ch26-q1',
     question: '1. 妮娜想創業經營冰淇淋餐車但資金不足。她向朋友麥克斯借了 $5,000 並承諾支付 7% 年利息；另向朋友大衛募得 $10,000，承諾分給他三分之一的未來利潤。下列哪項描述最正確？',
@@ -205,20 +178,7 @@ const quizQuestions: QuizQuestion[] = [
   }
 ]
 
-const selectedAnswers = computed(() => progress.value.quizAnswers)
-const answeredCount = computed(() => Object.keys(selectedAnswers.value).length)
-const correctCount = computed(
-  () => quizQuestions.filter((q) => selectedAnswers.value[q.id] === q.correctId).length
-)
-
-function pickAnswer(qId: string, optionId: string) {
-  const nextAnswers = { ...selectedAnswers.value, [qId]: optionId }
-  const nextCorrect = quizQuestions.filter((q) => nextAnswers[q.id] === q.correctId).length
-  saveQuizAnswer(qId, optionId, nextCorrect)
-  emit('complete')
-}
-
-const applicationProblems = [
+const problems: AssessmentProblemInput[] = [
   {
     label: '習題 1：四組債券比較，哪一張債券通常會支付較高的利率？',
     icon: 'i-lucide-file-text',
@@ -253,145 +213,11 @@ const applicationProblems = [
 </script>
 
 <template>
-  <section
-    id="sec-assessment"
-    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm"
-  >
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div>
-        <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-          自我檢核 · 綜合複習與實戰演練
-        </div>
-        <h2 class="mt-1 text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
-          核心字卡、隨堂測驗與應用習題
-        </h2>
-      </div>
-      <UBadge color="primary" variant="soft" size="md">
-        測驗得分：{{ correctCount }} / {{ quizQuestions.length }}
-      </UBadge>
-    </div>
-
-    <div class="mt-4">
-      <UTabs v-model="activeTab" :items="tabItems" color="primary" variant="pill">
-        <template #content="{ item }">
-          <!-- FLASHCARDS -->
-          <div v-if="item.value === 'flashcards'" class="mt-4">
-            <p class="text-xs text-slate-500 dark:text-stone-400 mb-3">
-              點擊任一張卡片即可翻面檢視白話定義與生活實例。
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
-              <button
-                v-for="card in flashcards"
-                :key="card.id"
-                type="button"
-                class="text-left rounded-xl border p-4 transition-all cursor-pointer min-h-[135px] flex flex-col justify-between"
-                :class="
-                  flippedIds[card.id]
-                    ? 'border-indigo-300 dark:border-indigo-700 bg-indigo-50/50 dark:bg-indigo-950/35 shadow-sm'
-                    : 'border-stone-200 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-800/50 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-white dark:hover:bg-stone-900'
-                "
-                @click="toggleCard(card.id)"
-              >
-                <div v-if="!flippedIds[card.id]" class="space-y-1.5">
-                  <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                    {{ card.termEn }}
-                  </div>
-                  <div class="text-base font-extrabold text-slate-900 dark:text-stone-100">
-                    {{ card.termZh }}
-                  </div>
-                  <div class="pt-3 text-[11px] text-slate-400 dark:text-stone-500 flex items-center gap-1">
-                    <UIcon name="i-lucide-rotate-cw" class="h-3.5 w-3.5" />
-                    點擊翻面查看定義
-                  </div>
-                </div>
-                <div v-else class="space-y-2">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-bold text-indigo-800 dark:text-indigo-300">{{ card.termZh }}</span>
-                    <UIcon name="i-lucide-check-circle-2" class="h-4 w-4 text-emerald-500 shrink-0" />
-                  </div>
-                  <p class="text-xs text-slate-700 dark:text-stone-300 leading-relaxed">
-                    {{ card.definition }}
-                  </p>
-                  <p class="text-[11px] text-slate-500 dark:text-stone-400 leading-relaxed border-t border-indigo-100 dark:border-indigo-900/60 pt-1.5">
-                    {{ card.example }}
-                  </p>
-                </div>
-              </button>
-            </div>
-          </div>
-
-          <!-- MULTIPLE CHOICE QUIZ -->
-          <div v-else-if="item.value === 'quiz'" class="mt-4 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-stone-50 dark:bg-stone-800/60 border border-stone-200 dark:border-stone-800 px-4 py-2.5 text-xs">
-              <span class="text-slate-600 dark:text-stone-400">已作答 {{ answeredCount }} / {{ quizQuestions.length }} 題（作答進度會自動儲存於本機）</span>
-              <span class="font-bold text-indigo-700 dark:text-indigo-300">答對率：{{ Math.round((correctCount / quizQuestions.length) * 100) }}%</span>
-            </div>
-
-            <div
-              v-for="q in quizQuestions"
-              :key="q.id"
-              class="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 space-y-3"
-            >
-              <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-stone-100 leading-relaxed">
-                {{ q.question }}
-              </p>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <button
-                  v-for="opt in q.options"
-                  :key="opt.id"
-                  type="button"
-                  class="text-left rounded-lg border px-3 py-2.5 text-xs sm:text-sm transition-colors cursor-pointer"
-                  :class="
-                    selectedAnswers[q.id] === opt.id
-                      ? opt.id === q.correctId
-                        ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200 font-semibold'
-                        : 'border-rose-500 bg-rose-50 dark:bg-rose-950/35 text-rose-900 dark:text-rose-200 font-semibold'
-                      : selectedAnswers[q.id] && opt.id === q.correctId
-                        ? 'border-emerald-300 dark:border-emerald-700 bg-emerald-50/40 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300'
-                        : 'border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/35 text-slate-700 dark:text-stone-300'
-                  "
-                  @click="pickAnswer(q.id, opt.id)"
-                >
-                  <span class="font-mono uppercase mr-1.5">{{ opt.id }}.</span>
-                  {{ opt.text }}
-                </button>
-              </div>
-
-              <div
-                v-if="selectedAnswers[q.id]"
-                class="rounded-lg p-3 text-xs leading-relaxed"
-                :class="
-                  selectedAnswers[q.id] === q.correctId
-                    ? 'bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200'
-                    : 'bg-rose-50 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/70 text-rose-900 dark:text-rose-200'
-                "
-              >
-                <strong>{{ selectedAnswers[q.id] === q.correctId ? '答對了！' : '答錯了，正確答案為 ' + q.correctId.toUpperCase() + '：' }}</strong>
-                {{ q.explanation }}
-              </div>
-            </div>
-          </div>
-
-          <!-- PROBLEMS & APPLICATIONS -->
-          <div v-else class="mt-4 space-y-3">
-            <p class="text-xs text-slate-600 dark:text-stone-400">
-              先試著自己推導答案，再點擊展開分步詳解：
-            </p>
-            <UAccordion
-              :items="applicationProblems"
-              type="multiple"
-              @update:model-value="emit('complete')"
-            >
-              <template #body="{ item: prob }">
-                <div class="whitespace-pre-line text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-stone-300 pb-2">
-                  {{ prob.content }}
-                </div>
-              </template>
-            </UAccordion>
-          </div>
-        </template>
-      </UTabs>
-    </div>
-  </section>
+  <AssessmentSection
+    chapter-key="ch26"
+    :flashcards="flashcards"
+    :quiz-questions="quizQuestions"
+    :problems="problems"
+    @complete="emit('complete')"
+  />
 </template>

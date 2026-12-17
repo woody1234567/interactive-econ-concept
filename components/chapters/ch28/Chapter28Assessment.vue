@@ -1,21 +1,15 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import type {
+  AssessmentFlashcardInput,
+  AssessmentProblemInput,
+  AssessmentQuizQuestionInput
+} from '~/utils/assessment'
 
 const emit = defineEmits<{
   (e: 'complete'): void
 }>()
 
-const { progress, saveQuizAnswer } = useLearningProgress('ch28')
-
-interface Flashcard {
-  id: string
-  termEn: string
-  termZh: string
-  definition: string
-  example: string
-}
-
-const flashcards: Flashcard[] = [
+const flashcards: AssessmentFlashcardInput[] = [
   {
     id: 'labor-force',
     termEn: 'Labor Force',
@@ -116,21 +110,7 @@ const flashcards: Flashcard[] = [
   }
 ]
 
-const flippedIds = ref<Record<string, boolean>>({})
-const toggleCard = (id: string) => {
-  flippedIds.value[id] = !flippedIds.value[id]
-  emit('complete')
-}
-
-interface QuizQuestion {
-  id: string
-  question: string
-  options: { id: string; text: string }[]
-  correctId: string
-  explanation: string
-}
-
-const quizQuestions: QuizQuestion[] = [
+const quizQuestions: AssessmentQuizQuestionInput[] = [
   {
     id: 'q1',
     question: '艾克特尼亞國（Ectenia）總人口 100 人：40 人全職工作、20 人半職但想轉全職、10 人正在積極求職、10 人想工作但灰心放棄求職、10 人是全職學生、10 人已退休。請問該國「失業者」有多少人？',
@@ -205,23 +185,7 @@ const quizQuestions: QuizQuestion[] = [
   }
 ]
 
-const selectedAnswers = computed(() => progress.value.quizAnswers ?? {})
-
-const selectOption = (q: QuizQuestion, optionId: string) => {
-  const nextAnswers: Record<string, string> = {
-    ...selectedAnswers.value,
-    [q.id]: optionId
-  }
-  const nextCorrect = quizQuestions.filter(item => nextAnswers[item.id] === item.correctId).length
-  saveQuizAnswer(q.id, optionId, nextCorrect)
-  emit('complete')
-}
-
-const correctCount = computed(() =>
-  quizQuestions.filter(q => selectedAnswers.value[q.id] === q.correctId).length
-)
-
-const problems = [
+const problems: AssessmentProblemInput[] = [
   {
     label: '應用題 1：從官方人口數字計算四大勞動指標',
     content: '某年 1 月的統計資料顯示：成年人口中就業者 143,322,000 人、失業者 12,332,000 人、非勞動力 89,008,000 人。請計算：(a) 成人總人口 = 143,322,000 + 12,332,000 + 89,008,000 = 244,662,000 人；(b) 勞動力 = 143,322,000 + 12,332,000 = 155,654,000 人；(c) 勞動參與率 = 155,654,000 ÷ 244,662,000 × 100% ≈ 63.6%；(d) 失業率 = 12,332,000 ÷ 155,654,000 × 100% ≈ 7.9%。'
@@ -242,114 +206,11 @@ const problems = [
 </script>
 
 <template>
-  <section
-    id="sec-assessment"
-    class="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-4 sm:p-6 shadow-sm space-y-6"
-  >
-    <div>
-      <div class="flex flex-wrap items-center gap-2 mb-1">
-        <UBadge color="primary" variant="subtle" size="sm">
-          學習評量 · 複習與實戰
-        </UBadge>
-      </div>
-      <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-stone-100">
-        重點字卡、隨堂測驗與應用習題
-      </h2>
-    </div>
-
-    <!-- Flashcards -->
-    <div>
-      <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-stone-200 mb-3">
-        核心名詞翻面字卡（點擊翻轉）
-      </h3>
-      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
-        <button
-          v-for="card in flashcards"
-          :key="card.id"
-          type="button"
-          class="text-left rounded-xl border p-4 transition-all min-h-[128px] flex flex-col justify-between"
-          :class="
-            flippedIds[card.id]
-              ? 'border-indigo-300 dark:border-indigo-700 bg-indigo-50/70 dark:bg-indigo-950/40'
-              : 'border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/60 hover:border-indigo-300 dark:hover:border-indigo-700 hover:bg-white dark:hover:bg-stone-900'
-          "
-          @click="toggleCard(card.id)"
-        >
-          <template v-if="!flippedIds[card.id]">
-            <div>
-              <div class="text-xs font-medium text-indigo-600 dark:text-indigo-400">{{ card.termEn }}</div>
-              <div class="mt-1 text-base font-bold text-slate-900 dark:text-stone-100">{{ card.termZh }}</div>
-            </div>
-            <div class="text-[11px] text-slate-400 dark:text-stone-500 mt-3 flex items-center gap-1">
-              <UIcon name="i-lucide-rotate-cw" class="h-3.5 w-3.5" />
-              點擊查看定義與舉例
-            </div>
-          </template>
-          <template v-else>
-            <div class="space-y-1.5">
-              <div class="text-xs font-bold text-indigo-800 dark:text-indigo-300">{{ card.termZh }}</div>
-              <p class="text-xs leading-relaxed text-slate-700 dark:text-stone-300">{{ card.definition }}</p>
-              <p class="text-[11px] leading-relaxed text-slate-500 dark:text-stone-400 border-t border-indigo-100 dark:border-indigo-900/60 pt-1.5">{{ card.example }}</p>
-            </div>
-          </template>
-        </button>
-      </div>
-    </div>
-
-    <!-- Quick Check Multiple Choice -->
-    <div class="pt-2 border-t border-stone-200 dark:border-stone-800">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-stone-200">隨堂單選測驗（即時回饋）</h3>
-        <UBadge color="success" variant="soft" size="sm">
-          目前答對 {{ correctCount }} / {{ quizQuestions.length }} 題
-        </UBadge>
-      </div>
-
-      <div class="space-y-4">
-        <div
-          v-for="(q, idx) in quizQuestions"
-          :key="q.id"
-          class="rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/40 dark:bg-stone-800/40 p-4 space-y-3"
-        >
-          <div class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-stone-200 leading-relaxed">
-            {{ idx + 1 }}. {{ q.question }}
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button
-              v-for="opt in q.options"
-              :key="opt.id"
-              type="button"
-              class="rounded-lg border px-3 py-2 text-left text-xs sm:text-sm transition-colors"
-              :class="
-                selectedAnswers[q.id] === opt.id
-                  ? opt.id === q.correctId
-                    ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-200 font-semibold'
-                    : 'border-rose-500 bg-rose-50 dark:bg-rose-950/35 text-rose-900 dark:text-rose-200 font-semibold'
-                  : 'border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-slate-700 dark:text-stone-300 hover:border-indigo-300 dark:hover:border-indigo-700'
-              "
-              @click="selectOption(q, opt.id)"
-            >
-              <span class="uppercase font-bold mr-1.5">{{ opt.id }}.</span>{{ opt.text }}
-            </button>
-          </div>
-          <div
-            v-if="selectedAnswers[q.id]"
-            class="rounded-lg p-2.5 text-xs leading-relaxed"
-            :class="selectedAnswers[q.id] === q.correctId ? 'bg-emerald-50 dark:bg-emerald-950/35 text-emerald-800 dark:text-emerald-300' : 'bg-rose-50 dark:bg-rose-950/35 text-rose-800 dark:text-rose-300'"
-          >
-            <strong>{{ selectedAnswers[q.id] === q.correctId ? '回答正確！' : '再複習一下：' }}</strong>
-            {{ q.explanation }}
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Problems and Applications -->
-    <div class="pt-2 border-t border-stone-200 dark:border-stone-800">
-      <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-stone-200 mb-3">
-        精選應用習題（展開查看分步詳解）
-      </h3>
-      <UAccordion :items="problems" @update:model-value="emit('complete')" />
-    </div>
-  </section>
+  <AssessmentSection
+    chapter-key="ch28"
+    :flashcards="flashcards"
+    :quiz-questions="quizQuestions"
+    :problems="problems"
+    @complete="emit('complete')"
+  />
 </template>
